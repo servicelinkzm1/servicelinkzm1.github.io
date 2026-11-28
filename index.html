@@ -2392,7 +2392,9 @@ function prodImg(p){const u=p.image_url||"";if(u.startsWith("builtin:")){const k
   if(k==="planner"){const im=$("#plannerImgSrc");return im?im.src:"";}
   return COVERS[{business:"Business",productivity:"Productivity",womens:"Women's",student:"Student"}[k]]||"";}return u;}
 function variantsOf(p){return Array.isArray(p.variants)&&p.variants.length?p.variants:null;}
-function fromPrice(p){const v=variantsOf(p);if(v)return Math.min(...v.map(x=>Number(x.price)||0));return p.price!=null?Number(p.price):null;}
+/* ServiceLink's own personalised options are priced by quote, not sold at a fixed price */
+function isQuote(p,v){return !!(p&&!p.seller_id&&v&&v.custom);}
+function fromPrice(p){const v=variantsOf(p);if(v){const fixed=v.filter(x=>!isQuote(p,x));return fixed.length?Math.min(...fixed.map(x=>Number(x.price)||0)):null;}return p.price!=null?Number(p.price):null;}
 function payBlockHTML(amount,idp){return `${payChoiceHTML(idp)}<div class="pay-man" data-man="${idp}"><div class="pay-steps"><b>How to pay</b><ol>
   <li>Send <b data-amt>${kw(amount)}</b> by mobile money to ServiceLink:<div class="pay-nums">${Object.entries(PAY).map(([k,v])=>`<div class="pay-num"><span>${v.label}</span><span style="display:grid;gap:2px;min-width:0"><b>${v.num}</b><span style="font-size:.8rem;min-width:0">Name: <b style="font-size:.8rem;letter-spacing:0">${v.name}</b></span></span><button class="mini dark" type="button" data-copy="${v.num.replace(/\s/g,"")}">${icon("i-copy")} Copy</button></div>`).join("")}</div></li>
   <li>Check the name shows as <b>Lisa Mwale</b>, then wait for the SMS and note the <b>transaction ID</b>.</li>
@@ -2415,8 +2417,8 @@ function diaryVariants(){const p=diaryProduct(),v=p&&variantsOf(p);
   return v||[{name:"Ready-made",price:150,custom:false},{name:"Personalised",price:300,custom:true,hint:"Name to print on the cover"},{name:"Branded company diary",price:450,custom:true,hint:"Company name, and we will ask for your logo on WhatsApp"}];}
 function renderDiaryOptions(){
   const box=$("#optList");if(!box)return;const cur=(box.querySelector("input:checked")||{}).value,vs=diaryVariants();
-  const desc={"Ready-made":"The edition as designed · download as soon as your payment is confirmed","Personalised":"Your name or company name added to the cover","Branded company diary":"Your logo and brand colours throughout"};
-  box.innerHTML=vs.map((v,i)=>`<label class="opt"><input type="radio" name="opt" value="${esc(v.name)}" ${(cur?cur===v.name:i===0)?"checked":""}><span class="t"><b>${esc(v.name)}</b><span>${esc(desc[v.name]||v.hint||"")}</span></span><span class="p">${kw(v.price)}</span></label>`).join("");
+  const desc={"Ready-made":"The edition as designed · download as soon as your payment is confirmed","Personalised":"Your name or company name added to the cover · price by quote","Branded company diary":"Your logo and brand colours throughout · price by quote"};
+  box.innerHTML=vs.map((v,i)=>`<label class="opt"><input type="radio" name="opt" value="${esc(v.name)}" ${(cur?cur===v.name:i===0)?"checked":""}><span class="t"><b>${esc(v.name)}</b><span>${esc(desc[v.name]||v.hint||"")}</span></span><span class="p"${v.custom?' style="font-size:.85rem;text-align:right"':""}>${v.custom?"Ask for a quote":kw(v.price)}</span></label>`).join("");
   if(!box.querySelector("input:checked"))box.querySelector("input").checked=true;
 }
 function curVariant(){const n=($("input[name=opt]:checked")||{}).value;return diaryVariants().find(v=>v.name===n)||diaryVariants()[0];}
@@ -2426,20 +2428,33 @@ function shopSync(){
   if(!$("#optList").children.length||$("#optList").dataset.ed!==ed||$("#optList").dataset.v!==String(SHOP_LOADED)){renderDiaryOptions();$("#optList").dataset.ed=ed;$("#optList").dataset.v=String(SHOP_LOADED);}
   const v=curVariant(),brand=/brand/i.test(v.name);
   $("#nameFld").hidden=!v.custom;$("label[for=s-name]").textContent=(v.hint||"Name to print on the cover")+" *";
-  $("#sTotal").textContent=kw(v.price);$$("#shopPay [data-amt]").forEach(x=>x.textContent=kw(v.price));
+  const quote=!!v.custom;
+  $("#sTotal").textContent=quote?"By quote":kw(v.price);$$("#shopPay [data-amt]").forEach(x=>x.textContent=kw(v.price));
+  $("#shopPay").style.display=quote?"none":"grid";
   const nm=$("#s-name").value.trim();
   const w=$("#bdWho");w.hidden=!v.custom;w.textContent=nm||(brand?"Your company name & logo":"Your name here");w.style.setProperty("--nc",ED_INK[ed]);w.style.top=ed==="Business"?"82%":"70%";
   const img=$("#bdImg");if(img.dataset.ed!==ed){img.src=COVERS[ed];img.dataset.ed=ed;img.alt="2027 "+ED_TITLE[ed]+" cover";}
   $("#bdCap").textContent="2027 "+ED_TITLE[ed]+" · drag to turn";
-  const gate=$("#shopGate");if(gate)gate.innerHTML=session?"":signInPrompt();
+  const gate=$("#shopGate");if(gate)gate.innerHTML=session||quote?"":signInPrompt();
   const uidNow=session&&me?session.user.id:"";
   if($("#shopForm").dataset.uid!==uidNow){$("#shopForm").dataset.uid=uidNow;$("#s-buyer").value=me&&uidNow?me.full_name||"":"";$("#s-phone").value=me&&uidNow?me.phone||"":"";if($("#sp-payer"))$("#sp-payer").value=me&&uidNow?me.phone||"":"";if($("#sp-txn"))$("#sp-txn").value="";$("#shopDone").hidden=true;}
   const p=diaryProduct(),off=SHOP_LOADED&&(!p||!p.active);
-  $("#shopSubmit").disabled=!!off;$("#shopSubmit").innerHTML=off?"Not available right now":(payIsOnline($("#shopForm"),"sp")?`Pay ${kw(v.price)} now ${icon("i-arrow","arr")}`:`Place order ${icon("i-arrow","arr")}`);
+  $("#shopSubmit").disabled=!!off;$("#shopSubmit").innerHTML=off?"Not available right now":quote?`${icon("i-wa")} Ask for a quote on WhatsApp`:(payIsOnline($("#shopForm"),"sp")?`Pay ${kw(v.price)} now ${icon("i-arrow","arr")}`:`Place order ${icon("i-arrow","arr")}`);
   return before;
 }
+function quoteDone(box,item,details,name){
+  box.innerHTML=`<div style="display:grid;gap:6px"><span class="eyebrow">Quote request</span><h2 style="font-size:1.6rem">Thank you${name?", "+esc(String(name).split(" ")[0]):""}.</h2>
+    <p class="hint">WhatsApp has opened with your request for <b>${esc(item)}</b>. Send the message and ServiceLink will reply with a price and timeline. If WhatsApp did not open, tap the button below.</p></div>
+    <div class="row"><a class="btn btn-wa" href="${waLink(details)}" target="_blank" rel="noopener">${icon("i-wa")} Open WhatsApp</a></div>`;
+  box.hidden=false;box.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});}
 async function submitShop(e){
   e.preventDefault();
+  {const v=curVariant();if(v.custom){
+    const nm=$("#s-name").value.trim(),who=$("#s-buyer").value.trim(),ph=$("#s-phone").value.trim();
+    if(!nm||!who||ph.replace(/\D/g,"").length<9){setMsg($("#shopMsg"),"Add the name or company for the cover, your name and your phone number.");return;}
+    $("#shopMsg").hidden=true;const item="2027 "+ED_TITLE[ed]+" · "+v.name;
+    const msg=`Hello ServiceLink, I would like a quote for the ${item}. ${v.hint||"Details"}: ${nm}. My name: ${who}. Phone: ${ph}.`;
+    window.open(waLink(msg),"_blank");quoteDone($("#shopDone"),item,msg,who);return;}}
   if(!session){$("#shopGate").innerHTML=signInPrompt();$("#shopGate").scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});return;}
   const v=curVariant();$("#s-name").required=!!v.custom;
   if(!check(e.target))return;
@@ -2481,7 +2496,7 @@ async function orderDone(box,o,online){
 function pcardHTML(p,own){return `<article class="pcard"><div class="pimg">${p.image_url?`<img src="${esc(prodImg(p))}" alt="" loading="lazy">`:`<span>${esc(p.name.slice(0,1))}</span>`}</div>
     <div class="pbody"><b>${esc(p.name)}</b>${own?`<span class="small">${p.kind==="digital"?"Digital download":"Delivered by ServiceLink"}</span>`:`<a class="small" href="#biz-${esc(p.seller.slug)}">${esc(p.seller.name)}${p.seller.area?" · "+esc(p.seller.area):""}</a>`}
     ${p.description?`<p class="small" style="color:var(--ink)">${esc(p.description.slice(0,140))}${p.description.length>140?"…":""}</p>`:""}
-    <div class="prow"><b class="price">${variantsOf(p)?"From ":""}${kw(fromPrice(p))}</b><button class="btn btn-navy" type="button" data-buy="${esc(p.id)}" style="padding:9px 16px;font-size:.88rem">${own?"Buy":"Order"}</button></div></div></article>`;}
+    <div class="prow"><b class="price">${fromPrice(p)==null?"Price on request":(variantsOf(p)&&variantsOf(p).length>1?"From ":"")+kw(fromPrice(p))}</b><button class="btn btn-navy" type="button" data-buy="${esc(p.id)}" style="padding:9px 16px;font-size:.88rem">${own?"Buy":"Order"}</button></div></div></article>`;}
 function renderPlannerBuy(){
   const el=$("#slGrid");if(!el)return;const diaries=Object.values(DIARY_ID);
   const list=SHOP.filter(p=>!p.seller_id&&!diaries.includes(p.id)&&p.active&&!p.admin_hidden&&fromPrice(p));
@@ -2505,29 +2520,33 @@ function openBuy(p){
     <div class="sheet-head">${p.image_url?`<img src="${esc(prodImg(p))}" alt="">`:""}<div><b style="font-size:1.15rem">${esc(p.name)}</b><span class="small">${own?"Sold by ServiceLink":"Sold by "+esc(p.seller?p.seller.name:"")}</span></div></div>
     ${p.description?`<p class="small" style="color:var(--ink)">${esc(p.description)}</p>`:""}
     <form class="form" id="buyForm" novalidate>
-      ${vs?`<div class="opts">${vs.map((v,i)=>`<label class="opt"><input type="radio" name="bv" value="${esc(v.name)}" ${i===0?"checked":""}><span class="t"><b>${esc(v.name)}</b></span><span class="p">${kw(v.price)}</span></label>`).join("")}</div>`:""}
+      ${vs?`<div class="opts">${vs.map((v,i)=>`<label class="opt"><input type="radio" name="bv" value="${esc(v.name)}" ${i===0?"checked":""}><span class="t"><b>${esc(v.name)}</b></span><span class="p"${isQuote(p,v)?' style="font-size:.85rem;text-align:right"':""}>${isQuote(p,v)?"Ask for a quote":kw(v.price)}</span></label>`).join("")}</div>`:""}
       ${!digital?`<div class="fld"><span style="font-size:.78rem;font-weight:600">Quantity</span><div class="qty"><button type="button" data-q="-1" aria-label="Fewer">−</button><output id="bq">1</output><button type="button" data-q="1" aria-label="More">+</button></div></div>`:""}
       <div class="fld" id="bnoteFld"><label for="b-note">${own?"Personalisation details":"Note for the seller (size, colour, delivery area)"}${own?" *":""}</label><textarea id="b-note" maxlength="500"></textarea><span class="err">Add the details.</span></div>
       <div class="f2"><div class="fld"><label for="b-name">Your name *</label><input id="b-name" required autocomplete="name" value="${esc(me&&me.full_name||"")}"><span class="err">Add your name.</span></div>
       <div class="fld"><label for="b-phone">Phone or WhatsApp *</label><input id="b-phone" type="tel" required value="${esc(me&&me.phone||"")}"><span class="err">Add a Zambian phone number.</span></div></div>
       <div class="total"><span>Total</span><b id="bTotal"></b></div>
-      ${own?payBlockHTML(0,"bp"):`<p class="small">Placing an order is free. ${esc(p.seller?p.seller.name:"The business")} will contact you to agree payment and delivery, and you pay them directly.</p>`}
+      ${own?`<div id="bpWrap" style="display:grid;gap:12px">${payBlockHTML(0,"bp")}</div>`:`<p class="small">Placing an order is free. ${esc(p.seller?p.seller.name:"The business")} will contact you to agree payment and delivery, and you pay them directly.</p>`}
       <div id="buyGate">${session?"":signInPrompt()}</div>
       <p class="form-msg" id="buyMsg" hidden></p>
       <button class="btn btn-gold" type="submit">${own?"Place order":"Send order"} ${icon("i-arrow","arr")}</button>
     </form><div class="done" id="buyDone" hidden></div></div>`;
   s.hidden=false;document.body.style.overflow="hidden";
   let q=1,sync;const vsel=()=>vs?vs.find(v=>v.name===(s.querySelector("input[name=bv]:checked")||{}).value)||vs[0]:{price:p.price,custom:false};
-  sync=()=>{const v=vsel(),t=Number(v.price)*q;$("#bTotal").textContent=kw(t);s.querySelectorAll("[data-amt]").forEach(x=>x.textContent=kw(t));
+  sync=()=>{const v=vsel(),t=Number(v.price)*q,qt=isQuote(p,v);$("#bTotal").textContent=qt?"By quote":kw(t);if($("#bpWrap"))$("#bpWrap").style.display=qt?"none":"grid";if($("#buyGate"))$("#buyGate").innerHTML=session||qt?"":signInPrompt();s.querySelectorAll("[data-amt]").forEach(x=>x.textContent=kw(t));
     $("#bnoteFld").hidden=own&&!v.custom;$("#b-note").required=own&&!!v.custom;if($("#bq"))$("#bq").textContent=q;};
   if($("#bp-payer"))$("#bp-payer").value=me&&me.phone||"";
-  const btnLabel=()=>{const b=$("#buyForm button[type=submit]");if(!b||b.disabled)return;const v=vsel();b.innerHTML=own?(payIsOnline(s,"bp")?`Pay ${kw(Number(v.price)*q)} now ${icon("i-arrow","arr")}`:`Place order ${icon("i-arrow","arr")}`):`Send order ${icon("i-arrow","arr")}`;};
+  const btnLabel=()=>{const b=$("#buyForm button[type=submit]");if(!b||b.disabled)return;const v=vsel();b.innerHTML=isQuote(p,v)?`${icon("i-wa")} Ask for a quote on WhatsApp`:own?(payIsOnline(s,"bp")?`Pay ${kw(Number(v.price)*q)} now ${icon("i-arrow","arr")}`:`Place order ${icon("i-arrow","arr")}`):`Send order ${icon("i-arrow","arr")}`;};
   const sync0=sync;sync=()=>{sync0();btnLabel();};
   if(own)wirePay(s,"bp",btnLabel);
   sync();
   s.onclick=e=>{if(e.target===s||e.target.closest("[data-close]"))closeBuy();const d=e.target.closest("[data-q]");if(d){q=Math.max(1,Math.min(50,q+Number(d.dataset.q)));sync();}};
   s.querySelectorAll("input[name=bv]").forEach(r=>r.onchange=sync);
   $("#buyForm").onsubmit=async e=>{e.preventDefault();
+    {const v=vsel();if(isQuote(p,v)){const det=$("#b-note").value.trim(),who=$("#b-name").value.trim(),ph=$("#b-phone").value.trim();
+      if(!det||!who||ph.replace(/\D/g,"").length<9){setMsg($("#buyMsg"),"Add the personalisation details, your name and your phone number.");return;}
+      $("#buyMsg").hidden=true;const item=p.name+" · "+v.name,msg=`Hello ServiceLink, I would like a quote for ${item}. Details: ${det}. My name: ${who}. Phone: ${ph}.`;
+      window.open(waLink(msg),"_blank");$("#buyForm").hidden=true;quoteDone($("#buyDone"),item,msg,who);return;}}
     if(!session){$("#buyGate").innerHTML=signInPrompt();return;}
     if(!check(e.target))return;const btn=e.target.querySelector("button[type=submit]"),online=own&&payIsOnline(s,"bp");busyBtn(btn,true,online?"Opening payment…":"Sending…");const v=vsel();$("#buyMsg").hidden=true;
     const {data,error}=await sb.rpc("place_order",{p_product:p.id,p_variant:vs?v.name:null,p_qty:q,p_note:$("#b-note").value.trim()||null,p_name:val("#b-name"),p_phone:val("#b-phone"),
@@ -2714,7 +2733,7 @@ async function renderAdminShop(){
      <button class="btn btn-gold" type="submit" style="justify-self:start">Add product</button></form>
    ${P.filter(p=>!p.seller_id).map(p=>{const vs=variantsOf(p);return `<form class="dash-card sl-prod" data-pid="${esc(p.id)}" style="gap:10px">
      <div class="bk-top"><b>${esc(p.name)}</b><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-pactive ${p.active?"checked":""}> On sale</label></div>
-     ${vs?`<div class="f2">${vs.map((v,i)=>`<div class="fld"><label>${esc(v.name)} (K)</label><input data-vprice="${i}" inputmode="decimal" value="${Number(v.price)}"></div>`).join("")}</div>`:`<div class="fld"><label>Price (K)</label><input data-pprice inputmode="decimal" value="${p.price!=null?Number(p.price):""}" placeholder="Set a price to sell it"></div>`}
+     ${vs?`<div class="f2">${vs.map((v,i)=>`<div class="fld"><label>${esc(v.name)} (K)${v.custom?" · shown as “Ask for a quote”":""}</label><input data-vprice="${i}" inputmode="decimal" value="${Number(v.price)}"></div>`).join("")}</div>`:`<div class="fld"><label>Price (K)</label><input data-pprice inputmode="decimal" value="${p.price!=null?Number(p.price):""}" placeholder="Set a price to sell it"></div>`}
      <div class="fld"><label>Description</label><textarea data-pdesc maxlength="1200">${esc(p.description||"")}</textarea></div>
      ${p.kind==="digital"?`<div class="kv"><div><span>Download file</span><br><b>${p.file_path?esc(p.file_path.split("/").pop()):"Not uploaded yet"}</b></div></div><label class="btn btn-ghost" style="cursor:pointer;justify-self:start">${p.file_path?"Replace file":"Upload file"}<input class="sr" type="file" data-pfile accept=".pdf,.zip,image/*"></label>`:""}
      <div class="adm-acts"><button class="btn btn-gold" type="submit">Save</button>${Object.values(DIARY_ID).includes(p.id)?"":`<button class="btn btn-ghost" type="button" data-pdel-sl>Delete</button>`}</div></form>`;}).join("")}
