@@ -2141,12 +2141,24 @@ function loadLenco(mode){if(window.LencoPay&&lencoMode===mode)return Promise.res
   lencoJs=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src=mode==="live"?"https://pay.lenco.co/js/v1/inline.js":"https://pay.sandbox.lenco.co/js/v1/inline.js";
     sc.onload=()=>res();sc.onerror=()=>{lencoJs=null;rej(new Error("Could not open the payment window. Check your internet connection and try again."));};document.head.appendChild(sc);});
   return lencoJs;}
-async function verifyOnline(ref,tries){
-  for(let i=0;i<(tries||10);i++){
-    try{const {data}=await sb.functions.invoke("lenco-pay",{body:{reference:ref}});const j=data||{};
-      if(["paid","failed","mismatch"].includes(j.status))return j;}catch(e){}
-    await new Promise(r=>setTimeout(r,i<3?2000:4000));}
+let lastPayErr="";
+/* ask the lenco-pay function about a payment; two ways in case the browser blocks one */
+async function askLenco(ref){
+  try{const {data,error}=await sb.functions.invoke("lenco-pay",{body:{reference:ref}});
+    if(data&&data.status)return data;
+    if(error){lastPayErr="A: "+(error.context&&error.context.status?("HTTP "+error.context.status+" "):"")+(error.message||error);}}
+  catch(e){lastPayErr="A: "+(e&&e.message||e);}
+  try{const r=await fetch(SB_URL+"/functions/v1/lenco-pay",{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({reference:ref})});
+    const j=await r.json().catch(()=>({}));if(j&&j.status){return j;}lastPayErr+=" | B: HTTP "+r.status+" "+JSON.stringify(j).slice(0,120);}
+  catch(e){lastPayErr+=" | B: "+(e&&e.message||e);}
   return {status:"pending"};}
+async function verifyOnline(ref,tries){
+  lastPayErr="";let last={status:"pending"};
+  for(let i=0;i<(tries||10);i++){
+    const j=await askLenco(ref);last=j;
+    if(["paid","failed","mismatch"].includes(j.status))return j;
+    await new Promise(r=>setTimeout(r,i<3?2000:4000));}
+  return {status:"pending",detail:lastPayErr||("Lenco status: "+(last.status||"unknown"))};}
 /* start a payment and open the Lenco window; resolves with {status:"paid"|"pending"|"failed"|"closed"|"mismatch"|"error"} */
 async function payOnline(purpose,opts){
   opts=opts||{};
@@ -2173,7 +2185,7 @@ async function recheckPending(){
   if(!sb||!session||Date.now()-recheckAt<45000)return false;recheckAt=Date.now();
   try{const since=new Date(Date.now()-2*864e5).toISOString();
     const {data}=await sb.from("online_payments").select("reference").eq("user_id",session.user.id).eq("status","pending").gte("created_at",since).order("created_at",{ascending:false}).limit(8);
-    let paid=false;for(const p of data||[]){try{const r=await sb.functions.invoke("lenco-pay",{body:{reference:p.reference}});if(r.data&&r.data.status==="paid")paid=true;}catch(e){}}
+    let paid=false;for(const p of data||[]){const r=await askLenco(p.reference);if(r.status==="paid")paid=true;}
     if(paid)toast("A payment has been confirmed. Thank you!");return paid;}catch(e){return false;}}
 function onlineMsg(r){return {closed:"The payment window was closed. If you already approved the payment on your phone, it will show as paid in My account within a few minutes. Otherwise nothing was charged: tap the pay button to try again.",
   failed:"The payment did not go through"+(r.message?": "+r.message:"")+". Please try again.",
@@ -2450,7 +2462,7 @@ async function orderDone(box,o,online){
   const own=!o.seller_id,first=esc(String(o.customer_name).split(" ")[0]);
   if(online){
     const paid=online==="paid",dl=paid&&o.kind==="digital"&&!o.custom?await downloadUrlFor(o.id):null;
-    const msg=!paid?"Your payment is being confirmed. This can take a few minutes. Your order appears in My account, and we email you as soon as it is confirmed."
+    const msg=!paid?"Your payment is being confirmed. This can take a few minutes. Your order appears in My account, and we email you as soon as it is confirmed."+(lastPayErr?`<br><span class="small" style="opacity:.7">Technical detail: ${esc(lastPayErr)}</span>`:"")
       :o.kind!=="digital"?"Payment received. ServiceLink will contact you to arrange delivery."
       :o.custom?"Payment received. We are preparing your personalised file, usually within 2 working days. We will email you when it is ready to download."
       :dl?"Payment received. Your file is ready to download now. You can also download it any time from My account.":"Payment received. Your file will be ready shortly. We will email you, and it will appear under My orders in My account.";
@@ -2546,12 +2558,20 @@ async function loadMyOrders(){
     if(urls[o.id])extra=`<a class="btn btn-gold" href="${esc(urls[o.id])}" target="_blank" rel="noopener" style="justify-self:start">${icon("i-check")} Download</a>`;
     else if(!s&&o.status==="paid"&&o.kind==="digital")extra=`<p class="small">${o.custom?"We are preparing your personalised file. We will email you when it is ready.":"Your file will be ready shortly. We will email you."}</p>`;
     else if(o.status==="submitted")extra=`<p class="small">ServiceLink is checking your payment (transaction ID ${esc(o.txn_id)}).</p>`;
-    else if(o.status==="awaiting")extra=`<p class="small">This order is not paid yet.</p>${onlineOn()?`<button class="btn btn-gold" type="button" data-opay="${esc(o.id)}" style="justify-self:start">Pay ${kw(o.total)} now</button>`:""}`;
+    else if(o.status==="awaiting")extra=`<p class="small">This order is not paid yet. Already paid? Tap <b>Check payment</b>.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn btn-ghost" type="button" data-ocheck="${esc(o.id)}">Check payment</button>${onlineOn()?`<button class="btn btn-gold" type="button" data-opay="${esc(o.id)}">Pay ${kw(o.total)} now</button>`:""}</div><p class="small" data-ocheckmsg="${esc(o.id)}" hidden></p>`;
     else if(s&&o.status==="accepted")extra=`<p class="small">${esc(s.name)} will contact you to arrange payment and delivery.</p>`;
     return `<div class="bk-row"><div class="bk-top"><div style="min-width:0"><b>${esc(o.product_name)}${o.variant_name?" · "+esc(o.variant_name):""}${o.qty>1?" × "+o.qty:""}</b><span class="small">${s?`<a href="#biz-${esc(s.slug)}">${esc(s.name)}</a>`:"ServiceLink shop"} · ${kw(o.total)} · ${fmtDay(o.created_at)}</span></div>${opill(o.status)}</div>
       <span class="small">Order ${esc(o.ref)}${o.note?" · "+esc(o.note):""}</span>${o.seller_note?`<p class="small" style="color:var(--ink)"><b>${s?"Seller":"ServiceLink"}:</b> ${esc(o.seller_note)}</p>`:""}${extra}
       <div class="adm-acts">${w?`<a class="mini dark" href="https://wa.me/${w}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp seller</a>`:""}${!s?`<a class="mini dark" href="${waLink("Hello ServiceLink, about my order "+o.ref+":")}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp ServiceLink</a>`:""}${["new","awaiting"].includes(o.status)?`<button class="mini dark red" type="button" data-ocancel="${esc(o.id)}">Cancel</button>`:""}</div></div>`;}).join("");
-  el.onclick=async e=>{const pb=e.target.closest("[data-opay]");
+  el.onclick=async e=>{const cb=e.target.closest("[data-ocheck]");
+    if(cb){busyBtn(cb,true,"Checking…");const id=cb.dataset.ocheck;
+      const {data:ops}=await sb.from("online_payments").select("reference,status").eq("order_id",id).order("created_at",{ascending:false}).limit(3);
+      let res=null;lastPayErr="";for(const p of ops||[]){const r=await askLenco(p.reference);if(r.status==="paid"){res=r;break;}res=res||r;}
+      busyBtn(cb,false);
+      if(res&&res.status==="paid"){toast("Payment confirmed. Thank you!");loadMyOrders();return;}
+      const m=el.querySelector(`[data-ocheckmsg="${id}"]`);if(m){m.hidden=false;m.textContent=!(ops||[]).length?"No online payment was started for this order.":("Not confirmed yet. "+(res&&res.status==="failed"?"Lenco says the payment failed. ":"")+(lastPayErr?"Technical detail: "+lastPayErr:"Lenco status: "+(res&&res.status||"unknown")));}
+      return;}
+    const pb=e.target.closest("[data-opay]");
     if(pb){busyBtn(pb,true,"Opening payment…");const o=list.find(x=>x.id===pb.dataset.opay);const r=await payOnline("order",{order:pb.dataset.opay,label:o?o.product_name:""});busyBtn(pb,false);
       if(r.status==="paid"){toast("Payment received. Thank you!");loadMyOrders();}else{toast(onlineMsg(r));if(r.status==="pending")loadMyOrders();}return;}
     const c=e.target.closest("[data-ocancel]");if(!c)return;if(c.dataset.sure!=="1"){c.dataset.sure="1";c.textContent="Tap again to cancel";return;}
