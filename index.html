@@ -2139,6 +2139,8 @@ let SETTINGS=null;
 async function getSettings(force){if(SETTINGS&&!force)return SETTINGS;if(!sb)return SETTINGS={};
   try{const {data}=await sb.from("site_settings").select("*").eq("id",1).maybeSingle();SETTINGS=data||{};}catch(e){SETTINGS=SETTINGS||{};}return SETTINGS;}
 function onlineOn(){return !!(SETTINGS&&SETTINGS.online_payments&&SETTINGS.lenco_public_key);}
+/* "Send money yourself" can be switched off in Admin, but only while online payments are on */
+function manualOn(){return !onlineOn()||!SETTINGS||SETTINGS.manual_payments!==false;}
 let lencoJs=null,lencoMode=null;
 function loadLenco(mode){if(window.LencoPay&&lencoMode===mode)return Promise.resolve();if(lencoJs&&lencoMode===mode)return lencoJs;lencoMode=mode;
   lencoJs=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src=mode==="live"?"https://pay.lenco.co/js/v1/inline.js":"https://pay.sandbox.lenco.co/js/v1/inline.js";
@@ -2195,10 +2197,10 @@ function onlineMsg(r){return {closed:"The payment window was closed. If you alre
   mismatch:r.message||"The amount paid does not match. ServiceLink will check it and contact you.",
   pending:"Your payment is still being confirmed. This can take a few minutes. We will update your account and email you as soon as it is confirmed.",
   error:r.message||"Something went wrong. Please try again."}[r.status]||"";}
-function payChoiceHTML(idp){return onlineOn()?`<div class="opts pay-choice" role="radiogroup" aria-label="How would you like to pay?">
+function payChoiceHTML(idp){return onlineOn()&&manualOn()?`<div class="opts pay-choice" role="radiogroup" aria-label="How would you like to pay?">
   <label class="opt"><input type="radio" name="${idp}-how" value="online" checked><span class="t"><b>Pay now</b><span>${SETTINGS&&SETTINGS.lenco_cards?"Airtel Money, MTN MoMo or card":"Airtel Money or MTN MoMo"}. Confirmed instantly.</span></span></label>
   <label class="opt"><input type="radio" name="${idp}-how" value="manual"><span class="t"><b>Send money yourself</b><span>Send to ServiceLink's number, then enter the transaction ID. Checked by hand.</span></span></label></div>`:"";}
-function payIsOnline(root,idp){return onlineOn()&&!!root&&((root.querySelector(`input[name="${idp}-how"]:checked`)||{}).value!=="manual");}
+function payIsOnline(root,idp){if(onlineOn()&&!manualOn())return true;return onlineOn()&&!!root&&((root.querySelector(`input[name="${idp}-how"]:checked`)||{}).value!=="manual");}
 function wirePay(root,idp,onChange){if(!root)return;const m=root.querySelector(`[data-man="${idp}"]`);
   const sync=()=>{const man=!payIsOnline(root,idp);if(m){m.hidden=!man;m.querySelectorAll(".fld").forEach(f=>f.hidden=!man);}if(onChange)onChange(man);};
   root.querySelectorAll(`input[name="${idp}-how"]`).forEach(r=>r.onchange=sync);sync();}
@@ -2364,14 +2366,16 @@ async function renderAdminPrices(){
     <label class="opt"><input type="checkbox" id="ln-on" ${st.online_payments?"checked":""}><span class="t"><b>Turn on online payments</b><span>Customers will see a Pay now button. Sending money by hand stays available.</span></span></label>
     <div class="f2"><div class="fld"><label for="ln-key">Lenco public key</label><input id="ln-key" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="pub-…" value="${esc(st.lenco_public_key||"")}"><span class="err">The public key starts with pub-</span></div>
     <div class="fld"><label for="ln-mode">Mode</label><select id="ln-mode"><option value="sandbox" ${st.lenco_mode!=="live"?"selected":""}>Test (sandbox): no real money</option><option value="live" ${st.lenco_mode==="live"?"selected":""}>Live: real payments</option></select></div></div>
+    <label class="opt"><input type="checkbox" id="ln-manual" ${st.manual_payments!==false?"checked":""}><span class="t"><b>Also accept "Send money yourself" payments</b><span>Customers send mobile money to your number and enter the transaction ID; you confirm by hand. Untick to accept only Pay now (online payments must be on).</span></span></label>
     <label class="opt"><input type="checkbox" id="ln-cards" ${st.lenco_cards?"checked":""}><span class="t"><b>Also accept card payments</b><span>Off is safer to start: card payments can be disputed for up to 180 days, and Lenco holds back 10% of card money for 180 days. Mobile money is always on.</span></span></label>
     <p class="small">Only the <b>public key</b> (starting with pub-) goes here. The secret key goes in Supabase as LENCO_SECRET_KEY, never on the website. Test keys and live keys must match the mode.</p>
     <button class="btn btn-gold" type="submit" style="justify-self:start">Save online payments</button></form>`);
   $("#lencoForm").onsubmit=async e=>{e.preventDefault();const key=$("#ln-key").value.trim(),on=$("#ln-on").checked;
     if(key&&!/^pub-[A-Za-z0-9]{10,120}$/.test(key)){toast("The public key must start with pub- . Don't use the secret key here.");return;}
     if(on&&!key){toast("Add the Lenco public key first.");return;}
-    const {error}=await sb.from("site_settings").update({online_payments:on,lenco_cards:$("#ln-cards").checked,lenco_public_key:key||null,lenco_mode:$("#ln-mode").value}).eq("id",1);
-    if(error){toast(friendlyErr(error));return;}await getSettings(true);renderShopPay();toast(on?"Online payments are on":"Online payments are off");};
+    const manual=$("#ln-manual").checked;if(!manual&&!on){toast("Turn on online payments first, otherwise customers would have no way to pay.");return;}
+    const {error}=await sb.from("site_settings").update({online_payments:on,manual_payments:on?manual:true,lenco_cards:$("#ln-cards").checked,lenco_public_key:key||null,lenco_mode:$("#ln-mode").value}).eq("id",1);
+    if(error){toast(friendlyErr(error));return;}await getSettings(true);renderShopPay();toast(on?(manual?"Online payments are on. Manual payments are also accepted.":"Only online payments (Pay now) are accepted."):"Online payments are off");};
 }
 async function downloadBackup(btn){
   busyBtn(btn,true,"Preparing backup…");
