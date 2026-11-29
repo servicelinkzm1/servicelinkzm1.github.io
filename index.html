@@ -2757,7 +2757,7 @@ async function renderAdminShop(){
      <button class="btn btn-gold" type="submit" style="justify-self:start">Add product</button></form>
    ${P.filter(p=>!p.seller_id).map(p=>{const vs=variantsOf(p);return `<form class="dash-card sl-prod" data-pid="${esc(p.id)}" style="gap:10px">
      <div class="bk-top"><b>${esc(p.name)}</b><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-pactive ${p.active?"checked":""}> On sale</label></div>
-     ${vs?`<div class="f2">${vs.map((v,i)=>`<div class="fld"><label>${esc(v.name)} (K)${v.custom?" · shown as “Ask for a quote”":""}</label><input data-vprice="${i}" inputmode="decimal" value="${Number(v.price)}"></div>`).join("")}</div>`:`<div class="fld"><label>Price (K)</label><input data-pprice inputmode="decimal" value="${p.price!=null?Number(p.price):""}" placeholder="Set a price to sell it"></div>`}
+     ${vs?`<div class="f2">${vs.map((v,i)=>v.custom?`<div class="fld"><label>${esc(v.name)}</label><p class="small" style="margin:0;padding:12px 0">Ask for a quote · no price needed</p></div>`:`<div class="fld"><label>${esc(v.name)} (K)</label><input data-vprice="${i}" inputmode="decimal" value="${Number(v.price)}"></div>`).join("")}</div>`:`<div class="fld"><label>Price (K)</label><input data-pprice inputmode="decimal" value="${p.price!=null?Number(p.price):""}" placeholder="Set a price to sell it"></div>`}
      ${p.kind==="digital"?`<label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-pprint ${p.print_price!=null?"checked":""}> Also offer printed hard copies (customers ask for a quote)</label>`:""}
      <div class="fld"><label>Description</label><textarea data-pdesc maxlength="1200">${esc(p.description||"")}</textarea></div>
      ${p.kind==="digital"?`<div class="kv"><div><span>Download file</span><br><b>${p.file_path?esc(p.file_path.split("/").pop()):"Not uploaded yet"}</b></div></div><label class="btn btn-ghost" style="cursor:pointer;justify-self:start">${p.file_path?"Replace file":"Upload file"}<input class="sr" type="file" data-pfile accept=".pdf,.zip,image/*"></label>`:""}
@@ -2803,7 +2803,7 @@ async function renderAdminShop(){
     }catch(err){toast(friendlyErr(err));}finally{busyBtn(btn,false);}};
   el.querySelectorAll(".sl-prod").forEach(f=>f.onsubmit=async e=>{e.preventDefault();const p=P.find(x=>x.id===f.dataset.pid),vs=variantsOf(p),row={active:f.querySelector("[data-pactive]").checked,description:f.querySelector("[data-pdesc]").value.trim()||null};
     {const pp=f.querySelector("[data-pprint]");if(pp)row.print_price=pp.checked?1:null;}
-    if(vs){row.variants=vs.map((v,i)=>Object.assign({},v,{price:Number(String(f.querySelector(`[data-vprice="${i}"]`).value).replace(/[^0-9.]/g,""))||v.price}));}
+    if(vs){row.variants=vs.map((v,i)=>{const inp=f.querySelector(`[data-vprice="${i}"]`);return inp?Object.assign({},v,{price:Number(String(inp.value).replace(/[^0-9.]/g,""))||v.price}):v;});}
     else{const pr=String(f.querySelector("[data-pprice]").value).replace(/[^0-9.]/g,"");row.price=pr?Number(pr):null;if(row.active&&!row.price){toast("Set a price before putting it on sale.");return;}}
     const {error}=await sb.from("products").update(row).eq("id",p.id);if(error){toast(friendlyErr(error));return;}toast("Saved");loadShop();});
 }
