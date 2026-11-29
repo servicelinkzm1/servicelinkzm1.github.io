@@ -2013,7 +2013,7 @@ function bookingCardHTML(b){
 }
 async function wireBooking(b){
   const f=$("#bkForm");if(!f)return;
-  if(session&&me){if(me.full_name&&$("#bk-name"))$("#bk-name").value=me.full_name;if(me.phone&&$("#bk-phone"))$("#bk-phone").value=me.phone;}
+
   let closures=[];
   try{const {data}=await sb.from("business_closures").select("closed_on").eq("business_id",b.id);closures=(data||[]).map(x=>x.closed_on);}catch(e){}
   const upd=()=>{const r=slotsFor(b,$("#bk-date").value,closures),sel=$("#bk-time"),prev=sel.value;
@@ -2442,7 +2442,7 @@ function shopSync(){
   const quote=!!v.custom&&!printed;
   $("#sQtyFld").hidden=!printed;$("#sAddrFld").hidden=!printed;$("#sQty").textContent=sQty;
   const sPrice=Number(v.price);
-  $("#sTotal").textContent=printed?"Price to be confirmed":quote?"By quote":kw(sPrice);$$("#shopPay [data-amt]").forEach(x=>x.textContent=kw(sPrice));
+  $("#sTotal").textContent=printed?"Price to be confirmed":quote?"By quote":kw(sPrice);$("#sTotal").style.fontSize=printed||quote?"1.15rem":"";$$("#shopPay [data-amt]").forEach(x=>x.textContent=kw(sPrice));
   $("#shopPay").style.display=quote||printed?"none":"grid";
   const nm=$("#s-name").value.trim();
   const w=$("#bdWho");w.hidden=!v.custom;w.textContent=nm||(brand?"Your company name & logo":"Your name here");w.style.setProperty("--nc",ED_INK[ed]);w.style.top=ed==="Business"?"82%":"70%";
@@ -2450,7 +2450,7 @@ function shopSync(){
   $("#bdCap").textContent="2027 "+ED_TITLE[ed]+" · drag to turn";
   const gate=$("#shopGate");if(gate)gate.innerHTML=session||quote?"":signInPrompt();
   const uidNow=session&&me?session.user.id:"";
-  if($("#shopForm").dataset.uid!==uidNow){$("#shopForm").dataset.uid=uidNow;$("#s-buyer").value=me&&uidNow?me.full_name||"":"";$("#s-phone").value=me&&uidNow?me.phone||"":"";if($("#sp-payer"))$("#sp-payer").value=me&&uidNow?me.phone||"":"";if($("#sp-txn"))$("#sp-txn").value="";$("#shopDone").hidden=true;}
+  if($("#shopForm").dataset.uid!==uidNow){$("#shopForm").dataset.uid=uidNow;$("#s-buyer").value="";$("#s-phone").value="";if($("#sp-payer"))$("#sp-payer").value="";if($("#sp-txn"))$("#sp-txn").value="";$("#shopDone").hidden=true;}
   const p=diaryProduct(),off=SHOP_LOADED&&(!p||!p.active);
   $("#shopSubmit").disabled=!!off;$("#shopSubmit").innerHTML=off?"Not available right now":printed?`Place order for printed copies ${icon("i-arrow","arr")}`:quote?`${icon("i-wa")} Ask for a quote on WhatsApp`:(payIsOnline($("#shopForm"),"sp")?`Pay ${kw(sPrice)} now ${icon("i-arrow","arr")}`:`Place order ${icon("i-arrow","arr")}`);
   return before;
@@ -2555,8 +2555,8 @@ function openBuy(p){
       ${own&&printOn(p)?`<div class="fld" id="baddrFld" hidden><label for="b-addr">Delivery area *</label><textarea id="b-addr" maxlength="300" placeholder="e.g. Plot 12, Chalala, Lusaka"></textarea><span class="err">Add where to deliver.</span></div>`:""}
       ${!digital||(own&&printOn(p))?`<div class="fld" id="bqtyFld"><span style="font-size:.78rem;font-weight:600">Quantity</span><div class="qty"><button type="button" data-q="-1" aria-label="Fewer">−</button><output id="bq">1</output><button type="button" data-q="1" aria-label="More">+</button></div></div>`:""}
       <div class="fld" id="bnoteFld"><label for="b-note">${own?"Personalisation details":"Note for the seller (size, colour, delivery area)"}${own?" *":""}</label><textarea id="b-note" maxlength="500"></textarea><span class="err">Add the details.</span></div>
-      <div class="f2"><div class="fld"><label for="b-name">Your name *</label><input id="b-name" required autocomplete="name" value="${esc(me&&me.full_name||"")}"><span class="err">Add your name.</span></div>
-      <div class="fld"><label for="b-phone">Phone or WhatsApp *</label><input id="b-phone" type="tel" required value="${esc(me&&me.phone||"")}"><span class="err">Add a Zambian phone number.</span></div></div>
+      <div class="f2"><div class="fld"><label for="b-name">Your name *</label><input id="b-name" required autocomplete="name" value=""><span class="err">Add your name.</span></div>
+      <div class="fld"><label for="b-phone">Phone or WhatsApp *</label><input id="b-phone" type="tel" required value=""><span class="err">Add a Zambian phone number.</span></div></div>
       <div class="total"><span>Total</span><b id="bTotal"></b></div>
       ${own?`<div id="bpWrap" style="display:grid;gap:12px">${payBlockHTML(0,"bp")}</div>`:`<p class="small">Placing an order is free. ${esc(p.seller?p.seller.name:"The business")} will contact you to agree payment and delivery, and you pay them directly.</p>`}
       <div id="buyGate">${session?"":signInPrompt()}</div>
@@ -2566,10 +2566,10 @@ function openBuy(p){
   s.hidden=false;document.body.style.overflow="hidden";
   let q=1,sync;const bprint=()=>own&&printOn(p)&&(s.querySelector("input[name=bfmt]:checked")||{}).value==="print";
   const vsel=()=>{const base=vs?vs.find(v=>v.name===(s.querySelector("input[name=bv]:checked")||{}).value)||vs[0]:{price:p.price,custom:false};return base;};
-  sync=()=>{const v=vsel(),t=Number(v.price)*q,pr=bprint(),qt=isQuote(p,v)&&!pr;$("#bTotal").textContent=pr?"Price to be confirmed":qt?"By quote":kw(t);if($("#bpWrap"))$("#bpWrap").style.display=qt||pr?"none":"grid";if($("#buyGate"))$("#buyGate").innerHTML=session||qt?"":signInPrompt();
+  sync=()=>{const v=vsel(),t=Number(v.price)*q,pr=bprint(),qt=isQuote(p,v)&&!pr;$("#bTotal").textContent=pr?"Price to be confirmed":qt?"By quote":kw(t);$("#bTotal").style.fontSize=pr||qt?"1.15rem":"";if($("#bpWrap"))$("#bpWrap").style.display=qt||pr?"none":"grid";if($("#buyGate"))$("#buyGate").innerHTML=session||qt?"":signInPrompt();
     if($("#baddrFld")){$("#baddrFld").hidden=!bprint();$("#b-addr").required=false;}if($("#bqtyFld"))$("#bqtyFld").hidden=digital&&!bprint();if(digital&&!bprint())q=1;s.querySelectorAll("[data-amt]").forEach(x=>x.textContent=kw(t));
     $("#bnoteFld").hidden=own&&!v.custom;$("#b-note").required=false;if($("#bq"))$("#bq").textContent=q;};
-  if($("#bp-payer"))$("#bp-payer").value=me&&me.phone||"";
+
   const btnLabel=()=>{const b=$("#buyForm button[type=submit]");if(!b||b.disabled)return;const v=vsel();b.innerHTML=bprint()?`Place order for printed copies ${icon("i-arrow","arr")}`:isQuote(p,v)?`${icon("i-wa")} Ask for a quote on WhatsApp`:own?(payIsOnline(s,"bp")?`Pay ${kw(Number(v.price)*q)} now ${icon("i-arrow","arr")}`:`Place order ${icon("i-arrow","arr")}`):`Send order ${icon("i-arrow","arr")}`;};
   const sync0=sync;sync=()=>{sync0();btnLabel();};
   if(own)wirePay(s,"bp",btnLabel);
@@ -2876,7 +2876,7 @@ $(".shop-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-sta
 try{if(localStorage.getItem("sl_shoptab")==="others")setShopTab("others");}catch(e){}
 
 function renderShopPay(){$("#shopPay").innerHTML=payBlockHTML(curVariant().price,"sp");wirePay($("#shopForm"),"sp",()=>{if($("#shopForm").dataset.uid!==undefined)shopSync();});
-  if($("#sp-payer"))$("#sp-payer").value=me&&me.phone||"";shopSync();}
+  shopSync();}
 renderShopPay();loadShop();getSettings().then(renderShopPay);
 $("#shopForm").addEventListener("change",e=>{if(e.target.name==="sfmt"){sFmt=e.target.value;sQty=1;shopSync();}});
 $("#shopForm").addEventListener("click",e=>{const b=e.target.closest("[data-sq]");if(b){sQty=Math.max(1,Math.min(50,sQty+Number(b.dataset.sq)));shopSync();}});
