@@ -2757,7 +2757,7 @@ async function loadCommission(b){
 async function renderAdminShop(){
   const el=$("#admList");el.innerHTML=`<p class="hint">Loading the shop…</p>`;
   const [{data:orders,error},{data:prods}]=await Promise.all([
-    sb.from("orders").select("*, seller:businesses(name)").order("created_at",{ascending:false}).limit(300),
+    sb.from("orders").select("*, seller:businesses(name)").order("created_at",{ascending:false}).limit(1000),
     sb.from("products").select("*, seller:businesses(name)").order("sort").order("created_at")]);
   if(error){el.innerHTML=`<p class="form-msg">${esc(friendlyErr(error))}</p>`;return;}
   const O=orders||[],P=prods||[];
@@ -2799,7 +2799,24 @@ async function renderAdminShop(){
      <div class="adm-acts"><button class="btn btn-gold" type="submit">Save</button>${Object.values(DIARY_ID).includes(p.id)?"":`<button class="btn btn-ghost" type="button" data-pdel-sl>Delete</button>`}</div></form>`;}).join("")}
    <h3 style="font-size:1.2rem;margin-top:10px">Business products (${P.filter(p=>p.seller_id).length})</h3>
    ${P.filter(p=>p.seller_id).map(p=>`<div class="bk-row" data-bpid="${esc(p.id)}"><div class="bk-top"><div><b>${esc(p.name)}</b><span class="small">${esc(p.seller?p.seller.name:"")} · ${kw(p.price)}${p.active?"":" · paused"}</span></div>${p.admin_hidden?`<span class="pill suspended">Hidden</span>`:""}</div><div class="adm-acts"><button class="btn btn-ghost" type="button" data-bphide="${p.admin_hidden?"0":"1"}">${p.admin_hidden?"Show again":"Hide from shop"}</button></div></div>`).join("")||`<p class="hint">No business products yet.</p>`}
-   <h3 style="font-size:1.2rem;margin-top:10px">All recent orders</h3>${O.slice(0,40).map(o=>orow(o)+`</div>`).join("")||`<p class="hint">No orders yet.</p>`}`;
+   <h3 style="font-size:1.2rem;margin-top:10px">All orders</h3>
+   <div class="fld"><label for="oSearch">Search by customer name, phone, order number or product</label><input id="oSearch" type="search" placeholder="e.g. Mary, 0977…, SLO-2026-01672, diary" autocomplete="off"></div>
+   <div class="chips" id="oFilters">${[["all","All"],["unpaid","Not paid yet"],["paid","Paid"],["printed","Printed copies"],["delivered","Delivered / completed"],["cancelled","Cancelled"],["others","Other businesses"]].map(([k,l],i)=>`<button class="chip" type="button" data-of="${k}" aria-pressed="${i===0}">${l}</button>`).join("")}</div>
+   <p class="small" id="oCount"></p><div id="oAll" style="display:grid;gap:12px"></div>`;
+  {let of="all";const groups={unpaid:["awaiting","submitted","new"],paid:["paid","accepted"],delivered:["delivered","completed"],cancelled:["cancelled","declined","rejected"]};
+   const draw=()=>{const q=($("#oSearch").value||"").trim().toLowerCase(),qd=q.replace(/\D/g,"");
+     const list=O.filter(o=>{
+       if(of==="printed"&&o.kind!=="physical")return false;
+       if(of==="others"&&!o.seller_id)return false;
+       if(groups[of]&&!groups[of].includes(o.status))return false;
+       if(!q)return true;
+       const hay=[o.customer_name,o.ref,o.product_name,o.variant_name,o.txn_id,o.seller&&o.seller.name,o.delivery_address].join(" ").toLowerCase();
+       return hay.includes(q)||(qd.length>=4&&String(o.customer_phone||"").replace(/\D/g,"").includes(qd.replace(/^0/,"")));});
+     $("#oCount").textContent=list.length===O.length?`${O.length} order${O.length===1?"":"s"}`:`${list.length} of ${O.length} orders`;
+     $("#oAll").innerHTML=list.slice(0,100).map(o=>orow(o)+`</div>`).join("")+(list.length>100?`<p class="small">Showing the newest 100. Search to narrow it down.</p>`:"")||`<p class="hint">No orders match.</p>`;};
+   $("#oSearch").oninput=draw;
+   $("#oFilters").onclick=e=>{const c=e.target.closest("[data-of]");if(!c)return;of=c.dataset.of;$$("#oFilters .chip").forEach(x=>x.setAttribute("aria-pressed",x===c));draw();};
+   draw();}
   el.onclick=async e=>{
     const a=e.target.closest("[data-sact]");
     if(a){const r=a.closest("[data-oid]"),act=a.dataset.sact;if((act==="reject"||act==="cancel")&&a.dataset.sure!=="1"){a.dataset.sure="1";a.textContent=act==="cancel"?"Tap again to cancel":"Tap again to reject";return;}
