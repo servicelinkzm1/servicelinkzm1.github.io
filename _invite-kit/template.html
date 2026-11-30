@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>__TITLE__</title>
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="Your personal wedding invitation. Open it with your private code.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F6EFE7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nude:#F6EFE7; --nude-2:#EFE3D6; --champ:#E7D5BF; --paper:#FFFDF9;
+  --gold:#B48A3C; --gold-2:#D6B675; --gold-soft:rgba(180,138,60,.35);
+  --ink:#4A3D32; --muted:#8A7967; --line:rgba(180,138,60,.28);
+  --script:"Pinyon Script","Great Vibes",cursive;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:var(--nude);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;
+  background-image:radial-gradient(ellipse at 50% -10%,#fff 0%,rgba(255,255,255,0) 60%),radial-gradient(ellipse at 100% 100%,var(--nude-2) 0%,rgba(239,227,214,0) 55%);
+  background-attachment:fixed;-webkit-font-smoothing:antialiased}
+.gold-text{background:linear-gradient(100deg,#9C7530 0%,#D9BC7C 45%,#A87F35 70%,#C9A45C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:460px;margin:0 auto;padding:28px 18px 60px}
+.card{position:relative;background:var(--paper);border-radius:220px 220px 18px 18px;padding:120px 26px 40px;text-align:center;
+  box-shadow:0 30px 60px -30px rgba(120,90,50,.35),0 0 0 1px var(--line);overflow:hidden}
+.card::before{content:"";position:absolute;inset:10px;border-radius:210px 210px 12px 12px;border:1px solid var(--line);pointer-events:none}
+.crown{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:300px;max-width:84%}
+.seal{width:92px;height:92px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 35% 30%,#F1DFAF,#C9A24F 55%,#9A7430 100%);box-shadow:0 8px 18px -6px rgba(120,85,30,.55),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -3px 6px rgba(90,60,20,.35)}
+.seal::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px dashed rgba(255,248,230,.65)}
+.seal span{font-family:var(--script);font-size:30px;color:#FFF8E8;text-shadow:0 1px 1px rgba(90,60,20,.5);line-height:1;padding-top:6px}
+.eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.names{font-family:var(--script);font-size:58px;line-height:1.05;margin:10px 0 4px;font-weight:400}
+.names .amp{display:block;font-family:var(--serif);font-style:italic;font-size:28px;margin:2px 0;color:var(--gold)}
+h2{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:.02em;margin-bottom:6px}
+.lead{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink);opacity:.9}
+.divider{width:170px;margin:22px auto}
+.section{margin-top:26px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* lock screen */
+#lock{min-height:100vh;display:flex;align-items:center}
+#lock .card{padding-top:110px}
+.field{margin:22px auto 0;max-width:300px}
+.field label{display:block;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.field input{width:100%;font-family:var(--serif);font-size:24px;letter-spacing:.12em;text-align:center;text-transform:uppercase;padding:12px 10px;border:1px solid var(--line);border-radius:12px;background:#FFFBF4;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+.field input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(180,138,60,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  padding:15px 22px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .2s,opacity .2s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.98)}
+.btn-gold{color:#fff;background:linear-gradient(135deg,#C9A45C,#A97F34);box-shadow:0 10px 22px -10px rgba(140,100,35,.8)}
+.btn-line{color:var(--gold);background:transparent;border:1px solid var(--gold-soft)}
+.btn-wa{color:#fff;background:linear-gradient(135deg,#2EBE62,#1E9B4D);box-shadow:0 10px 22px -10px rgba(30,130,70,.7)}
+.btn[disabled]{opacity:.6;pointer-events:none}
+.btn.block{width:100%}
+.err{min-height:22px;margin-top:12px;font-size:14px;color:#A2473A}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.hint{font-size:12.5px;color:var(--muted);margin-top:18px;line-height:1.5}
+
+/* invitation */
+#invite{display:none}
+.reveal{opacity:0;transform:translateY(14px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.greet{font-family:var(--serif);font-style:italic;font-size:22px;margin-bottom:8px}
+.datebox{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 8px;font-family:var(--serif)}
+.datebox .side{font-size:13px;letter-spacing:.24em;text-transform:uppercase;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 10px;font-family:var(--sans);font-weight:400}
+.datebox .day{font-size:56px;line-height:1;font-weight:500}
+.year{font-family:var(--serif);font-size:20px;letter-spacing:.3em}
+.panel{background:#FFFBF5;border:1px solid var(--line);border-radius:16px;padding:22px 18px;margin-top:18px;text-align:center}
+.panel h3{font-family:var(--serif);font-weight:500;font-size:21px;margin-bottom:6px}
+.panel p{font-size:15px}
+.icon{width:26px;height:26px;margin:0 auto 6px;display:block;color:var(--gold)}
+.palette{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.palette i{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.06)}
+.count{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.count div{min-width:62px;padding:10px 6px;border-radius:12px;background:var(--nude);border:1px solid var(--line)}
+.count b{display:block;font-family:var(--serif);font-size:28px;font-weight:500;line-height:1.1}
+.count span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.prog{list-style:none;text-align:left;margin:12px auto 0;max-width:320px;position:relative}
+.prog::before{content:"";position:absolute;left:62px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.prog li{display:flex;gap:22px;padding:8px 0;position:relative}
+.prog li::after{content:"";position:absolute;left:58px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1px solid var(--gold)}
+.prog time{width:46px;flex:none;font-family:var(--serif);font-weight:600;font-size:17px;color:var(--gold);text-align:right}
+.prog span{font-size:15px;padding-left:8px}
+.notes{list-style:none;margin-top:8px}
+.notes li{font-size:14.5px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.notes li:last-child{border-bottom:0}
+.links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.links .btn{padding:11px 16px;font-size:11.5px}
+
+/* rsvp */
+.rsvp{margin-top:26px;position:relative;background:linear-gradient(180deg,#FFFBF4,#FBF3E8);border:1px solid var(--line);border-radius:18px;padding:30px 20px 26px;text-align:center;overflow:hidden}
+.sprig{position:absolute;width:74px;opacity:.9}
+.sprig.tl{top:-4px;left:-4px}
+.sprig.br{bottom:-4px;right:-4px;transform:rotate(180deg)}
+.rsvp-actions{display:grid;gap:10px;margin-top:18px}
+.form{display:none;text-align:left;margin-top:18px}
+.form label{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.form select,.form textarea{width:100%;font-family:var(--sans);font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
+.form textarea{min-height:80px;resize:vertical}
+.form .btn{margin-top:18px}
+.backlink{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer;font-family:var(--sans)}
+
+/* pass */
+.pass{display:none;margin-top:26px}
+.ticket{position:relative;background:linear-gradient(160deg,#FFFDF8,#F7ECDD);border-radius:18px;box-shadow:0 22px 40px -24px rgba(120,90,50,.55),0 0 0 1px var(--line);overflow:hidden;text-align:center}
+.ticket .top{padding:26px 20px 18px}
+.ticket .tear{position:relative;height:0;border-top:2px dashed var(--line);margin:0 18px}
+.ticket .tear::before,.ticket .tear::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.ticket .tear::before{left:-30px}.ticket .tear::after{right:-30px}
+.ticket .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;padding:20px;text-align:left}
+.ticket .grid div span{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.ticket .grid div b{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.2}
+.ticket .grid .wide{grid-column:1/-1}
+.ticket .ref{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.16em;color:var(--muted);padding:0 20px 18px}
+.stamp{display:inline-block;margin-top:8px;padding:4px 12px;border:1px solid var(--gold);border-radius:999px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.pass-actions{display:grid;gap:10px;margin-top:16px}
+.note-sent{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+footer{text-align:center;margin-top:34px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+footer a{color:var(--muted);text-decoration:none}
+@media (max-width:360px){.names{font-size:48px}.datebox .day{font-size:46px}}
+@media (prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A57B33"/><stop offset=".5" stop-color="#DABD7D"/><stop offset="1" stop-color="#9E7430"/>
+    </linearGradient>
+    <symbol id="leaf" viewBox="0 0 20 40"><path d="M10 1C3 10 2 26 10 39 18 26 17 10 10 1Z" fill="none" stroke="url(#g)" stroke-width="1.1"/><path d="M10 4V37" stroke="url(#g)" stroke-width=".7"/></symbol>
+    <symbol id="rose" viewBox="0 0 40 40"><g fill="none" stroke="url(#g)" stroke-width="1.1" stroke-linecap="round">
+      <circle cx="20" cy="20" r="16"/><path d="M20 8c7 0 11 5 10 11s-7 9-12 7-6-8-2-11 9-1 8 3-5 4-6 1"/><path d="M7 15c3-6 9-9 13-7M33 25c-2 6-8 10-14 9"/></g></symbol>
+    <symbol id="bud" viewBox="0 0 20 20"><g fill="none" stroke="url(#g)" stroke-width="1"><circle cx="10" cy="10" r="6"/><path d="M10 4c2 3 2 9 0 12M4 10c3-2 9-2 12 0"/></g></symbol>
+    <symbol id="dots" viewBox="0 0 10 10"><circle cx="5" cy="5" r="1.6" fill="url(#g)"/></symbol>
+  </defs>
+</svg>
+
+<template id="crownTpl">
+  <svg class="crown" viewBox="0 0 300 110" aria-hidden="true">
+    <g>
+      <path d="M20 96C60 50 110 30 150 28 190 30 240 50 280 96" fill="none" stroke="url(#g)" stroke-width="1"/>
+      <path d="M42 98C80 62 118 46 150 44 182 46 220 62 258 98" fill="none" stroke="url(#g)" stroke-width=".6" opacity=".7"/>
+      <use href="#leaf" x="40" y="58" width="14" height="28" transform="rotate(-50 47 72)"/>
+      <use href="#leaf" x="62" y="44" width="14" height="28" transform="rotate(-35 69 58)"/>
+      <use href="#leaf" x="86" y="34" width="14" height="28" transform="rotate(-62 93 48)"/>
+      <use href="#leaf" x="104" y="20" width="12" height="24" transform="rotate(-20 110 32)"/>
+      <use href="#leaf" x="246" y="58" width="14" height="28" transform="rotate(50 253 72)"/>
+      <use href="#leaf" x="224" y="44" width="14" height="28" transform="rotate(35 231 58)"/>
+      <use href="#leaf" x="200" y="34" width="14" height="28" transform="rotate(62 207 48)"/>
+      <use href="#leaf" x="184" y="20" width="12" height="24" transform="rotate(20 190 32)"/>
+      <use href="#bud" x="74" y="38" width="16" height="16"/>
+      <use href="#bud" x="210" y="38" width="16" height="16"/>
+      <use href="#rose" x="118" y="6" width="30" height="30"/>
+      <use href="#rose" x="152" y="6" width="30" height="30"/>
+      <use href="#rose" x="137" y="22" width="26" height="26"/>
+      <use href="#dots" x="30" y="80" width="10" height="10"/><use href="#dots" x="260" y="80" width="10" height="10"/>
+      <use href="#dots" x="100" y="46" width="8" height="8"/><use href="#dots" x="192" y="46" width="8" height="8"/>
+    </g>
+  </svg>
+</template>
+<template id="divTpl">
+  <svg class="divider" viewBox="0 0 170 20" aria-hidden="true">
+    <path d="M4 10H64M106 10H166" stroke="url(#g)" stroke-width=".8"/>
+    <use href="#leaf" x="66" y="2" width="8" height="16" transform="rotate(-70 70 10)"/>
+    <use href="#leaf" x="96" y="2" width="8" height="16" transform="rotate(70 100 10)"/>
+    <use href="#bud" x="77" y="2" width="16" height="16"/>
+  </svg>
+</template>
+<template id="sprigTpl">
+  <svg viewBox="0 0 80 80" aria-hidden="true">
+    <path d="M6 74C20 50 38 30 70 8" fill="none" stroke="url(#g)" stroke-width="1"/>
+    <use href="#leaf" x="18" y="40" width="10" height="20" transform="rotate(-20 23 50)"/>
+    <use href="#leaf" x="34" y="24" width="10" height="20" transform="rotate(-40 39 34)"/>
+    <use href="#leaf" x="28" y="44" width="10" height="20" transform="rotate(60 33 54)"/>
+    <use href="#leaf" x="46" y="26" width="10" height="20" transform="rotate(40 51 36)"/>
+    <use href="#bud" x="60" y="2" width="14" height="14"/>
+  </svg>
+</template>
+
+<main id="lock">
+  <div class="wrap" style="width:100%">
+    <div class="card reveal">
+      <div data-crown></div>
+      <div class="seal"><span id="sealText">__INITIALS__</span></div>
+      <p class="eyebrow">You are invited</p>
+      <h2 style="margin-top:10px">A wedding celebration</h2>
+      <p class="lead">Kindly enter the private code sent to you to open your invitation.</p>
+      <form id="codeForm" autocomplete="off">
+        <div class="field">
+          <label for="code">Your invitation code</label>
+          <input id="code" name="code" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="ABC-1234-5678" aria-describedby="err">
+        </div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn btn-gold" id="openBtn" type="submit">Open my invitation</button>
+      </form>
+      <p class="hint">Each code is personal. If your code does not work, please ask the person who sent it to you.</p>
+    </div>
+    <footer>Designed by <a href="https://servicelinkzm.com" target="_blank" rel="noopener">ServiceLink</a></footer>
+  </div>
+</main>
+
+<main id="invite" aria-live="polite"></main>
+
+<script>
+const D = "__INVITE_DATA__";
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tpl = id => document.getElementById(id).innerHTML;
+document.querySelectorAll("[data-crown]").forEach(n => n.innerHTML = tpl("crownTpl"));
+
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+const KEY = "inv_" + D.id;
+
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const hex = buf => Array.from(new Uint8Array(buf)).map(x => x.toString(16).padStart(2,"0")).join("");
+const norm = c => String(c||"").toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+async function unlock(raw){
+  const code = norm(raw);
+  if (code.length < 8) throw new Error("short");
+  if (!window.crypto || !crypto.subtle) throw new Error("nocrypto");
+  const enc = new TextEncoder();
+  const id = hex(await crypto.subtle.digest("SHA-256", enc.encode("lookup:" + D.salt + ":" + code))).slice(0, 32);
+  const entry = D.guests[id];
+  if (!entry) throw new Error("nomatch");
+  const base = await crypto.subtle.importKey("raw", enc.encode(code), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b64(D.salt), iterations:D.iter, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+  const gPlain = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(entry.iv)}, key, b64(entry.ct));
+  const g = JSON.parse(new TextDecoder().decode(gPlain));
+  const ek = await crypto.subtle.importKey("raw", b64(g.k), "AES-GCM", false, ["decrypt"]);
+  const ePlain = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(D.event.iv)}, ek, b64(D.event.ct));
+  return { guest: g.g, ev: JSON.parse(new TextDecoder().decode(ePlain)), code };
+}
+
+const form = $("#codeForm"), input = $("#code"), err = $("#err"), btn = $("#openBtn");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  err.textContent = ""; btn.disabled = true; btn.textContent = "Opening…";
+  try {
+    const r = await unlock(input.value);
+    store.set(KEY, { code: r.code, reply: (store.get(KEY)||{}).reply || null });
+    render(r);
+  } catch (x) {
+    btn.disabled = false; btn.textContent = "Open my invitation";
+    err.textContent = x.message === "nocrypto"
+      ? "Please open this link in Chrome or Safari to view your invitation."
+      : "That code doesn't match an invitation. Please check it and try again.";
+    form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
+  }
+});
+
+/* code in link (…/#code=ABC1234) or remembered on this phone */
+(async function auto(){
+  const m = location.hash.match(/code=([A-Za-z0-9-]+)/);
+  const saved = store.get(KEY);
+  const c = m ? m[1] : (saved && saved.code);
+  if (!c) return;
+  input.value = c;
+  try { const r = await unlock(c); store.set(KEY, { code: r.code, reply: (saved && saved.code === r.code) ? saved.reply : null }); render(r); }
+  catch (e) { if (m) err.textContent = "That code doesn't match an invitation. Please check it and try again."; }
+  if (m) history.replaceState(null, "", location.pathname);
+})();
+
+function fmtDate(iso){ const d = new Date(iso + "T00:00:00"); return d; }
+function waLink(num, text){ return "https://wa.me/" + String(num).replace(/\D/g,"") + "?text=" + encodeURIComponent(text); }
+function mapLink(q){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
+
+function render({guest:g, ev, code}){
+  const d = fmtDate(ev.date);
+  const wk = d.toLocaleDateString("en-GB",{weekday:"long"});
+  const mon = d.toLocaleDateString("en-GB",{month:"long"});
+  const div = tpl("divTpl");
+  const pal = (ev.palette||[]).map(c => `<i style="background:${esc(c)}"></i>`).join("");
+  const prog = (ev.programme||[]).map(p => `<li><time>${esc(p.time)}</time><span>${esc(p.item)}</span></li>`).join("");
+  const notes = (ev.notes||[]).map(n => `<li>${esc(n)}</li>`).join("");
+  const meals = (ev.meals||[]);
+  const party = Math.max(1, Number(g.party)||1);
+  const opts = Array.from({length:party},(_,i)=>`<option value="${i+1}">${i+1} ${i? "guests":"guest"}</option>`).join("");
+
+  $("#lock").style.display = "none";
+  const el = $("#invite");
+  el.style.display = "block";
+  el.innerHTML = `
+  <div class="wrap">
+    <article class="card reveal">
+      <div data-crown></div>
+      <p class="greet">Dear ${esc(g.greet || g.name)},</p>
+      <p class="eyebrow">${esc(ev.intro || "Together with their families")}</p>
+      <h1 class="names gold-text">${esc(ev.a)}<span class="amp">&amp;</span>${esc(ev.b)}</h1>
+      <p class="lead">${esc(ev.invite_line || "request the pleasure of your company as they celebrate their wedding")}</p>
+      ${div}
+      <div class="datebox"><span class="side">${esc(wk)}</span><span class="day gold-text">${d.getDate()}</span><span class="side">${esc(mon)}</span></div>
+      <p class="year">${d.getFullYear()}</p>
+      <p class="muted" style="margin-top:6px">at ${esc(ev.time)} hrs</p>
+
+      <div class="panel reveal" style="animation-delay:.15s">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <h3>${esc(ev.venue)}</h3>
+        <p class="muted">${esc(ev.area||"")}</p>
+        <div class="links"><a class="btn btn-line" href="${mapLink(ev.map || (ev.venue+" "+(ev.area||"")))}" target="_blank" rel="noopener">Get directions</a></div>
+      </div>
+
+      <div class="panel reveal" style="animation-delay:.25s">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 3l-4 3 2 4 2-1v12h8V9l2 1 2-4-4-3c-1 2-2.5 3-4 3S9 5 8 3Z"/></svg>
+        <h3>Dress code</h3>
+        <p>${esc(ev.dress)}</p>
+        ${pal ? `<div class="palette">${pal}</div>` : ""}
+      </div>
+
+      <div class="panel reveal" style="animation-delay:.35s">
+        <h3>Counting down</h3>
+        <div class="count" id="count"></div>
+      </div>
+
+      ${prog ? `<div class="section">${div}<h2>Programme</h2><ul class="prog">${prog}</ul></div>` : ""}
+      ${notes ? `<div class="section">${div}<h2>Good to know</h2><ul class="notes">${notes}</ul></div>` : ""}
+
+      <section class="rsvp" id="rsvp">
+        <div class="sprig tl">${tpl("sprigTpl")}</div><div class="sprig br">${tpl("sprigTpl")}</div>
+        <p class="eyebrow">Kindly reply by</p>
+        <h2 style="margin-top:4px">${esc(ev.rsvp_by_text || "")}</h2>
+        <p class="muted small">${party > 1 ? `We have reserved ${party} seats in your honour.` : "We have reserved a seat in your honour."}</p>
+        <div class="rsvp-actions" id="choice">
+          <button class="btn btn-gold block" data-go="yes" type="button">Joyfully accept</button>
+          <button class="btn btn-line block" data-go="no" type="button">Regretfully decline</button>
+        </div>
+        <form class="form" id="yesForm">
+          <label for="f-n">How many will attend?</label>
+          <select id="f-n">${opts}</select>
+          ${meals.length ? `<label for="f-m">Meal preference</label><select id="f-m">${meals.map(m=>`<option>${esc(m)}</option>`).join("")}</select>` : ""}
+          <label for="f-d">Dietary needs (optional)</label>
+          <textarea id="f-d" placeholder="Allergies or special requests"></textarea>
+          <button class="btn btn-gold block" type="submit">Confirm my attendance</button>
+          <button class="backlink" type="button" data-back>Back</button>
+        </form>
+        <form class="form" id="noForm">
+          <label for="f-w">A message for the couple (optional)</label>
+          <textarea id="f-w" placeholder="Your wishes"></textarea>
+          <button class="btn btn-gold block" type="submit">Send my regrets</button>
+          <button class="backlink" type="button" data-back>Back</button>
+        </form>
+      </section>
+
+      <section class="pass" id="pass"></section>
+
+      <div class="links" style="margin-top:22px">
+        <button class="btn btn-line" id="calBtn" type="button">Add to calendar</button>
+      </div>
+    </article>
+    <footer>Designed by <a href="https://servicelinkzm.com" target="_blank" rel="noopener">ServiceLink</a></footer>
+  </div>`;
+  el.querySelectorAll("[data-crown]").forEach(n => n.innerHTML = tpl("crownTpl"));
+  window.scrollTo(0,0);
+
+  /* countdown */
+  const target = new Date(ev.date + "T" + (ev.time||"00:00") + ":00");
+  const cEl = $("#count");
+  const tick = () => {
+    let ms = Math.max(0, target - new Date());
+    const dd = Math.floor(ms/864e5), hh = Math.floor(ms/36e5)%24, mm = Math.floor(ms/6e4)%60;
+    cEl.innerHTML = ms ? `<div><b>${dd}</b><span>Days</span></div><div><b>${hh}</b><span>Hours</span></div><div><b>${mm}</b><span>Minutes</span></div>`
+                       : `<p class="lead">Today is the day!</p>`;
+  };
+  tick(); setInterval(tick, 30000);
+
+  /* calendar */
+  $("#calBtn").onclick = () => {
+    const pad = n => String(n).padStart(2,"0");
+    const st = ev.date.replace(/-/g,"") + "T" + ev.time.replace(":","") + "00";
+    const en = ev.date.replace(/-/g,"") + "T" + (ev.end||ev.time).replace(":","") + "00";
+    const now = new Date(); const stamp = now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+"T"+pad(now.getUTCHours())+pad(now.getUTCMinutes())+"00Z";
+    const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ServiceLink//Invitation//EN","BEGIN:VEVENT",
+      "UID:"+D.id+"-"+code+"@servicelinkzm.com","DTSTAMP:"+stamp,
+      "DTSTART;TZID="+(ev.tz||"Africa/Lusaka")+":"+st,"DTEND;TZID="+(ev.tz||"Africa/Lusaka")+":"+en,
+      "SUMMARY:"+("Wedding of "+ev.a+" & "+ev.b).replace(/[,;]/g,"\\$&"),
+      "LOCATION:"+(ev.venue+", "+(ev.area||"")).replace(/[,;]/g,"\\$&"),
+      "DESCRIPTION:Dress code: "+String(ev.dress).replace(/[,;]/g,"\\$&"),
+      "END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+    a.download = "wedding-" + ev.a.toLowerCase() + "-" + ev.b.toLowerCase() + ".ics";
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+
+  /* rsvp */
+  const choice = $("#choice"), yes = $("#yesForm"), no = $("#noForm"), pass = $("#pass"), rs = $("#rsvp");
+  const show = w => { choice.style.display = w ? "none" : "grid"; yes.style.display = w==="yes" ? "block" : "none"; no.style.display = w==="no" ? "block" : "none"; };
+  rs.addEventListener("click", e => { const t = e.target.closest("[data-go]"); if (t) show(t.dataset.go); if (e.target.closest("[data-back]")) show(null); });
+  const ref = g.ref || code.slice(0,3) + "-" + code.slice(-4);
+  const to = g.wa || ev.wa;
+
+  const yesMsg = r => `Hello ${ev.a} & ${ev.b},\n\nThis is ${g.name}. ${party>1?"We":"I"} joyfully ACCEPT your wedding invitation for ${wk}, ${d.getDate()} ${mon} ${d.getFullYear()}.\n\nAttending: ${r.n}\n` + (r.m ? `Meal: ${r.m}\n` : "") + (r.d ? `Dietary needs: ${r.d}\n` : "") + `Reference: ${ref}` + (g.table ? `\nTable: ${g.table}` : "");
+  const noMsg = r => `Hello ${ev.a} & ${ev.b},\n\nThis is ${g.name}. Thank you for your kind invitation. Sadly ${party>1?"we":"I"} will not be able to attend on ${d.getDate()} ${mon} ${d.getFullYear()}.` + (r.w ? `\n\n${r.w}` : "") + `\n\nReference: ${ref}`;
+
+  function showReply(r){
+    rs.style.display = "none"; pass.style.display = "block";
+    if (r.yes) {
+      const seats = String(g.seats||"").split(/[,;/ ]+/).filter(Boolean).slice(0, r.n).join(", ");
+      pass.innerHTML = `
+        <div class="ticket reveal">
+          <div class="top">
+            <p class="eyebrow">Guest pass</p>
+            <h2 class="gold-text" style="font-family:var(--script);font-size:40px;font-weight:400;margin:4px 0">${esc(ev.a)} &amp; ${esc(ev.b)}</h2>
+            <p class="muted small">${esc(wk)}, ${d.getDate()} ${esc(mon)} ${d.getFullYear()} · ${esc(ev.time)} hrs</p>
+            <span class="stamp">Attending</span>
+          </div>
+          <div class="tear"></div>
+          <div class="grid">
+            <div class="wide"><span>Guest</span><b>${esc(g.name)}</b></div>
+            ${g.table ? `<div><span>Table</span><b>${esc(g.table)}</b></div>` : ""}
+            ${seats ? `<div><span>Seat${seats.includes(",")?"s":""}</span><b>${esc(seats)}</b></div>` : ""}
+            <div><span>Attending</span><b>${r.n}</b></div>
+            ${r.m ? `<div><span>Meal</span><b>${esc(r.m)}</b></div>` : ""}
+            <div class="wide"><span>Venue</span><b>${esc(ev.venue)}${ev.area ? ", "+esc(ev.area) : ""}</b></div>
+            <div class="wide"><span>Dress code</span><b>${esc(ev.dress)}</b></div>
+          </div>
+          <p class="ref">REF ${esc(ref)}</p>
+        </div>
+        <div class="pass-actions">
+          <a class="btn btn-wa block" href="${waLink(to, yesMsg(r))}" target="_blank" rel="noopener">Send my reply on WhatsApp</a>
+          <a class="btn btn-line block" href="${mapLink(ev.map || ev.venue)}" target="_blank" rel="noopener">Get directions</a>
+        </div>
+        <p class="note-sent">Your reply is ready. Tap “Send my reply on WhatsApp”, then press send in WhatsApp.<br>Please show this pass on arrival.</p>
+        <button class="backlink" type="button" id="changeBtn">Change my reply</button>`;
+    } else {
+      pass.innerHTML = `
+        <div class="ticket reveal"><div class="top">
+          <p class="eyebrow">Thank you</p>
+          <h2 style="margin-top:6px">You will be missed</h2>
+          <p class="muted small" style="margin-top:6px">${esc(ev.a)} &amp; ${esc(ev.b)} appreciate you letting them know.</p>
+        </div></div>
+        <div class="pass-actions"><a class="btn btn-wa block" href="${waLink(to, noMsg(r))}" target="_blank" rel="noopener">Send my reply on WhatsApp</a></div>
+        <p class="note-sent">Tap the button, then press send in WhatsApp.</p>
+        <button class="backlink" type="button" id="changeBtn">Change my reply</button>`;
+    }
+    $("#changeBtn").onclick = () => { const s = store.get(KEY)||{}; s.reply = null; store.set(KEY, s); pass.style.display = "none"; rs.style.display = "block"; show(null); };
+    pass.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  yes.onsubmit = e => { e.preventDefault(); const r = {yes:true, n:+$("#f-n").value, m:$("#f-m") ? $("#f-m").value : "", d:$("#f-d").value.trim()}; const s = store.get(KEY)||{}; s.reply = r; store.set(KEY, s); showReply(r); };
+  no.onsubmit = e => { e.preventDefault(); const r = {yes:false, w:$("#f-w").value.trim()}; const s = store.get(KEY)||{}; s.reply = r; store.set(KEY, s); showReply(r); };
+  const saved = store.get(KEY);
+  if (saved && saved.reply) { rs.style.display = "none"; showReply(saved.reply); window.scrollTo(0,0); }
+}
+</script>
+</body>
+</html>

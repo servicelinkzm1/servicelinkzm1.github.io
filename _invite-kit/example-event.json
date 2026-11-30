@@ -1,0 +1,33 @@
+{
+  "a": "Joseph",
+  "b": "Mary",
+  "intro": "Together with their families",
+  "invite_line": "request the pleasure of your company as they celebrate their wedding",
+  "date": "2027-11-04",
+  "time": "16:00",
+  "end": "23:00",
+  "tz": "Africa/Lusaka",
+  "venue": "Zaf Mess",
+  "area": "Chamba Valley, Lusaka",
+  "map": "Zaf Mess Chamba Valley Lusaka",
+  "dress": "All white",
+  "palette": ["#FFFFFF", "#F3E7D9", "#E2CBAE", "#C9A45C"],
+  "rsvp_by_text": "1 October 2027",
+  "wa": "0764922544",
+  "programme": [
+    {"time": "16:00", "item": "Ceremony"},
+    {"time": "17:00", "item": "Photographs & cocktails"},
+    {"time": "18:30", "item": "Grand entrance of the couple"},
+    {"time": "19:00", "item": "Dinner is served"},
+    {"time": "20:00", "item": "Speeches & cutting of the cake"},
+    {"time": "21:00", "item": "First dance & celebration"},
+    {"time": "23:00", "item": "Farewell"}
+  ],
+  "notes": [
+    "Please arrive by 15:30 so the ceremony starts on time.",
+    "This is an adults-only celebration.",
+    "Secure parking is available at the venue.",
+    "Kindly show your guest pass at the entrance."
+  ],
+  "meals": ["Beef", "Chicken", "Fish", "Vegetarian"]
+}
