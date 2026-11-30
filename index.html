@@ -1513,6 +1513,8 @@ $("#joinForm").addEventListener("submit",async e=>{
 
 /* ---------- accounts, business dashboard, admin (Supabase) ---------- */
 const SB_URL="https://lhzqthvzsiiceipznaoc.supabase.co";
+/* the Lenco payment function's address in Supabase (its slug, which differs from its display name "lenco-pay") */
+const LENCO_FN="rapid-processor";
 const SB_KEY="sb_publishable_bcaNthjP9jF_FcvK9RBlww__-72Xf80";
 let sb=null;
 try{if(window.supabase&&window.supabase.createClient)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});}catch(e){sb=null;}
@@ -2149,11 +2151,11 @@ function loadLenco(mode){if(window.LencoPay&&lencoMode===mode)return Promise.res
 let lastPayErr="";
 /* ask the lenco-pay function about a payment; two ways in case the browser blocks one */
 async function askLenco(ref){
-  try{const {data,error}=await sb.functions.invoke("lenco-pay",{body:{reference:ref}});
+  try{const {data,error}=await sb.functions.invoke(LENCO_FN,{body:{reference:ref}});
     if(data&&data.status)return data;
     if(error){lastPayErr="A: "+(error.context&&error.context.status?("HTTP "+error.context.status+" "):"")+(error.message||error);}}
   catch(e){lastPayErr="A: "+(e&&e.message||e);}
-  try{const r=await fetch(SB_URL+"/functions/v1/lenco-pay",{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({reference:ref})});
+  try{const r=await fetch(SB_URL+"/functions/v1/"+LENCO_FN,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({reference:ref})});
     const j=await r.json().catch(()=>({}));if(j&&j.status){return j;}lastPayErr+=" | B: HTTP "+r.status+" "+JSON.stringify(j).slice(0,120);}
   catch(e){lastPayErr+=" | B: "+(e&&e.message||e);}
   return {status:"pending"};}
