@@ -314,7 +314,9 @@ p{margin:0}
 .rv-form{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}.rv-form textarea{min-height:70px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit}
 .rv{display:grid;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}.rv:last-child{border-bottom:0}.rv p{margin:0}
 .plan-grid{display:grid;gap:10px}.plan-opt .p{margin-left:auto;font-weight:800;color:var(--navy-900);white-space:nowrap}
-.pay-man{display:grid;gap:12px}.pay-choice .opt .t span{font-size:.84rem}.brought{background:linear-gradient(135deg,#0A1F44,#132E63);color:#fff;border-radius:18px;padding:18px;display:grid;gap:10px}.brought .big{font-size:1.35rem;font-weight:700;line-height:1.3}.brought .big b{color:#F3D98F}.brought .kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}.brought .kv span{color:#B9C3D9}.brought .kv b{color:#fff}.brought details summary{cursor:pointer;color:#F3D98F;font-weight:600;font-size:.9rem}.brought .vrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:.88rem}.brought .vrow span{color:#B9C3D9}.free-note{background:#FFF4D6;color:#7A5300;border-radius:12px;padding:10px 12px;font-size:.9rem}
+.pay-man{display:grid;gap:12px}
+.inv-feats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.inv-feats>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:6px}.inv-feats h3{font-size:1.05rem}.inv-feats p{color:var(--muted);font-size:.92rem;margin:0}
+.inv-steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.inv-steps li{background:var(--navy,#0A1F44);color:#fff;border-radius:16px;padding:16px;display:grid;gap:4px}.inv-steps .n{color:#D4AF37;font-family:var(--mono,monospace);font-size:.8rem}.inv-steps span:last-child{color:#B9C3D9;font-size:.9rem}.pay-choice .opt .t span{font-size:.84rem}.brought{background:linear-gradient(135deg,#0A1F44,#132E63);color:#fff;border-radius:18px;padding:18px;display:grid;gap:10px}.brought .big{font-size:1.35rem;font-weight:700;line-height:1.3}.brought .big b{color:#F3D98F}.brought .kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}.brought .kv span{color:#B9C3D9}.brought .kv b{color:#fff}.brought details summary{cursor:pointer;color:#F3D98F;font-weight:600;font-size:.9rem}.brought .vrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:.88rem}.brought .vrow span{color:#B9C3D9}.free-note{background:#FFF4D6;color:#7A5300;border-radius:12px;padding:10px 12px;font-size:.9rem}
 .pay-steps{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px}.pay-steps ol{margin:0;padding-left:20px;display:grid;gap:10px}
 .pay-nums{display:grid;gap:8px;margin-top:8px}.pay-num{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.pay-num span{color:var(--muted);font-size:.85rem;min-width:96px}.pay-num b{font-size:1.1rem;letter-spacing:.02em;user-select:all}.pay-num .mini{margin-left:auto}
 .pill.pay-submitted{background:#FFF4D6;color:#7A5300}.pill.pay-confirmed{background:#E3F4EA;color:#1F6B40}.pill.pay-rejected{background:#FDE8E8;color:#9B1C1C}
@@ -333,7 +335,7 @@ p{margin:0}
 .hours-row input[type=time]{width:100%;min-width:0;border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:8px}
 .hours-row input[disabled]{opacity:.45}
 @media (max-width:560px){.hours-row{grid-template-columns:1fr 1fr}.hours-row .day{font-weight:700}}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.ic-tiles{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.ic-tiles .tile{padding:10px 12px;border-radius:12px}.ic-tiles .tile b{font-size:1.45rem}
 .tile{background:var(--navy-900);color:var(--on-navy);border-radius:16px;padding:16px}
 .tile b{display:block;font-family:var(--f-display);font-size:2rem;color:var(--white);font-variant-numeric:tabular-nums}
 .tile span{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
@@ -352,9 +354,9 @@ p{margin:0}
 .bk-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .bk-top b{display:block;overflow-wrap:anywhere}
 .pill.b-pending{background:#FFF4D6;color:#7A5300}
-.pill.b-confirmed,.pill.b-completed{background:#E3F4EA;color:#1F6B40}
-.pill.b-declined,.pill.b-no_show{background:#FCE4E4;color:#8A2323}
-.pill.b-cancelled,.pill.b-expired{background:#ECEEF3;color:#4A5568}
+.pill.b-confirmed,.pill.b-completed,.pill.b-ok{background:#E3F4EA;color:#1F6B40}
+.pill.b-declined,.pill.b-no_show,.pill.b-bad{background:#FCE4E4;color:#8A2323}
+.pill.b-cancelled,.pill.b-expired,.pill.b-no{background:#ECEEF3;color:#4A5568}
 .mini.dark{color:var(--ink);border-color:var(--line);background:var(--white)}
 .mini.dark:hover{color:var(--navy-900);border-color:var(--navy-600)}
 .mini.red{color:#8A2323;border-color:#F2C2C2}
@@ -614,6 +616,7 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
       <a href="#find">Find a business</a>
       <a href="#solutions">Business solutions</a>
       <a href="#shop">Shop</a>
+      <a href="#invitations">Invitations</a>
       <a href="#about">About</a>
       <a href="#account" data-acct>Sign in</a>
     </nav>
@@ -631,8 +634,9 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
   <a class="dl" href="#find">Find a business <span>02</span></a>
   <a class="dl" href="#solutions">Solutions <span>03</span></a>
   <a class="dl" href="#shop">Shop <span>04</span></a>
-  <a class="dl" href="#about">About <span>05</span></a>
-  <a class="dl" href="#account"><span data-acct style="font:inherit;color:inherit;letter-spacing:inherit">Sign in</span> <span>06</span></a>
+  <a class="dl" href="#invitations">Invitations <span>05</span></a>
+  <a class="dl" href="#about">About <span>06</span></a>
+  <a class="dl" href="#account"><span data-acct style="font:inherit;color:inherit;letter-spacing:inherit">Sign in</span> <span>07</span></a>
   <a class="btn btn-gold" href="#join">List your business</a>
 </div>
 
@@ -1058,6 +1062,47 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
 </section>
 
 <!-- ============ ABOUT ============ -->
+<section class="view" id="v-invitations" data-view="invitations" hidden>
+  <div class="phead"><div class="phead-orb"></div><div class="wrap">
+    <span class="eyebrow">ServiceLink Digital Invitations</span>
+    <h1>Invitations your guests <span class="gold">open on their phones.</span></h1>
+    <p class="lead">Beautiful digital invitations for weddings, kitchen parties, birthdays, graduations and every celebration. Designed for you, with a personal link and code for each guest.</p>
+  </div></div>
+  <div class="sec" style="padding-top:40px"><div class="wrap" style="display:grid;gap:36px">
+    <div class="inv-feats">
+      <div><h3>Designed for you</h3><p>We design your invitation in your colours and style, with your names, date, venue and programme.</p></div>
+      <div><h3>One code per guest</h3><p>Every guest gets their own link with their name and a personal code, so only invited guests can open it.</p></div>
+      <div><h3>RSVP on WhatsApp</h3><p>Guests reply on WhatsApp with one tap, straight to the number you choose.</p></div>
+      <div><h3>Share in seconds</h3><p>Send each link on WhatsApp, SMS or email. No printing, no delivery costs.</p></div>
+    </div>
+    <ol class="inv-steps">
+      <li><span class="n">01</span><b>Send your request</b><span>Fill in the form below with your event details.</span></li>
+      <li><span class="n">02</span><b>Get your quote</b><span>We confirm the price on WhatsApp.</span></li>
+      <li><span class="n">03</span><b>We design it</b><span>You check a preview and ask for changes.</span></li>
+      <li><span class="n">04</span><b>Share with guests</b><span>You receive a personal link and code for each guest.</span></li>
+    </ol>
+    <form class="form dash-card" id="invForm" novalidate>
+      <div style="display:grid;gap:6px"><span class="eyebrow">Request an invitation</span><h2>Tell us about your event</h2><p class="hint">Price by quote. Nothing to pay now.</p></div>
+      <div id="invGate"></div>
+      <div class="f2"><div class="fld"><label for="iv-type">Type of event *</label><select id="iv-type"><option>Wedding</option><option>Kitchen party</option><option>Bridal shower</option><option>Engagement</option><option>Birthday</option><option>Baby shower</option><option>Graduation</option><option>Anniversary</option><option>Church or community event</option><option>Corporate event</option><option>Other</option></select></div>
+      <div class="fld"><label for="iv-names">Names on the invitation *</label><input id="iv-names" maxlength="120" required placeholder="e.g. Chanda &amp; Mulenga"><span class="err">Add the names.</span></div></div>
+      <div class="f2"><div class="fld"><label for="iv-date">Event date</label><input id="iv-date" type="date"></div>
+      <div class="fld"><label for="iv-time">Time</label><input id="iv-time" maxlength="40" placeholder="e.g. 10:00 hrs"></div></div>
+      <div class="fld"><label for="iv-venue">Venue</label><input id="iv-venue" maxlength="200" placeholder="e.g. Mulungushi Conference Centre, Lusaka"></div>
+      <div class="f2"><div class="fld"><label for="iv-guests">Number of guests (about)</label><input id="iv-guests" inputmode="numeric" maxlength="5" placeholder="e.g. 150"></div>
+      <div class="fld"><label for="iv-rsvp">WhatsApp number for RSVPs</label><input id="iv-rsvp" type="tel" maxlength="20" placeholder="e.g. 097…"></div></div>
+      <div class="fld"><label for="iv-style">Colours or style you like</label><input id="iv-style" maxlength="300" placeholder="e.g. emerald and gold, floral, simple and elegant"></div>
+      <div class="fld"><label for="iv-list">Guest list <em>(optional, you can send it later)</em></label><textarea id="iv-list" maxlength="8000" placeholder="One name per line, e.g.&#10;Mr &amp; Mrs Banda&#10;Ruth Zulu"></textarea></div>
+      <div class="fld"><label for="iv-notes">Anything else <em>(programme, dress code, wording)</em></label><textarea id="iv-notes" maxlength="1500"></textarea></div>
+      <div class="f2"><div class="fld"><label for="iv-name">Your name *</label><input id="iv-name" maxlength="80" required autocomplete="name"><span class="err">Add your name.</span></div>
+      <div class="fld"><label for="iv-phone">Your phone or WhatsApp *</label><input id="iv-phone" type="tel" maxlength="20" required><span class="err">Add a Zambian phone number.</span></div></div>
+      <p class="form-msg" id="invMsg" hidden></p>
+      <button class="btn btn-gold" type="submit" id="invSubmit" style="justify-self:start">Request my invitation <svg class="ic arr"><use href="#i-arrow"/></svg></button>
+    </form>
+    <div class="order-done" id="invDone" hidden></div>
+  </div></div>
+</section>
+
 <section class="view" id="v-privacy" data-view="privacy" hidden>
   <div class="phead"><div class="phead-orb"></div><div class="wrap">
     <span class="eyebrow">Privacy and terms</span>
@@ -1557,7 +1602,7 @@ async function refreshMe(){
       me=p.data||null; myBiz=b.data||null;
     }else{me=null;myBiz=null;}
   }catch(e){}
-  authReady=true; updateAuthUI(); afterSignInReturn(); if(typeof shopSync==="function")shopSync();
+  authReady=true; updateAuthUI(); afterSignInReturn(); if(typeof shopSync==="function")shopSync();if(typeof invSync==="function")invSync();
   if(typeof currentView!=="undefined"&&["account","dashboard","admin","join"].includes(currentView))renderView(currentView);
 }
 function updateAuthUI(){$$("[data-acct]").forEach(a=>a.textContent=session?"My account":"Sign in");}
@@ -1592,9 +1637,10 @@ function renderAccount(){
       <a class="btn btn-ghost" href="#find">Find a business</a>
       <div style="display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px"><h2 style="font-size:1.3rem">My bookings</h2><div id="myBookings" style="display:grid;gap:10px"><p class="hint">Loading your bookings…</p></div></div>
       <div style="display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px"><h2 style="font-size:1.3rem">My orders</h2><div id="myOrders" style="display:grid;gap:10px"><p class="hint">Loading your orders…</p></div></div>
+      <div data-invwrap hidden style="display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px"><h2 style="font-size:1.3rem">My invitation requests</h2><div id="myInv" style="display:grid;gap:10px"></div></div>
       <button class="link" type="button" id="signOut" style="justify-self:start">Sign out</button></div>`;
     $("#signOut").onclick=async()=>{await sb.auth.signOut();acctMode="signin";session=null;me=null;myBiz=null;updateAuthUI();toast("Signed out");renderAccount();};
-    loadMyBookings();loadMyOrders();
+    loadMyBookings();loadMyOrders();loadMyInvitations();
     return;
   }
   const up=acctMode==="signup";
@@ -1712,6 +1758,10 @@ async function renderDashboard(){
 
   ${b.status==="approved"?`<div class="dash-card"><h2>What ServiceLink brought you</h2><div id="valBox" style="display:grid;gap:12px"><p class="hint">Loading…</p></div></div>`:""}
 
+  ${b.status==="approved"?`<div class="dash-card"><h2>How customers pay you</h2><p class="hint">Customers pay you directly, never through ServiceLink. Add your payment details and customers will see them once you accept their booking or order, on screen and by email.</p>
+    <form class="form" id="payDetForm" novalidate><div class="fld"><label for="pd-text">Your payment details</label><textarea id="pd-text" maxlength="300" placeholder="e.g. Airtel Money 097 123 4567 (Chanda Mulenga) or MTN MoMo 096 … or cash on delivery">${esc(b.pay_details||"")}</textarea></div>
+    <button class="btn btn-gold" type="submit" style="justify-self:start">Save payment details</button></form></div>`:""}
+
   <div class="dash-card"><h2>Promote your business</h2>
     <p class="hint">Featured businesses are shown first in the directory and on the home page. Premium adds a gold frame, priority in search and a photo gallery.</p>
     <div id="promoteBox" style="display:grid;gap:14px"><p class="hint">Loading…</p></div></div>
@@ -1782,6 +1832,8 @@ async function renderDashboard(){
     </form>
   </div>`;
   loadBizBookings(b);loadClosures(b);loadPromote(b);loadGallery(b);loadBizReviews(b);loadBizOrders(b);loadBizProducts(b);loadCommission(b);loadValue(b);
+  {const pf=$("#payDetForm");if(pf)pf.onsubmit=async e=>{e.preventDefault();const t=$("#pd-text").value.trim();const btn=pf.querySelector("button");busyBtn(btn,true,"Saving…");
+    const {error}=await sb.from("businesses").update({pay_details:t||null}).eq("id",b.id);busyBtn(btn,false);if(error){toast(friendlyErr(error));return;}myBiz.pay_details=t||null;toast("Payment details saved");};}
   recheckPending().then(p=>{if(p)sb.from("businesses").select("*").eq("id",b.id).maybeSingle().then(({data})=>{if(data){myBiz=data;renderDashboard();}});});
   const cb=box.querySelector("[data-cert]");if(cb)cb.onclick=()=>downloadCertificate(myBiz,cb);
   const wb=box.querySelector("[data-wpack]");if(wb)wb.onclick=()=>downloadWelcomePack(myBiz,(me&&me.full_name)||"",wb);
@@ -1833,12 +1885,13 @@ async function renderAdmin(){
   const tile=(n,l)=>`<div class="tile"><span>${l}</span><b>${Number(n||0).toLocaleString("en-US")}</b></div>`;
   $("#admTiles").innerHTML=tile(bz.pending,"Awaiting approval")+tile(bz.approved,"Live businesses")+tile(Object.values(bk).reduce((a,c)=>a+c,0),"Booking requests")+tile((bk.confirmed||0)+(bk.completed||0),"Confirmed + completed")+tile(stats.customers,"Customers");
   const groups={pending:list.filter(x=>x.status==="pending"),approved:list.filter(x=>x.status==="approved"),other:list.filter(x=>x.status==="rejected"||x.status==="suspended")};
-  $("#admTabs").innerHTML=[["pending","Awaiting approval"],["approved","Live"],["other","Not approved / suspended"],["payments","Payments"],["shop","Shop"],["commission","Commission"],["bookings","Bookings"],["reviews","Reviews"],["activity","Reports"],["settings","Prices & backup"]].map(([k,l])=>`<button type="button" data-at="${k}" aria-pressed="${adminTab===k}">${l}${groups[k]?" ("+groups[k].length+")":""}</button>`).join("");
+  $("#admTabs").innerHTML=[["pending","Awaiting approval"],["approved","Live"],["other","Not approved / suspended"],["payments","Payments"],["shop","Shop"],["invitations","Invitations"],["commission","Commission"],["bookings","Bookings"],["reviews","Reviews"],["activity","Reports"],["settings","Prices & backup"]].map(([k,l])=>`<button type="button" data-at="${k}" aria-pressed="${adminTab===k}">${l}${groups[k]?" ("+groups[k].length+")":""}</button>`).join("");
   $("#admTabs").onclick=e=>{const t=e.target.closest("[data-at]");if(!t)return;adminTab=t.dataset.at;renderAdmin();};
   if(adminTab==="bookings"){renderAdminBookings();return;}
   if(adminTab==="activity"){renderAdminActivity(stats);return;}
   if(adminTab==="payments"){renderAdminPayments();return;}
   if(adminTab==="shop"){renderAdminShop();return;}
+  if(adminTab==="invitations"){renderAdminInvitations();return;}
   if(adminTab==="commission"){renderAdminCommission();return;}
   if(adminTab==="reviews"){renderAdminReviews();return;}
   if(adminTab==="settings"){$("#admList").innerHTML=`<div class="dash-card" id="admPrices"><p class="hint">Loading…</p></div>
@@ -2047,7 +2100,7 @@ async function wireBooking(b){
 async function loadMyBookings(){
   const el=$("#myBookings");if(!el||!sb||!session)return;
   try{await sb.rpc("expire_bookings");}catch(e){}
-  const {data,error}=await sb.from("bookings").select("*, business:businesses(name,slug,phone,whatsapp)").eq("customer_id",session.user.id).order("created_at",{ascending:false});
+  const {data,error}=await sb.from("bookings").select("*, business:businesses(name,slug,phone,whatsapp,pay_details)").eq("customer_id",session.user.id).order("created_at",{ascending:false});
   if(error){el.innerHTML=`<p class="form-msg">${esc(friendlyErr(error))}</p>`;return;}
   if(!data.length){el.innerHTML=`<p class="hint">No bookings yet. <a href="#find">Find a business</a> and tap <b>Book online</b> on its page.</p>`;return;}
   const mine={};try{const r=await sb.from("reviews").select("booking_id,rating").eq("customer_id",session.user.id);(r.data||[]).forEach(x=>mine[x.booking_id]=x);}catch(e){}
@@ -2056,6 +2109,7 @@ async function loadMyBookings(){
     return `<div class="bk-row"><div class="bk-top"><div style="min-width:0"><b>${esc(k.service_name)}</b><span class="small">${esc(bz.name||"Business")} · ${esc(fmtWhen(k.booking_date,k.start_time))}</span></div>${bpill(k.status)}</div>
       <span class="small">Ref <b>${esc(k.ref)}</b>${k.price_from!=null?" · from "+kw(k.price_from):""}. ${esc(help)}</span>
       ${k.business_note?`<p class="small"><b>Note from the business:</b> ${esc(k.business_note)}</p>`:""}
+      ${["confirmed","completed"].includes(k.status)&&bz.pay_details?`<p class="small" style="background:#FFF7E0;border-radius:10px;padding:8px 10px"><b>How to pay ${esc(bz.name)}:</b> ${esc(bz.pay_details)}</p>`:""}
       <div class="adm-acts">${w?`<a class="mini dark" href="https://wa.me/${w}?text=${encodeURIComponent("Hello "+(bz.name||"")+", about my ServiceLink booking "+k.ref+".")}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp</a>`:""}${bz.slug?`<a class="mini dark" href="#biz-${esc(bz.slug)}">View business</a>`:""}${can?`<button class="mini dark red" type="button" data-cancel="${esc(k.id)}">Cancel</button>`:""}</div>${reviewBlock(k,mine)}</div>`;}).join("");
   wireReviewForms(el);
   el.onclick=async e=>{const c=e.target.closest("[data-cancel]");if(!c)return;if(c.dataset.sure!=="1"){c.dataset.sure="1";c.textContent="Tap again to cancel";return;}
@@ -2612,7 +2666,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#buySheet")&&!$(
 /* customer: my orders */
 async function loadMyOrders(){
   const el=$("#myOrders");if(!el||!sb||!session)return;
-  const {data,error}=await sb.from("orders").select("*, product:products(file_path,image_url), seller:businesses(name,slug,phone,whatsapp)").eq("customer_id",session.user.id).order("created_at",{ascending:false});
+  const {data,error}=await sb.from("orders").select("*, product:products(file_path,image_url), seller:businesses(name,slug,phone,whatsapp,pay_details)").eq("customer_id",session.user.id).order("created_at",{ascending:false});
   if(error){el.innerHTML=`<p class="form-msg">${esc(friendlyErr(error))}</p>`;return;}
   const list=data||[];
   if(SETTINGS===null)await getSettings();
@@ -2631,7 +2685,7 @@ async function loadMyOrders(){
     else if(!s&&o.status==="delivered"&&o.kind==="physical")extra=`<p class="small">Delivered. Thank you for your order!</p>`;
     else if(o.status==="submitted")extra=`<p class="small">ServiceLink is checking your payment (transaction ID ${esc(o.txn_id)}).</p>`;
     else if(o.status==="awaiting")extra=`<p class="small">This order is not paid yet. Already paid? Tap <b>Check payment</b>.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn btn-ghost" type="button" data-ocheck="${esc(o.id)}">Check payment</button>${onlineOn()?`<button class="btn btn-gold" type="button" data-opay="${esc(o.id)}">Pay ${kw(o.total)} now</button>`:""}</div><p class="small" data-ocheckmsg="${esc(o.id)}" hidden></p>`;
-    else if(s&&o.status==="accepted")extra=`<p class="small">${esc(s.name)} will contact you to arrange payment and delivery.</p>`;
+    else if(s&&o.status==="accepted")extra=`<p class="small">${esc(s.name)} will contact you to arrange payment and delivery.</p>${s.pay_details?`<p class="small" style="background:#FFF7E0;border-radius:10px;padding:8px 10px"><b>How to pay ${esc(s.name)}:</b> ${esc(s.pay_details)}</p>`:""}`;
     return `<div class="bk-row"><div class="bk-top"><div style="min-width:0"><b>${esc(o.product_name)}${o.variant_name?" · "+esc(String(o.variant_name).replace("Printed hard copy","Printed copy")):""}${o.qty>1?" × "+o.qty:""}</b><span class="small">${s?`<a href="#biz-${esc(s.slug)}">${esc(s.name)}</a>`:"ServiceLink shop"} · ${!s&&o.kind==="physical"&&!(Number(o.total)>0)?"Price to be confirmed":kw(o.total)} · ${fmtDay(o.created_at)}</span></div>${opill(o.status,o)}</div>
       <span class="small">Order ${esc(o.ref)}${o.note?" · "+esc(o.note):""}</span>${o.seller_note?`<p class="small" style="color:var(--ink)"><b>${s?"Seller":"ServiceLink"}:</b> ${esc(o.seller_note)}</p>`:""}${extra}
       <div class="adm-acts">${w?`<a class="mini dark" href="https://wa.me/${w}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp seller</a>`:""}${!s?`<a class="mini dark" href="${waLink("Hello ServiceLink, about my order "+o.ref+":")}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp ServiceLink</a>`:""}${["new","awaiting"].includes(o.status)?`<button class="mini dark red" type="button" data-ocancel="${esc(o.id)}">Cancel</button>`:""}</div></div>`;}).join("");
@@ -2902,9 +2956,246 @@ function renderShopPay(){$("#shopPay").innerHTML=payBlockHTML(curVariant().price
   shopSync();}
 renderShopPay();loadShop();getSettings().then(renderShopPay);
 $("#shopForm").addEventListener("change",e=>{if(e.target.name==="sfmt"){sFmt=e.target.value;sQty=1;shopSync();}});
+/* ---------- digital invitations ---------- */
+function invSync(){const g=$("#invGate");if(g)g.innerHTML=session?"":signInPrompt();}
+$("#invForm").onsubmit=async e=>{e.preventDefault();
+  if(!sb){toast("Please check your internet connection.");return;}
+  if(!session){invSync();$("#invGate").scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});return;}
+  if(!check(e.target))return;
+  const ph=val("#iv-phone");if(ph.replace(/\D/g,"").length<9){setMsg($("#invMsg"),"Add a Zambian phone number.");return;}
+  const g=String($("#iv-guests").value||"").replace(/\D/g,"");
+  const btn=$("#invSubmit");busyBtn(btn,true,"Sending…");$("#invMsg").hidden=true;
+  const {data,error}=await sb.rpc("request_invitation",{p_event_type:$("#iv-type").value,p_host_names:val("#iv-names"),p_event_date:$("#iv-date").value||null,p_event_time:$("#iv-time").value.trim()||null,
+    p_venue:$("#iv-venue").value.trim()||null,p_rsvp:$("#iv-rsvp").value.trim()||null,p_guest_count:g?Number(g):null,p_guest_list:$("#iv-list").value.trim()||null,
+    p_style:$("#iv-style").value.trim()||null,p_notes:$("#iv-notes").value.trim()||null,p_name:val("#iv-name"),p_phone:ph});
+  busyBtn(btn,false);if(error){setMsg($("#invMsg"),friendlyErr(error));return;}
+  const r=Array.isArray(data)?data[0]:data;
+  const msg=`Hello ServiceLink, I have requested a digital invitation (${r.event_type}: ${r.host_names}). Request ${r.ref}.`;
+  $("#invForm").hidden=true;const box=$("#invDone");
+  box.innerHTML=`<div style="display:grid;gap:6px"><span class="eyebrow">Request received</span><h2 style="font-size:1.6rem">Thank you, ${esc(String(r.customer_name).split(" ")[0])}.</h2>
+    <p class="hint">We have received your invitation request. ServiceLink will contact you on <b>${esc(r.customer_phone)}</b> with a quote. Nothing to pay yet.</p></div>
+    <div class="ref"><span class="mono" style="color:var(--on-navy-muted)">Request reference</span><b>${esc(r.ref)}</b></div>
+    <div class="row"><a class="btn btn-wa" href="${waLink(msg)}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp ServiceLink</a><a class="btn btn-navy" href="#account">View my requests ${icon("i-arrow","arr")}</a></div>`;
+  box.hidden=false;box.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});};
+const INV_ST={new:"Request received",quoted:"Quote sent",in_progress:"Being designed",ready:"Ready",cancelled:"Cancelled"},INV_CL={new:"pending",quoted:"pending",in_progress:"pending",ready:"ok",cancelled:"bad"};
+async function loadMyInvitations(){
+  const el=$("#myInv");if(!el||!session)return;
+  const {data,error}=await sb.from("invitation_orders").select("*").eq("customer_id",session.user.id).order("created_at",{ascending:false});
+  if(error){el.innerHTML="";el.closest("[data-invwrap]").hidden=true;return;}
+  const list=data||[];el.closest("[data-invwrap]").hidden=!list.length;
+  let CE=[];if(list.length){const r2=await sb.from("invite_events").select("*").in("request_id",list.map(x=>x.id));if(!r2.error)CE=(r2.data||[]).filter(x=>x.status!=="draft");}
+  el.innerHTML=list.map(r=>`<div class="bk-row"><div class="bk-top"><div style="min-width:0"><b>${esc(r.event_type)} invitation · ${esc(r.host_names)}</b><span class="small">${r.event_date?esc(fmtDay(r.event_date))+" · ":""}${r.quote_amount!=null?kw(r.quote_amount):"Price by quote"}</span></div><span class="pill b-${INV_CL[r.status]||"pending"}">${esc(INV_ST[r.status]||r.status)}</span></div>
+    <span class="small">Request <b>${esc(r.ref)}</b></span>${r.admin_note?`<p class="small"><b>Message from ServiceLink:</b> ${esc(r.admin_note)}</p>`:""}
+    ${(()=>{const ce=CE.find(x=>x.request_id===r.id);return ce?`<div class="ic-own" style="display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px"><b>Your invitation card is ${ce.status==="live"?"live":"ready"}</b><span class="small">${ce.mode==="code"?"Each guest opens it with their own private code. Send each guest their message from the list below.":"Share this link with all your guests."}</span>
+      <div class="adm-acts"><a class="btn btn-gold" href="${esc(icLink(ce))}" target="_blank" rel="noopener">Open my card</a><button class="mini dark" type="button" data-copy="${esc(icLink(ce))}">Copy link</button><button class="mini dark" type="button" data-icown="${esc(ce.id)}">${ce.mode==="code"?"Guests, codes &amp; replies":"See replies"}</button></div><div data-ichost></div></div>`:"";})()}
+    <div class="adm-acts"><a class="mini dark" href="${waLink("Hello ServiceLink, about my invitation request "+r.ref+".")}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp ServiceLink</a>${["new","quoted"].includes(r.status)?`<button class="mini dark red" type="button" data-icancel="${esc(r.id)}">Cancel</button>`:""}</div></div>`).join("");
+  el.onclick=async e=>{
+    const o=e.target.closest("[data-icown]");if(o){const h=o.closest(".ic-own").querySelector("[data-ichost]");if(h.innerHTML){h.innerHTML="";return;}const ce=CE.find(x=>x.id===o.dataset.icown);renderInviteGuests(h,ce,false);return;}
+    const c=e.target.closest("[data-icancel]");if(!c)return;if(c.dataset.sure!=="1"){c.dataset.sure="1";c.textContent="Tap again to cancel";return;}
+    const {error}=await sb.rpc("cancel_my_invitation",{p_id:c.dataset.icancel});if(error){toast(friendlyErr(error));return;}toast("Request cancelled");loadMyInvitations();};
+}
+async function renderAdminInvitations(){
+  const L0=$("#admList");L0.onclick=null;
+  L0.innerHTML=`<div class="chips" id="invSeg"><button class="chip" type="button" data-isub="requests" aria-pressed="${invSub==="requests"}">Requests</button><button class="chip" type="button" data-isub="cards" aria-pressed="${invSub==="cards"}">Invitation cards</button></div><div id="invBody" style="display:grid;gap:12px"></div>`;
+  $("#invSeg").onclick=e=>{const c=e.target.closest("[data-isub]");if(!c)return;invSub=c.dataset.isub;renderAdminInvitations();};
+  if(invSub==="cards"){renderInviteCards();return;}
+  const el=$("#invBody");el.innerHTML=`<p class="hint">Loading invitation requests…</p>`;
+  const {data,error}=await sb.from("invitation_orders").select("*").order("created_at",{ascending:false}).limit(500);
+  const evRes=await sb.from("invite_events").select("*").not("request_id","is",null).limit(500);const EV=evRes.error?[]:(evRes.data||[]);
+  if(error){el.innerHTML=`<p class="form-msg">${esc(friendlyErr(error))}</p>`;return;}
+  const L=data||[],open=L.filter(r=>!["ready","cancelled"].includes(r.status)),done=L.filter(r=>["ready","cancelled"].includes(r.status));
+  const card=r=>`<div class="bk-row" data-iid="${esc(r.id)}"><div class="bk-top"><div style="min-width:0"><b>${esc(r.event_type)} · ${esc(r.host_names)}</b><span class="small">${esc(r.customer_name)} · <span style="user-select:all">${esc(r.customer_phone)}</span> · ${esc(fmtDay(r.created_at))}</span></div><span class="pill b-${INV_CL[r.status]||"pending"}">${esc(INV_ST[r.status]||r.status)}</span></div>
+    <div class="kv"><div><span>Date</span><br>${r.event_date?esc(fmtDay(r.event_date)):"Not set"}${r.event_time?" · "+esc(r.event_time):""}</div><div><span>Guests</span><br>${r.guest_count||"Not set"}</div><div><span>Reference</span><br>${esc(r.ref)}</div></div>
+    ${r.venue?`<p class="small"><b>Venue:</b> ${esc(r.venue)}</p>`:""}${r.rsvp_whatsapp?`<p class="small"><b>RSVP WhatsApp:</b> ${esc(r.rsvp_whatsapp)}</p>`:""}${r.style?`<p class="small"><b>Style:</b> ${esc(r.style)}</p>`:""}
+    ${r.notes?`<p class="small"><b>Notes:</b> ${esc(r.notes)}</p>`:""}${r.guest_list?`<details><summary class="small" style="cursor:pointer"><b>Guest list</b> (${r.guest_list.split(/\n/).filter(Boolean).length} names)</summary><pre class="small" style="white-space:pre-wrap;font-family:inherit">${esc(r.guest_list)}</pre></details>`:""}
+    <div class="f2"><div class="fld"><label>Status</label><select data-ist>${Object.entries(INV_ST).map(([k,l])=>`<option value="${k}" ${r.status===k?"selected":""}>${l}</option>`).join("")}</select></div>
+    <div class="fld"><label>Quote (K)</label><input data-iq inputmode="decimal" value="${r.quote_amount!=null?Number(r.quote_amount):""}" placeholder="e.g. 800"></div></div>
+    <div class="fld"><label>Message to the customer <em>(shown in their account and email)</em></label><input data-in maxlength="500" value="${esc(r.admin_note||"")}"></div>
+    <div class="adm-acts"><a class="btn btn-wa" href="https://wa.me/${waNum(r.customer_phone)}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp customer</a><button class="btn btn-gold" type="button" data-isave>Save &amp; notify</button>${(()=>{const ce=EV.find(x=>x.request_id===r.id);return ce?`<button class="btn btn-ghost" type="button" data-iopen="${esc(ce.id)}">Card: guests &amp; codes</button>`:`<button class="btn btn-ghost" type="button" data-ibuild>Build invitation card</button>`;})()}</div></div>`;
+  el.innerHTML=`<div class="dash-card" style="display:grid;gap:12px"><h2>Invitation requests (${open.length})</h2><p class="hint">Change the status as you go: <b>Quote sent</b> → <b>Being designed</b> → <b>Ready</b>. The customer is emailed each time.</p>${open.map(card).join("")||`<p class="hint">No open requests.</p>`}
+    ${done.length?`<h3 style="font-size:1.1rem;margin-top:10px">Finished or cancelled (${done.length})</h3>${done.map(card).join("")}`:""}</div>`;
+  el.onclick=async e=>{
+    const bb=e.target.closest("[data-ibuild]");if(bb){invSub="cards";$$("#invSeg .chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.isub==="cards"));renderInviteEditor(null,L.find(x=>x.id===bb.closest("[data-iid]").dataset.iid));return;}
+    const bo=e.target.closest("[data-iopen]");if(bo){invSub="cards";$$("#invSeg .chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.isub==="cards"));const ce=EV.find(x=>x.id===bo.dataset.iopen);renderInviteGuests($("#invBody"),ce,true);return;}
+    const b=e.target.closest("[data-isave]");if(!b)return;const row=b.closest("[data-iid]");
+    const q=String(row.querySelector("[data-iq]").value||"").replace(/[^0-9.]/g,"");busyBtn(b,true,"Saving…");
+    const {error}=await sb.rpc("admin_invitation_action",{p_id:row.dataset.iid,p_status:row.querySelector("[data-ist]").value,p_quote:q?Number(q):null,p_note:row.querySelector("[data-in]").value});
+    busyBtn(b,false);if(error){toast(friendlyErr(error));return;}toast("Saved. The customer has been emailed.");renderAdminInvitations();};
+}
+/* ---------- invitation cards (servicelinkzm.com/invite/?e=…) ---------- */
+const IC_ST={draft:"Draft",live:"Live",closed:"Replies closed"},IC_CL={draft:"pending",live:"ok",closed:"bad"};
+const IC_THEMES=[["champagne","Champagne & gold"],["navy","Navy & gold"],["sage","Sage & gold"],["blush","Blush & gold"]];
+const IC_TYPES=["Wedding","Kitchen party","Bridal shower","Engagement","Traditional wedding","Anniversary","Birthday","Graduation","Baby shower","Church event","Corporate event"];
+const IC_PAL=["#FFFFFF","#F3E7D9","#E2CBAE","#C9A45C"];
+let invSub="requests";
+const icLink=e=>"https://servicelinkzm.com/invite/?e="+e.slug;
+const icHosts=e=>e.b?e.a+" & "+e.b:e.a;
+const icWed=e=>/wedding/i.test(e.event_type||"");
+function icDate(e){try{return new Date(e.event_date+"T00:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}catch(x){return e.event_date;}}
+function icMsg(e,g){
+  const what=icWed(e)?"the wedding of "+icHosts(e):"the "+String(e.event_type).toLowerCase()+" of "+icHosts(e);
+  return (g?`Dear ${g.greet||g.name},\n\n`:"")+`You are warmly invited to ${what} on ${icDate(e)} at ${e.start_time} hrs.\n\nOpen your ${g?"personal ":""}invitation here:\n${icLink(e)}`+
+    (g?`\n\nYour private code: ${g.code}\n(Please keep this code to yourself. It opens your own invitation.)`:"")+(e.rsvp_by?`\n\nKindly reply by ${fmtDay(e.rsvp_by)}.`:"");
+}
+function icSlug(e){const w=s=>String(s||"").toLowerCase().replace(/[^a-z]/g,"").slice(0,12);const r=Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>"abcdefghjkmnpqrstuvwxyz23456789"[x%31]).join("");return [w(e.a),w(e.b),r].filter(Boolean).join("-").padEnd(8,"x");}
+function icCode(name,used){
+  const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  const w=(String(name).match(/[A-Za-z]+/g)||[]).filter(x=>!/^(MR|MRS|MS|MISS|DR|PASTOR|REV|ELDER|PROF|HON|BISHOP|THE|AND|FAMILY|SIR|MADAM)$/i.test(x));
+  const p=((w.length?w[w.length-1]:"GST").toUpperCase()+"XXX").slice(0,3);
+  for(;;){const b=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>A[x%A.length]).join("");const c=p+"-"+b.slice(0,4)+"-"+b.slice(4);if(!used.has(c.replace(/-/g,""))){used.add(c.replace(/-/g,""));return c;}}
+}
+function icTime(t){const m=String(t||"").trim().toLowerCase().match(/^(\d{1,2})(?:[:.h](\d{2}))?\s*(am|pm|hrs|h)?$/);if(!m)return "";let h=+m[1];const mi=m[2]||"00";if(m[3]==="pm"&&h<12)h+=12;if(m[3]==="am"&&h===12)h=0;return h<24?String(h).padStart(2,"0")+":"+mi:"";}
+function icParseProg(txt){const out=[],bad=[];String(txt||"").split(/\n/).map(x=>x.trim()).filter(Boolean).forEach(l=>{const m=l.match(/^(\d{1,2}[:.h]\d{2}|\d{1,2}\s*(?:am|pm))\s*[-–—:]?\s*(.+)$/i);const t=m&&icTime(m[1].replace(/\s+/g,""));if(t)out.push({time:t,item:m[2].trim().slice(0,80)});else bad.push(l);});return {out,bad};}
+function icParseGuests(txt){return String(txt||"").split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const c=l.split(/\t|,/).map(x=>x.trim());const n=c[0].replace(/^\d+[.)]\s+/,"");return {name:n.slice(0,80),party:Math.max(1,Math.min(20,parseInt(c[1],10)||1)),table_no:c[2]||null,seats:c[3]||null,phone:c[4]||null};}).filter(g=>g.name);}
+async function icLoadGuests(id){let all=[],from=0;for(;;){const {data,error}=await sb.from("invite_guests").select("*").eq("event_id",id).order("created_at",{ascending:true}).range(from,from+999);if(error)throw error;all=all.concat(data||[]);if(!data||data.length<1000)break;from+=1000;}return all;}
+function icDownload(name,text){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+text],{type:"text/csv"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+const icCsv=v=>{const s=String(v==null?"":v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+
+async function renderInviteCards(){
+  const el=$("#invBody");el.innerHTML=`<p class="hint">Loading invitation cards…</p>`;
+  const {data,error}=await sb.from("invite_events").select("*").order("event_date",{ascending:true}).limit(500);
+  if(error){el.innerHTML=`<p class="form-msg">${esc(friendlyErr(error))}</p><p class="hint">If this says a table is missing, run <b>servicelink_invitation_cards.sql</b> in Supabase first.</p>`;return;}
+  const E=data||[];let S={};
+  if(E.length){const r=await sb.rpc("invite_stats",{p_events:E.map(e=>e.id)});(r.data||[]).forEach(x=>S[x.event_id]=x);}
+  const today=new Date().toISOString().slice(0,10),up=E.filter(e=>e.event_date>=today),past=E.filter(e=>e.event_date<today).reverse();
+  const card=e=>{const s=S[e.id]||{guests:0,opened:0,yes:0,people:0,no:0};return `<div class="bk-row" data-ice="${esc(e.id)}"><div class="bk-top"><div style="min-width:0"><b>${esc(icHosts(e))} · ${esc(e.event_type)}</b><span class="small">${esc(fmtDay(e.event_date))} · ${e.mode==="code"?"Personal codes":"One link for everyone"} · ${esc((IC_THEMES.find(t=>t[0]===e.theme)||[,""])[1])}</span></div><span class="pill b-${IC_CL[e.status]}">${IC_ST[e.status]}</span></div>
+    <p class="small">${e.mode==="code"?`<b>${s.guests}</b> guests · <b>${s.opened}</b> opened · `:`<b>${s.guests}</b> replies · `}<b>${s.yes}</b> coming (${s.people} people) · <b>${s.no}</b> not coming</p>
+    <div class="adm-acts"><button class="btn btn-gold" type="button" data-icg>${e.mode==="code"?"Guests &amp; codes":"Replies"}</button><button class="mini dark" type="button" data-ice-edit>Edit card</button><a class="mini dark" href="${esc(icLink(e))}" target="_blank" rel="noopener">${e.status==="draft"?"Preview":"Open card"}</a><button class="mini dark" type="button" data-copy="${esc(icLink(e))}">Copy link</button></div></div>`;};
+  el.innerHTML=`<div class="dash-card" style="display:grid;gap:12px"><div class="bk-top"><h2>Invitation cards (${E.length})</h2><button class="btn btn-gold" type="button" data-icnew>New card</button></div>
+    <p class="hint">Each card opens at <b>servicelinkzm.com/invite/…</b>. Keep it as <b>Draft</b> while you work on it (only you can see it), then set it to <b>Live</b> and send the link.</p>
+    ${up.map(card).join("")||`<p class="hint">No upcoming cards yet. Tap <b>New card</b>, or <b>Build invitation card</b> on a request.</p>`}
+    ${past.length?`<h3 style="font-size:1.1rem;margin-top:10px">Past events (${past.length})</h3>${past.map(card).join("")}`:""}</div>`;
+  el.onclick=e=>{
+    if(e.target.closest("[data-icnew]")){renderInviteEditor(null,null);return;}
+    const row=e.target.closest("[data-ice]");if(!row)return;const ev=E.find(x=>x.id===row.dataset.ice);
+    if(e.target.closest("[data-icg]")){renderInviteGuests($("#invBody"),ev,true);return;}
+    if(e.target.closest("[data-ice-edit]")){renderInviteEditor(ev,null);}
+  };
+}
+
+function renderInviteEditor(ev,req){
+  const el=$("#invBody"),isNew=!ev;
+  const pre=ev||(()=>{const r=req||{};const nm=String(r.host_names||"").split(/\s*(?:&|\band\b|\+)\s*/i).map(x=>x.trim()).filter(Boolean);
+    return {mode:"code",status:"draft",theme:"champagne",event_type:r.event_type||"Wedding",a:nm[0]||"",b:nm.slice(1).join(" & ")||"",event_date:r.event_date||"",start_time:icTime(r.event_time),venue:r.venue||"",wa:r.rsvp_whatsapp||"",palette:[],programme:[],notes:[],meals:[],request_id:r.id||null};})();
+  const pal=(pre.palette&&pre.palette.length?pre.palette:IC_PAL).concat(IC_PAL).slice(0,4);
+  const v=k=>esc(pre[k]==null?"":pre[k]);
+  el.innerHTML=`<form class="dash-card" id="icForm" style="display:grid;gap:12px" novalidate>
+    <button class="mini dark" type="button" data-icback style="justify-self:start">← Back to cards</button>
+    <h2>${isNew?"New invitation card":"Edit card · "+esc(icHosts(pre))}</h2>
+    ${req?`<p class="hint">Filled in from request <b>${esc(req.ref)}</b>. Check every detail before you set it to Live.</p>`:""}
+    <div class="fld"><label>How guests open it</label><select id="ic-mode" ${isNew?"":"disabled"}>
+      <option value="code" ${pre.mode==="code"?"selected":""}>Personal codes: each guest gets a private code (names, table and seat)</option>
+      <option value="open" ${pre.mode==="open"?"selected":""}>One link for everyone: no codes, guests type their name to reply</option></select>
+      ${isNew?"":`<span class="small">This can't be changed after the card is made.</span>`}</div>
+    <div class="f2"><div class="fld"><label for="ic-type">Type of event</label><input id="ic-type" list="ic-types" maxlength="40" value="${v("event_type")}"><datalist id="ic-types">${IC_TYPES.map(t=>`<option value="${t}">`).join("")}</datalist></div>
+      <div class="fld"><label for="ic-theme">Colours</label><select id="ic-theme">${IC_THEMES.map(([k,l])=>`<option value="${k}" ${pre.theme===k?"selected":""}>${l}</option>`).join("")}</select></div></div>
+    <div class="f2"><div class="fld"><label for="ic-a">First name on the card</label><input id="ic-a" maxlength="40" value="${v("a")}" placeholder="e.g. Joseph"></div>
+      <div class="fld"><label for="ic-b">Second name <em>(leave empty if only one)</em></label><input id="ic-b" maxlength="40" value="${v("b")}" placeholder="e.g. Mary"></div></div>
+    <div class="fld"><label for="ic-intro">Small line above the names <em>(optional)</em></label><input id="ic-intro" maxlength="120" value="${v("intro")}" placeholder="Together with their families"></div>
+    <div class="fld"><label for="ic-line">Invitation wording <em>(optional)</em></label><input id="ic-line" maxlength="200" value="${v("invite_line")}" placeholder="request the pleasure of your company as they celebrate their wedding"></div>
+    <div class="f2"><div class="fld"><label for="ic-date">Date</label><input id="ic-date" type="date" value="${v("event_date")}"></div>
+      <div class="fld"><label for="ic-time">Starts at</label><input id="ic-time" type="time" value="${v("start_time")}"></div></div>
+    <div class="f2"><div class="fld"><label for="ic-end">Ends at <em>(optional)</em></label><input id="ic-end" type="time" value="${v("end_time")}"></div>
+      <div class="fld"><label for="ic-rsvp">Reply by <em>(optional)</em></label><input id="ic-rsvp" type="date" value="${v("rsvp_by")}"></div></div>
+    <div class="f2"><div class="fld"><label for="ic-venue">Venue</label><input id="ic-venue" maxlength="120" value="${v("venue")}" placeholder="e.g. Zaf Mess"></div>
+      <div class="fld"><label for="ic-area">Area <em>(optional)</em></label><input id="ic-area" maxlength="120" value="${v("area")}" placeholder="e.g. Chamba Valley, Lusaka"></div></div>
+    <div class="fld"><label for="ic-map">Google Maps search for directions <em>(optional, if the venue name alone isn't found)</em></label><input id="ic-map" maxlength="200" value="${v("map_query")}" placeholder="e.g. Zaf Mess Chamba Valley Lusaka"></div>
+    <div class="fld"><label for="ic-wa">WhatsApp number that receives the replies</label><input id="ic-wa" inputmode="tel" maxlength="20" value="${v("wa")}" placeholder="e.g. 0971 234 567 (the couple's number)"></div>
+    <div class="fld"><label for="ic-dress">Dress code <em>(optional)</em></label><input id="ic-dress" maxlength="120" value="${v("dress")}" placeholder="e.g. All white"></div>
+    <div class="fld"><label><input type="checkbox" id="ic-paluse" ${pre.palette&&pre.palette.length?"checked":""}> Show colour dots under the dress code</label>
+      <div style="display:flex;gap:10px;margin-top:6px">${pal.map((c,i)=>`<input type="color" data-pal="${i}" value="${esc(c)}" style="width:48px;height:40px;padding:2px;border-radius:10px">`).join("")}</div></div>
+    <div class="fld"><label for="ic-prog">Programme <em>(one per line: time then what happens)</em></label><textarea id="ic-prog" rows="6" placeholder="16:00 Ceremony&#10;18:30 Grand entrance&#10;19:00 Dinner">${esc((pre.programme||[]).map(p=>p.time+" "+p.item).join("\n"))}</textarea></div>
+    <div class="fld"><label for="ic-notes">Good to know <em>(one per line, optional)</em></label><textarea id="ic-notes" rows="4" placeholder="Please arrive by 15:30.&#10;Secure parking is available.">${esc((pre.notes||[]).join("\n"))}</textarea></div>
+    <div class="fld"><label for="ic-meals">Meal choices guests pick from <em>(comma between each, leave empty for none)</em></label><input id="ic-meals" maxlength="200" value="${esc((pre.meals||[]).join(", "))}" placeholder="e.g. Beef, Chicken, Fish, Vegetarian"></div>
+    <div class="fld"><label for="ic-status">Status</label><select id="ic-status">${Object.entries({draft:"Draft: only you can see it",live:"Live: guests can open it and reply",closed:"Replies closed: guests can still view it"}).map(([k,l])=>`<option value="${k}" ${pre.status===k?"selected":""}>${l}</option>`).join("")}</select></div>
+    <p class="form-msg" id="icMsg" role="alert"></p>
+    <div class="adm-acts"><button class="btn btn-gold" type="submit">${isNew?"Create card":"Save changes"}</button>${isNew?"":`<a class="btn btn-ghost" href="${esc(icLink(pre))}" target="_blank" rel="noopener">${pre.status==="draft"?"Preview":"Open card"}</a><button class="mini dark red" type="button" data-icdel>Delete card</button>`}</div>
+  </form>`;
+  const f=$("#icForm"),val=id=>$("#"+id).value.trim();
+  f.onclick=async e=>{
+    if(e.target.closest("[data-icback]")){renderInviteCards();return;}
+    const d=e.target.closest("[data-icdel]");if(!d)return;
+    if(d.dataset.sure!=="1"){d.dataset.sure="1";d.textContent="Tap again: delete the card and all its guests";return;}
+    const {error}=await sb.from("invite_events").delete().eq("id",ev.id);if(error){toast(friendlyErr(error));return;}toast("Card deleted");renderInviteCards();
+  };
+  f.onsubmit=async e=>{
+    e.preventDefault();const msg=$("#icMsg");msg.textContent="";
+    const P=icParseProg(val("ic-prog"));
+    const row={event_type:val("ic-type")||"Wedding",theme:$("#ic-theme").value,a:val("ic-a"),b:val("ic-b")||null,intro:val("ic-intro")||null,invite_line:val("ic-line")||null,
+      event_date:val("ic-date"),start_time:val("ic-time").slice(0,5),end_time:val("ic-end").slice(0,5)||null,rsvp_by:val("ic-rsvp")||null,venue:val("ic-venue"),area:val("ic-area")||null,map_query:val("ic-map")||null,
+      wa:waNum(val("ic-wa")),dress:val("ic-dress")||null,palette:$("#ic-paluse").checked?$$("[data-pal]").map(x=>x.value):[],programme:P.out,
+      notes:val("ic-notes").split(/\n/).map(x=>x.trim()).filter(Boolean).slice(0,12),meals:val("ic-meals").split(",").map(x=>x.trim()).filter(Boolean).slice(0,8),status:$("#ic-status").value};
+    const miss=[[!row.a,"the first name"],[!row.event_date,"the date"],[!row.start_time,"the start time"],[row.venue.length<2,"the venue"],[waNum(row.wa).length<12,"a WhatsApp number for replies"]].filter(x=>x[0]).map(x=>x[1]);
+    if(miss.length){msg.textContent="Please add "+miss.join(", ")+".";return;}
+    if(P.bad.length){msg.textContent="Each programme line needs a time first, like “16:00 Ceremony”. Check: "+P.bad.slice(0,2).join(" / ");return;}
+    const b=f.querySelector("button[type=submit]");busyBtn(b,true,"Saving…");let res;
+    if(isNew){row.mode=$("#ic-mode").value;row.request_id=pre.request_id||null;let tries=0;
+      do{row.slug=icSlug(row);res=await sb.from("invite_events").insert(row).select().single();tries++;}while(res.error&&/duplicate|unique/i.test(res.error.message||"")&&tries<4);}
+    else res=await sb.from("invite_events").update(row).eq("id",ev.id).select().single();
+    busyBtn(b,false);
+    if(res.error){msg.textContent=friendlyErr(res.error);return;}
+    toast(isNew?"Card created":"Saved");
+    if(isNew&&res.data.mode==="code")renderInviteGuests($("#invBody"),res.data,true,req&&req.guest_list);else renderInviteCards();
+  };
+}
+
+/* Guests, codes and replies. admin=true: ServiceLink (can add/edit). admin=false: the customer who ordered the card. */
+async function renderInviteGuests(host,ev,admin,prefillList){
+  host.innerHTML=`<p class="hint">Loading guests…</p>`;
+  let G;try{G=await icLoadGuests(ev.id);}catch(x){host.innerHTML=`<p class="form-msg">${esc(friendlyErr(x))}</p>`;return;}
+  const code=ev.mode==="code";let flt="all",q="";
+  const yes=G.filter(g=>g.rsvp==="yes"),no=G.filter(g=>g.rsvp==="no"),people=yes.reduce((t,g)=>t+(g.attending||0),0),opened=G.filter(g=>g.opened_at).length;
+  const tile=(n,l)=>`<div class="tile"><b>${n}</b><span>${l}</span></div>`;
+  const pillFor=g=>g.rsvp==="yes"?`<span class="pill b-ok">Coming · ${g.attending||1}</span>`:g.rsvp==="no"?`<span class="pill b-bad">Not coming</span>`:g.opened_at?`<span class="pill b-pending">Opened</span>`:`<span class="pill b-no">Not opened yet</span>`;
+  const row=g=>`<div class="bk-row" data-gid="${esc(g.id)}"><div class="bk-top"><div style="min-width:0"><b>${esc(g.name)}</b><span class="small">${code?`${g.party} ${g.party>1?"people":"person"}${g.table_no?" · Table "+esc(g.table_no):""}${g.seats?" · Seats "+esc(g.seats):""}${g.phone?" · "+esc(g.phone):""}`:`Replied ${esc(fmtDay(g.replied_at||g.created_at))}`}</span></div>${pillFor(g)}</div>
+    ${code?`<p class="small">Code: <b class="mono" style="user-select:all;letter-spacing:.06em">${esc(g.code)}</b></p>`:""}
+    ${g.meal||g.dietary||g.message?`<p class="small">${g.meal?"<b>Meal:</b> "+esc(g.meal)+" ":""}${g.dietary?"<b>Dietary:</b> "+esc(g.dietary)+" ":""}${g.message?"<b>Message:</b> "+esc(g.message):""}</p>`:""}
+    ${code?`<div class="adm-acts"><a class="mini dark" href="https://wa.me/${g.phone?waNum(g.phone):""}?text=${encodeURIComponent(icMsg(ev,g))}" target="_blank" rel="noopener">${icon("i-wa")} Send on WhatsApp</a><button class="mini dark" type="button" data-copy="${esc(icMsg(ev,g))}">Copy message</button>${admin?`<button class="mini dark" type="button" data-gedit>Edit</button><button class="mini dark red" type="button" data-gdel>Remove</button>`:""}</div>
+    <div class="f2" data-gform hidden style="margin-top:8px"><div class="fld"><label>Name</label><input data-k="name" maxlength="80" value="${esc(g.name)}"></div><div class="fld"><label>Greeting on the card <em>(Dear …)</em></label><input data-k="greet" maxlength="80" value="${esc(g.greet||"")}" placeholder="${esc(g.name)}"></div>
+      <div class="fld"><label>Number of people</label><input data-k="party" type="number" min="1" max="20" value="${g.party}"></div><div class="fld"><label>Table</label><input data-k="table_no" maxlength="20" value="${esc(g.table_no||"")}"></div>
+      <div class="fld"><label>Seats</label><input data-k="seats" maxlength="60" value="${esc(g.seats||"")}"></div><div class="fld"><label>Guest's WhatsApp <em>(optional)</em></label><input data-k="phone" inputmode="tel" maxlength="20" value="${esc(g.phone||"")}"></div>
+      <div class="adm-acts"><button class="btn btn-gold" type="button" data-gsave>Save guest</button></div></div>`:""}</div>`;
+  host.innerHTML=`<div class="dash-card" style="display:grid;gap:12px">
+    ${admin?`<button class="mini dark" type="button" data-icback style="justify-self:start">← Back to cards</button>`:""}
+    <div class="bk-top"><div style="min-width:0"><h2 style="font-size:1.3rem">${esc(icHosts(ev))} · ${esc(ev.event_type)}</h2><span class="small">${esc(icDate(ev))} at ${esc(ev.start_time)} · ${esc(ev.venue)}</span></div><span class="pill b-${IC_CL[ev.status]}">${IC_ST[ev.status]}</span></div>
+    <div class="fld"><label>Invitation link</label><input readonly value="${esc(icLink(ev))}" onclick="this.select()"></div>
+    <div class="adm-acts"><button class="mini dark" type="button" data-copy="${esc(icLink(ev))}">Copy link</button><a class="mini dark" href="${esc(icLink(ev))}" target="_blank" rel="noopener">${ev.status==="draft"?"Preview":"Open card"}</a>${code?`<button class="mini dark" type="button" data-gall>Copy all messages</button>`:`<a class="mini dark" href="https://wa.me/?text=${encodeURIComponent(icMsg(ev,null))}" target="_blank" rel="noopener">${icon("i-wa")} Share on WhatsApp</a><button class="mini dark" type="button" data-copy="${esc(icMsg(ev,null))}">Copy message</button>`}<button class="mini dark" type="button" data-gcsv>Download list</button></div>
+    ${ev.status==="draft"&&admin?`<p class="hint">This card is a <b>Draft</b>. Guests can't open it until you set it to <b>Live</b> in <b>Edit card</b>.</p>`:""}
+    <div class="tiles ic-tiles">${code?tile(G.length,"Guests")+tile(opened,"Opened"):tile(G.length,"Replies")}${tile(yes.length,`Coming (${people} people)`)}${tile(no.length,"Not coming")}${code?tile(G.length-yes.length-no.length,"No reply yet"):""}</div>
+    ${admin&&code?`<details ${G.length?"":"open"} class="dash-card" style="padding:14px"><summary style="cursor:pointer"><b>Add guests</b></summary>
+      <p class="hint" style="margin-top:8px">One guest per line: <b>name, number of people, table, seats, WhatsApp</b>. Only the name is needed. You can paste straight from a spreadsheet.<br>Example: <i>Mr &amp; Mrs Banda, 2, 1, 1A 1B, 0971234567</i></p>
+      <div class="fld"><textarea id="gAdd" rows="6" placeholder="Mr & Mrs Banda, 2, 1, 1A 1B&#10;Grace Mwansa, 1, 3, 3C&#10;Sally">${esc(prefillList||"")}</textarea></div>
+      <p class="form-msg" id="gMsg"></p><button class="btn btn-gold" type="button" data-gadd>Add guests &amp; make codes</button></details>`:""}
+    ${G.length?`<div class="fld"><label for="gSearch">Search</label><input id="gSearch" type="search" placeholder="Name, table or code" autocomplete="off"></div>
+    <div class="chips" id="gFilters">${[["all","All"],["yes","Coming"],["no","Not coming"],["none","No reply yet"]].concat(code?[["unopened","Not opened"]]:[]).map(([k,l],i)=>`<button class="chip" type="button" data-gf="${k}" aria-pressed="${i===0}">${l}</button>`).join("")}</div>`:""}
+    <div id="gList" style="display:grid;gap:10px"></div></div>`;
+  const draw=()=>{const s=q.toLowerCase();const L=G.filter(g=>(flt==="all"||(flt==="yes"&&g.rsvp==="yes")||(flt==="no"&&g.rsvp==="no")||(flt==="none"&&!g.rsvp)||(flt==="unopened"&&!g.opened_at))&&(!s||[g.name,g.table_no,g.code,g.phone].join(" ").toLowerCase().includes(s)));
+    $("#gList",host).innerHTML=L.map(row).join("")||`<p class="hint">${G.length?"No guests match.":code?"No guests yet.":"No replies yet."}</p>`;};
+  draw();
+  const si=host.querySelector("#gSearch");if(si)si.oninput=()=>{q=si.value;draw();};
+  host.onclick=async e=>{
+    if(e.target.closest("[data-icback]")){renderInviteCards();return;}
+    const fc=e.target.closest("[data-gf]");if(fc){flt=fc.dataset.gf;host.querySelectorAll("[data-gf]").forEach(x=>x.setAttribute("aria-pressed",x===fc));draw();return;}
+    if(e.target.closest("[data-gall]")){if(!G.length){toast("Add guests first");return;}copy(G.map(g=>"— "+g.name+" —\n"+icMsg(ev,g)).join("\n\n\n"),"All "+G.length+" messages copied");return;}
+    if(e.target.closest("[data-gcsv]")){const head=code?["Name","People","Table","Seats","Guest WhatsApp","Code","Opened","Reply","Attending","Meal","Dietary","Message"]:["Name","Reply","Attending","Meal","Dietary","Message","Replied"];
+      const lines=G.map(g=>(code?[g.name,g.party,g.table_no,g.seats,g.phone,g.code,g.opened_at?"Yes":"No",g.rsvp==="yes"?"Coming":g.rsvp==="no"?"Not coming":"",g.attending,g.meal,g.dietary,g.message]:[g.name,g.rsvp==="yes"?"Coming":"Not coming",g.attending,g.meal,g.dietary,g.message,fmtDay(g.replied_at)]).map(icCsv).join(","));
+      icDownload((icHosts(ev)+"-guests.csv").replace(/[^A-Za-z0-9.-]+/g,"-"),[head.join(",")].concat(lines).join("\n"));return;}
+    if(e.target.closest("[data-gadd]")){const b=e.target.closest("[data-gadd]"),msg=$("#gMsg",host);msg.textContent="";const list=icParseGuests($("#gAdd",host).value);
+      if(!list.length){msg.textContent="Type at least one name.";return;}
+      const used=new Set(G.map(g=>String(g.code||"").replace(/-/g,"")));const rows=list.map(g=>Object.assign(g,{event_id:ev.id,source:"list",code:icCode(g.name,used)}));
+      busyBtn(b,true,"Adding…");let err=null;for(let i=0;i<rows.length;i+=200){const {error}=await sb.from("invite_guests").insert(rows.slice(i,i+200));if(error){err=error;break;}}busyBtn(b,false);
+      if(err){msg.textContent=friendlyErr(err);return;}toast(rows.length+" guest"+(rows.length>1?"s":"")+" added");renderInviteGuests(host,ev,admin);return;}
+    const r=e.target.closest("[data-gid]");if(!r)return;const g=G.find(x=>x.id===r.dataset.gid);
+    if(e.target.closest("[data-gedit]")){const fm=r.querySelector("[data-gform]");fm.hidden=!fm.hidden;return;}
+    if(e.target.closest("[data-gsave]")){const up={};r.querySelectorAll("[data-gform] [data-k]").forEach(i=>up[i.dataset.k]=i.value.trim()||null);up.party=Math.max(1,Math.min(20,parseInt(up.party,10)||1));if(!up.name){toast("Add the guest's name");return;}
+      const {error}=await sb.from("invite_guests").update(up).eq("id",g.id);if(error){toast(friendlyErr(error));return;}toast("Guest saved");renderInviteGuests(host,ev,admin);return;}
+    const d=e.target.closest("[data-gdel]");if(d){if(d.dataset.sure!=="1"){d.dataset.sure="1";d.textContent="Tap again to remove";return;}
+      const {error}=await sb.from("invite_guests").delete().eq("id",g.id);if(error){toast(friendlyErr(error));return;}toast("Guest removed. Their code no longer works.");renderInviteGuests(host,ev,admin);}
+  };
+}
 $("#shopForm").addEventListener("click",e=>{const b=e.target.closest("[data-sq]");if(b){sQty=Math.max(1,Math.min(50,sQty+Number(b.dataset.sq)));shopSync();}});
 /* ---------- routing ---------- */
-const VIEWS=["home","find","solutions","shop","join","about","biz","account","dashboard","admin","privacy"];
+const VIEWS=["home","find","solutions","shop","invitations","join","about","biz","account","dashboard","admin","privacy"];
 const WORD={home:"Discover.",find:"Discover.",solutions:"Grow.",shop:"Plan.",join:"Grow.",about:"Connect.",biz:"Connect.",account:"Connect.",dashboard:"Grow.",admin:"Connect.",privacy:"Connect."};
 let currentView=null, busy=false;
 function show(v){
@@ -2914,8 +3205,9 @@ function show(v){
   if(v==="find")renderCats();
   syncTray();
   window.scrollTo({top:0,left:0,behavior:"instant"});
-  document.title=v==="home"?"ServiceLink Zambia":({find:"Find a business",solutions:"Business solutions",shop:"2027 diaries",join:"List your business",about:"About",biz:"Business",account:"My account",dashboard:"Business dashboard",admin:"Admin",privacy:"Privacy and terms"}[v])+" · ServiceLink Zambia";
+  document.title=v==="home"?"ServiceLink Zambia":({find:"Find a business",solutions:"Business solutions",shop:"Shop",invitations:"Digital invitations",join:"List your business",about:"About",biz:"Business",account:"My account",dashboard:"Business dashboard",admin:"Admin",privacy:"Privacy and terms"}[v])+" · ServiceLink Zambia";
   if(v==="biz")renderProfile();
+  if(v==="invitations"&&typeof invSync==="function"){invSync();$("#invForm").hidden=false;$("#invDone").hidden=true;}
   if(prerendered===v)prerendered=null;else renderView(v);
   if(HAS_G&&window.ScrollTrigger){ScrollTrigger.refresh();}
   revealIn(v);
