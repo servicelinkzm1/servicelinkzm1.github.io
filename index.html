@@ -451,6 +451,9 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
 .leo-say u{color:#a87b1f;text-underline-offset:3px}
 @media(min-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr) 360px;align-items:center}.hero-leo{width:360px;margin:0}}
 .done:not([hidden])::before,.order-done:not([hidden])::before,.empty-biz:has(h3)::before{content:"";display:block;width:96px;height:137px;margin:0 auto 4px;background:url(/img/leo-wink.webp) center/contain no-repeat}
+.empty-biz:has(h3)::before{width:84px;height:152px;background-image:url(/img/leo-think.webp)}
+.leo-think{display:flex;align-items:center;gap:8px;font-size:.85rem;color:#5f6b85;font-style:italic}.leo-think i{width:34px;height:34px;border-radius:50%;background:#fff url(/img/leo-think-head.webp) center/110% no-repeat;border:2px solid #C9962B;flex:none}
+.leo-think span::after{content:"";animation:leodots 1.2s steps(4) infinite}@keyframes leodots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 .leo-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;width:64px;height:64px;border-radius:50%;border:3px solid #C9962B;background:#fff url(/img/leo-head.webp) center/112% no-repeat;box-shadow:0 12px 26px -10px rgba(11,31,63,.6);cursor:pointer;padding:0}
 .leo-fab:hover{transform:translateY(-2px)}.leo-fab:focus-visible{outline:3px solid #0b2a6b;outline-offset:3px}
 .leo-tip{position:fixed;right:88px;bottom:calc(30px + env(safe-area-inset-bottom,0px));z-index:90;background:#0B1F3F;color:#fff;border-radius:14px;padding:8px 12px;font-size:.85rem;box-shadow:0 10px 22px -10px rgba(0,0,0,.5);pointer-events:none;opacity:0;transform:translateX(6px);transition:.3s}
@@ -3293,7 +3296,8 @@ $("#leoClose").addEventListener("click",()=>{leoClose();leoEl.fab.focus({prevent
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!leoEl.panel.hidden){leoClose();leoEl.fab.focus({preventScroll:true});}});
 document.addEventListener("click",e=>{if(e.target.closest("[data-leo-open]")){e.preventDefault();leoOpen();return;}
   const q=e.target.closest("[data-leo-q]");if(q){const x=LEO_Q.find(y=>y.k===q.dataset.leoQ);q.parentElement.remove();const m=document.createElement("div");m.className="leo-msg me";m.textContent=x.q;leoEl.body.appendChild(m);
-    setTimeout(()=>{leoSay(x.a,x.go);leoSay("Anything else I can help with?");leoChips();},350);return;}
+    const t=document.createElement("div");t.className="leo-think";t.innerHTML="<i aria-hidden=\"true\"></i><span>Leo is thinking</span>";leoEl.body.appendChild(t);leoEl.body.scrollTop=leoEl.body.scrollHeight;
+    setTimeout(()=>{t.remove();leoSay(x.a,x.go);leoSay("Anything else I can help with?");leoChips();},900);return;}
   if(e.target.closest("[data-leo-nav]")&&window.innerWidth<700)leoClose();});
 try{if(!localStorage.getItem("leoSeen"))setTimeout(()=>{if(leoEl.panel.hidden){leoEl.tip.classList.add("on");setTimeout(()=>leoEl.tip.classList.remove("on"),6000);}},2500);}catch(e){}
 $("#shopForm").addEventListener("click",e=>{const b=e.target.closest("[data-sq]");if(b){sQty=Math.max(1,Math.min(50,sQty+Number(b.dataset.sq)));shopSync();}});
