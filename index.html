@@ -316,6 +316,8 @@ p{margin:0}
 .plan-grid{display:grid;gap:10px}.plan-opt .p{margin-left:auto;font-weight:800;color:var(--navy-900);white-space:nowrap}
 .pay-man{display:grid;gap:12px}
 .inv-feats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.inv-feats>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:6px}.inv-feats h3{font-size:1.05rem}.inv-feats p{color:var(--muted);font-size:.92rem;margin:0}
+.pkgs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.pkg{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;position:relative}.pkg.pop{border:2px solid #C9962B;box-shadow:0 18px 40px -24px rgba(11,31,63,.45)}.pkg .tag{position:absolute;top:-12px;left:20px;background:#C9962B;color:#0B1F3F;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px}.pkg h3{font-size:1.3rem}.pkg .pp{font-size:1.05rem;font-weight:700;color:var(--navy-900,#0B1F3F)}.pkg .pd{color:var(--muted);font-size:.9rem;margin:0}.pkg ul{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:.9rem}.pkg li{padding-left:22px;position:relative}.pkg li::before{content:"✓";position:absolute;left:0;color:#C9962B;font-weight:700}.pkg .btn{margin-top:auto;justify-content:center}
+.pkpick{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:0;padding:0;margin:0}.pkpick label{border:2px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:2px;cursor:pointer;background:#fff}.pkpick input{position:absolute;opacity:0;pointer-events:none}.pkpick label:has(input:checked){border-color:#C9962B;background:#FFF8E6}.pkpick label:has(input:focus-visible){outline:3px solid #0b2a6b;outline-offset:2px}.pkpick b{font-size:1rem}.pkpick span{font-size:.8rem;color:var(--muted)}
 .inv-steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.inv-steps li{background:var(--navy,#0A1F44);color:#fff;border-radius:16px;padding:16px;display:grid;gap:4px}.inv-steps .n{color:#D4AF37;font-family:var(--mono,monospace);font-size:.8rem}.inv-steps span:last-child{color:#B9C3D9;font-size:.9rem}.pay-choice .opt .t span{font-size:.84rem}.brought{background:linear-gradient(135deg,#0A1F44,#132E63);color:#fff;border-radius:18px;padding:18px;display:grid;gap:10px}.brought .big{font-size:1.35rem;font-weight:700;line-height:1.3}.brought .big b{color:#F3D98F}.brought .kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}.brought .kv span{color:#B9C3D9}.brought .kv b{color:#fff}.brought details summary{cursor:pointer;color:#F3D98F;font-weight:600;font-size:.9rem}.brought .vrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:.88rem}.brought .vrow span{color:#B9C3D9}.free-note{background:#FFF4D6;color:#7A5300;border-radius:12px;padding:10px 12px;font-size:.9rem}
 .pay-steps{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px}.pay-steps ol{margin:0;padding-left:20px;display:grid;gap:10px}
 .pay-nums{display:grid;gap:8px;margin-top:8px}.pay-num{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.pay-num span{color:var(--muted);font-size:.85rem;min-width:96px}.pay-num b{font-size:1.1rem;letter-spacing:.02em;user-select:all}.pay-num .mini{margin-left:auto}
@@ -1115,7 +1117,7 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
   </div></div>
   <div class="sec" style="padding-top:40px"><div class="wrap" style="display:grid;gap:36px">
     <div class="inv-feats">
-      <div><h3>Designed for you</h3><p>We design your invitation in your colours and style, with your names, date, venue and programme.</p></div>
+      <div><h3>Designed for you</h3><p>We put your names, date and venue on a beautiful design you choose. Premium adds your own colours or a design you love.</p></div>
       <div><h3>One code per guest</h3><p>Every guest gets their own link with their name and a personal code, so only invited guests can open it.</p></div>
       <div><h3>RSVP on WhatsApp</h3><p>Guests reply on WhatsApp with one tap, straight to the number you choose.</p></div>
       <div><h3>Share in seconds</h3><p>Send each link on WhatsApp, SMS or email. No printing, no delivery costs.</p></div>
@@ -1126,9 +1128,11 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
       <li><span class="n">03</span><b>We design it</b><span>You check a preview and ask for changes.</span></li>
       <li><span class="n">04</span><b>Share with guests</b><span>You receive a personal link and code for each guest.</span></li>
     </ol>
+    <div style="display:grid;gap:18px" id="invPackages"><div style="display:grid;gap:6px"><span class="eyebrow">Packages</span><h2>Choose your invitation package</h2></div><div class="pkgs" id="pkgCards"></div></div>
     <form class="form dash-card" id="invForm" novalidate>
-      <div style="display:grid;gap:6px"><span class="eyebrow">Request an invitation</span><h2>Tell us about your event</h2><p class="hint">Price by quote. Nothing to pay now.</p></div>
+      <div style="display:grid;gap:6px"><span class="eyebrow">Request an invitation</span><h2>Tell us about your event</h2><p class="hint" id="invPriceHint">Price by quote. Nothing to pay now.</p></div>
       <div id="invGate"></div>
+      <div class="fld" id="ivPkgFld"><label>Package *</label><fieldset class="pkpick" id="ivPkg" aria-label="Package"></fieldset><span class="err">Choose a package.</span></div>
       <div class="f2"><div class="fld"><label for="iv-type">Type of event *</label><select id="iv-type"><option>Wedding</option><option>Kitchen party</option><option>Bridal shower</option><option>Engagement</option><option>Baby shower</option><option>Graduation</option><option>Anniversary</option><option>Corporate event</option><option>Other</option></select></div>
       <div class="fld"><label for="iv-names">Names on the invitation *</label><input id="iv-names" maxlength="120" required placeholder="e.g. Chanda &amp; Mulenga"><span class="err">Add the names.</span></div></div>
       <div class="f2"><div class="fld"><label for="iv-date">Event date</label><input id="iv-date" type="date"></div>
@@ -1136,9 +1140,10 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
       <div class="fld"><label for="iv-venue">Venue</label><input id="iv-venue" maxlength="200" placeholder="e.g. Mulungushi Conference Centre, Lusaka"></div>
       <div class="f2"><div class="fld"><label for="iv-guests">Number of guests (about)</label><input id="iv-guests" inputmode="numeric" maxlength="5" placeholder="e.g. 150"></div>
       <div class="fld"><label for="iv-rsvp">WhatsApp number for RSVPs</label><input id="iv-rsvp" type="tel" maxlength="20" placeholder="e.g. 097…"></div></div>
-      <div class="fld" id="ivDesignFld"><label>Choose a design *</label><p class="hint" style="margin:0 0 8px">Tap a design to choose it, or tap <b>See it big</b> to open a full sample. Your own names, date and details will go on it.</p><div class="dgal" id="ivDesigns"></div><input type="hidden" id="iv-design"><span class="err" id="ivDesignErr">Choose a design.</span></div>
-      <div class="fld"><label for="iv-style">Your own colours <em>(optional)</em></label><input id="iv-style" maxlength="300" placeholder="Leave empty to keep the design's colours, or e.g. emerald and gold"></div>
-      <div class="fld"><label for="iv-list">Guest list <em>(optional, you can send it later)</em></label><textarea id="iv-list" maxlength="8000" placeholder="One name per line, e.g.&#10;Mr &amp; Mrs Banda&#10;Ruth Zulu"></textarea></div>
+      <div class="fld" id="ivDesignFld"><label id="ivDesignLbl">Choose a design *</label><p class="hint" style="margin:0 0 8px" id="ivDesignHint">Tap a design to choose it, or tap <b>See it big</b> to open a full sample. Your own names, date and details will go on it.</p><div class="dgal" id="ivDesigns"></div><input type="hidden" id="iv-design"><span class="err" id="ivDesignErr">Choose a design.</span></div>
+      <div class="fld" id="ivOwnFld" hidden><label for="iv-own">Your own design idea <em>(Premium)</em></label><textarea id="iv-own" maxlength="1000" placeholder="Describe the design you would like, or paste a link (Pinterest, Instagram). You can also send us a picture on WhatsApp after your request."></textarea><span class="err">Choose a design above or describe the design you would like.</span></div>
+      <div class="fld" id="ivColFld" hidden><label for="iv-style">Your own colours <em>(Premium, optional)</em></label><input id="iv-style" maxlength="300" placeholder="Leave empty to keep the design's colours, or e.g. emerald and gold"></div>
+      <div class="fld" id="ivListFld"><label for="iv-list">Guest list <em>(optional, you can send it later)</em></label><textarea id="iv-list" maxlength="8000" placeholder="One name per line, e.g.&#10;Mr &amp; Mrs Banda&#10;Ruth Zulu"></textarea></div>
       <div class="fld"><label for="iv-notes">Anything else <em>(programme, dress code, wording)</em></label><textarea id="iv-notes" maxlength="1500"></textarea></div>
       <div class="f2"><div class="fld"><label for="iv-name">Your name *</label><input id="iv-name" maxlength="80" required autocomplete="name"><span class="err">Add your name.</span></div>
       <div class="fld"><label for="iv-phone">Your phone or WhatsApp *</label><input id="iv-phone" type="tel" maxlength="20" required><span class="err">Add a Zambian phone number.</span></div></div>
@@ -3011,7 +3016,24 @@ function renderShopPay(){$("#shopPay").innerHTML=payBlockHTML(curVariant().price
 renderShopPay();loadShop();getSettings().then(renderShopPay);
 $("#shopForm").addEventListener("change",e=>{if(e.target.name==="sfmt"){sFmt=e.target.value;sQty=1;shopSync();}});
 /* ---------- digital invitations ---------- */
-function invSync(){const g=$("#invGate");if(g)g.innerHTML=session?"":signInPrompt();invGallery();}
+/* Packages. To show prices, put the amount in kwacha, e.g. price:350. Leave null for "Price by quote". */
+const INV_PKG={
+ basic:{name:"Basic",price:null,sub:"Simple and lovely",line:"A ready ServiceLink design with one link for all your guests.",feats:["Choose one of our ServiceLink designs","One link to share with all your guests","Guests reply on WhatsApp with one tap","Date, venue, map and dress code"]},
+ standard:{name:"Standard",price:null,sub:"Personal codes",pop:1,line:"Every guest gets their own private code with their name on the card.",feats:["Everything in Basic","A personal code for every guest, with their name","Guest list and RSVP tracking","Up to 150 guests"]},
+ premium:{name:"Premium",price:null,sub:"Your dream design",line:"The full experience, in your colours, or a design you love that is not in our gallery.",feats:["Everything in Standard","Your own colours, or a design you choose, even outside our designs","Programme, meal choices, table and seat numbers","Unlimited guests","Guests can send you a message","Priority design"]}};
+const pkPrice=k=>INV_PKG[k].price!=null?"From "+kw(INV_PKG[k].price):"Price by quote";
+const pkName=k=>INV_PKG[k]?INV_PKG[k].name:"";
+function invPkgRender(){const c=$("#pkgCards");if(c&&!c.innerHTML)c.innerHTML=Object.entries(INV_PKG).map(([k,P])=>`<div class="pkg${P.pop?" pop":""}">${P.pop?`<span class="tag">Most popular</span>`:""}<div style="display:grid;gap:4px"><h3>${P.name}</h3><span class="pp">${pkPrice(k)}</span></div><p class="pd">${P.line}</p><ul>${P.feats.map(f=>`<li>${f}</li>`).join("")}</ul><button class="btn ${P.pop?"btn-gold":"btn-navy"}" type="button" data-pkgo="${k}">Choose ${P.name}</button></div>`).join("");
+  const f=$("#ivPkg");if(f&&!f.innerHTML)f.innerHTML=Object.entries(INV_PKG).map(([k,P])=>`<label><input type="radio" name="ivpkg" value="${k}"><b>${P.name}</b><span>${P.sub} · ${pkPrice(k)}</span></label>`).join("");
+  if(Object.values(INV_PKG).some(P=>P.price!=null))$("#invPriceHint").textContent="Prices start from the amounts shown. ServiceLink confirms your final price on WhatsApp. Nothing to pay now.";}
+const ivPkg=()=>{const x=document.querySelector('input[name="ivpkg"]:checked');return x?x.value:"";};
+function invPkgSync(){const k=ivPkg(),prem=k==="premium";
+  $("#ivOwnFld").hidden=!prem;$("#ivColFld").hidden=!prem;$("#ivListFld").hidden=k==="basic";
+  $("#ivDesignLbl").textContent=prem?"Choose a design (or describe your own below)":"Choose a design *";
+  $("#ivDesignHint").innerHTML=prem?"Pick one of our designs to start from, or leave this and describe the design you would like in the box below.":"Tap a design to choose it, or tap <b>See it big</b> to open a full sample. Your own names, date and details will go on it.";}
+document.addEventListener("change",e=>{if(e.target.name==="ivpkg"){$("#ivPkgFld").classList.remove("bad");invPkgSync();}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pkgo]");if(!b)return;const r=document.querySelector(`input[name="ivpkg"][value="${b.dataset.pkgo}"]`);if(r){r.checked=true;r.dispatchEvent(new Event("change",{bubbles:true}));}$("#invForm").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});});
+function invSync(){const g=$("#invGate");if(g)g.innerHTML=session?"":signInPrompt();invPkgRender();invGallery();}
 let ivGalCat=null;
 function invGallery(force){const box=$("#ivDesigns");if(!box||!window.SL_DESIGNS)return;const DS=window.SL_DESIGNS,cat=DS.catFor($("#iv-type").value);
   if(cat===ivGalCat&&!force)return;ivGalCat=cat;const cur=$("#iv-design").value;const list=DS.list.filter(d=>d.cat===cat);
@@ -3025,18 +3047,24 @@ $("#invForm").onsubmit=async e=>{e.preventDefault();
   if(!sb){toast("Please check your internet connection.");return;}
   if(!session){invSync();$("#invGate").scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});return;}
   if(!check(e.target))return;
-  if(!$("#iv-design").value){$("#ivDesignFld").classList.add("bad");$("#ivDesignFld").scrollIntoView({behavior:"smooth",block:"center"});return;}
+  const pk=ivPkg();if(!pk){$("#ivPkgFld").classList.add("bad");$("#ivPkgFld").scrollIntoView({behavior:"smooth",block:"center"});return;}
+  const own=pk==="premium"?$("#iv-own").value.trim():"";
+  if(!$("#iv-design").value&&!own){const f=pk==="premium"?$("#ivOwnFld"):$("#ivDesignFld");f.classList.add("bad");$("#ivDesignFld").scrollIntoView({behavior:"smooth",block:"center"});return;}
+  $("#ivOwnFld").classList.remove("bad");
   const ph=val("#iv-phone");if(ph.replace(/\D/g,"").length<9){setMsg($("#invMsg"),"Add a Zambian phone number.");return;}
   const g=String($("#iv-guests").value||"").replace(/\D/g,"");
+  if(pk==="standard"&&Number(g)>150){setMsg($("#invMsg"),"Standard covers up to 150 guests. Choose Premium for more guests.");return;}
   const btn=$("#invSubmit");busyBtn(btn,true,"Sending…");$("#invMsg").hidden=true;
   const ivArgs={p_event_type:$("#iv-type").value,p_host_names:val("#iv-names"),p_event_date:$("#iv-date").value||null,p_event_time:$("#iv-time").value.trim()||null,
-    p_venue:$("#iv-venue").value.trim()||null,p_rsvp:$("#iv-rsvp").value.trim()||null,p_guest_count:g?Number(g):null,p_guest_list:$("#iv-list").value.trim()||null,
-    p_style:$("#iv-style").value.trim()||null,p_notes:$("#iv-notes").value.trim()||null,p_name:val("#iv-name"),p_phone:ph,p_design:$("#iv-design").value||null};
+    p_venue:$("#iv-venue").value.trim()||null,p_rsvp:$("#iv-rsvp").value.trim()||null,p_guest_count:g?Number(g):null,p_guest_list:pk==="basic"?null:($("#iv-list").value.trim()||null),
+    p_style:pk==="premium"?($("#iv-style").value.trim()||null):null,p_notes:$("#iv-notes").value.trim()||null,p_name:val("#iv-name"),p_phone:ph,p_design:$("#iv-design").value||null,p_package:pk,p_own_design:own||null};
   let {data,error}=await sb.rpc("request_invitation",ivArgs);
-  if(error&&/p_design|function|schema cache/i.test(error.message||"")){const a={...ivArgs};const dz=a.p_design;delete a.p_design;if(dz)a.p_style=("Design: "+dzName(dz)+" ("+dz+")"+(a.p_style?". "+a.p_style:"")).slice(0,300);({data,error}=await sb.rpc("request_invitation",a));}
+  if(error&&/p_design|p_package|function|schema cache/i.test(error.message||"")){const a={...ivArgs};const dz=a.p_design;delete a.p_design;delete a.p_package;delete a.p_own_design;
+    const extra=["Package: "+pkName(pk),dz?"Design: "+dzName(dz)+" ("+dz+")":"",a.p_style?"Colours: "+a.p_style:""].filter(Boolean).join(". ");a.p_style=extra.slice(0,300);
+    if(own)a.p_notes=("Own design idea: "+own+(a.p_notes?"\n\n"+a.p_notes:"")).slice(0,1500);({data,error}=await sb.rpc("request_invitation",a));}
   busyBtn(btn,false);if(error){setMsg($("#invMsg"),friendlyErr(error));return;}
   const r=Array.isArray(data)?data[0]:data;
-  const msg=`Hello ServiceLink, I have requested a digital invitation (${r.event_type}: ${r.host_names}). Request ${r.ref}.`;
+  const msg=`Hello ServiceLink, I have requested a ${pkName(pk)} digital invitation (${r.event_type}: ${r.host_names}). Request ${r.ref}.`+(pk==="premium"&&own?" I will send pictures of the design I like.":"");
   $("#invForm").hidden=true;const box=$("#invDone");
   box.innerHTML=`<div style="display:grid;gap:6px"><span class="eyebrow">Request received</span><h2 style="font-size:1.6rem">Thank you, ${esc(String(r.customer_name).split(" ")[0])}.</h2>
     <p class="hint">We have received your invitation request. ServiceLink will contact you on <b>${esc(r.customer_phone)}</b> with a quote. Nothing to pay yet.</p></div>
@@ -3050,7 +3078,7 @@ async function loadMyInvitations(){
   if(error){el.innerHTML="";el.closest("[data-invwrap]").hidden=true;return;}
   const list=data||[];el.closest("[data-invwrap]").hidden=!list.length;
   let CE=[];if(list.length){const r2=await sb.from("invite_events").select("*").in("request_id",list.map(x=>x.id));if(!r2.error)CE=(r2.data||[]).filter(x=>x.status!=="draft");}
-  el.innerHTML=list.map(r=>`<div class="bk-row"><div class="bk-top"><div style="min-width:0"><b>${esc(r.event_type)} invitation · ${esc(r.host_names)}</b><span class="small">${r.event_date?esc(fmtDay(r.event_date))+" · ":""}${r.quote_amount!=null?kw(r.quote_amount):"Price by quote"}${r.design?" · Design: "+esc(dzName(r.design)):""}</span></div><span class="pill b-${INV_CL[r.status]||"pending"}">${esc(INV_ST[r.status]||r.status)}</span></div>
+  el.innerHTML=list.map(r=>`<div class="bk-row"><div class="bk-top"><div style="min-width:0"><b>${esc(r.event_type)} invitation · ${esc(r.host_names)}</b><span class="small">${r.event_date?esc(fmtDay(r.event_date))+" · ":""}${r.package?esc(pkName(r.package))+" · ":""}${r.quote_amount!=null?kw(r.quote_amount):"Price by quote"}${r.design?" · Design: "+esc(dzName(r.design)):r.own_design?" · Own design":""}</span></div><span class="pill b-${INV_CL[r.status]||"pending"}">${esc(INV_ST[r.status]||r.status)}</span></div>
     <span class="small">Request <b>${esc(r.ref)}</b></span>${r.admin_note?`<p class="small"><b>Message from ServiceLink:</b> ${esc(r.admin_note)}</p>`:""}
     ${(()=>{const ce=CE.find(x=>x.request_id===r.id);return ce?`<div class="ic-own" style="display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px"><b>Your invitation card is ${ce.status==="live"?"live":"ready"}</b><span class="small">${ce.mode==="code"?"Each guest opens it with their own private code. Send each guest their message from the list below.":"Share this link with all your guests."}</span>
       <div class="adm-acts"><a class="btn btn-gold" href="${esc(icLink(ce))}" target="_blank" rel="noopener">Open my card</a><button class="mini dark" type="button" data-copy="${esc(icLink(ce))}">Copy link</button><button class="mini dark" type="button" data-icown="${esc(ce.id)}">${ce.mode==="code"?"Guests, codes &amp; replies":"See replies"}</button></div><div data-ichost></div></div>`:"";})()}
@@ -3071,8 +3099,9 @@ async function renderAdminInvitations(){
   if(error){el.innerHTML=`<p class="form-msg">${esc(friendlyErr(error))}</p>`;return;}
   const L=data||[],open=L.filter(r=>!["ready","cancelled"].includes(r.status)),done=L.filter(r=>["ready","cancelled"].includes(r.status));
   const card=r=>`<div class="bk-row" data-iid="${esc(r.id)}"><div class="bk-top"><div style="min-width:0"><b>${esc(r.event_type)} · ${esc(r.host_names)}</b><span class="small">${esc(r.customer_name)} · <span style="user-select:all">${esc(r.customer_phone)}</span> · ${esc(fmtDay(r.created_at))}</span></div><span class="pill b-${INV_CL[r.status]||"pending"}">${esc(INV_ST[r.status]||r.status)}</span></div>
+    ${r.package?`<p class="small"><span class="pbadge" style="vertical-align:middle">${esc(pkName(r.package))}</span> ${r.package==="basic"?"One link for everyone":r.package==="standard"?"Personal codes · up to 150 guests":"Personal codes · own colours or own design · programme, meals, tables"}</p>`:""}
     <div class="kv"><div><span>Date</span><br>${r.event_date?esc(fmtDay(r.event_date)):"Not set"}${r.event_time?" · "+esc(r.event_time):""}</div><div><span>Guests</span><br>${r.guest_count||"Not set"}</div><div><span>Reference</span><br>${esc(r.ref)}</div></div>
-    ${r.venue?`<p class="small"><b>Venue:</b> ${esc(r.venue)}</p>`:""}${r.rsvp_whatsapp?`<p class="small"><b>RSVP WhatsApp:</b> ${esc(r.rsvp_whatsapp)}</p>`:""}${r.design?`<p class="small"><b>Design:</b> ${esc(dzName(r.design))} <a href="/invite/?demo=${esc(r.design)}" target="_blank" rel="noopener">see it</a></p>`:""}${r.style?`<p class="small"><b>Own colours:</b> ${esc(r.style)}</p>`:""}
+    ${r.venue?`<p class="small"><b>Venue:</b> ${esc(r.venue)}</p>`:""}${r.rsvp_whatsapp?`<p class="small"><b>RSVP WhatsApp:</b> ${esc(r.rsvp_whatsapp)}</p>`:""}${r.design?`<p class="small"><b>Design:</b> ${esc(dzName(r.design))} <a href="/invite/?demo=${esc(r.design)}" target="_blank" rel="noopener">see it</a></p>`:""}${r.style?`<p class="small"><b>Own colours:</b> ${esc(r.style)}</p>`:""}${r.own_design?`<p class="small"><b>Own design idea:</b> ${esc(r.own_design)}</p>`:""}
     ${r.notes?`<p class="small"><b>Notes:</b> ${esc(r.notes)}</p>`:""}${r.guest_list?`<details><summary class="small" style="cursor:pointer"><b>Guest list</b> (${r.guest_list.split(/\n/).filter(Boolean).length} names)</summary><pre class="small" style="white-space:pre-wrap;font-family:inherit">${esc(r.guest_list)}</pre></details>`:""}
     <div class="f2"><div class="fld"><label>Status</label><select data-ist>${Object.entries(INV_ST).map(([k,l])=>`<option value="${k}" ${r.status===k?"selected":""}>${l}</option>`).join("")}</select></div>
     <div class="fld"><label>Quote (K)</label><input data-iq inputmode="decimal" value="${r.quote_amount!=null?Number(r.quote_amount):""}" placeholder="e.g. 800"></div></div>
@@ -3144,13 +3173,13 @@ async function renderInviteCards(){
 function renderInviteEditor(ev,req){
   const el=$("#invBody"),isNew=!ev;
   const pre=ev||(()=>{const r=req||{};const nm=String(r.host_names||"").split(/\s*(?:&|\band\b|\+)\s*/i).map(x=>x.trim()).filter(Boolean);
-    return {mode:"code",status:"draft",theme:"champagne",event_type:r.event_type||"Wedding",a:nm[0]||"",b:nm.slice(1).join(" & ")||"",event_date:r.event_date||"",start_time:icTime(r.event_time),venue:r.venue||"",wa:r.rsvp_whatsapp||"",palette:[],programme:[],notes:[],meals:[],request_id:r.id||null,design:r.design||null,colors:{}};})();
+    return {mode:r.package==="basic"?"open":"code",status:"draft",theme:"champagne",event_type:r.event_type||"Wedding",a:nm[0]||"",b:nm.slice(1).join(" & ")||"",event_date:r.event_date||"",start_time:icTime(r.event_time),venue:r.venue||"",wa:r.rsvp_whatsapp||"",palette:[],programme:[],notes:[],meals:[],request_id:r.id||null,design:r.design||null,colors:{}};})();
   const pal=(pre.palette&&pre.palette.length?pre.palette:IC_PAL).concat(IC_PAL).slice(0,4);
   const v=k=>esc(pre[k]==null?"":pre[k]);
   el.innerHTML=`<form class="dash-card" id="icForm" style="display:grid;gap:12px" novalidate>
     <button class="mini dark" type="button" data-icback style="justify-self:start">← Back to cards</button>
     <h2>${isNew?"New invitation card":"Edit card · "+esc(icHosts(pre))}</h2>
-    ${req?`<p class="hint">Filled in from request <b>${esc(req.ref)}</b>. Check every detail before you set it to Live.</p>`:""}
+    ${req?`<p class="hint">Filled in from request <b>${esc(req.ref)}</b>${req.package?` · <b>${esc(pkName(req.package))}</b> package`:""}. Check every detail before you set it to Live.</p>`:""}${req&&req.package&&req.package!=="premium"?`<p class="hint">${req.package==="basic"?"Basic: one link for everyone, no programme, meals or table numbers.":"Standard: personal codes, up to 150 guests, no programme, meals or table numbers."}</p>`:""}${req&&req.own_design?`<p class="hint"><b>Client's own design idea:</b> ${esc(req.own_design)}</p>`:""}
     <div class="fld"><label>How guests open it</label><select id="ic-mode" ${isNew?"":"disabled"}>
       <option value="code" ${pre.mode==="code"?"selected":""}>Personal codes: each guest gets a private code (names, table and seat)</option>
       <option value="open" ${pre.mode==="open"?"selected":""}>One link for everyone: no codes, guests type their name to reply</option></select>
@@ -3282,7 +3311,7 @@ new MutationObserver(addPwEyes).observe(document.body,{childList:true,subtree:tr
 const LEO_Q=[
  {k:"find",q:"How do I find and book a service?",a:"Type what you need and your area in the search box, then open a business. Tap <b>Book online</b> to send a booking request, or message them on WhatsApp. You'll see your bookings in <b>My account</b>.",go:["#find","Find a business"]},
  {k:"list",q:"How do I list my business?",a:"Tap <b>List your business</b> and create a free <b>Business</b> account. Add your details, photos and how customers pay you. ServiceLink checks it, and once approved it shows in search.",go:["#join","List your business"]},
- {k:"inv",q:"How do digital invitations work?",a:"Choose your event and one of our designs, add your details and send the request. There's nothing to pay yet: ServiceLink sends you a quote. Each guest gets their own private code, and replies come to you on WhatsApp.",go:["#invitations","See invitations"]},
+ {k:"inv",q:"How do digital invitations work?",a:"Pick a package: Basic (one link for all your guests), Standard (a personal code for every guest, up to 150 guests) or Premium (your own colours or design, programme, meals and tables). Choose a design, add your details and send the request. Nothing to pay yet: ServiceLink confirms the price on WhatsApp, and replies come to you on WhatsApp.",go:["#invitations","See invitations"]},
  {k:"shop",q:"How do I buy a planner or workbook?",a:"Open the <b>Shop</b> and choose a product. Pick <b>PDF download</b> to get it after payment, or <b>Printed copy</b> and we'll arrange the price and delivery with you.",go:["#shop","Go to the Shop"]},
  {k:"pay",q:"How do I pay?",a:"For ServiceLink products, the payment details show when you order (Airtel Money or MTN MoMo). For bookings and orders with other businesses, you pay the business directly: once they confirm, <b>How to pay</b> shows in <b>My account</b>.",go:["#account","My account"]},
  {k:"track",q:"Where can I see my order or booking?",a:"Sign in and open <b>My account</b>. Your bookings, orders, downloads and invitation requests are all there, with their status.",go:["#account","Open My account"]},
