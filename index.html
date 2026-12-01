@@ -440,7 +440,8 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
 .fld input,.fld select,.fld textarea{width:100%;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:11px 13px;outline:0;transition:border-color .2s,background .2s;min-width:0}
 .fld textarea{min-height:96px;resize:vertical}
 .fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--navy-600);background:var(--white)}
-.fld .err{color:#A32D2D;font-size:.8rem;display:none}.pw-wrap{position:relative;display:block}.fld .pw-wrap input{padding-right:52px}.pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:40px;border:0;background:none;color:var(--ink-500,#5f6b85);display:grid;place-items:center;cursor:pointer;border-radius:10px}.pw-eye:hover{color:var(--navy-600,#0b2a6b)}.pw-eye:focus-visible{outline:2px solid var(--navy-600,#0b2a6b);outline-offset:-2px}.pw-eye svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fld .err{color:#A32D2D;font-size:.8rem;display:none}.dgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:10px}.dtile{border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--white,#fff);text-align:left;cursor:pointer;padding:0;display:flex;flex-direction:column}.dtile[aria-pressed="true"]{border-color:var(--navy-600,#0b2a6b);box-shadow:0 0 0 3px rgba(201,164,92,.55)}.dframe{height:236px;overflow:hidden;position:relative;background:#eee;pointer-events:none}.dframe iframe{position:absolute;left:50%;top:0;width:390px;height:680px;border:0;transform:translateX(-50%) scale(.34);transform-origin:50% 0}.dmeta{padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px}.dmeta b{font-size:.84rem;line-height:1.2}.dmeta a{font-size:.75rem;white-space:nowrap}.dtile .dpick{font-size:.72rem;color:var(--ink-500,#5f6b85);padding:0 10px 8px}.dtile[aria-pressed="true"] .dpick{color:var(--navy-600,#0b2a6b);font-weight:700}#ivDesignFld.bad .err{display:block}
+.pw-wrap{position:relative;display:block}.fld .pw-wrap input{padding-right:52px}.pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:40px;border:0;background:none;color:var(--ink-500,#5f6b85);display:grid;place-items:center;cursor:pointer;border-radius:10px}.pw-eye:hover{color:var(--navy-600,#0b2a6b)}.pw-eye:focus-visible{outline:2px solid var(--navy-600,#0b2a6b);outline-offset:-2px}.pw-eye svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .fld.bad input,.fld.bad select,.fld.bad textarea{border-color:#C23B3B}
 .fld.bad .err{display:block}
 .checks{display:flex;flex-wrap:wrap;gap:8px}
@@ -1084,14 +1085,15 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
     <form class="form dash-card" id="invForm" novalidate>
       <div style="display:grid;gap:6px"><span class="eyebrow">Request an invitation</span><h2>Tell us about your event</h2><p class="hint">Price by quote. Nothing to pay now.</p></div>
       <div id="invGate"></div>
-      <div class="f2"><div class="fld"><label for="iv-type">Type of event *</label><select id="iv-type"><option>Wedding</option><option>Kitchen party</option><option>Bridal shower</option><option>Engagement</option><option>Baby shower</option><option>Graduation</option><option>Anniversary</option><option>Church or community event</option><option>Corporate event</option><option>Other</option></select></div>
+      <div class="f2"><div class="fld"><label for="iv-type">Type of event *</label><select id="iv-type"><option>Wedding</option><option>Kitchen party</option><option>Bridal shower</option><option>Engagement</option><option>Baby shower</option><option>Graduation</option><option>Anniversary</option><option>Corporate event</option><option>Other</option></select></div>
       <div class="fld"><label for="iv-names">Names on the invitation *</label><input id="iv-names" maxlength="120" required placeholder="e.g. Chanda &amp; Mulenga"><span class="err">Add the names.</span></div></div>
       <div class="f2"><div class="fld"><label for="iv-date">Event date</label><input id="iv-date" type="date"></div>
       <div class="fld"><label for="iv-time">Time</label><input id="iv-time" maxlength="40" placeholder="e.g. 10:00 hrs"></div></div>
       <div class="fld"><label for="iv-venue">Venue</label><input id="iv-venue" maxlength="200" placeholder="e.g. Mulungushi Conference Centre, Lusaka"></div>
       <div class="f2"><div class="fld"><label for="iv-guests">Number of guests (about)</label><input id="iv-guests" inputmode="numeric" maxlength="5" placeholder="e.g. 150"></div>
       <div class="fld"><label for="iv-rsvp">WhatsApp number for RSVPs</label><input id="iv-rsvp" type="tel" maxlength="20" placeholder="e.g. 097…"></div></div>
-      <div class="fld"><label for="iv-style">Colours or style you like</label><input id="iv-style" maxlength="300" placeholder="e.g. emerald and gold, floral, simple and elegant"></div>
+      <div class="fld" id="ivDesignFld"><label>Choose a design *</label><p class="hint" style="margin:0 0 8px">Tap a design to choose it, or tap <b>See it big</b> to open a full sample. Your own names, date and details will go on it.</p><div class="dgal" id="ivDesigns"></div><input type="hidden" id="iv-design"><span class="err" id="ivDesignErr">Choose a design.</span></div>
+      <div class="fld"><label for="iv-style">Your own colours <em>(optional)</em></label><input id="iv-style" maxlength="300" placeholder="Leave empty to keep the design's colours, or e.g. emerald and gold"></div>
       <div class="fld"><label for="iv-list">Guest list <em>(optional, you can send it later)</em></label><textarea id="iv-list" maxlength="8000" placeholder="One name per line, e.g.&#10;Mr &amp; Mrs Banda&#10;Ruth Zulu"></textarea></div>
       <div class="fld"><label for="iv-notes">Anything else <em>(programme, dress code, wording)</em></label><textarea id="iv-notes" maxlength="1500"></textarea></div>
       <div class="f2"><div class="fld"><label for="iv-name">Your name *</label><input id="iv-name" maxlength="80" required autocomplete="name"><span class="err">Add your name.</span></div>
@@ -1230,6 +1232,7 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="/invite/designs.js"></script>
 <script>
 (function(){
 "use strict";
@@ -2957,17 +2960,29 @@ function renderShopPay(){$("#shopPay").innerHTML=payBlockHTML(curVariant().price
 renderShopPay();loadShop();getSettings().then(renderShopPay);
 $("#shopForm").addEventListener("change",e=>{if(e.target.name==="sfmt"){sFmt=e.target.value;sQty=1;shopSync();}});
 /* ---------- digital invitations ---------- */
-function invSync(){const g=$("#invGate");if(g)g.innerHTML=session?"":signInPrompt();}
+function invSync(){const g=$("#invGate");if(g)g.innerHTML=session?"":signInPrompt();invGallery();}
+let ivGalCat=null;
+function invGallery(force){const box=$("#ivDesigns");if(!box||!window.SL_DESIGNS)return;const DS=window.SL_DESIGNS,cat=DS.catFor($("#iv-type").value);
+  if(cat===ivGalCat&&!force)return;ivGalCat=cat;const cur=$("#iv-design").value;const list=DS.list.filter(d=>d.cat===cat);
+  if(cur&&!list.some(d=>d.id===cur))$("#iv-design").value="";
+  box.innerHTML=list.map(d=>`<div class="dtile" role="button" tabindex="0" data-dz="${d.id}" aria-pressed="${$("#iv-design").value===d.id}"><div class="dframe"><iframe loading="lazy" tabindex="-1" aria-hidden="true" title="" src="/invite/?demo=${d.id}&thumb=1"></iframe></div><div class="dmeta"><b>${esc(d.name)}</b><a href="/invite/?demo=${d.id}" target="_blank" rel="noopener">See it big</a></div><span class="dpick">${$("#iv-design").value===d.id?"✓ Chosen":"Tap to choose"}</span></div>`).join("");}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-dz]");if(!t||e.target.closest("a"))return;$("#iv-design").value=t.dataset.dz;$("#ivDesignFld").classList.remove("bad");
+  $$("#ivDesigns [data-dz]").forEach(x=>{const on=x===t;x.setAttribute("aria-pressed",on);x.querySelector(".dpick").textContent=on?"✓ Chosen":"Tap to choose";});});
+document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest("[data-dz]");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();t.click();}});
+document.addEventListener("change",e=>{if(e.target.id==="iv-type")invGallery();});
 $("#invForm").onsubmit=async e=>{e.preventDefault();
   if(!sb){toast("Please check your internet connection.");return;}
   if(!session){invSync();$("#invGate").scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});return;}
   if(!check(e.target))return;
+  if(!$("#iv-design").value){$("#ivDesignFld").classList.add("bad");$("#ivDesignFld").scrollIntoView({behavior:"smooth",block:"center"});return;}
   const ph=val("#iv-phone");if(ph.replace(/\D/g,"").length<9){setMsg($("#invMsg"),"Add a Zambian phone number.");return;}
   const g=String($("#iv-guests").value||"").replace(/\D/g,"");
   const btn=$("#invSubmit");busyBtn(btn,true,"Sending…");$("#invMsg").hidden=true;
-  const {data,error}=await sb.rpc("request_invitation",{p_event_type:$("#iv-type").value,p_host_names:val("#iv-names"),p_event_date:$("#iv-date").value||null,p_event_time:$("#iv-time").value.trim()||null,
+  const ivArgs={p_event_type:$("#iv-type").value,p_host_names:val("#iv-names"),p_event_date:$("#iv-date").value||null,p_event_time:$("#iv-time").value.trim()||null,
     p_venue:$("#iv-venue").value.trim()||null,p_rsvp:$("#iv-rsvp").value.trim()||null,p_guest_count:g?Number(g):null,p_guest_list:$("#iv-list").value.trim()||null,
-    p_style:$("#iv-style").value.trim()||null,p_notes:$("#iv-notes").value.trim()||null,p_name:val("#iv-name"),p_phone:ph});
+    p_style:$("#iv-style").value.trim()||null,p_notes:$("#iv-notes").value.trim()||null,p_name:val("#iv-name"),p_phone:ph,p_design:$("#iv-design").value||null};
+  let {data,error}=await sb.rpc("request_invitation",ivArgs);
+  if(error&&/p_design|function|schema cache/i.test(error.message||"")){const a={...ivArgs};const dz=a.p_design;delete a.p_design;if(dz)a.p_style=("Design: "+dzName(dz)+" ("+dz+")"+(a.p_style?". "+a.p_style:"")).slice(0,300);({data,error}=await sb.rpc("request_invitation",a));}
   busyBtn(btn,false);if(error){setMsg($("#invMsg"),friendlyErr(error));return;}
   const r=Array.isArray(data)?data[0]:data;
   const msg=`Hello ServiceLink, I have requested a digital invitation (${r.event_type}: ${r.host_names}). Request ${r.ref}.`;
@@ -2984,7 +2999,7 @@ async function loadMyInvitations(){
   if(error){el.innerHTML="";el.closest("[data-invwrap]").hidden=true;return;}
   const list=data||[];el.closest("[data-invwrap]").hidden=!list.length;
   let CE=[];if(list.length){const r2=await sb.from("invite_events").select("*").in("request_id",list.map(x=>x.id));if(!r2.error)CE=(r2.data||[]).filter(x=>x.status!=="draft");}
-  el.innerHTML=list.map(r=>`<div class="bk-row"><div class="bk-top"><div style="min-width:0"><b>${esc(r.event_type)} invitation · ${esc(r.host_names)}</b><span class="small">${r.event_date?esc(fmtDay(r.event_date))+" · ":""}${r.quote_amount!=null?kw(r.quote_amount):"Price by quote"}</span></div><span class="pill b-${INV_CL[r.status]||"pending"}">${esc(INV_ST[r.status]||r.status)}</span></div>
+  el.innerHTML=list.map(r=>`<div class="bk-row"><div class="bk-top"><div style="min-width:0"><b>${esc(r.event_type)} invitation · ${esc(r.host_names)}</b><span class="small">${r.event_date?esc(fmtDay(r.event_date))+" · ":""}${r.quote_amount!=null?kw(r.quote_amount):"Price by quote"}${r.design?" · Design: "+esc(dzName(r.design)):""}</span></div><span class="pill b-${INV_CL[r.status]||"pending"}">${esc(INV_ST[r.status]||r.status)}</span></div>
     <span class="small">Request <b>${esc(r.ref)}</b></span>${r.admin_note?`<p class="small"><b>Message from ServiceLink:</b> ${esc(r.admin_note)}</p>`:""}
     ${(()=>{const ce=CE.find(x=>x.request_id===r.id);return ce?`<div class="ic-own" style="display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px"><b>Your invitation card is ${ce.status==="live"?"live":"ready"}</b><span class="small">${ce.mode==="code"?"Each guest opens it with their own private code. Send each guest their message from the list below.":"Share this link with all your guests."}</span>
       <div class="adm-acts"><a class="btn btn-gold" href="${esc(icLink(ce))}" target="_blank" rel="noopener">Open my card</a><button class="mini dark" type="button" data-copy="${esc(icLink(ce))}">Copy link</button><button class="mini dark" type="button" data-icown="${esc(ce.id)}">${ce.mode==="code"?"Guests, codes &amp; replies":"See replies"}</button></div><div data-ichost></div></div>`:"";})()}
@@ -3006,7 +3021,7 @@ async function renderAdminInvitations(){
   const L=data||[],open=L.filter(r=>!["ready","cancelled"].includes(r.status)),done=L.filter(r=>["ready","cancelled"].includes(r.status));
   const card=r=>`<div class="bk-row" data-iid="${esc(r.id)}"><div class="bk-top"><div style="min-width:0"><b>${esc(r.event_type)} · ${esc(r.host_names)}</b><span class="small">${esc(r.customer_name)} · <span style="user-select:all">${esc(r.customer_phone)}</span> · ${esc(fmtDay(r.created_at))}</span></div><span class="pill b-${INV_CL[r.status]||"pending"}">${esc(INV_ST[r.status]||r.status)}</span></div>
     <div class="kv"><div><span>Date</span><br>${r.event_date?esc(fmtDay(r.event_date)):"Not set"}${r.event_time?" · "+esc(r.event_time):""}</div><div><span>Guests</span><br>${r.guest_count||"Not set"}</div><div><span>Reference</span><br>${esc(r.ref)}</div></div>
-    ${r.venue?`<p class="small"><b>Venue:</b> ${esc(r.venue)}</p>`:""}${r.rsvp_whatsapp?`<p class="small"><b>RSVP WhatsApp:</b> ${esc(r.rsvp_whatsapp)}</p>`:""}${r.style?`<p class="small"><b>Style:</b> ${esc(r.style)}</p>`:""}
+    ${r.venue?`<p class="small"><b>Venue:</b> ${esc(r.venue)}</p>`:""}${r.rsvp_whatsapp?`<p class="small"><b>RSVP WhatsApp:</b> ${esc(r.rsvp_whatsapp)}</p>`:""}${r.design?`<p class="small"><b>Design:</b> ${esc(dzName(r.design))} <a href="/invite/?demo=${esc(r.design)}" target="_blank" rel="noopener">see it</a></p>`:""}${r.style?`<p class="small"><b>Own colours:</b> ${esc(r.style)}</p>`:""}
     ${r.notes?`<p class="small"><b>Notes:</b> ${esc(r.notes)}</p>`:""}${r.guest_list?`<details><summary class="small" style="cursor:pointer"><b>Guest list</b> (${r.guest_list.split(/\n/).filter(Boolean).length} names)</summary><pre class="small" style="white-space:pre-wrap;font-family:inherit">${esc(r.guest_list)}</pre></details>`:""}
     <div class="f2"><div class="fld"><label>Status</label><select data-ist>${Object.entries(INV_ST).map(([k,l])=>`<option value="${k}" ${r.status===k?"selected":""}>${l}</option>`).join("")}</select></div>
     <div class="fld"><label>Quote (K)</label><input data-iq inputmode="decimal" value="${r.quote_amount!=null?Number(r.quote_amount):""}" placeholder="e.g. 800"></div></div>
@@ -3023,9 +3038,11 @@ async function renderAdminInvitations(){
     busyBtn(b,false);if(error){toast(friendlyErr(error));return;}toast("Saved. The customer has been emailed.");renderAdminInvitations();};
 }
 /* ---------- invitation cards (servicelinkzm.com/invite/?e=…) ---------- */
+const dzName=id=>{const d=window.SL_DESIGNS&&window.SL_DESIGNS.list.find(x=>x.id===id);return d?d.name:"";};
+
 const IC_ST={draft:"Draft",live:"Live",closed:"Replies closed"},IC_CL={draft:"pending",live:"ok",closed:"bad"};
 const IC_THEMES=[["champagne","Champagne & gold"],["navy","Navy & gold"],["sage","Sage & gold"],["blush","Blush & gold"]];
-const IC_TYPES=["Wedding","Kitchen party","Bridal shower","Engagement","Traditional wedding","Anniversary","Graduation","Baby shower","Church event","Corporate event"];
+const IC_TYPES=["Wedding","Kitchen party","Bridal shower","Engagement","Traditional wedding","Anniversary","Graduation","Baby shower","Corporate event"];
 const IC_PAL=["#FFFFFF","#F3E7D9","#E2CBAE","#C9A45C"];
 let invSub="requests";
 const icLink=e=>"https://servicelinkzm.com/invite/?e="+e.slug;
@@ -3058,7 +3075,7 @@ async function renderInviteCards(){
   const E=data||[];let S={};
   if(E.length){const r=await sb.rpc("invite_stats",{p_events:E.map(e=>e.id)});(r.data||[]).forEach(x=>S[x.event_id]=x);}
   const today=new Date().toISOString().slice(0,10),up=E.filter(e=>e.event_date>=today),past=E.filter(e=>e.event_date<today).reverse();
-  const card=e=>{const s=S[e.id]||{guests:0,opened:0,yes:0,people:0,no:0};return `<div class="bk-row" data-ice="${esc(e.id)}"><div class="bk-top"><div style="min-width:0"><b>${esc(icHosts(e))} · ${esc(e.event_type)}</b><span class="small">${esc(fmtDay(e.event_date))} · ${e.mode==="code"?"Personal codes":"One link for everyone"} · ${esc((IC_THEMES.find(t=>t[0]===e.theme)||[,""])[1])}</span></div><span class="pill b-${IC_CL[e.status]}">${IC_ST[e.status]}</span></div>
+  const card=e=>{const s=S[e.id]||{guests:0,opened:0,yes:0,people:0,no:0};return `<div class="bk-row" data-ice="${esc(e.id)}"><div class="bk-top"><div style="min-width:0"><b>${esc(icHosts(e))} · ${esc(e.event_type)}</b><span class="small">${esc(fmtDay(e.event_date))} · ${e.mode==="code"?"Personal codes":"One link for everyone"} · ${esc((dzName(e.design)||({champagne:"Champagne & gold",navy:"Navy & gold",sage:"Sage & gold",blush:"Blush & gold"}[e.theme]||"")))}</span></div><span class="pill b-${IC_CL[e.status]}">${IC_ST[e.status]}</span></div>
     <p class="small">${e.mode==="code"?`<b>${s.guests}</b> guests · <b>${s.opened}</b> opened · `:`<b>${s.guests}</b> replies · `}<b>${s.yes}</b> coming (${s.people} people) · <b>${s.no}</b> not coming</p>
     <div class="adm-acts"><button class="btn btn-gold" type="button" data-icg>${e.mode==="code"?"Guests &amp; codes":"Replies"}</button><button class="mini dark" type="button" data-ice-edit>Edit card</button><a class="mini dark" href="${esc(icLink(e))}" target="_blank" rel="noopener">${e.status==="draft"?"Preview":"Open card"}</a><button class="mini dark" type="button" data-copy="${esc(icLink(e))}">Copy link</button></div></div>`;};
   el.innerHTML=`<div class="dash-card" style="display:grid;gap:12px"><div class="bk-top"><h2>Invitation cards (${E.length})</h2><button class="btn btn-gold" type="button" data-icnew>New card</button></div>
@@ -3076,7 +3093,7 @@ async function renderInviteCards(){
 function renderInviteEditor(ev,req){
   const el=$("#invBody"),isNew=!ev;
   const pre=ev||(()=>{const r=req||{};const nm=String(r.host_names||"").split(/\s*(?:&|\band\b|\+)\s*/i).map(x=>x.trim()).filter(Boolean);
-    return {mode:"code",status:"draft",theme:"champagne",event_type:r.event_type||"Wedding",a:nm[0]||"",b:nm.slice(1).join(" & ")||"",event_date:r.event_date||"",start_time:icTime(r.event_time),venue:r.venue||"",wa:r.rsvp_whatsapp||"",palette:[],programme:[],notes:[],meals:[],request_id:r.id||null};})();
+    return {mode:"code",status:"draft",theme:"champagne",event_type:r.event_type||"Wedding",a:nm[0]||"",b:nm.slice(1).join(" & ")||"",event_date:r.event_date||"",start_time:icTime(r.event_time),venue:r.venue||"",wa:r.rsvp_whatsapp||"",palette:[],programme:[],notes:[],meals:[],request_id:r.id||null,design:r.design||null,colors:{}};})();
   const pal=(pre.palette&&pre.palette.length?pre.palette:IC_PAL).concat(IC_PAL).slice(0,4);
   const v=k=>esc(pre[k]==null?"":pre[k]);
   el.innerHTML=`<form class="dash-card" id="icForm" style="display:grid;gap:12px" novalidate>
@@ -3088,7 +3105,13 @@ function renderInviteEditor(ev,req){
       <option value="open" ${pre.mode==="open"?"selected":""}>One link for everyone: no codes, guests type their name to reply</option></select>
       ${isNew?"":`<span class="small">This can't be changed after the card is made.</span>`}</div>
     <div class="f2"><div class="fld"><label for="ic-type">Type of event</label><input id="ic-type" list="ic-types" maxlength="40" value="${v("event_type")}"><datalist id="ic-types">${IC_TYPES.map(t=>`<option value="${t}">`).join("")}</datalist></div>
-      <div class="fld"><label for="ic-theme">Colours</label><select id="ic-theme">${IC_THEMES.map(([k,l])=>`<option value="${k}" ${pre.theme===k?"selected":""}>${l}</option>`).join("")}</select></div></div>
+      <div class="fld"><label for="ic-design">Design</label><select id="ic-design">${(()=>{const DS=window.SL_DESIGNS;if(!DS)return "";const curD=pre.design||(pre.id&&{champagne:"w01",navy:"w03",sage:"w02",blush:"w05"}[pre.theme])||(DS.catFor(pre.event_type)==="wedding"?"w01":DS.list.find(x=>x.cat===DS.catFor(pre.event_type)).id);
+        return Object.entries(DS.cats).map(([c,l])=>`<optgroup label="${l}">${DS.list.filter(x=>x.cat===c).map(x=>`<option value="${x.id}" ${x.id===curD?"selected":""}>${esc(x.name)}</option>`).join("")}</optgroup>`).join("");})()}</select>
+        <a class="small" id="ic-dzsee" href="#" target="_blank" rel="noopener">See this design</a></div></div>
+    <div class="fld"><label><input type="checkbox" id="ic-cuse" ${pre.colors&&Object.keys(pre.colors).length?"checked":""}> Use the client's own colours</label>
+      ${req&&req.style?`<span class="small">The client asked for: <b>${esc(req.style)}</b></span>`:""}
+      <div id="ic-cbox" style="display:${pre.colors&&Object.keys(pre.colors).length?"flex":"none"};gap:12px;flex-wrap:wrap;margin-top:8px">${[["accent","Main colour"],["band","Header"],["bg","Background"],["paper","Card"],["ink","Text"]].map(([k,l])=>`<label class="small" style="display:grid;gap:4px;justify-items:center">${l}<input type="color" data-ck="${k}" value="${esc((pre.colors||{})[k]||"")}" style="width:52px;height:40px;padding:2px;border-radius:10px"></label>`).join("")}</div>
+      <span class="small">Leave a colour as it is to keep the design's own colour for that part.</span></div>
     <div class="f2"><div class="fld"><label for="ic-a">First name on the card</label><input id="ic-a" maxlength="40" value="${v("a")}" placeholder="e.g. Joseph"></div>
       <div class="fld"><label for="ic-b">Second name <em>(leave empty if only one)</em></label><input id="ic-b" maxlength="40" value="${v("b")}" placeholder="e.g. Mary"></div></div>
     <div class="fld"><label for="ic-intro">Small line above the names <em>(optional)</em></label><input id="ic-intro" maxlength="120" value="${v("intro")}" placeholder="Together with their families"></div>
@@ -3112,6 +3135,9 @@ function renderInviteEditor(ev,req){
     <div class="adm-acts"><button class="btn btn-gold" type="submit">${isNew?"Create card":"Save changes"}</button>${isNew?"":`<a class="btn btn-ghost" href="${esc(icLink(pre))}" target="_blank" rel="noopener">${pre.status==="draft"?"Preview":"Open card"}</a><button class="mini dark red" type="button" data-icdel>Delete card</button>`}</div>
   </form>`;
   const f=$("#icForm"),val=id=>$("#"+id).value.trim();
+  const dzSee=()=>{$("#ic-dzsee").href="/invite/?demo="+$("#ic-design").value;const D=window.SL_DESIGNS.get($("#ic-design").value);const m={accent:D.c.accent,band:D.c.band,bg:D.c.bg,paper:D.c.paper,ink:D.c.ink};$$("[data-ck]").forEach(x=>{if(x.dataset.set!=="1"&&!(pre.colors||{})[x.dataset.ck])x.value=m[x.dataset.ck];});};$("#ic-design").onchange=dzSee;
+  $("#ic-cuse").onchange=()=>{$("#ic-cbox").style.display=$("#ic-cuse").checked?"flex":"none";};
+  $$("[data-ck]").forEach(x=>{x.oninput=()=>{x.dataset.set="1";};});dzSee();
   f.onclick=async e=>{
     if(e.target.closest("[data-icback]")){renderInviteCards();return;}
     const d=e.target.closest("[data-icdel]");if(!d)return;
@@ -3121,7 +3147,7 @@ function renderInviteEditor(ev,req){
   f.onsubmit=async e=>{
     e.preventDefault();const msg=$("#icMsg");msg.textContent="";
     const P=icParseProg(val("ic-prog"));
-    const row={event_type:val("ic-type")||"Wedding",theme:$("#ic-theme").value,a:val("ic-a"),b:val("ic-b")||null,intro:val("ic-intro")||null,invite_line:val("ic-line")||null,
+    const row={event_type:val("ic-type")||"Wedding",design:$("#ic-design").value,colors:$("#ic-cuse").checked?Object.fromEntries($$("[data-ck]").filter(x=>x.dataset.set==="1"||(pre.colors||{})[x.dataset.ck]).map(x=>[x.dataset.ck,x.value])):{},a:val("ic-a"),b:val("ic-b")||null,intro:val("ic-intro")||null,invite_line:val("ic-line")||null,
       event_date:val("ic-date"),start_time:val("ic-time").slice(0,5),end_time:val("ic-end").slice(0,5)||null,rsvp_by:val("ic-rsvp")||null,venue:val("ic-venue"),area:val("ic-area")||null,map_query:val("ic-map")||null,
       wa:waNum(val("ic-wa")),dress:val("ic-dress")||null,palette:$("#ic-paluse").checked?$$("[data-pal]").map(x=>x.value):[],programme:P.out,
       notes:val("ic-notes").split(/\n/).map(x=>x.trim()).filter(Boolean).slice(0,12),meals:val("ic-meals").split(",").map(x=>x.trim()).filter(Boolean).slice(0,8),status:$("#ic-status").value};
