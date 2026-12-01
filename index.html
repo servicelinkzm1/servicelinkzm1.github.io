@@ -441,6 +441,37 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
 .fld textarea{min-height:96px;resize:vertical}
 .fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--navy-600);background:var(--white)}
 .fld .err{color:#A32D2D;font-size:.8rem;display:none}.dgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:10px}.dtile{border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--white,#fff);text-align:left;cursor:pointer;padding:0;display:flex;flex-direction:column}.dtile[aria-pressed="true"]{border-color:var(--navy-600,#0b2a6b);box-shadow:0 0 0 3px rgba(201,164,92,.55)}.dframe{height:236px;overflow:hidden;position:relative;background:#eee;pointer-events:none}.dframe iframe{position:absolute;left:50%;top:0;width:390px;height:680px;border:0;transform:translateX(-50%) scale(.34);transform-origin:50% 0}.dmeta{padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px}.dmeta b{font-size:.84rem;line-height:1.2}.dmeta a{font-size:.75rem;white-space:nowrap}.dtile .dpick{font-size:.72rem;color:var(--ink-500,#5f6b85);padding:0 10px 8px}.dtile[aria-pressed="true"] .dpick{color:var(--navy-600,#0b2a6b);font-weight:700}#ivDesignFld.bad .err{display:block}
+
+/* ---------- Leo ---------- */
+.hero-leo{position:relative;display:flex;flex-direction:column;align-items:center;justify-self:center;width:min(300px,78vw);margin-top:-10px}
+.hero-leo::before{content:"";position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,#FBF8F2 0%,#F4E8CF 62%,#E9D4A6 100%);box-shadow:0 0 0 8px rgba(201,150,43,.25);z-index:0}
+.hero-leo img{position:relative;z-index:1;width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.leo-say{position:relative;z-index:2;order:-1;margin-bottom:-6px;background:#fff;color:#0B1F3F;border:0;border-radius:18px;padding:12px 16px;font:inherit;font-size:.92rem;line-height:1.35;text-align:left;cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);max-width:260px}
+.leo-say::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:#fff}
+.leo-say u{color:#a87b1f;text-underline-offset:3px}
+@media(min-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr) 360px;align-items:center}.hero-leo{width:360px;margin:0}}
+.done:not([hidden])::before,.order-done:not([hidden])::before,.empty-biz:has(h3)::before{content:"";display:block;width:96px;height:137px;margin:0 auto 4px;background:url(/img/leo-wink.webp) center/contain no-repeat}
+.leo-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;width:64px;height:64px;border-radius:50%;border:3px solid #C9962B;background:#fff url(/img/leo-head.webp) center/112% no-repeat;box-shadow:0 12px 26px -10px rgba(11,31,63,.6);cursor:pointer;padding:0}
+.leo-fab:hover{transform:translateY(-2px)}.leo-fab:focus-visible{outline:3px solid #0b2a6b;outline-offset:3px}
+.leo-tip{position:fixed;right:88px;bottom:calc(30px + env(safe-area-inset-bottom,0px));z-index:90;background:#0B1F3F;color:#fff;border-radius:14px;padding:8px 12px;font-size:.85rem;box-shadow:0 10px 22px -10px rgba(0,0,0,.5);pointer-events:none;opacity:0;transform:translateX(6px);transition:.3s}
+.leo-tip.on{opacity:1;transform:none}
+.leo-panel{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:91;width:min(380px,calc(100vw - 24px));max-height:min(620px,calc(100vh - 120px));display:flex;flex-direction:column;background:#fff;color:#1b2333;border-radius:22px;box-shadow:0 30px 60px -20px rgba(11,31,63,.55),0 0 0 1px rgba(11,31,63,.08);overflow:hidden}
+.leo-panel[hidden]{display:none}
+.leo-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:#0B1F3F;color:#fff}
+.leo-head i{width:44px;height:44px;border-radius:50%;background:#fff url(/img/leo-head.webp) center/112% no-repeat;border:2px solid #C9962B;flex:none}
+.leo-head b{display:block;font-size:1rem}.leo-head span{font-size:.78rem;opacity:.75}
+.leo-head button{margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:1.3rem;cursor:pointer}
+.leo-body{flex:1;overflow:auto;padding:16px 14px;display:grid;gap:10px;align-content:start;background:#F7F4EE}
+.leo-msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:.92rem;line-height:1.45}
+.leo-msg.bot{background:#fff;border-top-left-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.leo-msg.me{justify-self:end;background:#0B1F3F;color:#fff;border-top-right-radius:4px}
+.leo-msg .leo-go{display:inline-flex;margin-top:8px;padding:8px 12px;border-radius:999px;background:#C9962B;color:#1b1305;font-weight:600;font-size:.85rem;text-decoration:none}
+.leo-chips{display:flex;flex-wrap:wrap;gap:8px}
+.leo-chips button{border:1px solid rgba(11,31,63,.18);background:#fff;color:#0B1F3F;border-radius:999px;padding:8px 12px;font:inherit;font-size:.84rem;cursor:pointer;text-align:left}
+.leo-chips button:hover{border-color:#C9962B}
+.leo-foot{padding:10px 12px;border-top:1px solid rgba(11,31,63,.08);background:#fff}
+.leo-foot a{display:flex;justify-content:center;align-items:center;gap:8px;padding:11px;border-radius:12px;background:#1F8F52;color:#fff;font-weight:600;font-size:.9rem;text-decoration:none}
+@media(max-width:560px){.leo-panel{right:8px;left:8px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 110px)}}
 .pw-wrap{position:relative;display:block}.fld .pw-wrap input{padding-right:52px}.pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:40px;border:0;background:none;color:var(--ink-500,#5f6b85);display:grid;place-items:center;cursor:pointer;border-radius:10px}.pw-eye:hover{color:var(--navy-600,#0b2a6b)}.pw-eye:focus-visible{outline:2px solid var(--navy-600,#0b2a6b);outline-offset:-2px}.pw-eye svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .fld.bad input,.fld.bad select,.fld.bad textarea{border-color:#C23B3B}
 .fld.bad .err{display:block}
@@ -670,6 +701,10 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
           <div class="stat"><b data-count="6">6</b><span>Sectors</span></div>
           <div class="stat"><b data-count="6">6</b><span>Ways we help you grow</span></div>
         </div>
+      </div>
+      <div class="hero-leo" data-intro>
+        <button class="leo-say" type="button" data-leo-open>Hi, I'm <b>Leo</b>! Need help finding your way? <u>Ask me</u></button>
+        <img src="/img/leo-wave.webp" alt="Leo, the ServiceLink lion, waving hello" width="440" height="483" decoding="async">
       </div>
     </div>
     <div class="map-key"><i></i>Lusaka linked to Ndola, Kitwe, Livingstone, Chipata and more</div>
@@ -1233,6 +1268,13 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script src="/invite/designs.js?v=4"></script>
+<button class="leo-fab" id="leoFab" type="button" aria-label="Ask Leo, the ServiceLink helper" aria-expanded="false" aria-controls="leoPanel"></button>
+<div class="leo-tip" id="leoTip" aria-hidden="true">Ask Leo 👋</div>
+<section class="leo-panel" id="leoPanel" role="dialog" aria-label="Ask Leo" hidden>
+  <div class="leo-head"><i aria-hidden="true"></i><div><b>Leo</b><span>Your ServiceLink helper</span></div><button type="button" id="leoClose" aria-label="Close">×</button></div>
+  <div class="leo-body" id="leoBody" aria-live="polite"></div>
+  <div class="leo-foot"><a id="leoWa" href="#" target="_blank" rel="noopener">Chat with a person on WhatsApp</a></div>
+</section>
 <script>
 (function(){
 "use strict";
@@ -3227,6 +3269,33 @@ function addPwEyes(){document.querySelectorAll('input[type="password"]:not([data
 document.addEventListener("click",e=>{const b=e.target.closest(".pw-eye");if(!b)return;e.preventDefault();const i=b.parentNode.querySelector("input");const show=i.type==="password";
   i.type=show?"text":"password";b.innerHTML=show?EYE_OFF:EYE_ON;b.setAttribute("aria-label",show?"Hide password":"Show password");b.setAttribute("aria-pressed",String(show));i.focus({preventScroll:true});});
 new MutationObserver(addPwEyes).observe(document.body,{childList:true,subtree:true});addPwEyes();
+/* ---------- Ask Leo ---------- */
+const LEO_Q=[
+ {k:"find",q:"How do I find and book a service?",a:"Type what you need and your area in the search box, then open a business. Tap <b>Book online</b> to send a booking request, or message them on WhatsApp. You'll see your bookings in <b>My account</b>.",go:["#find","Find a business"]},
+ {k:"list",q:"How do I list my business?",a:"Tap <b>List your business</b> and create a free <b>Business</b> account. Add your details, photos and how customers pay you. ServiceLink checks it, and once approved it shows in search.",go:["#join","List your business"]},
+ {k:"inv",q:"How do digital invitations work?",a:"Choose your event and one of our designs, add your details and send the request. There's nothing to pay yet: ServiceLink sends you a quote. Each guest gets their own private code, and replies come to you on WhatsApp.",go:["#invitations","See invitations"]},
+ {k:"shop",q:"How do I buy a planner or workbook?",a:"Open the <b>Shop</b> and choose a product. Pick <b>PDF download</b> to get it after payment, or <b>Printed copy</b> and we'll arrange the price and delivery with you.",go:["#shop","Go to the Shop"]},
+ {k:"pay",q:"How do I pay?",a:"For ServiceLink products, the payment details show when you order (Airtel Money or MTN MoMo). For bookings and orders with other businesses, you pay the business directly: once they confirm, <b>How to pay</b> shows in <b>My account</b>.",go:["#account","My account"]},
+ {k:"track",q:"Where can I see my order or booking?",a:"Sign in and open <b>My account</b>. Your bookings, orders, downloads and invitation requests are all there, with their status.",go:["#account","Open My account"]},
+ {k:"grow",q:"Can you help my business grow?",a:"Yes! ServiceLink offers advertising, branding, marketing designs and business support. Have a look at what we do, then message us for a quote.",go:["#solutions","Business solutions"]}
+];
+const leoEl={fab:$("#leoFab"),panel:$("#leoPanel"),body:$("#leoBody"),tip:$("#leoTip")};
+function leoSay(html,go){const d=document.createElement("div");d.className="leo-msg bot";d.innerHTML=html+(go?`<br><a class="leo-go" href="${go[0]}" data-leo-nav>${esc(go[1])} →</a>`:"");leoEl.body.appendChild(d);}
+function leoChips(){const c=document.createElement("div");c.className="leo-chips";c.innerHTML=LEO_Q.map(x=>`<button type="button" data-leo-q="${x.k}">${esc(x.q)}</button>`).join("");leoEl.body.appendChild(c);leoEl.body.scrollTop=leoEl.body.scrollHeight;}
+function leoOpen(){leoEl.panel.hidden=false;leoEl.fab.setAttribute("aria-expanded","true");leoEl.tip.classList.remove("on");try{localStorage.setItem("leoSeen","1");}catch(e){}
+  if(!leoEl.body.childElementCount){let n="";try{n=(session&&session.user&&session.user.user_metadata&&(session.user.user_metadata.full_name||session.user.user_metadata.name))||"";}catch(e){}
+    leoSay(`Hi${n?" "+esc(String(n).split(" ")[0]):""}! I'm <b>Leo</b>, the ServiceLink lion. What can I help you with?`);leoChips();}
+  $("#leoClose").focus({preventScroll:true});}
+function leoClose(){leoEl.panel.hidden=true;leoEl.fab.setAttribute("aria-expanded","false");}
+$("#leoWa").href=waLink("Hello ServiceLink, I have a question.");
+leoEl.fab.addEventListener("click",()=>leoEl.panel.hidden?leoOpen():leoClose());
+$("#leoClose").addEventListener("click",()=>{leoClose();leoEl.fab.focus({preventScroll:true});});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!leoEl.panel.hidden){leoClose();leoEl.fab.focus({preventScroll:true});}});
+document.addEventListener("click",e=>{if(e.target.closest("[data-leo-open]")){e.preventDefault();leoOpen();return;}
+  const q=e.target.closest("[data-leo-q]");if(q){const x=LEO_Q.find(y=>y.k===q.dataset.leoQ);q.parentElement.remove();const m=document.createElement("div");m.className="leo-msg me";m.textContent=x.q;leoEl.body.appendChild(m);
+    setTimeout(()=>{leoSay(x.a,x.go);leoSay("Anything else I can help with?");leoChips();},350);return;}
+  if(e.target.closest("[data-leo-nav]")&&window.innerWidth<700)leoClose();});
+try{if(!localStorage.getItem("leoSeen"))setTimeout(()=>{if(leoEl.panel.hidden){leoEl.tip.classList.add("on");setTimeout(()=>leoEl.tip.classList.remove("on"),6000);}},2500);}catch(e){}
 $("#shopForm").addEventListener("click",e=>{const b=e.target.closest("[data-sq]");if(b){sQty=Math.max(1,Math.min(50,sQty+Number(b.dataset.sq)));shopSync();}});
 /* ---------- routing ---------- */
 const VIEWS=["home","find","solutions","shop","invitations","join","about","biz","account","dashboard","admin","privacy"];
