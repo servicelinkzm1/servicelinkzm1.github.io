@@ -14,212 +14,299 @@
 <meta name="theme-color" content="#F6EFE7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{
-  --nude:#F6EFE7; --nude-2:#EFE3D6; --champ:#E7D5BF; --paper:#FFFDF9;
-  --gold:#B48A3C; --gold-2:#D6B675; --gold-soft:rgba(180,138,60,.35);
-  --ink:#4A3D32; --muted:#8A7967; --line:rgba(180,138,60,.28);
-  --script:"Pinyon Script","Great Vibes",cursive;
-  --serif:"Cormorant Garamond",Georgia,serif;
-  --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
-}
+:root{--bg:#F6EFE7;--bg2:#EFE3D6;--paper:#FFFDF9;--ink:#4A3D32;--muted:#8A7967;--ac:#B48A3C;--ac2:#D9BC7C;--band:#B48A3C;--onband:#fff;--onac:#fff;--onbg:#4A3D32;
+  --fn:"Pinyon Script",cursive;--fh:"Cormorant Garamond",Georgia,serif;--fb:"Jost",system-ui,sans-serif;
+  --line:color-mix(in srgb,var(--ac) 30%,transparent);--soft:color-mix(in srgb,var(--paper) 90%,var(--ac))}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{min-height:100vh;background:var(--nude);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;
-  background-image:radial-gradient(ellipse at 50% -10%,#fff 0%,rgba(255,255,255,0) 60%),radial-gradient(ellipse at 100% 100%,var(--nude-2) 0%,rgba(239,227,214,0) 55%);
-  background-attachment:fixed;-webkit-font-smoothing:antialiased}
-.gold-text{background:linear-gradient(100deg,#9C7530 0%,#D9BC7C 45%,#A87F35 70%,#C9A45C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--fb);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(ellipse at 50% -10%,color-mix(in srgb,var(--bg) 70%,#fff) 0%,transparent 60%),radial-gradient(ellipse at 100% 100%,var(--bg2) 0%,transparent 55%);background-attachment:fixed}
+button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:460px;margin:0 auto;padding:28px 18px 60px}
-.card{position:relative;background:var(--paper);border-radius:220px 220px 18px 18px;padding:120px 26px 40px;text-align:center;
-  box-shadow:0 30px 60px -30px rgba(120,90,50,.35),0 0 0 1px var(--line);overflow:hidden}
-.card::before{content:"";position:absolute;inset:10px;border-radius:210px 210px 12px 12px;border:1px solid var(--line);pointer-events:none}
-.crown{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:300px;max-width:84%}
-.seal{width:92px;height:92px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;position:relative;
-  background:radial-gradient(circle at 35% 30%,#F1DFAF,#C9A24F 55%,#9A7430 100%);box-shadow:0 8px 18px -6px rgba(120,85,30,.55),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -3px 6px rgba(90,60,20,.35)}
-.seal::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px dashed rgba(255,248,230,.65)}
-.seal span{font-family:var(--script);font-size:30px;color:#FFF8E8;text-shadow:0 1px 1px rgba(90,60,20,.5);line-height:1;padding-top:6px}
-.eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);font-weight:400}
-.names{font-family:var(--script);font-size:58px;line-height:1.05;margin:10px 0 4px;font-weight:400}
-.names .amp{display:block;font-family:var(--serif);font-style:italic;font-size:28px;margin:2px 0;color:var(--gold)}
-h2{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:.02em;margin-bottom:6px}
-.lead{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink);opacity:.9}
-.divider{width:170px;margin:22px auto}
-.section{margin-top:26px}
-.muted{color:var(--muted)}
-.small{font-size:13px}
-
-/* lock screen */
-#lock{min-height:100vh;display:flex;align-items:center}
-#lock .card{padding-top:110px}
-.field{margin:22px auto 0;max-width:300px}
-.field label{display:block;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.field input{width:100%;font-family:var(--serif);font-size:24px;letter-spacing:.12em;text-align:center;text-transform:uppercase;padding:12px 10px;border:1px solid var(--line);border-radius:12px;background:#FFFBF4;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
-.field input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(180,138,60,.12)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
-  padding:15px 22px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .2s,opacity .2s;-webkit-tap-highlight-color:transparent}
-.btn:active{transform:scale(.98)}
-.btn-gold{color:#fff;background:linear-gradient(135deg,#C9A45C,#A97F34);box-shadow:0 10px 22px -10px rgba(140,100,35,.8)}
-.btn-line{color:var(--gold);background:transparent;border:1px solid var(--gold-soft)}
-.btn-wa{color:#fff;background:linear-gradient(135deg,#2EBE62,#1E9B4D);box-shadow:0 10px 22px -10px rgba(30,130,70,.7)}
-.btn[disabled]{opacity:.6;pointer-events:none}
-.btn.block{width:100%}
-.err{min-height:22px;margin-top:12px;font-size:14px;color:#A2473A}
-.shake{animation:shake .4s}
-@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-.hint{font-size:12.5px;color:var(--muted);margin-top:18px;line-height:1.5}
-
-/* invitation */
-#invite{display:none}
-.reveal{opacity:0;transform:translateY(14px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes rise{to{opacity:1;transform:none}}
-.greet{font-family:var(--serif);font-style:italic;font-size:22px;margin-bottom:8px}
-.datebox{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 8px;font-family:var(--serif)}
-.datebox .side{font-size:13px;letter-spacing:.24em;text-transform:uppercase;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 10px;font-family:var(--sans);font-weight:400}
-.datebox .day{font-size:56px;line-height:1;font-weight:500}
-.year{font-family:var(--serif);font-size:20px;letter-spacing:.3em}
-.panel{background:#FFFBF5;border:1px solid var(--line);border-radius:16px;padding:22px 18px;margin-top:18px;text-align:center}
-.panel h3{font-family:var(--serif);font-weight:500;font-size:21px;margin-bottom:6px}
-.panel p{font-size:15px}
-.icon{width:26px;height:26px;margin:0 auto 6px;display:block;color:var(--gold)}
-.palette{display:flex;justify-content:center;gap:10px;margin-top:12px}
-.palette i{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.06)}
-.count{display:flex;justify-content:center;gap:10px;margin-top:12px}
-.count div{min-width:62px;padding:10px 6px;border-radius:12px;background:var(--nude);border:1px solid var(--line)}
-.count b{display:block;font-family:var(--serif);font-size:28px;font-weight:500;line-height:1.1}
+.screen{min-height:100vh;display:flex;align-items:center}
+.card{position:relative;background:var(--paper);text-align:center;padding:48px 24px 36px;border-radius:24px;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.35),0 0 0 1px var(--line);overflow:hidden}
+.body{position:relative}
+.orn,.otop,.odiv,.oc,.ring{color:var(--ac)}
+.otop{display:block;width:280px;max-width:86%;margin:-8px auto 10px}
+.odiv{display:block;width:120px;margin:24px auto}
+.oc{position:absolute;width:78px;height:78px;display:none;pointer-events:none}
+.oc svg{width:100%;height:100%}
+.ring{display:none}
+.tstrip,.sticker,.bigdate,.wax,.signoff,.whenfull{display:none}
+.L-poster .whenfull,.L-stack .whenfull{display:block;font-family:var(--fh);font-size:22px;line-height:1.35;margin:4px 0 6px}.whenfull span{font-family:var(--fb);font-size:15px;color:var(--muted)}
+.greet{font-family:var(--fh);font-style:italic;font-size:21px;margin-bottom:6px}
+.eyebrow{font-family:var(--fb);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.names{font-family:var(--fn);font-size:56px;line-height:1.06;margin:10px 0 6px;color:var(--ac);font-weight:400;overflow-wrap:break-word}
+.names .amp{display:block;font-family:var(--fh);font-style:italic;font-size:26px;margin:2px 0;color:var(--ac)}
+.gold .names{background:linear-gradient(100deg,color-mix(in srgb,var(--ac) 85%,#000) 0%,var(--ac2) 45%,var(--ac) 75%,var(--ac2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gold .names .amp{-webkit-text-fill-color:var(--ac);color:var(--ac)}
+.lead{font-family:var(--fh);font-style:italic;font-size:19px;line-height:1.5}
+h2{font-family:var(--fh);font-weight:500;font-size:24px;letter-spacing:.02em;margin-bottom:6px}
+h3{font-family:var(--fh);font-weight:500;font-size:22px}
+.muted{color:var(--muted)}.small{font-size:13.5px}
+.when{margin-top:6px}
+.datebox{display:flex;align-items:center;justify-content:center;gap:14px}
+.datebox .side{flex:1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.datebox .day{font-family:var(--fh);font-size:56px;line-height:1;color:var(--ac);font-weight:500}
+.year{font-family:var(--fh);font-size:20px;letter-spacing:.32em;margin-top:6px}
+.panel{margin-top:16px;padding:20px 18px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
+.panel .icon{width:26px;height:26px;color:var(--ac);margin-bottom:4px}
+.palette{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.palette i{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.count{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.count div{min-width:70px;padding:10px 6px;border-radius:12px;background:color-mix(in srgb,var(--paper) 80%,var(--ac));border:1px solid var(--line)}
+.count b{display:block;font-family:var(--fh);font-size:30px;font-weight:500;line-height:1.1}
 .count span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.prog{list-style:none;text-align:left;margin:12px auto 0;max-width:320px;position:relative}
-.prog::before{content:"";position:absolute;left:62px;top:8px;bottom:8px;width:1px;background:var(--line)}
-.prog li{display:flex;gap:22px;padding:8px 0;position:relative}
-.prog li::after{content:"";position:absolute;left:58px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1px solid var(--gold)}
-.prog time{width:46px;flex:none;font-family:var(--serif);font-weight:600;font-size:17px;color:var(--gold);text-align:right}
-.prog span{font-size:15px;padding-left:8px}
-.notes{list-style:none;margin-top:8px}
-.notes li{font-size:14.5px;padding:7px 0;border-bottom:1px dashed var(--line)}
-.notes li:last-child{border-bottom:0}
-.links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.links .btn{padding:11px 16px;font-size:11.5px}
-
-/* rsvp */
-.rsvp{margin-top:26px;position:relative;background:linear-gradient(180deg,#FFFBF4,#FBF3E8);border:1px solid var(--line);border-radius:18px;padding:30px 20px 26px;text-align:center;overflow:hidden}
-.sprig{position:absolute;width:74px;opacity:.9}
-.sprig.tl{top:-4px;left:-4px}
-.sprig.br{bottom:-4px;right:-4px;transform:rotate(180deg)}
-.rsvp-actions{display:grid;gap:10px;margin-top:18px}
-.form{display:none;text-align:left;margin-top:18px}
-.form label{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
-.form select,.form textarea{width:100%;font-family:var(--sans);font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
-.form textarea{min-height:80px;resize:vertical}
-.form .btn{margin-top:18px}
-.backlink{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer;font-family:var(--sans)}
-
-/* pass */
+.section{margin-top:8px}
+.section h2{margin-top:4px}
+.prog{list-style:none;text-align:left;max-width:330px;margin:14px auto 0;position:relative}
+.prog li{display:grid;grid-template-columns:62px 18px 1fr;align-items:start;padding:6px 0}
+.prog time{font-family:var(--fh);font-weight:600;color:var(--ac);font-size:17px}
+.prog li::before{content:"";grid-column:2;grid-row:1;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ac);margin-top:8px}
+.prog span{grid-column:3;grid-row:1}
+.notes{list-style:none;max-width:340px;margin:10px auto 0}
+.notes li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.rsvp{position:relative;margin-top:26px;padding:28px 20px 24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--soft),var(--paper))}
+.rsvp .sprig{position:absolute;width:64px;color:var(--ac);opacity:.8}
+.rsvp .sprig.tl{top:4px;left:4px}.rsvp .sprig.br{bottom:4px;right:4px;transform:rotate(180deg)}
+.rsvp-actions{display:grid;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;
+  font-family:var(--fb);font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.btn.block{width:100%}
+.btn-gold{background:linear-gradient(135deg,var(--ac2),var(--ac));color:var(--onac);box-shadow:0 10px 20px -10px color-mix(in srgb,var(--ac) 80%,#000)}
+.btn-line{background:transparent;border:1px solid var(--ac);color:var(--ac)}
+.btn-wa{background:#1F8F52;color:#fff}
+.btn:disabled{opacity:.6}
+.links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.form{display:none;text-align:left;margin-top:14px}
+.form label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
+.form input,.form select,.form textarea{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#2a2a2a;outline:none}
+.form textarea{min-height:76px;resize:vertical}
+.form .btn{margin-top:16px}
+.backlink{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px}
+.err{color:#B23A3A;font-size:14px;min-height:20px;margin-top:6px}
 .pass{display:none;margin-top:26px}
-.ticket{position:relative;background:linear-gradient(160deg,#FFFDF8,#F7ECDD);border-radius:18px;box-shadow:0 22px 40px -24px rgba(120,90,50,.55),0 0 0 1px var(--line);overflow:hidden;text-align:center}
-.ticket .top{padding:26px 20px 18px}
-.ticket .tear{position:relative;height:0;border-top:2px dashed var(--line);margin:0 18px}
-.ticket .tear::before,.ticket .tear::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
-.ticket .tear::before{left:-30px}.ticket .tear::after{right:-30px}
-.ticket .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;padding:20px;text-align:left}
+.ticket{position:relative;border-radius:20px;background:var(--paper);border:1px solid var(--line);overflow:hidden;text-align:left;box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}
+.ticket .top{padding:22px 22px 18px;text-align:center;background:linear-gradient(180deg,var(--soft),var(--paper));position:relative}
+.ticket .stamp{display:inline-block;margin-top:8px;padding:4px 12px;border:1.5px solid var(--ac);border-radius:999px;color:var(--ac);font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+.ticket .tear{border-top:2px dashed var(--line);margin:0 18px}
+.ticket .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding:18px 22px 16px}
 .ticket .grid div span{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-.ticket .grid div b{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.2}
+.ticket .grid b{font-family:var(--fh);font-size:19px;font-weight:600}
 .ticket .grid .wide{grid-column:1/-1}
-.ticket .ref{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.16em;color:var(--muted);padding:0 20px 18px}
-.stamp{display:inline-block;margin-top:8px;padding:4px 12px;border:1px solid var(--gold);border-radius:999px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-.pass-actions{display:grid;gap:10px;margin-top:16px}
-.note-sent{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
-footer{text-align:center;margin-top:34px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-footer a{color:var(--muted);text-decoration:none}
-@media (max-width:360px){.names{font-size:48px}.datebox .day{font-size:46px}}
-@media (prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none}}
-
-/* themes */
-body.t-navy{--nude:#13284D;--nude-2:#0B1A36;--ink:#2E3444;--muted:#857A69;background-image:radial-gradient(ellipse at 50% -10%,#23407A 0%,rgba(35,64,122,0) 60%),radial-gradient(ellipse at 100% 100%,#0B1A36 0%,rgba(11,26,54,0) 55%)}
-body.t-navy footer,body.t-navy footer a{color:#E4D3A8}
-body.t-navy .banner{color:#F3E7D0;background:rgba(10,22,46,.55)}body.t-navy .banner b{color:#fff}
-body.t-navy .count div{background:#F6EFE7}
-body.t-sage{--nude:#EDF0E8;--nude-2:#DCE4D3;--champ:#CBD7C0;--ink:#3B4335;--muted:#7A806F}
-body.t-blush{--nude:#F7EBE8;--nude-2:#EFD9D4;--champ:#E8C9C2;--ink:#4B3735;--muted:#8C7470}
-.banner{max-width:460px;margin:0 auto 14px;padding:12px 16px;border:1px dashed var(--gold);border-radius:14px;font-size:13.5px;text-align:center;color:var(--ink);background:rgba(255,253,249,.7)}
-.form input{width:100%;font-family:var(--sans);font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
-.center-screen{min-height:100vh;display:flex;align-items:center}
-.spin{width:34px;height:34px;margin:6px auto 14px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--gold);animation:sp 1s linear infinite}
+.ticket .ref{text-align:center;font-size:11px;letter-spacing:.3em;color:var(--muted);padding:0 0 16px}
+.pass-actions{display:grid;gap:10px;margin-top:14px}
+.note-sent{font-size:13.5px;color:var(--muted);margin-top:10px;text-align:center}
+footer{text-align:center;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--onbg);opacity:.75;margin-top:26px}
+footer a{color:inherit}
+.banner{margin:0 auto 14px;padding:12px 16px;border:1px dashed var(--ac);border-radius:14px;font-size:13.5px;text-align:center;color:var(--onbg);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.seal{width:92px;height:92px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 35% 30%,var(--ac2),var(--ac) 60%,color-mix(in srgb,var(--ac) 70%,#000));box-shadow:0 8px 18px -6px rgba(0,0,0,.45),inset 0 2px 3px rgba(255,255,255,.4)}
+.seal::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--onac) 60%,transparent)}
+.seal span{font-family:var(--fn);font-size:28px;color:var(--onac);line-height:1;padding-top:4px}
+.field{text-align:left;margin-top:18px}
+.field label{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;text-align:center}
+.field input{width:100%;text-align:center;font-family:var(--fh);font-size:26px;letter-spacing:.12em;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);outline:none;text-transform:uppercase}
+.field input::placeholder{color:color-mix(in srgb,var(--muted) 60%,transparent)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:14px}
+#lock .btn{margin-top:16px;width:100%}
+.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.spin{width:34px;height:34px;margin:6px auto 14px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--ac);animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
+.reveal{animation:rv .8s ease both}@keyframes rv{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.thumb .reveal{animation:none}
+
+/* ---------- 1. Arch ---------- */
+.L-arch .card{border-radius:220px 220px 18px 18px;padding-top:112px}
+.L-arch .card::before{content:"";position:absolute;inset:10px;border-radius:210px 210px 12px 12px;border:1px solid var(--line);pointer-events:none}
+.L-arch .hero .otop{position:absolute;top:16px;left:50%;transform:translateX(-50%);margin:0}
+
+/* ---------- 2. Frame ---------- */
+.L-frame .card{border-radius:4px;padding:64px 30px 44px}
+.L-frame .card::before,.L-frame .card::after{content:"";position:absolute;pointer-events:none;border:1px solid var(--line)}
+.L-frame .card::before{inset:10px}.L-frame .card::after{inset:16px}
+.L-frame .oc{display:block}
+.L-frame .oc.tl{top:8px;left:8px}.L-frame .oc.tr{top:8px;right:8px;transform:scaleX(-1)}
+.L-frame .oc.bl{bottom:8px;left:8px;transform:scaleY(-1)}.L-frame .oc.br{bottom:8px;right:8px;transform:scale(-1,-1)}
+.L-frame .hero .otop{width:200px}
+.L-frame .names{font-size:54px}
+
+/* ---------- 3. Band ---------- */
+.L-band .card{padding:0 0 36px;border-radius:26px}
+.L-band .hero{background:var(--band);color:var(--onband);padding:30px 24px 78px;position:relative}
+.L-band .hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-42px;height:84px;background:var(--paper);border-radius:50% 50% 0 0}
+.L-band .hero .otop,.L-band .hero .names,.L-band .hero .names .amp,.L-band .hero .eyebrow,.L-band .hero .greet,.L-band .hero .lead{color:var(--onband)}
+.L-band.gold .hero .names{background:none;-webkit-text-fill-color:var(--onband)}
+.L-band .hero .eyebrow{opacity:.85}
+.L-band .body{padding:6px 24px 0}
+.pattern .hero{background-image:linear-gradient(135deg,rgba(255,255,255,.13) 25%,transparent 25%),linear-gradient(225deg,rgba(255,255,255,.13) 25%,transparent 25%),linear-gradient(45deg,rgba(255,255,255,.13) 25%,transparent 25%),linear-gradient(315deg,rgba(255,255,255,.13) 25%,transparent 25%);background-size:30px 30px;background-position:15px 0,15px 0,0 0,0 0;border-bottom:8px solid var(--ac2)}
+
+/* ---------- 4. Minimal ---------- */
+.L-minimal{background-image:none}
+.L-minimal .card{background:var(--paper);box-shadow:none;text-align:left;padding:34px 22px 30px;border-radius:0}
+.L-minimal .hero{border-top:3px solid var(--ink);padding-top:22px}
+.L-minimal .hero .otop{display:none}
+.L-minimal .names{font-size:66px;line-height:.98;color:var(--ink)}
+.L-minimal .names .amp{color:var(--ac);font-size:40px}
+.L-minimal .odiv{margin:22px 0;width:100%;height:auto}
+.L-minimal .datebox{justify-content:flex-start}
+.L-minimal .datebox .side{flex:0 0 auto;border:0;padding:0}
+.L-minimal .datebox .day{color:var(--ac)}
+.L-minimal .year{letter-spacing:.2em}
+.L-minimal .panel{border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0 4px;background:none;text-align:left}
+.L-minimal .panel .links{justify-content:flex-start}
+.L-minimal .palette,.L-minimal .count{justify-content:flex-start}
+.L-minimal .prog,.L-minimal .notes{margin-left:0}
+.L-minimal .rsvp{border-radius:0;border:0;border-top:3px solid var(--ink);background:none;padding:24px 0 0;text-align:left}
+.L-minimal .rsvp .sprig{display:none}
+.L-minimal .btn{border-radius:0}
+.L-minimal .btn-gold{background:var(--ink);color:var(--paper);box-shadow:none}
+.L-minimal .btn-line{border-color:var(--ink);color:var(--ink)}
+.L-minimal .section h2,.L-minimal h2{font-size:26px}
+
+/* ---------- 5. Wreath ---------- */
+.L-wreath .card{border-radius:30px;padding:30px 22px 36px}
+.L-wreath .hero .otop{display:none}
+.L-wreath .medal{position:relative;width:300px;max-width:100%;aspect-ratio:1;margin:0 auto 12px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px}
+.L-wreath .ring{display:block;position:absolute;inset:0;width:100%;height:100%}
+.L-wreath .names{font-size:44px;margin:6px 0 0}
+.L-wreath .names .amp{font-size:22px}
+.L-wreath .greet{font-size:18px}
+
+/* ---------- 6. Ticket ---------- */
+.L-ticket .card{padding:0 0 30px;border-radius:18px;text-align:left}
+.L-ticket .hero{background:var(--ac);color:var(--onac);padding:0 24px 28px;position:relative}
+.L-ticket .hero::before,.L-ticket .hero::after{content:"";position:absolute;bottom:-14px;width:28px;height:28px;border-radius:50%;background:var(--bg);z-index:2}
+.L-ticket .hero::before{left:-14px}.L-ticket .hero::after{right:-14px}
+.L-ticket .tstrip{display:flex;justify-content:space-between;margin:0 -24px 22px;padding:10px 24px;background:color-mix(in srgb,var(--ac) 75%,#000);font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:500}
+.L-ticket .hero .otop{display:none}
+.L-ticket .hero .names,.L-ticket .hero .names .amp,.L-ticket .hero .eyebrow,.L-ticket .hero .greet,.L-ticket .hero .lead{color:var(--onac)}
+.L-ticket.gold .hero .names{background:none;-webkit-text-fill-color:var(--onac)}
+.L-ticket .names{font-size:50px;line-height:1}
+.L-ticket .names .amp{display:inline;margin:0 8px;font-size:32px}
+.L-ticket .body{padding:26px 24px 0;border-top:2px dashed var(--line)}
+.L-ticket .odiv{display:none}
+.L-ticket .datebox{justify-content:flex-start;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.L-ticket .datebox>*{flex:1;text-align:center;padding:10px 4px;border:0}
+.L-ticket .datebox .day{border-left:1px solid var(--line);border-right:1px solid var(--line);font-size:40px}
+.L-ticket .year{text-align:left}
+.L-ticket .when .muted{text-align:left}
+.L-ticket .panel{text-align:left;border-radius:12px}
+.L-ticket .panel .links,.L-ticket .palette,.L-ticket .count{justify-content:flex-start}
+.L-ticket .prog,.L-ticket .notes{margin-left:0}
+.L-ticket .section h2{text-align:left}
+.L-ticket .rsvp .sprig{display:none}
+.L-ticket .btn{border-radius:10px}
+
+/* ---------- 7. Poster ---------- */
+.L-poster .card{border-radius:0;padding:0 0 34px;text-align:left;box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
+.L-poster .hero{background:var(--band);color:var(--onband);padding:36px 24px 30px;position:relative;overflow:hidden}
+.L-poster .hero .otop{position:absolute;top:0;right:-30px;width:300px;max-width:none;margin:0;color:var(--ac2);opacity:.9}
+.L-poster .hero>*:not(.otop){position:relative}
+.L-poster .names{font-size:64px;line-height:.92;text-transform:uppercase;color:var(--onband);letter-spacing:-.01em;margin-top:14px}
+.L-poster.gold .names{background:none;-webkit-text-fill-color:var(--onband)}
+.L-poster .names .amp{display:block;font-size:40px;color:var(--ac2);font-style:normal;text-transform:none}
+.L-poster .hero .eyebrow,.L-poster .hero .greet,.L-poster .hero .lead{color:var(--onband)}
+.L-poster .hero .lead{font-style:normal;font-family:var(--fb);font-size:15px;max-width:92%}
+.L-poster .sticker{display:inline-grid;place-items:center;position:relative;margin:18px 0 0 4px;width:92px;height:92px;border-radius:50%;background:var(--ac2);color:var(--band);transform:rotate(-12deg);text-align:center;line-height:1;font-family:var(--fn);text-transform:uppercase}
+.L-poster .sticker b{display:block;font-size:40px}.L-poster .sticker span{font-size:12px;letter-spacing:.1em;font-family:var(--fb);font-weight:600}
+.L-poster .body{padding:20px 22px 0}
+.L-poster .odiv{display:none}
+.L-poster .when{display:none}
+.L-poster .panel{border-radius:0;border:0;background:color-mix(in srgb,var(--paper) 88%,var(--ac));text-align:left}
+.L-poster .panel .links,.L-poster .palette,.L-poster .count{justify-content:flex-start}
+.L-poster .prog,.L-poster .notes{margin-left:0}
+.L-poster .section h2{text-align:left;font-family:var(--fn);text-transform:uppercase;font-size:30px}
+.L-poster .rsvp{border-radius:0;border:0;background:var(--band);color:var(--onband)}
+.L-poster .rsvp .eyebrow,.L-poster .rsvp .muted,.L-poster .rsvp h2{color:var(--onband)}
+.L-poster .rsvp .sprig{display:none}
+.L-poster .rsvp .btn-line{border-color:var(--onband);color:var(--onband)}
+.L-poster .btn{border-radius:6px}
+
+/* ---------- 8. Deco ---------- */
+.L-deco .card{border-radius:0;padding:64px 28px 44px;box-shadow:none;
+  clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
+.L-deco .card::before,.L-deco .card::after{content:"";position:absolute;pointer-events:none;border:1px solid var(--ac)}
+.L-deco .card::before{inset:10px;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+.L-deco .card::after{inset:16px;opacity:.5}
+.L-deco .oc{display:block;width:54px;height:54px}
+.L-deco .oc.tl{top:18px;left:18px}.L-deco .oc.tr{top:18px;right:18px;transform:scaleX(-1)}.L-deco .oc.bl{bottom:18px;left:18px;transform:scaleY(-1)}.L-deco .oc.br{bottom:18px;right:18px;transform:scale(-1,-1)}
+.L-deco .names{font-size:40px;text-transform:uppercase;letter-spacing:.12em;line-height:1.2}
+.L-deco .names .amp{font-size:22px;letter-spacing:0}
+.L-deco .eyebrow{letter-spacing:.4em}
+.L-deco .panel,.L-deco .rsvp{border-radius:0;border-color:var(--ac)}
+.L-deco .btn{border-radius:0}
+.L-deco .rsvp .sprig{display:none}
+.L-deco .datebox .side{border-color:var(--ac)}
+
+/* ---------- 9. Letter ---------- */
+.L-letter .wrap{padding-top:64px}
+.L-letter .card{border-radius:6px;padding:72px 28px 40px;text-align:left;overflow:visible;box-shadow:0 30px 50px -30px rgba(0,0,0,.45),0 2px 0 color-mix(in srgb,var(--paper) 80%,#000)}
+.lines .card{background-image:repeating-linear-gradient(to bottom,transparent 0 33px,color-mix(in srgb,var(--ac) 16%,transparent) 33px 34px);background-position:0 18px}
+.L-letter .wax{display:grid;place-items:center;position:absolute;top:-42px;left:50%;transform:translateX(-50%);width:88px;height:88px;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 35% 30%,var(--ac2),var(--ac) 55%,color-mix(in srgb,var(--ac) 65%,#000));box-shadow:0 8px 16px -6px rgba(0,0,0,.5),inset 0 2px 4px rgba(255,255,255,.35)}
+.L-letter .wax::after{content:"";position:absolute;inset:8px;border-radius:50%;border:1.5px solid color-mix(in srgb,#fff 35%,transparent)}
+.L-letter .wax span{font-family:var(--fn);font-size:30px;color:#fff;line-height:1}
+.L-letter .hero .otop{display:none}
+.L-letter .greet{font-family:var(--fn);font-style:normal;font-size:36px;color:var(--ac)}
+.L-letter .names{font-size:48px;color:var(--ink)}
+.L-letter .names .amp{display:inline;margin:0 8px;font-size:28px}
+.L-letter .odiv{margin:22px 0}
+.L-letter .datebox{justify-content:flex-start}
+.L-letter .datebox .side{flex:0 0 auto;border:0;padding:0}
+.L-letter .panel{background:none;border:0;border-left:3px solid var(--ac);border-radius:0;padding:6px 0 6px 16px;text-align:left}
+.L-letter .panel .icon{display:none}
+.L-letter .panel .links,.L-letter .palette,.L-letter .count{justify-content:flex-start}
+.L-letter .prog,.L-letter .notes{margin-left:0}
+.L-letter .section h2{text-align:left;font-family:var(--fn);font-size:32px;font-weight:400;color:var(--ac)}
+.L-letter .rsvp{background:var(--soft)}
+.L-letter .signoff{display:block;margin-top:26px;font-family:var(--fh);font-style:italic;font-size:18px}
+.L-letter .signoff b{display:block;font-family:var(--fn);font-style:normal;font-weight:400;font-size:38px;color:var(--ac);line-height:1.2}
+
+/* ---------- 10. Stack ---------- */
+.L-stack .card{padding:0 0 34px;border-radius:28px;background:var(--paper)}
+.L-stack .hero{background:var(--band);color:var(--onband);padding:30px 22px 74px}
+.L-stack .bigdate{display:flex;justify-content:center;gap:10px;font-family:var(--fh);font-size:48px;line-height:1;font-weight:500;letter-spacing:.04em;margin:6px 0 16px}
+.L-stack .bigdate i{font-style:normal;opacity:.5}
+.L-stack .hero .otop{width:200px;color:var(--onband);opacity:.85}
+.L-stack .hero .names,.L-stack .hero .names .amp,.L-stack .hero .eyebrow,.L-stack .hero .greet,.L-stack .hero .lead{color:var(--onband)}
+.L-stack.gold .hero .names{background:none;-webkit-text-fill-color:var(--onband)}
+.L-stack .body{background:var(--paper);border-radius:28px 28px 0 0;margin-top:-44px;padding:26px 22px 0}
+.L-stack .when{display:none}
+.L-stack .odiv{margin-top:6px}
+
+/* lock card shapes */
+.lockcard{padding:44px 24px 34px}
+.L-arch .lockcard{padding-top:112px}
+.L-arch .lockcard .otop{position:absolute;top:16px;left:50%;transform:translateX(-50%);margin:0}
+.L-band .lockcard,.L-ticket .lockcard,.L-poster .lockcard,.L-stack .lockcard,.L-minimal .lockcard,.L-wreath .lockcard{padding:44px 24px 34px;text-align:center;border-radius:24px}
+.L-minimal .lockcard{border-top:3px solid var(--ink)}
+.L-letter .lockcard{text-align:center;padding-top:64px}
+.L-letter .lockcard .otop{display:none}
+.L-wreath .lockcard .otop,.L-ticket .lockcard .otop,.L-minimal .lockcard .otop{display:none}
+.L-band .lockcard{border-top:10px solid var(--band)}
+.L-ticket .lockcard,.L-poster .lockcard{border-top:10px solid var(--ac)}
+.L-stack .lockcard{border-top:10px solid var(--band)}
+.L-deco .lockcard{padding-top:64px}
 </style>
 </head>
-<body class="t-champagne">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#A57B33"/><stop offset=".5" stop-color="#DABD7D"/><stop offset="1" stop-color="#9E7430"/>
-    </linearGradient>
-    <symbol id="leaf" viewBox="0 0 20 40"><path d="M10 1C3 10 2 26 10 39 18 26 17 10 10 1Z" fill="none" stroke="url(#g)" stroke-width="1.1"/><path d="M10 4V37" stroke="url(#g)" stroke-width=".7"/></symbol>
-    <symbol id="rose" viewBox="0 0 40 40"><g fill="none" stroke="url(#g)" stroke-width="1.1" stroke-linecap="round">
-      <circle cx="20" cy="20" r="16"/><path d="M20 8c7 0 11 5 10 11s-7 9-12 7-6-8-2-11 9-1 8 3-5 4-6 1"/><path d="M7 15c3-6 9-9 13-7M33 25c-2 6-8 10-14 9"/></g></symbol>
-    <symbol id="bud" viewBox="0 0 20 20"><g fill="none" stroke="url(#g)" stroke-width="1"><circle cx="10" cy="10" r="6"/><path d="M10 4c2 3 2 9 0 12M4 10c3-2 9-2 12 0"/></g></symbol>
-    <symbol id="dots" viewBox="0 0 10 10"><circle cx="5" cy="5" r="1.6" fill="url(#g)"/></symbol>
-  </defs>
-</svg>
-
-<template id="crownTpl">
-  <svg class="crown" viewBox="0 0 300 110" aria-hidden="true">
-    <g>
-      <path d="M20 96C60 50 110 30 150 28 190 30 240 50 280 96" fill="none" stroke="url(#g)" stroke-width="1"/>
-      <path d="M42 98C80 62 118 46 150 44 182 46 220 62 258 98" fill="none" stroke="url(#g)" stroke-width=".6" opacity=".7"/>
-      <use href="#leaf" x="40" y="58" width="14" height="28" transform="rotate(-50 47 72)"/>
-      <use href="#leaf" x="62" y="44" width="14" height="28" transform="rotate(-35 69 58)"/>
-      <use href="#leaf" x="86" y="34" width="14" height="28" transform="rotate(-62 93 48)"/>
-      <use href="#leaf" x="104" y="20" width="12" height="24" transform="rotate(-20 110 32)"/>
-      <use href="#leaf" x="246" y="58" width="14" height="28" transform="rotate(50 253 72)"/>
-      <use href="#leaf" x="224" y="44" width="14" height="28" transform="rotate(35 231 58)"/>
-      <use href="#leaf" x="200" y="34" width="14" height="28" transform="rotate(62 207 48)"/>
-      <use href="#leaf" x="184" y="20" width="12" height="24" transform="rotate(20 190 32)"/>
-      <use href="#bud" x="74" y="38" width="16" height="16"/>
-      <use href="#bud" x="210" y="38" width="16" height="16"/>
-      <use href="#rose" x="118" y="6" width="30" height="30"/>
-      <use href="#rose" x="152" y="6" width="30" height="30"/>
-      <use href="#rose" x="137" y="22" width="26" height="26"/>
-      <use href="#dots" x="30" y="80" width="10" height="10"/><use href="#dots" x="260" y="80" width="10" height="10"/>
-      <use href="#dots" x="100" y="46" width="8" height="8"/><use href="#dots" x="192" y="46" width="8" height="8"/>
-    </g>
-  </svg>
-</template>
-<template id="divTpl">
-  <svg class="divider" viewBox="0 0 170 20" aria-hidden="true">
-    <path d="M4 10H64M106 10H166" stroke="url(#g)" stroke-width=".8"/>
-    <use href="#leaf" x="66" y="2" width="8" height="16" transform="rotate(-70 70 10)"/>
-    <use href="#leaf" x="96" y="2" width="8" height="16" transform="rotate(70 100 10)"/>
-    <use href="#bud" x="77" y="2" width="16" height="16"/>
-  </svg>
-</template>
-<template id="sprigTpl">
-  <svg viewBox="0 0 80 80" aria-hidden="true">
-    <path d="M6 74C20 50 38 30 70 8" fill="none" stroke="url(#g)" stroke-width="1"/>
-    <use href="#leaf" x="18" y="40" width="10" height="20" transform="rotate(-20 23 50)"/>
-    <use href="#leaf" x="34" y="24" width="10" height="20" transform="rotate(-40 39 34)"/>
-    <use href="#leaf" x="28" y="44" width="10" height="20" transform="rotate(60 33 54)"/>
-    <use href="#leaf" x="46" y="26" width="10" height="20" transform="rotate(40 51 36)"/>
-    <use href="#bud" x="60" y="2" width="14" height="14"/>
-  </svg>
-</template>
-
-
-<main id="loading" class="center-screen">
-  <div class="wrap" style="width:100%"><div class="card reveal"><div data-crown></div>
-    <div class="spin" aria-hidden="true"></div><p class="lead">Opening your invitation…</p></div></div>
+<body class="L-arch">
+<main id="loading" class="screen">
+  <div class="wrap" style="width:100%"><div class="card lockcard reveal"><div class="spin" aria-hidden="true"></div><p class="lead">Opening your invitation…</p></div></div>
 </main>
-
-<main id="msg" class="center-screen" style="display:none">
-  <div class="wrap" style="width:100%"><div class="card reveal"><div data-crown></div>
+<main id="msg" class="screen" style="display:none">
+  <div class="wrap" style="width:100%"><div class="card lockcard reveal">
     <h2 id="msgTitle" style="margin-top:6px"></h2><p class="lead" id="msgText" style="margin-top:8px"></p>
     <button class="btn btn-gold" id="retryBtn" type="button" style="margin-top:20px;display:none">Try again</button></div>
     <footer>Designed by <a href="https://servicelinkzm.com/#invitations" target="_blank" rel="noopener">ServiceLink</a></footer></div>
 </main>
-
-<main id="lock" style="display:none">
+<main id="lock" class="screen" style="display:none">
   <div class="wrap" style="width:100%">
-    <div class="card reveal">
-      <div data-crown></div>
+    <div class="card lockcard reveal">
+      <span class="oc tl"></span><span class="oc tr"></span><span class="oc bl"></span><span class="oc br"></span>
+      <div id="lockOrn"></div>
       <div class="seal"><span id="sealText"></span></div>
       <p class="eyebrow">You are invited</p>
       <h2 id="lockTitle" style="margin-top:10px">A wedding celebration</h2>
@@ -237,44 +324,86 @@ body.t-blush{--nude:#F7EBE8;--nude-2:#EFD9D4;--champ:#E8C9C2;--ink:#4B3735;--mut
     <footer>Designed by <a href="https://servicelinkzm.com/#invitations" target="_blank" rel="noopener">ServiceLink</a></footer>
   </div>
 </main>
-
 <main id="invite" style="display:none" aria-live="polite"></main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="/invite/designs.js"></script>
+<script src="/invite/orn.js"></script>
+<script>
+const Q=new URLSearchParams(location.search);
+const DEMO=(Q.get("demo")||"").toLowerCase(),THUMB=Q.has("thumb");
+if(!DEMO)document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"><\/script>');
+</script>
 <script>
 const SB_URL="https://lhzqthvzsiiceipznaoc.supabase.co";
 const SB_KEY="sb_publishable_bcaNthjP9jF_FcvK9RBlww__-72Xf80";
-const SLUG=(new URLSearchParams(location.search).get("e")||"").toLowerCase().trim();
+const SLUG=(Q.get("e")||"").toLowerCase().trim();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const tpl=id=>document.getElementById(id).innerHTML;
 const norm=c=>String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
 const KEY="inv_"+SLUG;
+const DS=window.SL_DESIGNS,ORN=window.SL_ORN;
 let sb=null;
-try{if(window.supabase&&window.supabase.createClient)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});}catch(e){sb=null;}
+try{if(!DEMO&&window.supabase&&window.supabase.createClient)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});}catch(e){sb=null;}
 async function rpc(n,p){if(!sb)throw new Error("offline");const {data,error}=await sb.rpc(n,p);if(error)throw error;return data;}
-document.querySelectorAll("[data-crown]").forEach(n=>n.innerHTML=tpl("crownTpl"));
+
+/* ---------- design ---------- */
+const hexOk=c=>/^#[0-9a-f]{6}$/i.test(String(c||""));
+function lum(h){const n=parseInt(h.slice(1),16);const ch=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*ch[0]+.7152*ch[1]+.0722*ch[2];}
+function mix(a,b,t){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);const m=(s)=>Math.round(((A>>s)&255)*(1-t)+((B>>s)&255)*t);return "#"+[16,8,0].map(s=>m(s).toString(16).padStart(2,"0")).join("");}
+let CUR=null;
+function applyDesign(id,theme,colors){
+  const d=DS.get(id,theme);CUR=d;const c=Object.assign({},d.c);const o=colors||{};
+  if(hexOk(o.accent)){c.accent=o.accent;c.accent2=mix(o.accent,"#ffffff",.38);if(d.c.band===d.c.accent)c.band=o.accent;}
+  if(hexOk(o.bg)){c.bg=o.bg;c.bg2=mix(o.bg,lum(o.bg)>.4?"#000000":"#ffffff",.06);}
+  if(hexOk(o.paper))c.paper=o.paper;
+  if(hexOk(o.ink)){c.ink=o.ink;c.muted=mix(o.ink,c.paper,.4);}
+  if(hexOk(o.band)){c.band=o.band;c.onband=lum(o.band)>.45?"#1c1c1c":"#ffffff";}
+  const b=document.body,F=DS.fonts,st=document.documentElement.style;
+  b.className=["L-"+d.layout,d.gold?"gold":"",d.dark?"dark":"",d.pattern?"pattern":"",d.lines?"lines":"",THUMB?"thumb":""].filter(Boolean).join(" ");
+  const v={"--bg":c.bg,"--bg2":c.bg2,"--paper":c.paper,"--ink":c.ink,"--muted":c.muted,"--ac":c.accent,"--ac2":c.accent2,"--band":c.band,"--onband":c.onband,
+    "--onac":lum(c.accent)>.5?"#1c1c1c":"#ffffff","--onbg":lum(c.bg)>.4?mix(c.bg,"#000000",.6):mix(c.bg,"#ffffff",.75),
+    "--fn":`"${F[d.f[0]][0]}",${F[d.f[0]][1]}`,"--fh":`"${F[d.f[1]][0]}",${F[d.f[1]][1]}`,"--fb":`"${F[d.f[2]][0]}",${F[d.f[2]][1]}`};
+  for(const k in v)st.setProperty(k,v[k]);
+  document.querySelector('meta[name=theme-color]').content=c.bg;
+  if(!document.getElementById("dfonts")){const l=document.createElement("link");l.id="dfonts";l.rel="stylesheet";l.href=DS.fontsUrl(d);document.head.appendChild(l);}
+  else document.getElementById("dfonts").href=DS.fontsUrl(d);
+  const cor=ORN.corner(d.orn);document.querySelectorAll("#lock .oc").forEach(e=>e.innerHTML=cor);
+  $("#lockOrn").innerHTML=d.layout==="letter"?"":ORN.top(d.orn);
+  return d;
+}
 
 function screen(which){["#loading","#lock","#invite","#msg"].forEach(s=>{$(s).style.display=s===which?(s==="#invite"?"block":"flex"):"none";});}
-function message(title,text,retry){
-  $("#msgTitle").textContent=title;$("#msgText").textContent=text;$("#retryBtn").style.display=retry?"":"none";screen("#msg");
-}
-function theme(t){document.body.className="t-"+(["champagne","navy","sage","blush"].includes(t)?t:"champagne");}
-const isWed=ev=>/wedding/i.test(ev.event_type||"Wedding");
+function message(title,text,retry){$("#msgTitle").textContent=title;$("#msgText").textContent=text;$("#retryBtn").style.display=retry?"":"none";screen("#msg");}
 const hosts=ev=>ev.b?`${ev.a} & ${ev.b}`:ev.a;
+const typeLow=ev=>String(ev.event_type||"celebration").toLowerCase();
+
+/* sample cards for the design gallery */
+const SAMPLE={
+ wedding:{event_type:"Wedding",a:"Joseph",b:"Mary",date:"2027-11-04",time:"10:00",end:null,venue:"Zaf Mess",area:"Chamba Valley, Lusaka",dress:"Champagne and gold",
+   programme:[{time:"10:00",item:"Ceremony"},{time:"14:00",item:"Photos"},{time:"18:00",item:"Reception and dinner"}],notes:["Please arrive 30 minutes early.","Secure parking is available."],meals:["Beef","Chicken"]},
+ kitchen:{event_type:"Kitchen party",a:"Mary",b:null,date:"2027-10-16",time:"14:00",end:"18:00",venue:"The Garden Venue",area:"Kabulonga, Lusaka",dress:"Chitenge chic",
+   programme:[{time:"14:00",item:"Welcome and refreshments"},{time:"15:00",item:"Games and advice for the bride"},{time:"16:30",item:"Gifts"},{time:"17:30",item:"Dinner"}],notes:["Ladies only.","Bring a kitchen gift for the bride."],meals:[]},
+ graduation:{event_type:"Graduation",a:"Chanda Mwila",b:null,invite_line:"on graduating with a Bachelor of Accountancy",date:"2027-07-24",time:"12:00",end:null,venue:"The Family Home",area:"Ibex Hill, Lusaka",dress:"Smart casual",
+   programme:[{time:"12:00",item:"Welcome"},{time:"13:00",item:"Lunch"},{time:"15:00",item:"Speeches and cake"}],notes:["Come and celebrate with us!"],meals:[]},
+ other:{event_type:"Anniversary",a:"Mr & Mrs Phiri",b:null,intro:"You are invited to celebrate",invite_line:"25 years of marriage",date:"2027-08-14",time:"18:00",end:null,venue:"The Grand Hall",area:"Lusaka",dress:"Black tie",
+   programme:[{time:"18:00",item:"Cocktails"},{time:"19:00",item:"Dinner"},{time:"20:30",item:"Speeches and dancing"}],notes:["Kindly reply by the date below."],meals:[]}
+};
 
 async function start(){
-  if(!SLUG){message("Invitation not found","This link is missing part of its address. Please check the link with the person who sent it to you.");return;}
+  if(DEMO){const d=DS.get(DEMO);applyDesign(d.id);const s=Object.assign({slug:"demo",mode:"code",status:"live",rsvp_by:"2027-06-30",wa:"260764922544",palette:[]},SAMPLE[d.cat]);
+    if(d.cat==="wedding")s.palette=[d.c.paper,d.c.accent2,d.c.accent];
+    render(s,{name:"Sally",greet:"Sally",party:2,table:"4",seats:"4A 4B",ref:"SAL-T34D"},"DEMO");return;}
+  if(!SLUG){applyDesign("w01");message("Invitation not found","This link is missing part of its address. Please check the link with the person who sent it to you.");return;}
   screen("#loading");
   let cover;
   try{cover=await rpc("invite_cover",{p_slug:SLUG});}
-  catch(e){message("We couldn't open the invitation","Please check your internet connection and try again.",true);return;}
-  if(!cover||!cover.ok){message("Invitation not found","This invitation link is not active. Please check it with the person who sent it to you.");return;}
-  if(cover.mode==="open"){theme(cover.event.theme);render(cover.event,null,null);return;}
-  theme(cover.theme);
+  catch(e){applyDesign("w01");message("We couldn't open the invitation","Please check your internet connection and try again.",true);return;}
+  if(!cover||!cover.ok){applyDesign("w01");message("Invitation not found","This invitation link is not active. Please check it with the person who sent it to you.");return;}
+  if(cover.mode==="open"){const ev=cover.event;applyDesign(ev.design,ev.theme,ev.colors);render(ev,null,null);return;}
+  applyDesign(cover.design,cover.theme,cover.colors);
   $("#sealText").textContent=cover.initials||"";
-  $("#lockTitle").textContent=/wedding/i.test(cover.event_type)?"A wedding celebration":"A "+String(cover.event_type||"special").toLowerCase()+" celebration";
+  $("#lockTitle").textContent=/wedding/i.test(cover.event_type)?"A wedding celebration":/kitchen/i.test(cover.event_type)?"A kitchen party":"A "+String(cover.event_type||"special").toLowerCase()+" celebration";
   screen("#lock");
   const m=location.hash.match(/code=([A-Za-z0-9-]+)/),saved=store.get(KEY),c=m?m[1]:(saved&&saved.code);
   if(m)history.replaceState(null,"",location.pathname+location.search);
@@ -289,11 +418,8 @@ async function tryOpen(raw,loud){
   if(norm(raw).length<8)why="short";
   else{try{r=await rpc("invite_open",{p_slug:SLUG,p_code:raw});if(!r.ok)why=r.reason;}catch(e){why="offline";}}
   btn.disabled=false;btn.textContent="Open my invitation";
-  if(r&&r.ok){
-    const code=norm(raw),s=store.get(KEY)||{};
-    store.set(KEY,{code,reply:s.code===code?s.reply:null});
-    render(r.event,r.guest,code);return;
-  }
+  if(r&&r.ok){const code=norm(raw),s=store.get(KEY)||{};store.set(KEY,{code,reply:s.code===code?s.reply:null,reply_id:s.reply_id});
+    applyDesign(r.event.design,r.event.theme,r.event.colors);render(r.event,r.guest,code);return;}
   if(!loud&&why!=="offline")return;
   err.textContent=why==="busy"?"Too many tries just now. Please wait 15 minutes and try again."
     :why==="offline"?"We couldn't connect. Please check your internet and try again."
@@ -306,11 +432,20 @@ form.addEventListener("submit",e=>{e.preventDefault();tryOpen(input.value,true);
 function waLink(num,text){let d=String(num||"").replace(/\D/g,"");if(d.startsWith("0"))d="260"+d.slice(1);else if(d.length===9)d="260"+d;return "https://wa.me/"+d+"?text="+encodeURIComponent(text);}
 function mapLink(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);}
 
+function wording(ev){
+  const t=typeLow(ev),cat=DS.catFor(ev.event_type),pl=!!ev.b;
+  if(cat==="wedding")return [ev.intro||(/engagement/.test(t)?"Together with their families":"Together with their families"),ev.invite_line||(/engagement/.test(t)?"invite you to celebrate their engagement":"request the pleasure of your company as they celebrate their wedding")];
+  if(cat==="kitchen"){const baby=/baby/.test(t);return [ev.intro||`You are warmly invited to a ${t} in honour of`,ev.invite_line||(baby?"Come and celebrate the new baby on the way with love, gifts and laughter.":"Come and celebrate the bride-to-be with love, gifts and laughter.")];}
+  if(cat==="graduation")return [ev.intro||"Please join us to celebrate",ev.invite_line||"on their graduation"];
+  return [ev.intro||"You are invited",ev.invite_line||`${pl?"request":"requests"} the pleasure of your company at ${pl?"their":"the"} ${t}`];
+}
+
 function render(ev,g,code){
+  const demo=code==="DEMO";
   const d=new Date(ev.date+"T00:00:00");
   const wk=d.toLocaleDateString("en-GB",{weekday:"long"}),mon=d.toLocaleDateString("en-GB",{month:"long"});
   const rb=ev.rsvp_by?new Date(ev.rsvp_by+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"";
-  const div=tpl("divTpl");
+  const D=CUR,div=ORN.div(D.orn);
   const pal=(ev.palette||[]).map(c=>/^#[0-9a-f]{3,8}$/i.test(c)?`<i style="background:${c}"></i>`:"").join("");
   const prog=(ev.programme||[]).map(p=>`<li><time>${esc(p.time)}</time><span>${esc(p.item)}</span></li>`).join("");
   const notes=(ev.notes||[]).map(n=>`<li>${esc(n)}</li>`).join("");
@@ -318,52 +453,58 @@ function render(ev,g,code){
   const open=!g;
   const party=open?10:Math.max(1,Number(g.party)||1);
   const opts=n=>Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1} ${i?"guests":"guest"}</option>`).join("");
-  const wed=isWed(ev),who=hosts(ev),plural=!!ev.b;
-  const intro=ev.intro||(wed?"Together with their families":"You are invited");
-  const line=ev.invite_line||(wed?"request the pleasure of your company as they celebrate their wedding":`${plural?"request":"requests"} the pleasure of your company at ${plural?"their":"the"} ${String(ev.event_type).toLowerCase()} celebration`);
+  const wed=/wedding/i.test(ev.event_type),who=hosts(ev),plural=!!ev.b;
+  const [intro,line]=wording(ev);
   const closed=ev.status==="closed",draft=ev.status==="draft";
-  document.title=who+" · "+(wed?"Wedding invitation":ev.event_type+" invitation");
-
+  const initials=String(ev.a||"")[0]+(ev.b?" & "+String(ev.b)[0]:"");
+  const pad=n=>String(n).padStart(2,"0");
+  if(!demo)document.title=who+" · "+(wed?"Wedding invitation":ev.event_type+" invitation");
   const el=$("#invite");
   el.innerHTML=`
   <div class="wrap">
     ${draft?`<p class="banner">Preview. Only ServiceLink can see this card. Set it to <b>Live</b> so guests can open it. Replies sent from a preview are not saved.</p>`:""}
+    ${demo&&!THUMB?`<p class="banner">Sample design: <b>${esc(D.name)}</b>. Your own names, date and details go here.</p>`:""}
     <article class="card reveal">
-      <div data-crown></div>
-      ${g?`<p class="greet">Dear ${esc(g.greet||g.name)},</p>`:""}
-      <p class="eyebrow">${esc(intro)}</p>
-      <h1 class="names gold-text">${esc(ev.a)}${ev.b?`<span class="amp">&amp;</span>${esc(ev.b)}`:""}</h1>
-      <p class="lead">${esc(line)}</p>
+      <span class="oc tl">${ORN.corner(D.orn)}</span><span class="oc tr">${ORN.corner(D.orn)}</span><span class="oc bl">${ORN.corner(D.orn)}</span><span class="oc br">${ORN.corner(D.orn)}</span>
+      <span class="wax"><span>${esc(initials)}</span></span>
+      <header class="hero">
+        <div class="tstrip"><span>${esc(ev.event_type)}</span><span>${g?"Admit "+party:"Invitation"}</span></div>
+        ${ORN.top(D.orn)}
+        <div class="bigdate">${pad(d.getDate())}<i>·</i>${pad(d.getMonth()+1)}<i>·</i>${String(d.getFullYear()).slice(2)}</div>
+        <div class="medal">${ORN.ring(D.orn)}
+          ${g?`<p class="greet">Dear ${esc(g.greet||g.name)},</p>`:""}
+          <p class="eyebrow">${esc(intro)}</p>
+          <h1 class="names">${esc(ev.a)}${ev.b?`<span class="amp">&amp;</span>${esc(ev.b)}`:""}</h1>
+        </div>
+        <p class="lead">${esc(line)}</p>
+        <div class="sticker"><div><b>${d.getDate()}</b><span>${esc(d.toLocaleDateString("en-GB",{month:"short"}))} ${d.getFullYear()}</span></div></div>
+      </header>
+      <div class="body">
       ${div}
-      <div class="datebox"><span class="side">${esc(wk)}</span><span class="day gold-text">${d.getDate()}</span><span class="side">${esc(mon)}</span></div>
-      <p class="year">${d.getFullYear()}</p>
-      <p class="muted" style="margin-top:6px">at ${esc(ev.time)} hrs${ev.end?` until ${esc(ev.end)} hrs`:""}</p>
+      <section class="when">
+        <div class="datebox"><span class="side">${esc(wk)}</span><span class="day">${d.getDate()}</span><span class="side">${esc(mon)}</span></div>
+        <p class="year">${d.getFullYear()}</p>
+        <p class="muted" style="margin-top:6px">at ${esc(ev.time)} hrs${ev.end?` until ${esc(ev.end)} hrs`:""}</p>
+      </section>
+      <p class="whenfull">${esc(wk)}, ${d.getDate()} ${esc(mon)} ${d.getFullYear()}<br><span>${esc(ev.time)} hrs${ev.end?` until ${esc(ev.end)} hrs`:""}</span></p>
 
-      <div class="panel reveal" style="animation-delay:.15s">
+      <div class="panel">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
         <h3>${esc(ev.venue)}</h3>
         ${ev.area?`<p class="muted">${esc(ev.area)}</p>`:""}
         <div class="links"><a class="btn btn-line" href="${mapLink(ev.map||(ev.venue+" "+(ev.area||"")))}" target="_blank" rel="noopener">Get directions</a></div>
       </div>
-
-      ${ev.dress||pal?`<div class="panel reveal" style="animation-delay:.25s">
+      ${ev.dress||pal?`<div class="panel">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 3l-4 3 2 4 2-1v12h8V9l2 1 2-4-4-3c-1 2-2.5 3-4 3S9 5 8 3Z"/></svg>
-        <h3>Dress code</h3>
-        ${ev.dress?`<p>${esc(ev.dress)}</p>`:""}
-        ${pal?`<div class="palette">${pal}</div>`:""}
-      </div>`:""}
-
-      <div class="panel reveal" style="animation-delay:.35s">
-        <h3>Counting down</h3>
-        <div class="count" id="count"></div>
-      </div>
+        <h3>Dress code</h3>${ev.dress?`<p>${esc(ev.dress)}</p>`:""}${pal?`<div class="palette">${pal}</div>`:""}</div>`:""}
+      <div class="panel"><h3>Counting down</h3><div class="count" id="count"></div></div>
 
       ${prog?`<div class="section">${div}<h2>Programme</h2><ul class="prog">${prog}</ul></div>`:""}
       ${notes?`<div class="section">${div}<h2>Good to know</h2><ul class="notes">${notes}</ul></div>`:""}
 
       <section class="rsvp" id="rsvp">
-        <div class="sprig tl">${tpl("sprigTpl")}</div><div class="sprig br">${tpl("sprigTpl")}</div>
-        ${closed?`<p class="eyebrow">RSVP</p><h2 style="margin-top:4px">Replies are now closed</h2><p class="muted small">Thank you. ${esc(who)} look forward to celebrating with you.</p>`:`
+        <div class="sprig tl">${ORN.corner(D.orn)}</div><div class="sprig br">${ORN.corner(D.orn)}</div>
+        ${closed?`<p class="eyebrow">RSVP</p><h2 style="margin-top:4px">Replies are now closed</h2><p class="muted small">Thank you. ${esc(who)} ${plural?"look":"looks"} forward to celebrating with you.</p>`:`
         <p class="eyebrow">${rb?"Kindly reply by":"Kindly reply"}</p>
         ${rb?`<h2 style="margin-top:4px">${esc(rb)}</h2>`:""}
         <p class="muted small">${open?"Please let us know if you can join us.":party>1?`We have reserved ${party} seats in your honour.`:"We have reserved a seat in your honour."}</p>
@@ -391,89 +532,66 @@ function render(ev,g,code){
           <button class="backlink" type="button" data-back>Back</button>
         </form>`}
       </section>
-
       <section class="pass" id="pass"></section>
-
-      <div class="links" style="margin-top:22px">
-        <button class="btn btn-line" id="calBtn" type="button">Add to calendar</button>
+      <p class="signoff">With love,<b>${esc(who)}</b></p>
+      <div class="links" style="margin-top:22px"><button class="btn btn-line" id="calBtn" type="button">Add to calendar</button></div>
       </div>
     </article>
     <footer>Designed by <a href="https://servicelinkzm.com/#invitations" target="_blank" rel="noopener">ServiceLink</a></footer>
   </div>`;
-  el.querySelectorAll("[data-crown]").forEach(n=>n.innerHTML=tpl("crownTpl"));
-  screen("#invite");window.scrollTo(0,0);
+  screen("#invite");if(!THUMB)window.scrollTo(0,0);
 
-  /* countdown */
   const target=new Date(ev.date+"T"+(ev.time||"00:00")+":00");
   const cEl=$("#count");
   const tick=()=>{const ms=Math.max(0,target-new Date());const dd=Math.floor(ms/864e5),hh=Math.floor(ms/36e5)%24,mm=Math.floor(ms/6e4)%60;
     cEl.innerHTML=ms?`<div><b>${dd}</b><span>Days</span></div><div><b>${hh}</b><span>Hours</span></div><div><b>${mm}</b><span>Minutes</span></div>`:`<p class="lead">Today is the day!</p>`;};
   tick();clearInterval(window.__tick);window.__tick=setInterval(tick,30000);
 
-  /* calendar */
   $("#calBtn").onclick=()=>{
-    const pad=n=>String(n).padStart(2,"0"),fx=s=>String(s||"").replace(/[\\,;]/g,"\\$&");
+    const fx=s=>String(s||"").replace(/[\\,;]/g,"\\$&");
     const st=ev.date.replace(/-/g,"")+"T"+ev.time.replace(":","")+"00",en=ev.date.replace(/-/g,"")+"T"+(ev.end||ev.time).replace(":","")+"00";
     const now=new Date(),stamp=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+"T"+pad(now.getUTCHours())+pad(now.getUTCMinutes())+"00Z";
-    const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ServiceLink//Invitation//EN","BEGIN:VEVENT","UID:"+SLUG+"-"+(code||"guest")+"@servicelinkzm.com","DTSTAMP:"+stamp,
+    const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ServiceLink//Invitation//EN","BEGIN:VEVENT","UID:"+(SLUG||"demo")+"-"+(code||"guest")+"@servicelinkzm.com","DTSTAMP:"+stamp,
       "DTSTART;TZID=Africa/Lusaka:"+st,"DTEND;TZID=Africa/Lusaka:"+en,"SUMMARY:"+fx((wed?"Wedding of ":ev.event_type+" · ")+who),
       "LOCATION:"+fx(ev.venue+(ev.area?", "+ev.area:"")),"DESCRIPTION:"+fx(ev.dress?"Dress code: "+ev.dress:""),"END:VEVENT","END:VCALENDAR"].join("\r\n");
     const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
     a.download=(wed?"wedding-":"event-")+String(ev.a).toLowerCase().replace(/[^a-z0-9]+/g,"-")+".ics";document.body.appendChild(a);a.click();a.remove();
   };
 
-  /* rsvp */
   const rs=$("#rsvp"),pass=$("#pass"),choice=$("#choice"),yes=$("#yesForm"),no=$("#noForm");
   const ref=g?g.ref:"";
   const dateTxt=`${wk}, ${d.getDate()} ${mon} ${d.getFullYear()}`;
-  const yesMsg=r=>`Hello ${who},\n\nThis is ${r.name}. ${r.n>1?"We":"I"} joyfully ACCEPT your ${wed?"wedding ":""}invitation for ${dateTxt}.\n\nAttending: ${r.n}\n`+(r.m?`Meal: ${r.m}\n`:"")+(r.d?`Dietary needs: ${r.d}\n`:"")+(ref?`Reference: ${ref}`:"")+(g&&g.table?`\nTable: ${g.table}`:"");
+  const yesMsg=r=>`Hello ${who},\n\nThis is ${r.name}. ${r.n>1?"We":"I"} joyfully ACCEPT your ${wed?"wedding ":ev.event_type.toLowerCase()+" "}invitation for ${dateTxt}.\n\nAttending: ${r.n}\n`+(r.m?`Meal: ${r.m}\n`:"")+(r.d?`Dietary needs: ${r.d}\n`:"")+(ref?`Reference: ${ref}`:"")+(g&&g.table?`\nTable: ${g.table}`:"");
   const noMsg=r=>`Hello ${who},\n\nThis is ${r.name}. Thank you for your kind invitation. Sadly ${g&&g.party>1?"we":"I"} will not be able to attend on ${d.getDate()} ${mon} ${d.getFullYear()}.`+(r.w?`\n\n${r.w}`:"")+(ref?`\n\nReference: ${ref}`:"");
-
   function showReply(r,saved){
     rs.style.display="none";pass.style.display="block";
-    const savedNote=saved===false?"":draft?"Preview: this reply was not saved. ":"Your reply has been saved. ";
+    const savedNote=demo?"This is a sample, so nothing was sent. ":saved===false?"":draft?"Preview: this reply was not saved. ":"Your reply has been saved. ";
     if(r.yes){
       const seats=g?String(g.seats||"").split(/[,;/ ]+/).filter(Boolean).slice(0,r.n).join(", "):"";
-      pass.innerHTML=`
-        <div class="ticket reveal">
-          <div class="top">
-            <p class="eyebrow">${g?"Guest pass":"RSVP confirmation"}</p>
-            <h2 class="gold-text" style="font-family:var(--script);font-size:40px;font-weight:400;margin:4px 0">${esc(who)}</h2>
-            <p class="muted small">${esc(dateTxt)} · ${esc(ev.time)} hrs</p>
-            <span class="stamp">Attending</span>
-          </div>
+      pass.innerHTML=`<div class="ticket reveal"><div class="top"><p class="eyebrow">${g?"Guest pass":"RSVP confirmation"}</p>
+            <h2 style="font-family:var(--fn);font-size:38px;font-weight:400;margin:4px 0;color:var(--ac)">${esc(who)}</h2>
+            <p class="muted small">${esc(dateTxt)} · ${esc(ev.time)} hrs</p><span class="stamp">Attending</span></div>
           <div class="tear"></div>
-          <div class="grid">
-            <div class="wide"><span>Guest</span><b>${esc(r.name)}</b></div>
+          <div class="grid"><div class="wide"><span>Guest</span><b>${esc(r.name)}</b></div>
             ${g&&g.table?`<div><span>Table</span><b>${esc(g.table)}</b></div>`:""}
             ${seats?`<div><span>Seat${seats.includes(",")?"s":""}</span><b>${esc(seats)}</b></div>`:""}
-            <div><span>Attending</span><b>${r.n}</b></div>
-            ${r.m?`<div><span>Meal</span><b>${esc(r.m)}</b></div>`:""}
+            <div><span>Attending</span><b>${r.n}</b></div>${r.m?`<div><span>Meal</span><b>${esc(r.m)}</b></div>`:""}
             <div class="wide"><span>Venue</span><b>${esc(ev.venue)}${ev.area?", "+esc(ev.area):""}</b></div>
-            ${ev.dress?`<div class="wide"><span>Dress code</span><b>${esc(ev.dress)}</b></div>`:""}
-          </div>
-          ${ref?`<p class="ref">REF ${esc(ref)}</p>`:""}
-        </div>
-        <div class="pass-actions">
-          <a class="btn btn-wa block" href="${waLink(ev.wa,yesMsg(r))}" target="_blank" rel="noopener">Send my reply on WhatsApp</a>
-          <a class="btn btn-line block" href="${mapLink(ev.map||(ev.venue+" "+(ev.area||"")))}" target="_blank" rel="noopener">Get directions</a>
-        </div>
-        <p class="note-sent">${esc(savedNote)}Tap “Send my reply on WhatsApp”, then press send in WhatsApp.${g?"<br>Please show this pass on arrival.":""}</p>
+            ${ev.dress?`<div class="wide"><span>Dress code</span><b>${esc(ev.dress)}</b></div>`:""}</div>
+          ${ref?`<p class="ref">REF ${esc(ref)}</p>`:""}</div>
+        <div class="pass-actions">${demo?"":`<a class="btn btn-wa block" href="${waLink(ev.wa,yesMsg(r))}" target="_blank" rel="noopener">Send my reply on WhatsApp</a>`}
+          <a class="btn btn-line block" href="${mapLink(ev.map||(ev.venue+" "+(ev.area||"")))}" target="_blank" rel="noopener">Get directions</a></div>
+        <p class="note-sent">${esc(savedNote)}${demo?"":"Tap “Send my reply on WhatsApp”, then press send in WhatsApp."}${g?"<br>Please show this pass on arrival.":""}</p>
         ${closed?"":`<button class="backlink" type="button" id="changeBtn">Change my reply</button>`}`;
     }else{
-      pass.innerHTML=`
-        <div class="ticket reveal"><div class="top">
-          <p class="eyebrow">Thank you</p>
-          <h2 style="margin-top:6px">You will be missed</h2>
-          <p class="muted small" style="margin-top:6px">${esc(who)} ${plural?"appreciate":"appreciates"} you letting ${plural?"them":"them"} know.</p>
-        </div></div>
-        <div class="pass-actions"><a class="btn btn-wa block" href="${waLink(ev.wa,noMsg(r))}" target="_blank" rel="noopener">Send my reply on WhatsApp</a></div>
-        <p class="note-sent">${esc(savedNote)}Tap the button, then press send in WhatsApp.</p>
+      pass.innerHTML=`<div class="ticket reveal"><div class="top"><p class="eyebrow">Thank you</p><h2 style="margin-top:6px">You will be missed</h2>
+          <p class="muted small" style="margin-top:6px">${esc(who)} ${plural?"appreciate":"appreciates"} you letting them know.</p></div></div>
+        ${demo?"":`<div class="pass-actions"><a class="btn btn-wa block" href="${waLink(ev.wa,noMsg(r))}" target="_blank" rel="noopener">Send my reply on WhatsApp</a></div>`}
+        <p class="note-sent">${esc(savedNote)}${demo?"":"Tap the button, then press send in WhatsApp."}</p>
         ${closed?"":`<button class="backlink" type="button" id="changeBtn">Change my reply</button>`}`;
     }
     const cb=$("#changeBtn");
-    if(cb)cb.onclick=()=>{pass.style.display="none";rs.style.display="block";show(null);
-      const s=store.get(KEY)||{};if(open&&s.reply){const a=$("#f-name"),b=$("#f-name2");if(a)a.value=s.reply.name||"";if(b)b.value=s.reply.name||"";}};
+    if(cb)cb.onclick=()=>{pass.style.display="none";rs.style.display="block";show(null);const s=store.get(KEY)||{};if(open&&s.reply){const a=$("#f-name"),b=$("#f-name2");if(a)a.value=s.reply.name||"";if(b)b.value=s.reply.name||"";}};
     pass.scrollIntoView({behavior:"smooth",block:"start"});
   }
   function show(w){if(!choice)return;choice.style.display=w?"none":"grid";yes.style.display=w==="yes"?"block":"none";no.style.display=w==="no"?"block":"none";rs.querySelectorAll("[data-ferr]").forEach(x=>x.textContent="");}
@@ -482,6 +600,7 @@ function render(ev,g,code){
     async function send(f,r){
       const b=f.querySelector("button[type=submit]"),fe=f.querySelector("[data-ferr]");fe.textContent="";
       if(open&&String(r.name||"").trim().length<2){fe.textContent="Please type your name.";return;}
+      if(demo){showReply(r,true);return;}
       b.disabled=true;const old=b.textContent;b.textContent="Saving…";
       const s=store.get(KEY)||{};let saved=false;
       try{const res=await rpc("invite_reply",{p_slug:SLUG,p_code:code,p_name:open?r.name:null,p_rsvp:r.yes?"yes":"no",p_attending:r.yes?r.n:0,p_meal:r.m||null,p_dietary:r.d||null,p_message:r.w||null,p_reply_id:open&&s.reply_id?s.reply_id:null});
@@ -490,20 +609,17 @@ function render(ev,g,code){
       }catch(e){saved=false;}
       b.disabled=false;b.textContent=old;
       if(!open)s.code=code;s.reply=r;store.set(KEY,s);
-      showReply(r,saved?true:false);
+      showReply(r,saved);
       if(!saved)$("#pass .note-sent").insertAdjacentHTML("afterbegin","We couldn't save your reply online just now, so please send it on WhatsApp. ");
     }
     yes.onsubmit=e=>{e.preventDefault();send(yes,{yes:true,name:open?$("#f-name").value.trim():g.name,n:+$("#f-n").value,m:$("#f-m")?$("#f-m").value:"",d:$("#f-d").value.trim()});};
     no.onsubmit=e=>{e.preventDefault();send(no,{yes:false,name:open?$("#f-name2").value.trim():g.name,w:$("#f-w").value.trim()});};
   }
-  /* earlier reply: this phone first, then what was saved online */
-  const s=store.get(KEY);
-  let prev=s&&s.reply&&(open||s.code===code)?s.reply:null;
-  if(!prev&&g&&g.rsvp)prev=g.rsvp==="yes"?{yes:true,name:g.name,n:g.attending||1,m:g.meal||"",d:g.dietary||""}:{yes:false,name:g.name,w:g.message||""};
-  if(prev){showReply(prev,true);window.scrollTo(0,0);}
+  if(!demo){const s=store.get(KEY);let prev=s&&s.reply&&(open||s.code===code)?s.reply:null;
+    if(!prev&&g&&g.rsvp)prev=g.rsvp==="yes"?{yes:true,name:g.name,n:g.attending||1,m:g.meal||"",d:g.dietary||""}:{yes:false,name:g.name,w:g.message||""};
+    if(prev){showReply(prev,true);window.scrollTo(0,0);}}
 }
 start();
-
 </script>
 </body>
 </html>
