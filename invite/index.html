@@ -380,20 +380,20 @@ const typeLow=ev=>String(ev.event_type||"celebration").toLowerCase();
 
 /* sample cards for the design gallery */
 const SAMPLE={
- wedding:{event_type:"Wedding",a:"Joseph",b:"Mary",date:"2027-11-04",time:"10:00",end:null,venue:"Zaf Mess",area:"Chamba Valley, Lusaka",dress:"Champagne and gold",
-   programme:[{time:"10:00",item:"Ceremony"},{time:"14:00",item:"Photos"},{time:"18:00",item:"Reception and dinner"}],notes:["Please arrive 30 minutes early.","Secure parking is available."],meals:["Beef","Chicken"]},
- kitchen:{event_type:"Kitchen party",a:"Mary",b:null,date:"2027-10-16",time:"14:00",end:"18:00",venue:"The Garden Venue",area:"Kabulonga, Lusaka",dress:"Chitenge chic",
-   programme:[{time:"14:00",item:"Welcome and refreshments"},{time:"15:00",item:"Games and advice for the bride"},{time:"16:30",item:"Gifts"},{time:"17:30",item:"Dinner"}],notes:["Ladies only.","Bring a kitchen gift for the bride."],meals:[]},
- graduation:{event_type:"Graduation",a:"Chanda Mwila",b:null,invite_line:"on graduating with a Bachelor of Accountancy",date:"2027-07-24",time:"12:00",end:null,venue:"The Family Home",area:"Ibex Hill, Lusaka",dress:"Smart casual",
-   programme:[{time:"12:00",item:"Welcome"},{time:"13:00",item:"Lunch"},{time:"15:00",item:"Speeches and cake"}],notes:["Come and celebrate with us!"],meals:[]},
- other:{event_type:"Anniversary",a:"Mr & Mrs Phiri",b:null,intro:"You are invited to celebrate",invite_line:"25 years of marriage",date:"2027-08-14",time:"18:00",end:null,venue:"The Grand Hall",area:"Lusaka",dress:"Black tie",
-   programme:[{time:"18:00",item:"Cocktails"},{time:"19:00",item:"Dinner"},{time:"20:30",item:"Speeches and dancing"}],notes:["Kindly reply by the date below."],meals:[]}
+ wedding:{event_type:"Wedding",a:"Bride",b:"Groom",date:"2028-01-15",time:"10:00",end:null,venue:"Venue name",area:"Area, City",dress:"Your dress code",
+   programme:[{time:"10:00",item:"Ceremony"},{time:"14:00",item:"Photos"},{time:"18:00",item:"Reception"}],notes:["Your notes for guests go here."],meals:[]},
+ kitchen:{event_type:"Kitchen party",a:"Bride-to-be",b:null,date:"2028-01-15",time:"14:00",end:"18:00",venue:"Venue name",area:"Area, City",dress:"Your dress code",
+   programme:[{time:"14:00",item:"Welcome"},{time:"15:00",item:"Games and advice"},{time:"16:30",item:"Gifts"},{time:"17:30",item:"Dinner"}],notes:["Your notes for guests go here."],meals:[]},
+ graduation:{event_type:"Graduation",a:"Graduate",b:null,invite_line:"on their graduation",date:"2028-01-15",time:"12:00",end:null,venue:"Venue name",area:"Area, City",dress:"Your dress code",
+   programme:[{time:"12:00",item:"Welcome"},{time:"13:00",item:"Lunch"},{time:"15:00",item:"Speeches and cake"}],notes:["Your notes for guests go here."],meals:[]},
+ other:{event_type:"Celebration",a:"Host's name",b:null,intro:"You are invited",invite_line:"to celebrate a special occasion",date:"2028-01-15",time:"18:00",end:null,venue:"Venue name",area:"Area, City",dress:"Your dress code",
+   programme:[{time:"18:00",item:"Arrival"},{time:"19:00",item:"Dinner"},{time:"20:30",item:"Speeches and dancing"}],notes:["Your notes for guests go here."],meals:[]}
 };
 
 async function start(){
   if(DEMO){const d=DS.get(DEMO);applyDesign(d.id);const s=Object.assign({slug:"demo",mode:"code",status:"live",rsvp_by:"2027-06-30",wa:"260764922544",palette:[]},SAMPLE[d.cat]);
     if(d.cat==="wedding")s.palette=[d.c.paper,d.c.accent2,d.c.accent];
-    render(s,{name:"Sally",greet:"Sally",party:2,table:"4",seats:"4A 4B",ref:"SAL-T34D"},"DEMO");return;}
+    render(s,{name:"Guest",greet:"Guest",party:2,table:"1",seats:"1A 1B",ref:"ABC-1234"},"DEMO");return;}
   if(!SLUG){applyDesign("w01");message("Invitation not found","This link is missing part of its address. Please check the link with the person who sent it to you.");return;}
   screen("#loading");
   let cover;
@@ -463,7 +463,7 @@ function render(ev,g,code){
   el.innerHTML=`
   <div class="wrap">
     ${draft?`<p class="banner">Preview. Only ServiceLink can see this card. Set it to <b>Live</b> so guests can open it. Replies sent from a preview are not saved.</p>`:""}
-    ${demo&&!THUMB?`<p class="banner">Sample design: <b>${esc(D.name)}</b>. Your own names, date and details go here.</p>`:""}
+    ${demo&&!THUMB?`<p class="banner">Sample design: <b>${esc(D.name)}</b>. Your own names, date, details and colours go here.</p>`:""}
     <article class="card reveal">
       <span class="oc tl">${ORN.corner(D.orn)}</span><span class="oc tr">${ORN.corner(D.orn)}</span><span class="oc bl">${ORN.corner(D.orn)}</span><span class="oc br">${ORN.corner(D.orn)}</span>
       <span class="wax"><span>${esc(initials)}</span></span>
