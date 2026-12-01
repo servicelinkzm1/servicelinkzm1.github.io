@@ -1066,7 +1066,7 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
   <div class="phead"><div class="phead-orb"></div><div class="wrap">
     <span class="eyebrow">ServiceLink Digital Invitations</span>
     <h1>Invitations your guests <span class="gold">open on their phones.</span></h1>
-    <p class="lead">Beautiful digital invitations for weddings, kitchen parties, birthdays, graduations and every celebration. Designed for you, with a personal link and code for each guest.</p>
+    <p class="lead">Beautiful digital invitations for weddings, kitchen parties, graduations and every celebration. Designed for you, with a personal link and code for each guest.</p>
   </div></div>
   <div class="sec" style="padding-top:40px"><div class="wrap" style="display:grid;gap:36px">
     <div class="inv-feats">
@@ -1084,7 +1084,7 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
     <form class="form dash-card" id="invForm" novalidate>
       <div style="display:grid;gap:6px"><span class="eyebrow">Request an invitation</span><h2>Tell us about your event</h2><p class="hint">Price by quote. Nothing to pay now.</p></div>
       <div id="invGate"></div>
-      <div class="f2"><div class="fld"><label for="iv-type">Type of event *</label><select id="iv-type"><option>Wedding</option><option>Kitchen party</option><option>Bridal shower</option><option>Engagement</option><option>Birthday</option><option>Baby shower</option><option>Graduation</option><option>Anniversary</option><option>Church or community event</option><option>Corporate event</option><option>Other</option></select></div>
+      <div class="f2"><div class="fld"><label for="iv-type">Type of event *</label><select id="iv-type"><option>Wedding</option><option>Kitchen party</option><option>Bridal shower</option><option>Engagement</option><option>Baby shower</option><option>Graduation</option><option>Anniversary</option><option>Church or community event</option><option>Corporate event</option><option>Other</option></select></div>
       <div class="fld"><label for="iv-names">Names on the invitation *</label><input id="iv-names" maxlength="120" required placeholder="e.g. Chanda &amp; Mulenga"><span class="err">Add the names.</span></div></div>
       <div class="f2"><div class="fld"><label for="iv-date">Event date</label><input id="iv-date" type="date"></div>
       <div class="fld"><label for="iv-time">Time</label><input id="iv-time" maxlength="40" placeholder="e.g. 10:00 hrs"></div></div>
@@ -3025,7 +3025,7 @@ async function renderAdminInvitations(){
 /* ---------- invitation cards (servicelinkzm.com/invite/?e=…) ---------- */
 const IC_ST={draft:"Draft",live:"Live",closed:"Replies closed"},IC_CL={draft:"pending",live:"ok",closed:"bad"};
 const IC_THEMES=[["champagne","Champagne & gold"],["navy","Navy & gold"],["sage","Sage & gold"],["blush","Blush & gold"]];
-const IC_TYPES=["Wedding","Kitchen party","Bridal shower","Engagement","Traditional wedding","Anniversary","Birthday","Graduation","Baby shower","Church event","Corporate event"];
+const IC_TYPES=["Wedding","Kitchen party","Bridal shower","Engagement","Traditional wedding","Anniversary","Graduation","Baby shower","Church event","Corporate event"];
 const IC_PAL=["#FFFFFF","#F3E7D9","#E2CBAE","#C9A45C"];
 let invSub="requests";
 const icLink=e=>"https://servicelinkzm.com/invite/?e="+e.slug;
