@@ -455,8 +455,10 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
 .leo-think{display:flex;align-items:center;gap:8px;font-size:.85rem;color:#5f6b85;font-style:italic}.leo-think i{width:34px;height:34px;border-radius:50%;background:#fff url(/img/leo-think-head.webp) center/110% no-repeat;border:2px solid #C9962B;flex:none}
 .leo-think span::after{content:"";animation:leodots 1.2s steps(4) infinite}@keyframes leodots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 .leo-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;width:64px;height:64px;border-radius:50%;border:3px solid #C9962B;background:#fff url(/img/leo-head.webp) center/112% no-repeat;box-shadow:0 12px 26px -10px rgba(11,31,63,.6);cursor:pointer;padding:0}
-.leo-fab:hover{transform:translateY(-2px)}.leo-fab:focus-visible{outline:3px solid #0b2a6b;outline-offset:3px}
-.leo-tip{position:fixed;right:88px;bottom:calc(30px + env(safe-area-inset-bottom,0px));z-index:90;background:#0B1F3F;color:#fff;border-radius:14px;padding:8px 12px;font-size:.85rem;box-shadow:0 10px 22px -10px rgba(0,0,0,.5);pointer-events:none;opacity:0;transform:translateX(6px);transition:.3s}
+.leo-fab:hover{transform:translateY(-2px)}
+.leo-fab::after{content:"Chat";position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);background:#C9962B;color:#0B1F3F;font-family:inherit;font-weight:700;font-size:.9rem;line-height:1;padding:8px 14px;border-radius:999px;box-shadow:0 8px 18px -8px rgba(11,31,63,.6);white-space:nowrap}
+.leo-fab[aria-expanded="true"]::after{display:none}.leo-fab:focus-visible{outline:3px solid #0b2a6b;outline-offset:3px}
+.leo-tip{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:90;background:#0B1F3F;color:#fff;border-radius:14px;padding:8px 12px;font-size:.85rem;box-shadow:0 10px 22px -10px rgba(0,0,0,.5);pointer-events:none;opacity:0;transform:translateX(6px);transition:.3s}
 .leo-tip.on{opacity:1;transform:none}
 .leo-panel{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:91;width:min(380px,calc(100vw - 24px));max-height:min(620px,calc(100vh - 120px));display:flex;flex-direction:column;background:#fff;color:#1b2333;border-radius:22px;box-shadow:0 30px 60px -20px rgba(11,31,63,.55),0 0 0 1px rgba(11,31,63,.08);overflow:hidden}
 .leo-panel[hidden]{display:none}
