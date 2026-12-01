@@ -52,5 +52,7 @@ function ring(key){const n=22,R=138;let s="";const k=key==="laurel"||key==="leav
  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;if(Math.abs(Math.sin(a/2))<.12)continue;const x=150+Math.sin(a)*R,y=150-Math.cos(a)*R;const deg=a*180/Math.PI+(i%2?40:-40);
    s+=(k==="floral"&&i%5===0)?rose(x,y,.55):leaf(x,y,.62,deg);}
  return S("0 0 300 300",`<circle cx="150" cy="150" r="${R}" stroke-width=".8" opacity=".6"/><circle cx="150" cy="150" r="${R-12}" stroke-width=".5" opacity=".5"/>`+s+(k==="floral"?rose(150,12,.9):star(150,12,.8,1)),"ring");}
-window.SL_ORN={top:k=>S("0 0 300 110",(T[k]||T.floral)(),"otop"),div:k=>S("0 0 120 20",(DIV[k]||DIV.floral)(),"odiv"),corner:k=>S("0 0 80 80",(CORNER[k]||CORNER.leaves)()),ring};
+const REAL=["floral","bloom","leaves"],FL=(k,p)=>p&&window.SL_FLORA&&REAL.includes(k);
+window.SL_ORN={top:(k,p)=>FL(k,p)?SL_FLORA.top(k,p):S("0 0 300 110",(T[k]||T.floral)(),"otop"),div:(k,p)=>FL(k,p)?SL_FLORA.div(k,p):S("0 0 120 20",(DIV[k]||DIV.floral)(),"odiv"),
+  corner:(k,p)=>FL(k,p)?SL_FLORA.corner(k,p):S("0 0 80 80",(CORNER[k]||CORNER.leaves)()),ring:(k,p)=>FL(k,p)?SL_FLORA.ring(k,p):ring(k)};
 })();

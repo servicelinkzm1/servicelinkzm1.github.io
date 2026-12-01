@@ -30,6 +30,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .body{position:relative}
 .orn,.otop,.odiv,.oc,.ring{color:var(--ac)}
 .otop{display:block;width:280px;max-width:86%;margin:-8px auto 10px}
+.otop.real{width:310px;max-width:96%}.odiv.real{width:150px}.L-frame .oc:has(.real),.oc svg{overflow:visible}
 .odiv{display:block;width:120px;margin:24px auto}
 .oc{position:absolute;width:78px;height:78px;display:none;pointer-events:none}
 .oc svg{width:100%;height:100%}
@@ -326,8 +327,9 @@ footer a{color:inherit}
 </main>
 <main id="invite" style="display:none" aria-live="polite"></main>
 
-<script src="/invite/designs.js?v=3"></script>
-<script src="/invite/orn.js?v=3"></script>
+<script src="/invite/designs.js?v=4"></script>
+<script src="/invite/flora.js?v=4"></script>
+<script src="/invite/orn.js?v=4"></script>
 <script>
 const Q=new URLSearchParams(location.search);
 const DEMO=(Q.get("demo")||"").toLowerCase(),THUMB=Q.has("thumb");
@@ -368,8 +370,8 @@ function applyDesign(id,theme,colors){
   document.querySelector('meta[name=theme-color]').content=c.bg;
   if(!document.getElementById("dfonts")){const l=document.createElement("link");l.id="dfonts";l.rel="stylesheet";l.href=DS.fontsUrl(d);document.head.appendChild(l);}
   else document.getElementById("dfonts").href=DS.fontsUrl(d);
-  const cor=ORN.corner(d.orn);document.querySelectorAll("#lock .oc").forEach(e=>e.innerHTML=cor);
-  $("#lockOrn").innerHTML=d.layout==="letter"?"":ORN.top(d.orn);
+  const cor=ORN.corner(d.orn,d.fl);document.querySelectorAll("#lock .oc").forEach(e=>e.innerHTML=cor);
+  $("#lockOrn").innerHTML=d.layout==="letter"?"":ORN.top(d.orn,d.fl);
   return d;
 }
 
@@ -445,7 +447,7 @@ function render(ev,g,code){
   const d=new Date(ev.date+"T00:00:00");
   const wk=d.toLocaleDateString("en-GB",{weekday:"long"}),mon=d.toLocaleDateString("en-GB",{month:"long"});
   const rb=ev.rsvp_by?new Date(ev.rsvp_by+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"";
-  const D=CUR,div=ORN.div(D.orn);
+  const D=CUR,div=ORN.div(D.orn,D.fl);
   const pal=(ev.palette||[]).map(c=>/^#[0-9a-f]{3,8}$/i.test(c)?`<i style="background:${c}"></i>`:"").join("");
   const prog=(ev.programme||[]).map(p=>`<li><time>${esc(p.time)}</time><span>${esc(p.item)}</span></li>`).join("");
   const notes=(ev.notes||[]).map(n=>`<li>${esc(n)}</li>`).join("");
@@ -465,13 +467,13 @@ function render(ev,g,code){
     ${draft?`<p class="banner">Preview. Only ServiceLink can see this card. Set it to <b>Live</b> so guests can open it. Replies sent from a preview are not saved.</p>`:""}
     ${demo&&!THUMB?`<p class="banner">Sample design: <b>${esc(D.name)}</b>. Your own names, date, details and colours go here.</p>`:""}
     <article class="card reveal">
-      <span class="oc tl">${ORN.corner(D.orn)}</span><span class="oc tr">${ORN.corner(D.orn)}</span><span class="oc bl">${ORN.corner(D.orn)}</span><span class="oc br">${ORN.corner(D.orn)}</span>
+      <span class="oc tl">${ORN.corner(D.orn,D.fl)}</span><span class="oc tr">${ORN.corner(D.orn,D.fl)}</span><span class="oc bl">${ORN.corner(D.orn,D.fl)}</span><span class="oc br">${ORN.corner(D.orn,D.fl)}</span>
       <span class="wax"><span>${esc(initials)}</span></span>
       <header class="hero">
         <div class="tstrip"><span>${esc(ev.event_type)}</span><span>${g?"Admit "+party:"Invitation"}</span></div>
-        ${ORN.top(D.orn)}
+        ${ORN.top(D.orn,D.fl)}
         <div class="bigdate">${pad(d.getDate())}<i>·</i>${pad(d.getMonth()+1)}<i>·</i>${String(d.getFullYear()).slice(2)}</div>
-        <div class="medal">${ORN.ring(D.orn)}
+        <div class="medal">${ORN.ring(D.orn,D.fl)}
           ${g?`<p class="greet">Dear ${esc(g.greet||g.name)},</p>`:""}
           <p class="eyebrow">${esc(intro)}</p>
           <h1 class="names">${esc(ev.a)}${ev.b?`<span class="amp">&amp;</span>${esc(ev.b)}`:""}</h1>
@@ -503,7 +505,7 @@ function render(ev,g,code){
       ${notes?`<div class="section">${div}<h2>Good to know</h2><ul class="notes">${notes}</ul></div>`:""}
 
       <section class="rsvp" id="rsvp">
-        <div class="sprig tl">${ORN.corner(D.orn)}</div><div class="sprig br">${ORN.corner(D.orn)}</div>
+        <div class="sprig tl">${ORN.corner(D.orn,D.fl)}</div><div class="sprig br">${ORN.corner(D.orn,D.fl)}</div>
         ${closed?`<p class="eyebrow">RSVP</p><h2 style="margin-top:4px">Replies are now closed</h2><p class="muted small">Thank you. ${esc(who)} ${plural?"look":"looks"} forward to celebrating with you.</p>`:`
         <p class="eyebrow">${rb?"Kindly reply by":"Kindly reply"}</p>
         ${rb?`<h2 style="margin-top:4px">${esc(rb)}</h2>`:""}

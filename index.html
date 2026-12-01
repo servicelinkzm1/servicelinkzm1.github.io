@@ -1232,7 +1232,7 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script src="/invite/designs.js?v=3"></script>
+<script src="/invite/designs.js?v=4"></script>
 <script>
 (function(){
 "use strict";
@@ -2965,7 +2965,7 @@ let ivGalCat=null;
 function invGallery(force){const box=$("#ivDesigns");if(!box||!window.SL_DESIGNS)return;const DS=window.SL_DESIGNS,cat=DS.catFor($("#iv-type").value);
   if(cat===ivGalCat&&!force)return;ivGalCat=cat;const cur=$("#iv-design").value;const list=DS.list.filter(d=>d.cat===cat);
   if(cur&&!list.some(d=>d.id===cur))$("#iv-design").value="";
-  box.innerHTML=list.map(d=>`<div class="dtile" role="button" tabindex="0" data-dz="${d.id}" aria-pressed="${$("#iv-design").value===d.id}"><div class="dframe"><iframe loading="lazy" tabindex="-1" aria-hidden="true" title="" src="/invite/?demo=${d.id}&thumb=1&v=3"></iframe></div><div class="dmeta"><b>${esc(d.name)}</b><a href="/invite/?demo=${d.id}" target="_blank" rel="noopener">See it big</a></div><span class="dpick">${$("#iv-design").value===d.id?"✓ Chosen":"Tap to choose"}</span></div>`).join("");}
+  box.innerHTML=list.map(d=>`<div class="dtile" role="button" tabindex="0" data-dz="${d.id}" aria-pressed="${$("#iv-design").value===d.id}"><div class="dframe"><iframe loading="lazy" tabindex="-1" aria-hidden="true" title="" src="/invite/?demo=${d.id}&thumb=1&v=4"></iframe></div><div class="dmeta"><b>${esc(d.name)}</b><a href="/invite/?demo=${d.id}" target="_blank" rel="noopener">See it big</a></div><span class="dpick">${$("#iv-design").value===d.id?"✓ Chosen":"Tap to choose"}</span></div>`).join("");}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-dz]");if(!t||e.target.closest("a"))return;$("#iv-design").value=t.dataset.dz;$("#ivDesignFld").classList.remove("bad");
   $$("#ivDesigns [data-dz]").forEach(x=>{const on=x===t;x.setAttribute("aria-pressed",on);x.querySelector(".dpick").textContent=on?"✓ Chosen":"Tap to choose";});});
 document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest("[data-dz]");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();t.click();}});
