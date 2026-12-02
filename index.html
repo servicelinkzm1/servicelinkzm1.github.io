@@ -1335,6 +1335,12 @@ const SOL=[
  {t:"ISBN & publishing support",g:"Publishing",d:"ServiceLink Business Solutions is an independent Zambian publisher helping authors get their own ISBN, so bookshops, libraries and online stores can list their book.",items:["ISBN application support: K300","Print-ready barcode: +K100","Copyright page with your ISBN","Book and workbook formatting","Book cover design","Print-ready PDF files"],n:"We don't sell ISBNs. Your ISBN is issued in your name and belongs to you; our fee covers the application service. Send us your details and your book's title, we prepare and submit the application, then add the ISBN to your copyright page."},
  {t:"Real estate services",g:"Real estate",d:"Property support from a holder of the Certificate in General Estate Agency from the Zambia Institute of Estate Agents (ZIEA).",items:["Property listings on ServiceLink","Property adverts and flyers","Property brochures and photo layouts","Viewing booking pages","Landlord document templates","Rental record sheets"],n:"Owners and estate agents can list houses, land, offices and shops in the Property & real estate section, where clients send enquiries and book viewings."}
 ];
+/* Estate agency services: switched off until Lisa's ZIEA practising certificate (Jan-Dec 2027) is issued. Put the certificate number in ZIEA_NO to switch them on. */
+const ZIEA_NO="";
+if(ZIEA_NO){const r=SOL.find(x=>x.g==="Real estate");
+ r.d="Buying, selling, letting and managing property with a ZIEA-registered estate agent (practising certificate no. "+ZIEA_NO+").";
+ r.items=["Buying property","Selling property","Letting and finding tenants","Property management","Property valuation referrals"].concat(r.items);
+ r.n="Lisa Seta is registered with the Zambia Institute of Estate Agents under the Estate Agents Act No. 21 of 2000, practising certificate no. "+ZIEA_NO+". Owners and estate agents can also list houses, land, offices and shops in the Property & real estate section.";}
 const EDITIONS=["Business","Productivity","Women's","Student"];
 const ED_TITLE={"Business":"Business Diary","Productivity":"Productivity Diary","Women's":"Planner & Wellness Diary","Student":"Student Diary"};
 const ED_INK={"Business":"#F3D98F","Productivity":"#D9E8E1","Women's":"#F2C9B6","Student":"#F0A982"};
