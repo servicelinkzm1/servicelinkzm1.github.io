@@ -392,12 +392,18 @@ const SAMPLE={
    programme:[{time:"18:00",item:"Arrival"},{time:"19:00",item:"Dinner"},{time:"20:30",item:"Speeches and dancing"}],notes:["Your notes for guests go here."],meals:[]}
 };
 
+let HOSTPV=false;
 async function start(){
   if(DEMO){const d=DS.get(DEMO);applyDesign(d.id);const s=Object.assign({slug:"demo",mode:"code",status:"live",rsvp_by:"2027-06-30",wa:"260764922544",palette:[]},SAMPLE[d.cat]);
     if(d.cat==="wedding")s.palette=[d.c.paper,d.c.accent2,d.c.accent];
     const PK=(Q.get("pkg")||"").toLowerCase();if(PK==="basic"||PK==="standard"||PK==="premium")s.package=PK;if(PK==="basic"){s.mode="open";render(s,null,"DEMO");}else render(s,{name:"Guest",greet:"Guest",party:2,table:"1",seats:"1A 1B",ref:"ABC-1234"},"DEMO");return;}
   if(!SLUG){applyDesign("w01");message("Invitation not found","This link is missing part of its address. Please check the link with the person who sent it to you.");return;}
   screen("#loading");
+  const HK=(Q.get("k")||"").trim();
+  if(HK.length>=24){let h;try{h=await rpc("invite_host",{p_slug:SLUG,p_key:HK});}catch(e){h=null;}
+    if(h&&h.ok){HOSTPV=true;const ev=h.event;applyDesign(ev.design,ev.theme,ev.colors);
+      if(ev.mode==="open")render(ev,null,"DEMO");else render(ev,{name:"Guest",greet:"Guest",party:1,table:"1",seats:"1A",ref:"PREVIEW"},"DEMO");
+      return;}}
   let cover;
   try{cover=await rpc("invite_cover",{p_slug:SLUG});}
   catch(e){applyDesign("w01");message("We couldn't open the invitation","Please check your internet connection and try again.",true);return;}
@@ -464,8 +470,9 @@ function render(ev,g,code){
   const el=$("#invite");
   el.innerHTML=`
   <div class="wrap">
-    ${draft?`<p class="banner">Preview. Only ServiceLink can see this card. Set it to <b>Live</b> so guests can open it. Replies sent from a preview are not saved.</p>`:""}
-    ${demo&&!THUMB?`<p class="banner">Sample design: <b>${esc(D.name)}</b>. Your own names, date, details and colours go here.</p>`:""}
+    ${HOSTPV?`<p class="banner">Your preview. Each guest sees their own name${ev.mode==="open"?"":", table and seat"}. Replies from this preview are not saved.${draft?" <b>Not live yet:</b> ServiceLink will tell you when it's ready to send.":""}</p>`:""}
+    ${draft&&!HOSTPV?`<p class="banner">Preview. Only ServiceLink can see this card. Set it to <b>Live</b> so guests can open it. Replies sent from a preview are not saved.</p>`:""}
+    ${demo&&!THUMB&&!HOSTPV?`<p class="banner">Sample design: <b>${esc(D.name)}</b>. Your own names, date, details and colours go here.</p>`:""}
     <article class="card reveal">
       <span class="oc tl">${ORN.corner(D.orn,D.fl)}</span><span class="oc tr">${ORN.corner(D.orn,D.fl)}</span><span class="oc bl">${ORN.corner(D.orn,D.fl)}</span><span class="oc br">${ORN.corner(D.orn,D.fl)}</span>
       <span class="wax"><span>${esc(initials)}</span></span>
