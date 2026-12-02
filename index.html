@@ -3143,6 +3143,9 @@ const IC_PAL=["#FFFFFF","#F3E7D9","#E2CBAE","#C9A45C"];
 let invSub="requests";
 const icLink=e=>"https://servicelinkzm.com/invite/?e="+e.slug;
 const icHosts=e=>e.b?e.a+" & "+e.b:e.a;
+const icHostLink=e=>"https://servicelinkzm.com/invite/couple/?e="+e.slug+"&k="+e.host_key;
+const icNewKey=()=>Array.from(crypto.getRandomValues(new Uint8Array(28)),x=>"ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789"[x%57]).join("");
+const icHostMsg=e=>`Hello! Here is your private guest list for ${icHosts(e)}:\n${icHostLink(e)}\n\nOpen it on your phone. Next to each guest, tap "Send on WhatsApp" to send them their own invitation and private code. You can also see who is coming.\n\nPlease don't share this link. It's only for you.`;
 const icWed=e=>/wedding/i.test(e.event_type||"");
 function icDate(e){try{return new Date(e.event_date+"T00:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}catch(x){return e.event_date;}}
 function icMsg(e,g){
@@ -3285,6 +3288,9 @@ async function renderInviteGuests(host,ev,admin,prefillList){
     <div class="bk-top"><div style="min-width:0"><h2 style="font-size:1.3rem">${esc(icHosts(ev))} · ${esc(ev.event_type)}</h2><span class="small">${esc(icDate(ev))} at ${esc(ev.start_time)} · ${esc(ev.venue)}</span></div><span class="pill b-${IC_CL[ev.status]}">${IC_ST[ev.status]}</span></div>
     <div class="fld"><label>Invitation link</label><input readonly value="${esc(icLink(ev))}" onclick="this.select()"></div>
     <div class="adm-acts"><button class="mini dark" type="button" data-copy="${esc(icLink(ev))}">Copy link</button><a class="mini dark" href="${esc(icLink(ev))}" target="_blank" rel="noopener">${ev.status==="draft"?"Preview":"Open card"}</a>${code?`<button class="mini dark" type="button" data-gall>Copy all messages</button>`:`<a class="mini dark" href="https://wa.me/?text=${encodeURIComponent(icMsg(ev,null))}" target="_blank" rel="noopener">${icon("i-wa")} Share on WhatsApp</a><button class="mini dark" type="button" data-copy="${esc(icMsg(ev,null))}">Copy message</button>`}<button class="mini dark" type="button" data-gcsv>Download list</button></div>
+    ${admin?`<div class="dash-card" style="padding:14px;display:grid;gap:8px;background:#FFF8E6;border-color:#E8D39A"><b>Couple link</b>${ev.host_key?`<p class="hint" style="margin:0">A private page for the couple (no account needed) with a <b>Send on WhatsApp</b> button for each guest, and live replies.</p><div class="fld"><input readonly value="${esc(icHostLink(ev))}" onclick="this.select()" aria-label="Couple link"></div>
+      <div class="adm-acts"><a class="mini dark" href="https://wa.me/?text=${encodeURIComponent(icHostMsg(ev))}" target="_blank" rel="noopener">${icon("i-wa")} Send to the couple</a><button class="mini dark" type="button" data-copy="${esc(icHostLink(ev))}">Copy link</button><a class="mini dark" href="${esc(icHostLink(ev))}" target="_blank" rel="noopener">Open</a><button class="mini dark" type="button" data-hkey="new">Make a new link</button><button class="mini dark red" type="button" data-hkey="off">Switch off</button></div>`
+      :`<p class="hint" style="margin:0">For couples without a ServiceLink account: a private page where they send each guest their own invitation with one tap, and see who's coming.</p><div class="adm-acts"><button class="btn btn-gold" type="button" data-hkey="new">Create couple link</button></div>`}</div>`:""}
     ${ev.status==="draft"&&admin?`<p class="hint">This card is a <b>Draft</b>. Guests can't open it until you set it to <b>Live</b> in <b>Edit card</b>.</p>`:""}
     <div class="tiles ic-tiles">${code?tile(G.length,"Guests")+tile(opened,"Opened"):tile(G.length,"Replies")}${tile(yes.length,`Coming (${people} people)`)}${tile(no.length,"Not coming")}${code?tile(G.length-yes.length-no.length,"No reply yet"):""}</div>
     ${admin&&code?`<details ${G.length?"":"open"} class="dash-card" style="padding:14px"><summary style="cursor:pointer"><b>Add guests</b></summary>
@@ -3300,6 +3306,12 @@ async function renderInviteGuests(host,ev,admin,prefillList){
   const si=host.querySelector("#gSearch");if(si)si.oninput=()=>{q=si.value;draw();};
   host.onclick=async e=>{
     if(e.target.closest("[data-icback]")){renderInviteCards();return;}
+    const hk=e.target.closest("[data-hkey]");if(hk){const off=hk.dataset.hkey==="off";
+      if(off&&!confirm("Switch off the couple link? The couple's link will stop working."))return;
+      if(!off&&ev.host_key&&!confirm("Make a new couple link? The old link will stop working."))return;
+      busyBtn(hk,true,"…");const key=off?null:icNewKey();const {error}=await sb.from("invite_events").update({host_key:key}).eq("id",ev.id);busyBtn(hk,false);
+      if(error){toast(/host_key/i.test(error.message||"")?"Run servicelink_couple_link.sql in Supabase first.":friendlyErr(error));return;}
+      ev.host_key=key;toast(off?"Couple link switched off":"Couple link ready");renderInviteGuests(host,ev,admin);return;}
     const fc=e.target.closest("[data-gf]");if(fc){flt=fc.dataset.gf;host.querySelectorAll("[data-gf]").forEach(x=>x.setAttribute("aria-pressed",x===fc));draw();return;}
     if(e.target.closest("[data-gall]")){if(!G.length){toast("Add guests first");return;}copy(G.map(g=>"— "+g.name+" —\n"+icMsg(ev,g)).join("\n\n\n"),"All "+G.length+" messages copied");return;}
     if(e.target.closest("[data-gcsv]")){const head=code?["Name","People","Table","Seats","Guest WhatsApp","Code","Opened","Reply","Attending","Meal","Dietary","Message"]:["Name","Reply","Attending","Meal","Dietary","Message","Replied"];
