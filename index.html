@@ -3123,15 +3123,15 @@ async function renderAdminInvitations(){
     <div class="fld"><label>Quote (K)</label><input data-iq inputmode="decimal" value="${r.quote_amount!=null?Number(r.quote_amount):r.package?invEstimate(r.package,r.guest_count,r.express).total:""}" placeholder="e.g. 800"></div></div>
     <div class="fld"><label>Message to the customer <em>(shown in their account and email)</em></label><input data-in maxlength="500" value="${esc(r.admin_note||"")}"></div>
     <div class="adm-acts"><a class="btn btn-wa" href="https://wa.me/${waNum(r.customer_phone)}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp customer</a><button class="btn btn-gold" type="button" data-isave>Save &amp; notify</button>${(()=>{const ce=EV.find(x=>x.request_id===r.id);return ce?`<button class="btn btn-ghost" type="button" data-iopen="${esc(ce.id)}">Card: guests &amp; codes</button>`:`<button class="btn btn-ghost" type="button" data-ibuild>Build invitation card</button>`;})()}</div></div>`;
-  el.innerHTML=`<div class="dash-card" style="display:grid;gap:12px"><h2>Invitation requests (${open.length})</h2><p class="hint">Change the status as you go: <b>Quote sent</b> → <b>Being designed</b> → <b>Ready</b>. The customer is emailed each time.</p>${open.map(card).join("")||`<p class="hint">No open requests.</p>`}
+  el.innerHTML=`<div class="dash-card" style="display:grid;gap:12px"><h2>Invitation requests (${open.length})</h2><p class="hint">Change the <b>Status</b> as you go: <b>Quote sent</b> → <b>Being designed</b> → <b>Ready</b>, then tap <b>Save &amp; notify</b>. The customer is emailed only when the Status changes.</p>${open.map(card).join("")||`<p class="hint">No open requests.</p>`}
     ${done.length?`<h3 style="font-size:1.1rem;margin-top:10px">Finished or cancelled (${done.length})</h3>${done.map(card).join("")}`:""}</div>`;
   el.onclick=async e=>{
     const bb=e.target.closest("[data-ibuild]");if(bb){invSub="cards";$$("#invSeg .chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.isub==="cards"));renderInviteEditor(null,L.find(x=>x.id===bb.closest("[data-iid]").dataset.iid));return;}
     const bo=e.target.closest("[data-iopen]");if(bo){invSub="cards";$$("#invSeg .chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.isub==="cards"));const ce=EV.find(x=>x.id===bo.dataset.iopen);renderInviteGuests($("#invBody"),ce,true);return;}
-    const b=e.target.closest("[data-isave]");if(!b)return;const row=b.closest("[data-iid]");
+    const b=e.target.closest("[data-isave]");if(!b)return;const row=b.closest("[data-iid]");const was=(L.find(x=>x.id===row.dataset.iid)||{}).status,now=row.querySelector("[data-ist]").value;
     const q=String(row.querySelector("[data-iq]").value||"").replace(/[^0-9.]/g,"");busyBtn(b,true,"Saving…");
     const {error}=await sb.rpc("admin_invitation_action",{p_id:row.dataset.iid,p_status:row.querySelector("[data-ist]").value,p_quote:q?Number(q):null,p_note:row.querySelector("[data-in]").value});
-    busyBtn(b,false);if(error){toast(friendlyErr(error));return;}toast("Saved. The customer has been emailed.");renderAdminInvitations();};
+    busyBtn(b,false);if(error){toast(friendlyErr(error));return;}toast(was===now?(now==="new"?"Saved, but no email was sent. Change the Status to Quote sent to email the customer their quote.":"Saved, but no email was sent because the Status did not change."):"Saved. The customer has been emailed.");renderAdminInvitations();};
 }
 /* ---------- invitation cards (servicelinkzm.com/invite/?e=…) ---------- */
 const dzName=id=>{const d=window.SL_DESIGNS&&window.SL_DESIGNS.list.find(x=>x.id===id);return d?d.name:"";};
