@@ -382,7 +382,7 @@ const typeLow=ev=>String(ev.event_type||"celebration").toLowerCase();
 
 /* sample cards for the design gallery */
 const SAMPLE={
- wedding:{event_type:"Wedding",a:"Bride",b:"Groom",date:"2028-01-15",time:"10:00",end:null,venue:"Venue name",area:"Area, City",dress:"Your dress code",
+ wedding:{event_type:"Wedding",a:"Bride",b:"Groom",date:"2028-01-15",time:"10:00",end:null,venue:"Ceremony venue",area:"Area, City",reception:{time:"18:00",end:null,venue:"Reception venue",area:"Area, City",map:null},dress:"Your dress code",
    programme:[{time:"10:00",item:"Ceremony"},{time:"14:00",item:"Photos"},{time:"18:00",item:"Reception"}],notes:["Your notes for guests go here."],meals:[]},
  kitchen:{event_type:"Kitchen party",a:"Bride-to-be",b:null,date:"2028-01-15",time:"14:00",end:"18:00",venue:"Venue name",area:"Area, City",dress:"Your dress code",
    programme:[{time:"14:00",item:"Welcome"},{time:"15:00",item:"Games and advice"},{time:"16:30",item:"Gifts"},{time:"17:30",item:"Dinner"}],notes:["Your notes for guests go here."],meals:[]},
@@ -455,6 +455,7 @@ function render(ev,g,code){
   const rb=ev.rsvp_by?new Date(ev.rsvp_by+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"";
   const D=CUR,div=ORN.div(D.orn,D.fl);
   const pal=(ev.palette||[]).map(c=>/^#[0-9a-f]{3,8}$/i.test(c)?`<i style="background:${c}"></i>`:"").join("");
+  const rec=ev.reception&&ev.reception.venue&&ev.reception.time?ev.reception:null;
   const prog=(ev.programme||[]).map(p=>`<li><time>${esc(p.time)}</time><span>${esc(p.item)}</span></li>`).join("");
   const notes=(ev.notes||[]).map(n=>`<li>${esc(n)}</li>`).join("");
   const meals=ev.meals||[];
@@ -493,16 +494,23 @@ function render(ev,g,code){
       <section class="when">
         <div class="datebox"><span class="side">${esc(wk)}</span><span class="day">${d.getDate()}</span><span class="side">${esc(mon)}</span></div>
         <p class="year">${d.getFullYear()}</p>
-        <p class="muted" style="margin-top:6px">at ${esc(ev.time)} hrs${ev.end?` until ${esc(ev.end)} hrs`:""}</p>
+        <p class="muted" style="margin-top:6px">${rec?`Ceremony ${esc(ev.time)} hrs<br>Reception ${esc(rec.time)} hrs`:`at ${esc(ev.time)} hrs${ev.end?` until ${esc(ev.end)} hrs`:""}`}</p>
       </section>
-      <p class="whenfull">${esc(wk)}, ${d.getDate()} ${esc(mon)} ${d.getFullYear()}<br><span>${esc(ev.time)} hrs${ev.end?` until ${esc(ev.end)} hrs`:""}</span></p>
+      <p class="whenfull">${esc(wk)}, ${d.getDate()} ${esc(mon)} ${d.getFullYear()}<br><span>${rec?`Ceremony ${esc(ev.time)} hrs<br>Reception ${esc(rec.time)} hrs`:`${esc(ev.time)} hrs${ev.end?` until ${esc(ev.end)} hrs`:""}`}</span></p>
 
-      <div class="panel">
+      ${rec?[["Ceremony",{time:ev.time,end:ev.end,venue:ev.venue,area:ev.area,map:ev.map}],["Reception",rec]].map(([lab,x])=>`<div class="panel">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <p class="eyebrow">${lab}</p>
+        <p class="muted" style="margin:2px 0 6px">${esc(x.time)} hrs${x.end?` until ${esc(x.end)} hrs`:""}</p>
+        <h3>${esc(x.venue)}</h3>
+        ${x.area?`<p class="muted">${esc(x.area)}</p>`:""}
+        ${basic?"":`<div class="links"><a class="btn btn-line" href="${mapLink(x.map||(x.venue+" "+(x.area||"")))}" target="_blank" rel="noopener">Get directions</a></div>`}
+      </div>`).join(""):`<div class="panel">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
         <h3>${esc(ev.venue)}</h3>
         ${ev.area?`<p class="muted">${esc(ev.area)}</p>`:""}
         ${basic?"":`<div class="links"><a class="btn btn-line" href="${mapLink(ev.map||(ev.venue+" "+(ev.area||"")))}" target="_blank" rel="noopener">Get directions</a></div>`}
-      </div>
+      </div>`}
       ${!basic&&(ev.dress||pal)?`<div class="panel">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 3l-4 3 2 4 2-1v12h8V9l2 1 2-4-4-3c-1 2-2.5 3-4 3S9 5 8 3Z"/></svg>
         <h3>Dress code</h3>${ev.dress?`<p>${esc(ev.dress)}</p>`:""}${pal?`<div class="palette">${pal}</div>`:""}</div>`:""}
@@ -562,7 +570,10 @@ function render(ev,g,code){
     const now=new Date(),stamp=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+"T"+pad(now.getUTCHours())+pad(now.getUTCMinutes())+"00Z";
     const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ServiceLink//Invitation//EN","BEGIN:VEVENT","UID:"+(SLUG||"demo")+"-"+(code||"guest")+"@servicelinkzm.com","DTSTAMP:"+stamp,
       "DTSTART;TZID=Africa/Lusaka:"+st,"DTEND;TZID=Africa/Lusaka:"+en,"SUMMARY:"+fx((wed?"Wedding of ":ev.event_type+" · ")+who),
-      "LOCATION:"+fx(ev.venue+(ev.area?", "+ev.area:"")),"DESCRIPTION:"+fx(ev.dress&&!basic?"Dress code: "+ev.dress:""),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+      "LOCATION:"+fx(ev.venue+(ev.area?", "+ev.area:"")),"DESCRIPTION:"+fx(ev.dress&&!basic?"Dress code: "+ev.dress:""),"END:VEVENT",
+      ...(rec?["BEGIN:VEVENT","UID:"+(SLUG||"demo")+"-"+(code||"guest")+"-rec@servicelinkzm.com","DTSTAMP:"+stamp,
+      "DTSTART;TZID=Africa/Lusaka:"+ev.date.replace(/-/g,"")+"T"+rec.time.replace(":","")+"00","DTEND;TZID=Africa/Lusaka:"+ev.date.replace(/-/g,"")+"T"+(rec.end||rec.time).replace(":","")+"00",
+      "SUMMARY:"+fx("Reception · "+who),"LOCATION:"+fx(rec.venue+(rec.area?", "+rec.area:"")),"END:VEVENT"]:[]),"END:VCALENDAR"].join("\r\n");
     const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
     a.download=(wed?"wedding-":"event-")+String(ev.a).toLowerCase().replace(/[^a-z0-9]+/g,"-")+".ics";document.body.appendChild(a);a.click();a.remove();
   };
@@ -587,11 +598,11 @@ function render(ev,g,code){
             ${g&&g.table?`<div><span>Table</span><b>${esc(g.table)}</b></div>`:""}
             ${seats?`<div><span>Seat${seats.includes(",")?"s":""}</span><b>${esc(seats)}</b></div>`:""}
             <div><span>Attending</span><b>${r.n}</b></div>${r.m?`<div><span>Meal</span><b>${esc(r.m)}</b></div>`:""}
-            <div class="wide"><span>Venue</span><b>${esc(ev.venue)}${ev.area?", "+esc(ev.area):""}</b></div>
+            ${rec?`<div class="wide"><span>Ceremony · ${esc(ev.time)} hrs</span><b>${esc(ev.venue)}${ev.area?", "+esc(ev.area):""}</b></div><div class="wide"><span>Reception · ${esc(rec.time)} hrs</span><b>${esc(rec.venue)}${rec.area?", "+esc(rec.area):""}</b></div>`:`<div class="wide"><span>Venue</span><b>${esc(ev.venue)}${ev.area?", "+esc(ev.area):""}</b></div>`}
             ${ev.dress&&!basic?`<div class="wide"><span>Dress code</span><b>${esc(ev.dress)}</b></div>`:""}</div>
           ${ref?`<p class="ref">${open?"PASS":"REF"} ${esc(ref)}</p>`:""}</div>
         <div class="pass-actions">${demo?"":`<a class="btn btn-wa block" href="${waLink(ev.wa,yesMsg(r))}" target="_blank" rel="noopener">Send my reply on WhatsApp</a>`}
-          ${basic?"":`<a class="btn btn-line block" href="${mapLink(ev.map||(ev.venue+" "+(ev.area||"")))}" target="_blank" rel="noopener">Get directions</a>`}</div>
+          ${basic?"":`<a class="btn btn-line block" href="${mapLink(ev.map||(ev.venue+" "+(ev.area||"")))}" target="_blank" rel="noopener">${rec?"Directions to ceremony":"Get directions"}</a>`}${!basic&&rec?`<a class="btn btn-line block" href="${mapLink(rec.map||(rec.venue+" "+(rec.area||"")))}" target="_blank" rel="noopener">Directions to reception</a>`:""}</div>
         <p class="note-sent">${esc(savedNote)}${demo?"":"Tap “Send my reply on WhatsApp”, then press send in WhatsApp."}<br>Please take a screenshot and show this pass on arrival.</p>
         ${closed?"":`<button class="backlink" type="button" id="changeBtn">Change my reply</button>`}`;
     }else{

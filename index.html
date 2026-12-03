@@ -1141,8 +1141,10 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
       <div class="f2"><div class="fld"><label for="iv-type">Type of event *</label><select id="iv-type"><option>Wedding</option><option>Kitchen party</option><option>Bridal shower</option><option>Engagement</option><option>Baby shower</option><option>Graduation</option><option>Anniversary</option><option>Corporate event</option><option>Other</option></select></div>
       <div class="fld"><label for="iv-names">Names on the invitation *</label><input id="iv-names" maxlength="120" required placeholder="e.g. Chanda &amp; Mulenga"><span class="err">Add the names.</span></div></div>
       <div class="f2"><div class="fld"><label for="iv-date">Event date</label><input id="iv-date" type="date"></div>
-      <div class="fld"><label for="iv-time">Time</label><input id="iv-time" maxlength="40" placeholder="e.g. 10:00 hrs"></div></div>
-      <div class="fld"><label for="iv-venue">Venue</label><input id="iv-venue" maxlength="200" placeholder="e.g. Mulungushi Conference Centre, Lusaka"></div>
+      <div class="fld"><label for="iv-time">Ceremony time</label><input id="iv-time" maxlength="40" placeholder="e.g. 10:00 hrs"></div></div>
+      <div class="fld"><label for="iv-venue">Ceremony venue</label><input id="iv-venue" maxlength="200" placeholder="e.g. St Ignatius Church, Rhodes Park"></div>
+      <div class="f2"><div class="fld"><label for="iv-rtime">Reception time <em>(if different)</em></label><input id="iv-rtime" maxlength="40" placeholder="e.g. 18:00 hrs"></div>
+      <div class="fld"><label for="iv-rvenue">Reception venue <em>(if different)</em></label><input id="iv-rvenue" maxlength="200" placeholder="e.g. Mulungushi Conference Centre"></div></div>
       <div class="f2"><div class="fld"><label for="iv-guests">Number of guests (about)</label><input id="iv-guests" inputmode="numeric" maxlength="5" placeholder="e.g. 150"></div>
       <div class="fld"><label for="iv-rsvp">Couple's WhatsApp for guests' replies *</label><input id="iv-rsvp" type="tel" maxlength="20" placeholder="e.g. 097…"><span class="hint" style="font-size:.8rem">Guests' Yes / No replies come to this number.</span></div></div>
       <div class="fld" id="ivDesignFld"><label id="ivDesignLbl">Choose a design *</label><p class="hint" style="margin:0 0 8px" id="ivDesignHint">Tap a design to choose it, or tap <b>See it big</b> to open a full sample. Your own names, date and details will go on it.</p><div class="dgal" id="ivDesigns"></div><input type="hidden" id="iv-design"><span class="err" id="ivDesignErr">Choose a design.</span></div>
@@ -3085,7 +3087,7 @@ $("#invForm").onsubmit=async e=>{e.preventDefault();
   const btn=$("#invSubmit");busyBtn(btn,true,"Sending…");$("#invMsg").hidden=true;
   const ivArgs={p_event_type:$("#iv-type").value,p_host_names:val("#iv-names"),p_event_date:$("#iv-date").value||null,p_event_time:$("#iv-time").value.trim()||null,
     p_venue:$("#iv-venue").value.trim()||null,p_rsvp:$("#iv-rsvp").value.trim()||null,p_guest_count:g?Number(g):null,p_guest_list:pk==="basic"?null:($("#iv-list").value.trim()||null),
-    p_style:pk==="premium"?($("#iv-style").value.trim()||null):null,p_notes:$("#iv-notes").value.trim()||null,p_name:val("#iv-name"),p_phone:ph,p_design:$("#iv-design").value||null,p_package:pk,p_own_design:own||null,p_express:$("#iv-express").checked};
+    p_style:pk==="premium"?($("#iv-style").value.trim()||null):null,p_notes:((()=>{const rt=$("#iv-rtime").value.trim(),rv=$("#iv-rvenue").value.trim(),n=$("#iv-notes").value.trim();const r=rt||rv?"Reception: "+[rt,rv].filter(Boolean).join(" at "):"";return [r,n].filter(Boolean).join("\n\n").slice(0,1500)||null;})()),p_name:val("#iv-name"),p_phone:ph,p_design:$("#iv-design").value||null,p_package:pk,p_own_design:own||null,p_express:$("#iv-express").checked};
   let {data,error}=await sb.rpc("request_invitation",ivArgs);
   if(error&&/p_design|p_package|function|schema cache/i.test(error.message||"")){const a={...ivArgs};const dz=a.p_design;delete a.p_design;delete a.p_package;delete a.p_own_design;delete a.p_express;
     const extra=[$("#iv-express").checked?"EXPRESS":"","Package: "+pkName(pk),dz?"Design: "+dzName(dz)+" ("+dz+")":"",a.p_style?"Colours: "+a.p_style:""].filter(Boolean).join(". ");a.p_style=extra.slice(0,300);
@@ -3129,7 +3131,7 @@ async function renderAdminInvitations(){
   const card=r=>`<div class="bk-row" data-iid="${esc(r.id)}"><div class="bk-top"><div style="min-width:0"><b>${esc(r.event_type)} · ${esc(r.host_names)}</b><span class="small">${esc(r.customer_name)} · <span style="user-select:all">${esc(r.customer_phone)}</span> · ${esc(fmtDay(r.created_at))}</span></div><span class="pill b-${INV_CL[r.status]||"pending"}">${esc(INV_ST[r.status]||r.status)}</span></div>
     ${r.package?`<p class="small"><span class="pbadge" style="vertical-align:middle">${esc(pkName(r.package))}</span>${r.express?` <span class="pill b-bad" style="vertical-align:middle">EXPRESS</span>`:""} Estimate ${kw(invEstimate(r.package,r.guest_count,r.express).total)} · ${r.package==="basic"?"One link for everyone · up to 100 guests · no map or dress code":r.package==="standard"?"Personal codes · map and dress code · up to 150 guests":"Personal codes · own colours or own design · programme, meals, tables"}</p>`:""}
     <div class="kv"><div><span>Date</span><br>${r.event_date?esc(fmtDay(r.event_date)):"Not set"}${r.event_time?" · "+esc(r.event_time):""}</div><div><span>Guests</span><br>${r.guest_count||"Not set"}</div><div><span>Reference</span><br>${esc(r.ref)}</div></div>
-    ${r.venue?`<p class="small"><b>Venue:</b> ${esc(r.venue)}</p>`:""}${r.rsvp_whatsapp?`<p class="small"><b>RSVP WhatsApp:</b> ${esc(r.rsvp_whatsapp)}</p>`:""}${r.design?`<p class="small"><b>Design:</b> ${esc(dzName(r.design))} <a href="/invite/?demo=${esc(r.design)}" target="_blank" rel="noopener">see it</a></p>`:""}${r.style?`<p class="small"><b>Own colours:</b> ${esc(r.style)}</p>`:""}${r.own_design?`<p class="small"><b>Own design idea:</b> ${esc(r.own_design)}</p>`:""}
+    ${r.venue?`<p class="small"><b>Ceremony venue:</b> ${esc(r.venue)}</p>`:""}${r.rsvp_whatsapp?`<p class="small"><b>RSVP WhatsApp:</b> ${esc(r.rsvp_whatsapp)}</p>`:""}${r.design?`<p class="small"><b>Design:</b> ${esc(dzName(r.design))} <a href="/invite/?demo=${esc(r.design)}" target="_blank" rel="noopener">see it</a></p>`:""}${r.style?`<p class="small"><b>Own colours:</b> ${esc(r.style)}</p>`:""}${r.own_design?`<p class="small"><b>Own design idea:</b> ${esc(r.own_design)}</p>`:""}
     ${r.notes?`<p class="small"><b>Notes:</b> ${esc(r.notes)}</p>`:""}${r.guest_list?`<details><summary class="small" style="cursor:pointer"><b>Guest list</b> (${r.guest_list.split(/\n/).filter(Boolean).length} names)</summary><pre class="small" style="white-space:pre-wrap;font-family:inherit">${esc(r.guest_list)}</pre></details>`:""}
     <div class="f2"><div class="fld"><label>Status</label><select data-ist>${Object.entries(INV_ST).map(([k,l])=>`<option value="${k}" ${r.status===k?"selected":""}>${l}</option>`).join("")}</select></div>
     <div class="fld"><label>Quote (K)</label><input data-iq inputmode="decimal" value="${r.quote_amount!=null?Number(r.quote_amount):r.package?invEstimate(r.package,r.guest_count,r.express).total:""}" placeholder="e.g. 800"></div></div>
@@ -3213,7 +3215,7 @@ async function renderInviteCards(){
 function renderInviteEditor(ev,req){
   const el=$("#invBody"),isNew=!ev;
   const pre=ev||(()=>{const r=req||{};const nm=String(r.host_names||"").split(/\s*(?:&|\band\b|\+)\s*/i).map(x=>x.trim()).filter(Boolean);
-    return {mode:r.package==="basic"?"open":"code",status:"draft",theme:"champagne",event_type:r.event_type||"Wedding",a:nm[0]||"",b:nm.slice(1).join(" & ")||"",event_date:r.event_date||"",start_time:icTime(r.event_time),venue:r.venue||"",wa:r.rsvp_whatsapp||"",palette:[],programme:[],notes:[],meals:[],request_id:r.id||null,design:r.design||null,colors:{}};})();
+    return {mode:r.package==="basic"?"open":"code",status:"draft",theme:"champagne",event_type:r.event_type||"Wedding",a:nm[0]||"",b:nm.slice(1).join(" & ")||"",event_date:r.event_date||"",start_time:icTime(r.event_time),venue:r.venue||"",...((()=>{const m=/^Reception:\s*(.+)$/m.exec(r.notes||"");if(!m)return {};const p=m[1].split(/\s+at\s+/);const t=icTime(p[0]);return t?{rec_time:t,rec_venue:(p.slice(1).join(" at ")||"").slice(0,120)}:{rec_venue:m[1].slice(0,120)};})()),wa:r.rsvp_whatsapp||"",palette:[],programme:[],notes:[],meals:[],request_id:r.id||null,design:r.design||null,colors:{}};})();
   const pal=(pre.palette&&pre.palette.length?pre.palette:IC_PAL).concat(IC_PAL).slice(0,4);
   const v=k=>esc(pre[k]==null?"":pre[k]);
   el.innerHTML=`<form class="dash-card" id="icForm" style="display:grid;gap:12px" novalidate>
@@ -3238,12 +3240,19 @@ function renderInviteEditor(ev,req){
     <div class="fld"><label for="ic-intro">Small line above the names <em>(optional)</em></label><input id="ic-intro" maxlength="120" value="${v("intro")}" placeholder="Together with their families"></div>
     <div class="fld"><label for="ic-line">Invitation wording <em>(optional)</em></label><input id="ic-line" maxlength="200" value="${v("invite_line")}" placeholder="request the pleasure of your company as they celebrate their wedding"></div>
     <div class="f2"><div class="fld"><label for="ic-date">Date</label><input id="ic-date" type="date" value="${v("event_date")}"></div>
-      <div class="fld"><label for="ic-time">Starts at</label><input id="ic-time" type="time" value="${v("start_time")}"></div></div>
+      <div class="fld"><label for="ic-time">Ceremony / event starts at</label><input id="ic-time" type="time" value="${v("start_time")}"></div></div>
     <div class="f2"><div class="fld"><label for="ic-end">Ends at <em>(optional)</em></label><input id="ic-end" type="time" value="${v("end_time")}"></div>
       <div class="fld"><label for="ic-rsvp">Reply by <em>(optional)</em></label><input id="ic-rsvp" type="date" value="${v("rsvp_by")}"></div></div>
-    <div class="f2"><div class="fld"><label for="ic-venue">Venue</label><input id="ic-venue" maxlength="120" value="${v("venue")}" placeholder="e.g. Zaf Mess"></div>
+    <div class="f2"><div class="fld"><label for="ic-venue">Ceremony / event venue</label><input id="ic-venue" maxlength="120" value="${v("venue")}" placeholder="e.g. Zaf Mess"></div>
       <div class="fld"><label for="ic-area">Area <em>(optional)</em></label><input id="ic-area" maxlength="120" value="${v("area")}" placeholder="e.g. Chamba Valley, Lusaka"></div></div>
     <div class="fld"><label for="ic-map">Google Maps search for directions <em>(optional, if the venue name alone isn't found)</em></label><input id="ic-map" maxlength="200" value="${v("map_query")}" placeholder="e.g. Zaf Mess Chamba Valley Lusaka"></div>
+    <fieldset class="fld" style="border:1px dashed var(--line,#d9deea);border-radius:12px;padding:12px 14px;margin:4px 0 10px"><legend style="font-weight:700;padding:0 6px">Reception <em style="font-weight:400">(optional, only if it's at a different time or place)</em></legend>
+      <div class="f2"><div class="fld"><label for="ic-rtime">Reception starts at</label><input id="ic-rtime" type="time" value="${v("rec_time")}"></div>
+        <div class="fld"><label for="ic-rend">Ends at <em>(optional)</em></label><input id="ic-rend" type="time" value="${v("rec_end")}"></div></div>
+      <div class="f2"><div class="fld"><label for="ic-rvenue">Reception venue</label><input id="ic-rvenue" maxlength="120" value="${v("rec_venue")}" placeholder="e.g. Mulungushi Conference Centre"></div>
+        <div class="fld"><label for="ic-rarea">Area <em>(optional)</em></label><input id="ic-rarea" maxlength="120" value="${v("rec_area")}" placeholder="e.g. Great East Road, Lusaka"></div></div>
+      <div class="fld"><label for="ic-rmap">Google Maps search for the reception <em>(optional)</em></label><input id="ic-rmap" maxlength="200" value="${v("rec_map")}" placeholder="e.g. Mulungushi Conference Centre Lusaka"></div>
+      <p class="hint" style="margin:0;font-size:.82rem">Leave these empty if everything happens at one venue. When filled, the card shows the ceremony and the reception separately, each with its own time and directions.</p></fieldset>
     <div class="fld"><label for="ic-wa">Couple's WhatsApp number <em>(guests' replies go here)</em> *</label><input id="ic-wa" inputmode="tel" maxlength="20" value="${v("wa")}" placeholder="e.g. 0971 234 567 (the couple's number)"></div>
     <div class="fld"><label for="ic-dress">Dress code <em>(optional)</em></label><input id="ic-dress" maxlength="120" value="${v("dress")}" placeholder="e.g. All white"></div>
     <div class="fld"><label><input type="checkbox" id="ic-paluse" ${pre.palette&&pre.palette.length?"checked":""}> Show colour dots under the dress code</label>
@@ -3270,10 +3279,10 @@ function renderInviteEditor(ev,req){
     e.preventDefault();const msg=$("#icMsg");msg.textContent="";
     const P=icParseProg(val("ic-prog"));
     const row={package:$("#ic-pkg").value||null,event_type:val("ic-type")||"Wedding",design:$("#ic-design").value,colors:$("#ic-cuse").checked?Object.fromEntries($$("[data-ck]").filter(x=>x.dataset.set==="1"||(pre.colors||{})[x.dataset.ck]).map(x=>[x.dataset.ck,x.value])):{},a:val("ic-a"),b:val("ic-b")||null,intro:val("ic-intro")||null,invite_line:val("ic-line")||null,
-      event_date:val("ic-date"),start_time:val("ic-time").slice(0,5),end_time:val("ic-end").slice(0,5)||null,rsvp_by:val("ic-rsvp")||null,venue:val("ic-venue"),area:val("ic-area")||null,map_query:val("ic-map")||null,
+      event_date:val("ic-date"),start_time:val("ic-time").slice(0,5),end_time:val("ic-end").slice(0,5)||null,rsvp_by:val("ic-rsvp")||null,venue:val("ic-venue"),area:val("ic-area")||null,map_query:val("ic-map")||null,rec_time:val("ic-rtime").slice(0,5)||null,rec_end:val("ic-rend").slice(0,5)||null,rec_venue:val("ic-rvenue")||null,rec_area:val("ic-rarea")||null,rec_map:val("ic-rmap")||null,
       wa:waNum(val("ic-wa")),dress:val("ic-dress")||null,palette:$("#ic-paluse").checked?$$("[data-pal]").map(x=>x.value):[],programme:P.out,
       notes:val("ic-notes").split(/\n/).map(x=>x.trim()).filter(Boolean).slice(0,12),meals:val("ic-meals").split(",").map(x=>x.trim()).filter(Boolean).slice(0,8),status:$("#ic-status").value};
-    const miss=[[!row.a,"the first name"],[!row.event_date,"the date"],[!row.start_time,"the start time"],[row.venue.length<2,"the venue"],[waNum(row.wa).length<12,"a WhatsApp number for replies"]].filter(x=>x[0]).map(x=>x[1]);
+    const miss=[[!row.a,"the first name"],[!row.event_date,"the date"],[!row.start_time,"the start time"],[row.venue.length<2,"the venue"],[waNum(row.wa).length<12,"a WhatsApp number for replies"],[!!row.rec_venue!==!!row.rec_time,"both the reception time and the reception venue (or leave both empty)"],[!!row.rec_venue&&row.rec_venue.length<2,"the reception venue"]].filter(x=>x[0]).map(x=>x[1]);
     if(miss.length){msg.textContent="Please add "+miss.join(", ")+".";return;}
     if(IC_SL_NUMS.includes(waNum(row.wa))&&!confirm("This is ServiceLink's own number, so guests' replies will come to you, not the couple. Keep it? (Fine for testing.)"))return;
     if(P.bad.length){msg.textContent="Each programme line needs a time first, like “16:00 Ceremony”. Check: "+P.bad.slice(0,2).join(" / ");return;}
@@ -3282,6 +3291,8 @@ function renderInviteEditor(ev,req){
       do{row.slug=icSlug(row);r=await sb.from("invite_events").insert(row).select().single();tries++;}while(r.error&&/duplicate|unique/i.test(r.error.message||"")&&tries<4);return r;}
       return sb.from("invite_events").update(row).eq("id",ev.id).select().single();};
     res=await save();if(res.error&&/package/i.test(res.error.message||"")){delete row.package;res=await save();}
+    if(res.error&&/rec_/i.test(res.error.message||"")&&!row.rec_time&&!row.rec_venue){["rec_time","rec_end","rec_venue","rec_area","rec_map"].forEach(k=>delete row[k]);res=await save();}
+    if(res.error&&/rec_/i.test(res.error.message||"")){busyBtn(b,false);msg.textContent="To save reception details, first run the reception SQL update in Supabase (servicelink_reception_details.sql). Or clear the reception fields to save without them.";return;}
     busyBtn(b,false);
     if(res.error){msg.textContent=friendlyErr(res.error);return;}
     toast(isNew?"Card created":"Saved");
