@@ -331,6 +331,7 @@ p{margin:0}
 .biz.prem{border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(217,169,46,.12)}
 .pbadge{display:inline-flex;align-items:center;font-size:.7rem;font-weight:700;border-radius:999px;padding:3px 9px;background:linear-gradient(135deg,#F3D98F,#D9A92E);color:var(--navy-900)}
 .legal{max-width:760px;display:grid;gap:14px}.legal h2{font-size:1.35rem;margin-top:14px}.legal p,.legal li{line-height:1.65}.legal ul{padding-left:20px;display:grid;gap:6px;margin:0}
+.pkg-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.pkg{border:1px solid #F0DCA0;background:linear-gradient(180deg,#FFFBF0,#fff);border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start}.pkg b{font-size:1.05rem}.pkg-price{font-weight:800;color:#94690C}.pkg ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:.92rem}.pkg .btn{justify-self:start;margin-top:4px}
 .fdbadge{display:inline-flex;align-items:center;font-size:.7rem;font-weight:700;border-radius:999px;padding:3px 9px;background:linear-gradient(135deg,#F3D98F,#D9A92E);color:#3b2a00}
 .dep-note{background:#FFF7E0;border:1px solid #F0DCA0;border-radius:12px;padding:10px 12px;font-size:.9rem;margin:0}
 .partner-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.partner{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;text-decoration:none;color:inherit;min-width:0}.partner b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.partner .small{display:block}
@@ -1490,6 +1491,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-tap]");if(
   try{sb.rpc("log_contact",{p_business:b.id,p_kind:a.dataset.tap,p_source:srcFor(b.slug)}).then(()=>{},()=>{});}catch(err){}},true);
 let pendingBook=false;
 document.addEventListener("click",e=>{if(e.target.closest("[data-gobook]"))pendingBook=true;
+  const pk=e.target.closest("[data-pkgbook]");if(pk){const sel=$("#bk-svc");if(sel){sel.value=pk.dataset.pkgbook;}const c=$("#bookCard");if(c)c.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});}
   if(e.target.closest("[data-scrollbook]")){const c=$("#bookCard");if(c)c.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});}});
 function bizCard(b){
   const w=waNum(b.wa), t=waNum(b.phone||b.wa);
@@ -1541,7 +1543,8 @@ function renderProfile(){
     <div style="display:grid;gap:16px">
       ${bookingCardHTML(b)}
       ${b.about?`<div class="prof-card"><h2>About</h2><p class="pre">${esc(b.about)}</p></div>`:""}
-      ${(b.svcList||[]).length?`<div class="prof-card"><h2>Services and prices</h2><div class="svc-list-pub">${b.svcList.map(s=>`<div><span><b>${esc(s.name)}</b>${s.description?`<small>${esc(s.description)}</small>`:""}</span><b style="white-space:nowrap">${s.price_from!=null?"From "+kw(s.price_from):"Ask for price"}</b></div>`).join("")}</div></div>`:""}
+      ${(b.svcList||[]).some(s=>s.is_package)?`<div class="prof-card"><h2>Packages</h2><div class="pkg-grid">${b.svcList.filter(s=>s.is_package).map(s=>`<div class="pkg"><b>${esc(s.name)}</b><span class="pkg-price">${s.price_from!=null?"From "+kw(s.price_from):"Ask for price"}</span>${s.description?`<span class="small">${esc(s.description)}</span>`:""}${s.includes?`<ul>${String(s.includes).split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${sb?`<button class="btn btn-gold" type="button" data-pkgbook="${esc(s.id)}">${icon("i-check")} Book this package</button>`:""}</div>`).join("")}</div></div>`:""}
+      ${(b.svcList||[]).some(s=>!s.is_package)?`<div class="prof-card"><h2>Services and prices</h2><div class="svc-list-pub">${b.svcList.filter(s=>!s.is_package).map(s=>`<div><span><b>${esc(s.name)}</b>${s.description?`<small>${esc(s.description)}</small>`:""}</span><b style="white-space:nowrap">${s.price_from!=null?"From "+kw(s.price_from):"Ask for price"}</b></div>`).join("")}</div></div>`:""}
       ${(b.hoursList||[]).length?`<div class="prof-card"><h2>Working hours</h2><div class="svc-list-pub">${b.hoursList.map(h=>`<div><span>${DAYS[h.weekday]}</span><b>${h.closed?"Closed":String(h.opens).slice(0,5)+" – "+String(h.closes).slice(0,5)}</b></div>`).join("")}</div></div>`:""}
       ${b.premium?`<div class="prof-card" hidden><h2>Photos</h2><div class="gal" id="pubGallery"></div></div>`:""}
       <div class="prof-card" id="pubPartners" hidden><h2>Recommended by ${esc(b.name)}</h2><p class="small">Businesses ${esc(b.name)} works with and trusts.</p><div class="partner-grid"></div></div>
@@ -1911,13 +1914,15 @@ async function renderDashboard(){
     </form>
   </div>
 
-  <div class="dash-card"><h2>Services and prices</h2>
-    <div id="svcList">${svcs.length?"":`<p class="hint">Add the services or products customers can ask you about.</p>`}${svcs.map(s=>`<div class="svc-row"><div style="min-width:0"><b>${esc(s.name)}</b><span class="small">${s.price_from!=null?"From "+kw(s.price_from)+" · ":""}${s.duration_minutes} min${s.active?"":" · hidden"}</span></div><button class="mini" style="color:var(--ink);border-color:var(--line)" type="button" data-svc-toggle="${s.id}" data-on="${s.active}">${s.active?"Hide":"Show"}</button><button class="mini" style="color:#8A2323;border-color:#F2C2C2" type="button" data-svc-del="${s.id}">Delete</button></div>`).join("")}</div>
+  <div class="dash-card"><h2>Services, packages and prices</h2>
+    <div id="svcList">${svcs.length?"":`<p class="hint">Add the services or products customers can ask you about.</p>`}${svcs.map(s=>`<div class="svc-row"><div style="min-width:0"><b>${esc(s.name)}</b>${s.is_package?` <span class="fdbadge" style="vertical-align:middle">Package</span>`:""}<span class="small">${s.price_from!=null?"From "+kw(s.price_from)+" · ":""}${s.duration_minutes} min${s.active?"":" · hidden"}</span></div><button class="mini" style="color:var(--ink);border-color:var(--line)" type="button" data-svc-toggle="${s.id}" data-on="${s.active}">${s.active?"Hide":"Show"}</button><button class="mini" style="color:#8A2323;border-color:#F2C2C2" type="button" data-svc-del="${s.id}">Delete</button></div>`).join("")}</div>
     <form class="form" id="sForm" novalidate style="border-top:1px solid var(--line);padding-top:14px">
       <div class="f2"><div class="fld"><label for="sv-name">Service or product *</label><input id="sv-name" required maxlength="80" placeholder="e.g. Geyser installation"><span class="err">Add a name.</span></div>
       <div class="fld"><label for="sv-price">Starting price (K)</label><input id="sv-price" inputmode="decimal" placeholder="e.g. 800"></div></div>
       <div class="f2"><div class="fld"><label for="sv-dur">How long it takes</label><select id="sv-dur"><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option><option value="180">3 hours</option><option value="240">4 hours</option><option value="480">Full day</option></select></div>
       <div class="fld"><label for="sv-desc">Short description</label><input id="sv-desc" maxlength="400" placeholder="Optional"></div></div>
+      <label class="check" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="sv-pkg" style="width:20px;height:20px"> <span>This is a <b>package</b> (several things sold together, e.g. bride + 4 bridesmaids + touch-ups)</span></label>
+      <div class="fld" id="svIncFld" hidden><label for="sv-inc">What's included <em>(one item per line)</em></label><textarea id="sv-inc" maxlength="800" placeholder="Bridal makeup and lashes&#10;Makeup for 4 bridesmaids&#10;Touch-ups at the reception"></textarea></div>
       <p class="form-msg" id="sMsg" hidden></p>
       <button class="btn btn-ghost" type="submit" style="justify-self:start">Add service</button>
     </form>
@@ -1959,10 +1964,13 @@ async function renderDashboard(){
   $("#dForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const btn=e.target.querySelector("button[type=submit]");busyBtn(btn,true,"Saving…");
     const {data,error}=await sb.from("businesses").update({name:val("#d-name"),category:$("#d-cat").value,area:val("#d-area"),phone:val("#d-phone"),whatsapp:val("#d-wa")||null,email:val("#d-email")||null,social:val("#d-social")||null,about:val("#d-about")||null}).eq("id",b.id).select().single();
     busyBtn(btn,false);if(error){setMsg($("#dMsg"),friendlyErr(error));return;}myBiz=data;setMsg($("#dMsg"),"Saved.",true);toast("Details saved");loadListings();};
+  if($("#sv-pkg"))$("#sv-pkg").onchange=()=>{$("#svIncFld").hidden=!$("#sv-pkg").checked;$("#sForm button[type=submit]").textContent=$("#sv-pkg").checked?"Add package":"Add service";};
   $("#sForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const btn=e.target.querySelector("button[type=submit]");busyBtn(btn,true,"Adding…");
     const p=parseFloat(val("#sv-price").replace(/[^0-9.]/g,""));
-    const {error}=await sb.from("services").insert({business_id:b.id,name:val("#sv-name"),price_from:isFinite(p)?p:null,duration_minutes:+$("#sv-dur").value,description:val("#sv-desc")||null,sort:svcs.length});
-    busyBtn(btn,false);if(error){setMsg($("#sMsg"),friendlyErr(error));return;}toast("Service added");renderDashboard();loadListings();};
+    const row={business_id:b.id,name:val("#sv-name"),price_from:isFinite(p)?p:null,duration_minutes:+$("#sv-dur").value,description:val("#sv-desc")||null,sort:svcs.length};
+    if($("#sv-pkg").checked){row.is_package=true;row.includes=$("#sv-inc").value.trim().slice(0,800)||null;}
+    const {error}=await sb.from("services").insert(row);
+    busyBtn(btn,false);if(error){setMsg($("#sMsg"),/is_package|includes/i.test(error.message||"")?"Packages are being switched on. Please try again later, or untick \"This is a package\".":friendlyErr(error));return;}toast(row.is_package?"Package added":"Service added");renderDashboard();loadListings();};
   box.querySelectorAll("[data-svc-del]").forEach(x=>x.onclick=async()=>{if(x.dataset.sure!=="1"){x.dataset.sure="1";x.textContent="Tap again to delete";return;}
     const {error}=await sb.from("services").delete().eq("id",x.dataset.svcDel);if(error){toast(friendlyErr(error));return;}toast("Service deleted");renderDashboard();loadListings();});
   box.querySelectorAll("[data-svc-toggle]").forEach(x=>x.onclick=async()=>{const {error}=await sb.from("services").update({active:x.dataset.on!=="true"}).eq("id",x.dataset.svcToggle);if(error){toast(friendlyErr(error));return;}renderDashboard();loadListings();});
@@ -2066,8 +2074,9 @@ function renderTrusted(){const w=$("#trustedWrap"),t=$("#trusted");if(!w||!t)ret
 function loadFounding(){if(!sb)return;sb.from("businesses").select("id").eq("founding",true).then(({data,error})=>{if(error||!data||!data.length)return;FOUND=new Set(data.map(x=>x.id));renderBiz();renderRecent();if(currentView==="biz")renderProfile();if(currentView==="join")renderTrusted();},()=>{});}
 function loadListings(){
   if(!sb){LISTINGS=[];LOAD_STATE="error";renderBiz();renderRecent();if(currentView==="biz")renderProfile();return;}
-  sb.from("businesses").select("id,name,slug,category,area,phone,whatsapp,email,about,social,logo_url,verified,featured_until,plan,premium_until,rating_avg,rating_count,created_at,services(id,name,price_from,duration_minutes,description,active,sort),business_hours(weekday,opens,closes,closed)")
-    .eq("status","approved").order("created_at",{ascending:false})
+  const BCOLS=x=>`id,name,slug,category,area,phone,whatsapp,email,about,social,logo_url,verified,featured_until,plan,premium_until,rating_avg,rating_count,created_at,services(id,name,price_from,duration_minutes,description,active,sort${x?",is_package,includes":""}),business_hours(weekday,opens,closes,closed)`;
+  const qx=x=>sb.from("businesses").select(BCOLS(x)).eq("status","approved").order("created_at",{ascending:false});
+  qx(true).then(r=>r.error&&/is_package|includes/i.test(r.error.message||"")?qx(false):r)
     .then(({data,error})=>{if(error)throw error;LISTINGS=(data||[]).map(toListing).sort((a,b)=>(b.premium-a.premium)||(b.featured-a.featured)||(b.verified-a.verified));LOAD_STATE="ready";})
     .catch(()=>{LISTINGS=LISTINGS||[];LOAD_STATE="error";})
     .finally(()=>{renderBiz();renderRecent();if(currentView==="biz")renderProfile();renderTrusted();loadFounding();if(window.ScrollTrigger)ScrollTrigger.refresh();});
@@ -2170,7 +2179,7 @@ function bookingCardHTML(b){
    <p class="small">Send a booking request. It is <b>not confirmed until ${esc(b.name)} accepts it</b>. You pay the business directly. You get a booking reference and email updates, and you can leave a review after the job.</p>
    <p class="dep-note" id="bkDep" hidden></p>
    <form class="form" id="bkForm" novalidate>
-    <div class="fld"><label for="bk-svc">Service *</label><select id="bk-svc" required>${svcs.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}${s.price_from!=null?" · from "+kw(s.price_from):""}</option>`).join("")}</select></div>
+    <div class="fld"><label for="bk-svc">Service *</label><select id="bk-svc" required>${svcs.map(s=>`<option value="${esc(s.id)}">${s.is_package?"Package: ":""}${esc(s.name)}${s.price_from!=null?" · from "+kw(s.price_from):""}</option>`).join("")}</select></div>
     <div class="f2"><div class="fld"><label for="bk-date">Date *</label><input id="bk-date" type="date" required min="${isoDate(now)}" max="${isoDate(max)}"><span class="err">Choose a date.</span></div>
     <div class="fld"><label for="bk-time">Time *</label><select id="bk-time" required><option value="">Choose a date first</option></select><span class="err">Choose a time.</span></div></div>
     <p class="small" id="bkSlotMsg" hidden></p>
