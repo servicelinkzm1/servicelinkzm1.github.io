@@ -331,6 +331,7 @@ p{margin:0}
 .biz.prem{border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(217,169,46,.12)}
 .pbadge{display:inline-flex;align-items:center;font-size:.7rem;font-weight:700;border-radius:999px;padding:3px 9px;background:linear-gradient(135deg,#F3D98F,#D9A92E);color:var(--navy-900)}
 .legal{max-width:760px;display:grid;gap:14px}.legal h2{font-size:1.35rem;margin-top:14px}.legal p,.legal li{line-height:1.65}.legal ul{padding-left:20px;display:grid;gap:6px;margin:0}
+.tier-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.tier{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:6px;align-content:start}.tier.cur{border-color:var(--gold-500,#D9A92E);box-shadow:0 0 0 2px rgba(217,169,46,.25)}.tier .tp{font-weight:700;color:var(--gold-700,#94690C)}.tier ul{margin:4px 0 0;padding-left:18px;font-size:.88rem;display:grid;gap:3px}.tier .pill{justify-self:start}
 .fbadge{display:inline-flex;align-items:center;font-size:.7rem;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--navy-900);color:var(--gold-200)}
 .dash{display:grid;gap:18px}
 .dash-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:14px;min-width:0}
@@ -828,7 +829,7 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
         <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-navy" href="#join" data-magnetic>Apply to be listed <svg class="ic arr"><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="#solutions">Promote your business</a></div>
       </div>
       <ul class="perks" data-reveal>
-        <li><svg class="ic"><use href="#i-check"/></svg><span><b>Free listing during launch.</b> No upfront cost to join.</span></li>
+        <li><svg class="ic"><use href="#i-check"/></svg><span><b>Basic listing is free.</b> Upgrade to Standard or Premium any time.</span></li>
         <li><svg class="ic"><use href="#i-check"/></svg><span><b>Your own business page</b> with a link you can share on WhatsApp and Facebook.</span></li>
         <li><svg class="ic"><use href="#i-check"/></svg><span><b>ServiceLink Verified badge</b> once your details are confirmed.</span></li>
         <li><svg class="ic"><use href="#i-check"/></svg><span><b>Discovered by local customers</b> searching across Zambia.</span></li>
@@ -1056,7 +1057,7 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
             <li><div><b>Your listing goes live</b><span>Customers find you and contact you directly by phone or WhatsApp. You get your own page to share.</span></div></li>
           </ol>
           <a class="btn btn-gold" id="formBtn" href="#" target="_blank" rel="noopener" data-magnetic>Open the sign-up form <svg class="ic arr"><use href="#i-arrow"/></svg></a>
-          <p class="small">Listing is free during launch. Questions? WhatsApp <b>076 492 2544</b>.</p>
+          <p class="small">Basic listing is free. Questions? WhatsApp <b>076 492 2544</b>.</p>
         </div>
         <form class="form" id="joinForm" novalidate>
           <div class="f2">
@@ -1205,7 +1206,7 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
       <li><b>Bookings are requests</b> until the business accepts them. Requests that are not answered within 48 hours expire.</li>
       <li><b>Businesses</b> must give true information, hold any licences their work needs, and keep their prices and hours up to date. ServiceLink checks listings before approving them and may suspend or remove a listing at any time.</li>
       <li><b>Reviews</b> can only be left after a completed booking and must be honest. ServiceLink may hide reviews that are abusive, false or unrelated to the service.</li>
-      <li><b>Featured placement and Premium plans</b> are paid online or by mobile money at the price shown before you pay. A plan starts when the payment is confirmed and runs for the number of days shown. Payments are not refundable once a plan has started, except where the law requires.</li>
+      <li><b>Standard and Premium plans</b> are paid online or by mobile money at the price shown before you pay. A plan starts when the payment is confirmed and runs for the number of days shown. Payments are not refundable once a plan has started, except where the law requires.</li>
       <li>Do not use ServiceLink to send spam, mislead people or break the law. We may close accounts that do.</li>
     </ul>
     <p class="small">Questions about this page? Contact servicelinkzm@gmail.com.</p>
@@ -1473,7 +1474,7 @@ function bizCard(b){
   const w=waNum(b.wa), t=waNum(b.phone||b.wa);
   return `<article class="biz spot${b.premium?" prem":""}" data-tilt>
    <div class="biz-top">${avatar(b,"biz-av")}<div><h3>${esc(b.name)}</h3><span class="where">${icon("i-pin")} ${esc(b.area||"Zambia")}</span></div></div>
-   <div class="badges">${b.premium?`<span class="pbadge">Premium</span>`:""}${b.featured?`<span class="fbadge">Featured</span>`:""}${b.verified?`<span class="vbadge"><img class="seal" src="${BADGE_SM}" alt="">ServiceLink Verified</span>`:""}<span class="catbadge">${esc(b.cat)}</span></div>
+   <div class="badges">${b.premium?`<span class="pbadge">Premium</span>`:b.featured?`<span class="fbadge">Featured</span>`:""}${b.verified?`<span class="vbadge"><img class="seal" src="${BADGE_SM}" alt="">ServiceLink Verified</span>`:""}<span class="catbadge">${esc(b.cat)}</span></div>
    ${ratingLine(b)}
    ${b.about||b.services?`<p>${esc(b.about||b.services)}</p>`:""}
    <div class="biz-acts">${(b.svcList||[]).length?`<a class="btn btn-gold biz-book" href="#biz-${b.slug}" data-gobook>${icon("i-check")} Book online</a>`:""}${w?`<a class="btn btn-wa" href="https://wa.me/${w}?text=${encodeURIComponent(bizMsg(b))}" target="_blank" rel="noopener" data-tap="whatsapp" data-bid="${esc(b.id)}">${icon("i-wa")} WhatsApp</a>`:""}${t?`<a class="btn btn-navy" href="tel:+${t}" data-tap="call" data-bid="${esc(b.id)}">${icon("i-phone")} Call</a>`:""}</div>
@@ -1778,7 +1779,7 @@ function renderJoinGate(){
       <li><div><b>ServiceLink approves your listing</b><span>We check your details, then customers can find you and contact you directly.</span></div></li>
     </ol>
     <a class="btn btn-gold" href="#account" data-am-go="signup" data-type="business" data-after="join">Create a business account ${icon("i-arrow","arr")}</a>
-    <p class="small">Already have an account? <a href="#account" data-am-go="signin" data-after="join">Sign in</a>. Listing is free during launch.</p>`;
+    <p class="small">Already have an account? <a href="#account" data-am-go="signin" data-after="join">Sign in</a>. Basic listing is free.</p>`;
     return;
   }
   if(myBiz){
@@ -1840,8 +1841,8 @@ async function renderDashboard(){
     <form class="form" id="payDetForm" novalidate><div class="fld"><label for="pd-text">Your payment details</label><textarea id="pd-text" maxlength="300" placeholder="e.g. Airtel Money 097 123 4567 (Chanda Mulenga) or MTN MoMo 096 … or cash on delivery">${esc(b.pay_details||"")}</textarea></div>
     <button class="btn btn-gold" type="submit" style="justify-self:start">Save payment details</button></form></div>`:""}
 
-  <div class="dash-card"><h2>Promote your business</h2>
-    <p class="hint">Featured businesses are shown first in the directory and on the home page. Premium adds a gold frame, priority in search and a photo gallery.</p>
+  <div class="dash-card"><h2>Your listing plan</h2>
+    <p class="hint">Every business starts on Basic, which is free. Standard shows you first. Premium adds a gold frame, the top spots in search and a photo gallery.</p>
     <div id="promoteBox" style="display:grid;gap:14px"><p class="hint">Loading…</p></div></div>
 
   <div class="dash-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Bookings</h2></div>
@@ -1952,7 +1953,7 @@ async function renderAdmin(){
   if(!authReady){box.innerHTML=phead("Admin dashboard","Loading…","");return;}
   if(!session){needSignIn(box,"Admin dashboard","Sign in as <span class='gold'>admin.</span>","Use the ServiceLink administrator account.","admin");return;}
   if(!me||me.role!=="admin"){box.innerHTML=phead("Admin dashboard","Administrators <span class='gold'>only.</span>","This account doesn't have admin access.");return;}
-  box.innerHTML=phead("Admin dashboard","Run <span class='gold'>ServiceLink.</span>","Approve businesses, manage featured placements and keep an eye on activity.")+
+  box.innerHTML=phead("Admin dashboard","Run <span class='gold'>ServiceLink.</span>","Approve businesses, manage Standard and Premium plans and keep an eye on activity.")+
    `<div class="sec" style="padding-top:32px"><div class="wrap" style="display:grid;gap:22px"><div class="tiles" id="admTiles"><p class="hint">Loading…</p></div><div class="tabs" id="admTabs" role="group" aria-label="Filter businesses"></div><div id="admList" style="display:grid;gap:12px"><p class="hint">Loading businesses…</p></div></div></div>`;
   let stats={},list=[];
   try{
@@ -1982,7 +1983,7 @@ async function renderAdmin(){
     const w=waNum(x.whatsapp||x.phone), owner=x.owner||{};
     return `<article class="adm-row" data-id="${x.id}">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><div style="display:flex;gap:12px;align-items:center;min-width:0">${avatar(x,"biz-av")}<div style="min-width:0"><h3 style="font-size:1.25rem">${esc(x.name)}</h3><span class="small">${esc(x.category)} · ${esc(x.area)} · registered ${fmtDay(x.created_at)}</span></div></div>
-      <div class="badges">${pill(x.status)}${x.verified?`<span class="vbadge">${icon("i-check")} Verified</span>`:""}${feat?`<span class="fbadge">Featured to ${fmtDay(x.featured_until)}</span>`:""}${x.plan==="premium"?`<span class="pbadge">Premium${x.premium_until?" to "+fmtDay(x.premium_until):""}</span>`:""}</div></div>
+      <div class="badges">${pill(x.status)}${x.verified?`<span class="vbadge">${icon("i-check")} Verified</span>`:""}${x.plan==="premium"?`<span class="pbadge">Premium${x.premium_until?" to "+fmtDay(x.premium_until):""}</span>`:feat?`<span class="fbadge">Standard to ${fmtDay(x.featured_until)}</span>`:`<span class="pill">Basic</span>`}</div></div>
       <div class="kv"><div><span>Owner</span><br>${esc(owner.full_name||"-")} ${owner.phone?"· "+esc(owner.phone):""}</div><div><span>Business phone</span><br>${esc(x.phone)}${x.whatsapp?" · WA "+esc(x.whatsapp):""}</div><div><span>Email</span><br>${esc(x.email||"-")}</div><div><span>Social</span><br>${esc(x.social||"-")}</div></div>
       ${x.about?`<p class="small" style="color:var(--ink)">${esc(x.about)}</p>`:""}
       <p class="small"><b>Services:</b> ${(x.services||[]).length?(x.services||[]).map(s=>esc(s.name)+(s.price_from!=null?" ("+kw(s.price_from)+")":"")).join(", "):"none added yet"}</p>
@@ -1990,7 +1991,7 @@ async function renderAdmin(){
       <div class="adm-acts">
         ${x.status!=="approved"?`<button class="btn btn-gold" type="button" data-act="approve">${icon("i-check")} Approve</button>`:""}
         ${x.status==="pending"?`<button class="btn btn-ghost" type="button" data-act="reject">Not approve</button>`:""}
-        ${x.status==="approved"?`<button class="btn btn-ghost" type="button" data-act="verify">${x.verified?"Remove verified":"Mark verified"}</button><button class="btn btn-ghost" type="button" data-act="${feat?"unfeature":"feature"}">${feat?"Remove featured":"Feature 30 days"}</button><button class="btn btn-ghost" type="button" data-act="plan">${x.plan==="premium"?"Set to free":"Set to premium"}</button><a class="btn btn-ghost" href="#biz-${esc(x.slug)}">View page</a><button class="btn btn-ghost" type="button" data-act="cert">Certificate</button><button class="btn btn-ghost" type="button" data-act="wpack">Welcome pack</button><button class="btn btn-ghost" type="button" data-act="suspend">Suspend</button>`:""}
+        ${x.status==="approved"?`<button class="btn btn-ghost" type="button" data-act="verify">${x.verified?"Remove verified":"Mark verified"}</button><button class="btn btn-ghost" type="button" data-act="${feat?"unfeature":"feature"}">${feat?"Remove Standard":"Give Standard 30 days"}</button><button class="btn btn-ghost" type="button" data-act="plan">${x.plan==="premium"?"Remove Premium":"Give Premium"}</button><a class="btn btn-ghost" href="#biz-${esc(x.slug)}">View page</a><button class="btn btn-ghost" type="button" data-act="cert">Certificate</button><button class="btn btn-ghost" type="button" data-act="wpack">Welcome pack</button><button class="btn btn-ghost" type="button" data-act="suspend">Suspend</button>`:""}
         ${w?`<a class="btn btn-wa" href="https://wa.me/${w}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp</a>`:""}
       </div>
       <div class="reject-box" hidden><div class="fld"><label>Reason (the business will see this)</label><input data-note maxlength="200" placeholder="e.g. Please add a working phone number"></div><div class="adm-acts"><button class="btn btn-navy" type="button" data-act="reject-go">Confirm</button><button class="btn btn-ghost" type="button" data-act="reject-cancel">Cancel</button></div></div>
@@ -2011,7 +2012,7 @@ async function renderAdmin(){
     busyBtn(a,true,"Saving…");
     const {error}=await sb.rpc("admin_update_business",p);
     if(error){busyBtn(a,false);toast(friendlyErr(error));return;}
-    toast({approve:"Approved. The listing is now live.",verify:"Updated",feature:"Featured for 30 days",unfeature:"Featured placement removed",plan:"Plan updated"}[act]||"Updated");
+    toast({approve:"Approved. The listing is now live.",verify:"Updated",feature:"Standard for 30 days",unfeature:"Standard removed",plan:"Plan updated"}[act]||"Updated");
     renderAdmin();loadListings();
   };
 }
@@ -2031,7 +2032,7 @@ function loadListings(){
   if(!sb){LISTINGS=[];LOAD_STATE="error";renderBiz();renderRecent();if(currentView==="biz")renderProfile();return;}
   sb.from("businesses").select("id,name,slug,category,area,phone,whatsapp,email,about,social,logo_url,verified,featured_until,plan,premium_until,rating_avg,rating_count,created_at,services(id,name,price_from,duration_minutes,description,active,sort),business_hours(weekday,opens,closes,closed)")
     .eq("status","approved").order("created_at",{ascending:false})
-    .then(({data,error})=>{if(error)throw error;LISTINGS=(data||[]).map(toListing).sort((a,b)=>(b.featured-a.featured)||(b.premium-a.premium)||(b.verified-a.verified));LOAD_STATE="ready";})
+    .then(({data,error})=>{if(error)throw error;LISTINGS=(data||[]).map(toListing).sort((a,b)=>(b.premium-a.premium)||(b.featured-a.featured)||(b.verified-a.verified));LOAD_STATE="ready";})
     .catch(()=>{LISTINGS=LISTINGS||[];LOAD_STATE="error";})
     .finally(()=>{renderBiz();renderRecent();if(currentView==="biz")renderProfile();if(window.ScrollTrigger)ScrollTrigger.refresh();});
 }
@@ -2384,15 +2385,22 @@ let PLANS=null;
 async function getPlans(){if(PLANS)return PLANS;const {data}=await sb.from("plans").select("*").order("sort");PLANS=data||[];return PLANS;}
 async function loadPromote(b){
   const el=$("#promoteBox");if(!el)return;
-  if(b.status!=="approved"){el.innerHTML=`<p class="hint">You can buy featured placement or Premium once your listing is approved.</p>`;return;}
+  if(b.status!=="approved"){el.innerHTML=`<p class="hint">You can upgrade to Standard or Premium once your listing is approved.</p>`;return;}
   let plans=[],pays=[];
   try{const [p,q]=await Promise.all([getPlans(),sb.from("payments").select("*").eq("business_id",b.id).order("created_at",{ascending:false})]);plans=p.filter(x=>x.active&&x.price!=null);pays=q.data||[];}catch(e){}
   const now=Date.now(),feat=b.featured_until&&new Date(b.featured_until).getTime()>now,prem=b.plan==="premium"&&(!b.premium_until||new Date(b.premium_until).getTime()>now);
-  const status=`<div class="kv"><div><span>Featured placement</span><br><b>${feat?"Active until "+fmtDay(b.featured_until):"Not active"}</b></div><div><span>Premium plan</span><br><b>${prem?(b.premium_until?"Active until "+fmtDay(b.premium_until):"Active"):"Not active"}</b></div></div>`;
+  const tier=prem?"premium":feat?"standard":"basic",until=prem?b.premium_until:feat?b.featured_until:null;
+  const pp=c=>{const x=(plans||[]).find(y=>y.code===c);return x?kw(x.price)+" / 30 days":"";};
+  const TIERS=[["basic","Basic","Free",["Your business page","Services and prices","Booking requests","WhatsApp and call buttons","Customer reviews"]],
+    ["standard","Standard",pp("featured_30"),["Everything in Basic","Shown first in the directory","Shown first in category searches","Shown on the home page","Featured label"]],
+    ["premium","Premium",pp("premium_30"),["Everything in Standard","Gold Premium frame and label","Top spots in search","Photo gallery of up to 8 pictures"]]];
+  const status=`<div class="info" style="margin:0"><svg class="ic"><use href="#i-check"/></svg><span>Your plan: <b>${tier==="basic"?"Basic (free)":tier==="standard"?"Standard":"Premium"}</b>${until?" · active until "+fmtDay(until):""}</span></div>
+   <div class="tier-grid">${TIERS.map(([k,n,pr,f])=>`<div class="tier${k===tier?" cur":""}"><b>${n}</b><span class="tp">${esc(pr)}</span><ul>${f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${k===tier?`<span class="pill">Your plan</span>`:""}</div>`).join("")}</div>`;
   const hist=pays.length?`<div style="display:grid;gap:8px"><b style="font-size:.95rem">Your payments</b>${pays.map(p=>{const pl=(PLANS||[]).find(x=>x.code===p.plan_code)||{};const st={submitted:"Waiting for ServiceLink to check",confirmed:"Confirmed and active",rejected:"Not confirmed"}[p.status];
     return `<div class="bk-row"><div class="bk-top"><div><b>${esc(pl.name||p.plan_code)}</b><span class="small">${kw(p.amount)} via ${esc(payLabel(p.method))} · ${fmtDay(p.created_at)}</span></div><span class="pill pay-${esc(p.status)}">${esc(st)}</span></div><span class="small">Ref ${esc(p.ref)} · Transaction ID ${esc(p.txn_id)}${p.admin_note?" · "+esc(p.admin_note):""}</span></div>`;}).join("")}</div>`:"";
-  if(!plans.length){el.innerHTML=status+`<p class="hint">Featured placement and Premium plans will be available soon.</p>`+hist;return;}
+  if(!plans.length){el.innerHTML=status+`<p class="hint">Standard and Premium will be available soon.</p>`+hist;return;}
   el.innerHTML=status+`
+   <b style="font-size:.95rem">Upgrade or renew</b>
    <div class="plan-grid">${plans.map((p,i)=>`<label class="opt plan-opt"><input type="radio" name="planPick" value="${esc(p.code)}" ${i===0?"checked":""}><span class="t"><b>${esc(p.name)}</b><span>${esc(p.description||"")}</span></span><span class="p">${kw(p.price)}</span></label>`).join("")}</div>
    ${payChoiceHTML("pl")}
    <button class="btn btn-gold" type="button" id="plOnline" style="justify-self:start" hidden>Pay <span data-plamt>${kw(plans[0].price)}</span> now</button>
@@ -3378,6 +3386,7 @@ new MutationObserver(addPwEyes).observe(document.body,{childList:true,subtree:tr
 const LEO_Q=[
  {k:"find",q:"How do I find and book a service?",a:"Type what you need and your area in the search box, then open a business. Tap <b>Book online</b> to send a booking request, or message them on WhatsApp. You'll see your bookings in <b>My account</b>.",go:["#find","Find a business"]},
  {k:"list",q:"How do I list my business?",a:"Tap <b>List your business</b> and create a free <b>Business</b> account. Add your details, photos and how customers pay you. ServiceLink checks it, and once approved it shows in search.",go:["#join","List your business"]},
+ {k:"plans",q:"What do Basic, Standard and Premium listings include?",a:"<b>Basic is free</b>: your business page, services and prices, booking requests, WhatsApp and call buttons, and reviews. <b>Standard (K100 a month)</b> shows you first in the directory, in category searches and on the home page. <b>Premium (K250 a month)</b> adds a gold frame, the top spots in search and a photo gallery. Upgrade in your business dashboard under <b>Your listing plan</b>.",go:["#join","List your business"]},
  {k:"inv",q:"How do digital invitations work?",a:"Pick a package: Basic K500 (one link for all your guests, up to 100 guests, each guest gets a guest pass, 3 working days), Standard K950 (a personal code for every guest, map and dress code, up to 150 guests, 5 working days) or Premium K1,500 (your own colours or design, programme, meals and tables, up to 200 guests, 7 working days). Need it urgently? Express is 50% extra, when we have space. Choose a design, add your details and send the request. Nothing to pay yet: ServiceLink confirms the price on WhatsApp, and replies come to you on WhatsApp.",go:["#invitations","See invitations"]},
  {k:"shop",q:"How do I buy a planner or workbook?",a:"Open the <b>Shop</b> and choose a product. Pick <b>PDF download</b> to get it after payment, or <b>Printed copy</b> and we'll arrange the price and delivery with you.",go:["#shop","Go to the Shop"]},
  {k:"pay",q:"How do I pay?",a:"For ServiceLink products, the payment details show when you order (Airtel Money or MTN MoMo). For bookings and orders with other businesses, you pay the business directly: once they confirm, <b>How to pay</b> shows in <b>My account</b>.",go:["#account","My account"]},
