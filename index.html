@@ -331,6 +331,13 @@ p{margin:0}
 .biz.prem{border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(217,169,46,.12)}
 .pbadge{display:inline-flex;align-items:center;font-size:.7rem;font-weight:700;border-radius:999px;padding:3px 9px;background:linear-gradient(135deg,#F3D98F,#D9A92E);color:var(--navy-900)}
 .legal{max-width:760px;display:grid;gap:14px}.legal h2{font-size:1.35rem;margin-top:14px}.legal p,.legal li{line-height:1.65}.legal ul{padding-left:20px;display:grid;gap:6px;margin:0}
+.fdbadge{display:inline-flex;align-items:center;font-size:.7rem;font-weight:700;border-radius:999px;padding:3px 9px;background:linear-gradient(135deg,#F3D98F,#D9A92E);color:#3b2a00}
+.dep-note{background:#FFF7E0;border:1px solid #F0DCA0;border-radius:12px;padding:10px 12px;font-size:.9rem;margin:0}
+.partner-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.partner{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;text-decoration:none;color:inherit;min-width:0}.partner b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.partner .small{display:block}
+.pchips{display:flex;flex-wrap:wrap;gap:8px}.pchip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 12px;font-size:.88rem}.pchip button{border:0;background:var(--line);border-radius:50%;width:24px;height:24px;cursor:pointer;line-height:1}
+.presults{display:grid;gap:6px;max-height:240px;overflow:auto}.presults button{text-align:left;border:1px solid var(--line);background:none;border-radius:10px;padding:8px 10px;cursor:pointer;font:inherit}
+.pitch{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.pitch>div{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:6px;align-content:start;background:var(--card,#fff)}.pitch b{font-size:1.02rem}
+.trusted{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.trusted a{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;text-decoration:none;color:inherit;font-weight:600;font-size:.88rem}
 .tier-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.tier{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:6px;align-content:start}.tier.cur{border-color:var(--gold-500,#D9A92E);box-shadow:0 0 0 2px rgba(217,169,46,.25)}.tier .tp{font-weight:700;color:var(--gold-700,#94690C)}.tier ul{margin:4px 0 0;padding-left:18px;font-size:.88rem;display:grid;gap:3px}.tier .pill{justify-self:start}
 .fbadge{display:inline-flex;align-items:center;font-size:.7rem;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--navy-900);color:var(--gold-200)}
 .dash{display:grid;gap:18px}
@@ -1046,7 +1053,21 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
     <h1>List your <span class="gold">business.</span></h1>
     <p class="lead">Service providers, shops, food businesses and product sellers can apply to join ServiceLink as founding businesses. Fill in your details and watch your listing take shape, then send your application on WhatsApp.</p>
   </div></div>
-  <div class="sec" style="padding-top:40px">
+  <div class="sec" style="padding-top:40px;padding-bottom:0"><div class="wrap" style="display:grid;gap:18px">
+    <div style="display:grid;gap:6px"><span class="eyebrow">Why top businesses join</span><h2 class="h2">Less back-and-forth. <span class="serif">More real bookings.</span></h2></div>
+    <div class="pitch">
+      <div><b>Clients book themselves</b><span class="small">They see your services, prices and free days, pick a date and send the request. No more "How much?" and "Are you free?".</span></div>
+      <div><b>You stay in control</b><span class="small">Nothing is confirmed until you accept. Set your hours, block days off, and ask for a deposit to secure a date.</span></div>
+      <div><b>Only approved businesses</b><span class="small">Every listing is checked by ServiceLink Business Solutions, a registered Zambian business, before it goes live. Verified businesses carry our badge.</span></div>
+      <div><b>No commission on your own clients</b><span class="small">Customers who come from your own shared link are never charged. You only pay on new customers ServiceLink brings you.</span></div>
+      <div><b>Grow with partners</b><span class="small">Recommend the venues, photographers and caterers you trust on your page, and get recommended by theirs.</span></div>
+      <div><b>See what you get</b><span class="small">Your dashboard shows page views, WhatsApp messages, calls and bookings from ServiceLink every month.</span></div>
+    </div>
+    <div class="info" style="margin:0;align-items:center;flex-wrap:wrap"><svg class="ic"><use href="#i-spark"/></svg><span style="flex:1;min-width:220px"><b>Too busy? We'll set up your page for you.</b> Send us your logo, price list and a few photos of your work, and we'll build your listing. It takes you five minutes.</span>
+      <a class="btn btn-wa" href="https://wa.me/260764922544?text=Hello%20ServiceLink%2C%20please%20set%20up%20my%20business%20page%20for%20me.%0A%0ABusiness%20name%3A%20%0ACategory%3A%20%0AArea%3A%20%0AWhatsApp%20number%3A%20%0A%0AI%20will%20send%20my%20logo%2C%20price%20list%20and%20photos." target="_blank" rel="noopener">WhatsApp us</a></div>
+    <div id="trustedWrap" hidden style="display:grid;gap:10px"><span class="eyebrow">Already on ServiceLink</span><div class="trusted" id="trusted"></div></div>
+  </div></div>
+  <div class="sec" style="padding-top:28px">
     <div class="wrap join">
       <div class="panel" style="position:static">
         <div id="joinCta" hidden style="display:grid;gap:20px">
@@ -1474,7 +1495,7 @@ function bizCard(b){
   const w=waNum(b.wa), t=waNum(b.phone||b.wa);
   return `<article class="biz spot${b.premium?" prem":""}" data-tilt>
    <div class="biz-top">${avatar(b,"biz-av")}<div><h3>${esc(b.name)}</h3><span class="where">${icon("i-pin")} ${esc(b.area||"Zambia")}</span></div></div>
-   <div class="badges">${b.premium?`<span class="pbadge">Premium</span>`:b.featured?`<span class="fbadge">Featured</span>`:""}${b.verified?`<span class="vbadge"><img class="seal" src="${BADGE_SM}" alt="">ServiceLink Verified</span>`:""}<span class="catbadge">${esc(b.cat)}</span></div>
+   <div class="badges">${b.premium?`<span class="pbadge">Premium</span>`:b.featured?`<span class="fbadge">Featured</span>`:""}${FOUND.has(b.id)?`<span class="fdbadge">Founding Partner</span>`:""}${b.verified?`<span class="vbadge"><img class="seal" src="${BADGE_SM}" alt="">ServiceLink Verified</span>`:""}<span class="catbadge">${esc(b.cat)}</span></div>
    ${ratingLine(b)}
    ${b.about||b.services?`<p>${esc(b.about||b.services)}</p>`:""}
    <div class="biz-acts">${(b.svcList||[]).length?`<a class="btn btn-gold biz-book" href="#biz-${b.slug}" data-gobook>${icon("i-check")} Book online</a>`:""}${w?`<a class="btn btn-wa" href="https://wa.me/${w}?text=${encodeURIComponent(bizMsg(b))}" target="_blank" rel="noopener" data-tap="whatsapp" data-bid="${esc(b.id)}">${icon("i-wa")} WhatsApp</a>`:""}${t?`<a class="btn btn-navy" href="tel:+${t}" data-tap="call" data-bid="${esc(b.id)}">${icon("i-phone")} Call</a>`:""}</div>
@@ -1514,7 +1535,7 @@ function renderProfile(){
     <a class="back" href="#find">${icon("i-arrow")} All businesses</a>
     <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${avatar(b,"ph-av")}${b.verified?`<img src="${BADGE_SM}" alt="ServiceLink approved service provider badge" style="width:84px;height:84px">`:""}
     <div style="display:grid;gap:10px;min-width:0"><h1 style="font-size:clamp(2.2rem,6vw,4.2rem);overflow-wrap:anywhere">${esc(b.name)}</h1>
-    <div class="badges">${b.premium?`<span class="pbadge">Premium</span>`:""}${b.verified?`<span class="vbadge"><img class="seal" src="${BADGE_SM}" alt="">ServiceLink Verified</span>`:""}<span class="catbadge">${esc(b.cat)}</span><span class="catbadge">${icon("i-pin")} ${esc(b.area||"Zambia")}</span></div>${ratingLine(b)}</div></div>
+    <div class="badges">${b.premium?`<span class="pbadge">Premium</span>`:""}${FOUND.has(b.id)?`<span class="fdbadge">Founding Partner</span>`:""}${b.verified?`<span class="vbadge"><img class="seal" src="${BADGE_SM}" alt="">ServiceLink Verified</span>`:""}<span class="catbadge">${esc(b.cat)}</span><span class="catbadge">${icon("i-pin")} ${esc(b.area||"Zambia")}</span></div>${ratingLine(b)}</div></div>
   </div></div>
   <div class="sec" style="padding-top:36px"><div class="wrap prof">
     <div style="display:grid;gap:16px">
@@ -1523,6 +1544,7 @@ function renderProfile(){
       ${(b.svcList||[]).length?`<div class="prof-card"><h2>Services and prices</h2><div class="svc-list-pub">${b.svcList.map(s=>`<div><span><b>${esc(s.name)}</b>${s.description?`<small>${esc(s.description)}</small>`:""}</span><b style="white-space:nowrap">${s.price_from!=null?"From "+kw(s.price_from):"Ask for price"}</b></div>`).join("")}</div></div>`:""}
       ${(b.hoursList||[]).length?`<div class="prof-card"><h2>Working hours</h2><div class="svc-list-pub">${b.hoursList.map(h=>`<div><span>${DAYS[h.weekday]}</span><b>${h.closed?"Closed":String(h.opens).slice(0,5)+" – "+String(h.closes).slice(0,5)}</b></div>`).join("")}</div></div>`:""}
       ${b.premium?`<div class="prof-card" hidden><h2>Photos</h2><div class="gal" id="pubGallery"></div></div>`:""}
+      <div class="prof-card" id="pubPartners" hidden><h2>Recommended by ${esc(b.name)}</h2><p class="small">Businesses ${esc(b.name)} works with and trusts.</p><div class="partner-grid"></div></div>
       <div class="prof-card"><h2>Reviews</h2>${b.ratingCount?`<p>${ratingLine(b)}</p>`:""}<div id="pubReviews"><p class="hint">Loading reviews…</p></div></div>
       ${social?`<div class="prof-card"><h2>Find them online</h2><div class="numrow" style="border:0;padding:0"><span>Social page</span>${social}</div></div>`:""}
     </div>
@@ -1839,7 +1861,15 @@ async function renderDashboard(){
 
   ${b.status==="approved"?`<div class="dash-card"><h2>How customers pay you</h2><p class="hint">Customers pay you directly, never through ServiceLink. Add your payment details and customers will see them once you accept their booking or order, on screen and by email.</p>
     <form class="form" id="payDetForm" novalidate><div class="fld"><label for="pd-text">Your payment details</label><textarea id="pd-text" maxlength="300" placeholder="e.g. Airtel Money 097 123 4567 (Chanda Mulenga) or MTN MoMo 096 … or cash on delivery">${esc(b.pay_details||"")}</textarea></div>
-    <button class="btn btn-gold" type="submit" style="justify-self:start">Save payment details</button></form></div>`:""}
+    <button class="btn btn-gold" type="submit" style="justify-self:start">Save payment details</button></form>
+    <form class="form" id="depForm" novalidate style="border-top:1px solid var(--line);padding-top:14px">
+      <b>Deposits</b><p class="hint" style="margin:0">Ask customers for a deposit to secure their date. They see it before they book, and pay it to you after you accept. Tap <b>Deposit received</b> on the booking when it arrives.</p>
+      <div class="f2"><div class="fld"><label for="dep-type">Deposit</label><select id="dep-type"><option value="none"${(b.deposit_type||"none")==="none"?" selected":""}>No deposit</option><option value="fixed"${b.deposit_type==="fixed"?" selected":""}>A fixed amount (K)</option><option value="percent"${b.deposit_type==="percent"?" selected":""}>A percentage of the price (%)</option></select></div>
+      <div class="fld" id="depValFld"${(b.deposit_type||"none")==="none"?" hidden":""}><label for="dep-val" id="depValLbl">${b.deposit_type==="percent"?"Percentage (%)":"Amount (K)"}</label><input id="dep-val" inputmode="decimal" value="${b.deposit_value!=null?Number(b.deposit_value):""}" placeholder="${b.deposit_type==="percent"?"e.g. 30":"e.g. 200"}"></div></div>
+      <button class="btn btn-navy" type="submit" style="justify-self:start">Save deposit</button></form></div>
+
+  <div class="dash-card"><h2>Recommended partners</h2><p class="hint">Show up to 6 businesses you work with and trust on your page, for example your favourite venue, photographer or caterer. Customers see them under <b>Recommended by ${esc(b.name)}</b>, and partners who recommend each other get found together.</p>
+    <div id="partBox" style="display:grid;gap:12px"><p class="hint">Loading…</p></div></div>`:""}
 
   <div class="dash-card"><h2>Your listing plan</h2>
     <p class="hint">Every business starts on Basic, which is free. Standard shows you first. Premium adds a gold frame, the top spots in search and a photo gallery.</p>
@@ -1910,7 +1940,7 @@ async function renderDashboard(){
       <button class="btn btn-ghost" type="submit" style="justify-self:start">Add closed day</button>
     </form>
   </div>`;
-  loadBizBookings(b);loadClosures(b);loadPromote(b);loadGallery(b);loadBizReviews(b);loadBizOrders(b);loadBizProducts(b);loadCommission(b);loadValue(b);
+  loadBizBookings(b);loadClosures(b);loadPromote(b);if(b.status==="approved")loadPartners(b);wireDeposit(b);loadGallery(b);loadBizReviews(b);loadBizOrders(b);loadBizProducts(b);loadCommission(b);loadValue(b);
   {const pf=$("#payDetForm");if(pf)pf.onsubmit=async e=>{e.preventDefault();const t=$("#pd-text").value.trim();const btn=pf.querySelector("button");busyBtn(btn,true,"Saving…");
     const {error}=await sb.from("businesses").update({pay_details:t||null}).eq("id",b.id);busyBtn(btn,false);if(error){toast(friendlyErr(error));return;}myBiz.pay_details=t||null;toast("Payment details saved");};}
   recheckPending().then(p=>{if(p)sb.from("businesses").select("*").eq("id",b.id).maybeSingle().then(({data})=>{if(data){myBiz=data;renderDashboard();}});});
@@ -1983,7 +2013,7 @@ async function renderAdmin(){
     const w=waNum(x.whatsapp||x.phone), owner=x.owner||{};
     return `<article class="adm-row" data-id="${x.id}">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><div style="display:flex;gap:12px;align-items:center;min-width:0">${avatar(x,"biz-av")}<div style="min-width:0"><h3 style="font-size:1.25rem">${esc(x.name)}</h3><span class="small">${esc(x.category)} · ${esc(x.area)} · registered ${fmtDay(x.created_at)}</span></div></div>
-      <div class="badges">${pill(x.status)}${x.verified?`<span class="vbadge">${icon("i-check")} Verified</span>`:""}${x.plan==="premium"?`<span class="pbadge">Premium${x.premium_until?" to "+fmtDay(x.premium_until):""}</span>`:feat?`<span class="fbadge">Standard to ${fmtDay(x.featured_until)}</span>`:`<span class="pill">Basic</span>`}</div></div>
+      <div class="badges">${pill(x.status)}${x.verified?`<span class="vbadge">${icon("i-check")} Verified</span>`:""}${x.plan==="premium"?`<span class="pbadge">Premium${x.premium_until?" to "+fmtDay(x.premium_until):""}</span>`:feat?`<span class="fbadge">Standard to ${fmtDay(x.featured_until)}</span>`:`<span class="pill">Basic</span>`}${x.founding?`<span class="fdbadge">Founding Partner</span>`:""}</div></div>
       <div class="kv"><div><span>Owner</span><br>${esc(owner.full_name||"-")} ${owner.phone?"· "+esc(owner.phone):""}</div><div><span>Business phone</span><br>${esc(x.phone)}${x.whatsapp?" · WA "+esc(x.whatsapp):""}</div><div><span>Email</span><br>${esc(x.email||"-")}</div><div><span>Social</span><br>${esc(x.social||"-")}</div></div>
       ${x.about?`<p class="small" style="color:var(--ink)">${esc(x.about)}</p>`:""}
       <p class="small"><b>Services:</b> ${(x.services||[]).length?(x.services||[]).map(s=>esc(s.name)+(s.price_from!=null?" ("+kw(s.price_from)+")":"")).join(", "):"none added yet"}</p>
@@ -1991,7 +2021,7 @@ async function renderAdmin(){
       <div class="adm-acts">
         ${x.status!=="approved"?`<button class="btn btn-gold" type="button" data-act="approve">${icon("i-check")} Approve</button>`:""}
         ${x.status==="pending"?`<button class="btn btn-ghost" type="button" data-act="reject">Not approve</button>`:""}
-        ${x.status==="approved"?`<button class="btn btn-ghost" type="button" data-act="verify">${x.verified?"Remove verified":"Mark verified"}</button><button class="btn btn-ghost" type="button" data-act="${feat?"unfeature":"feature"}">${feat?"Remove Standard":"Give Standard 30 days"}</button><button class="btn btn-ghost" type="button" data-act="plan">${x.plan==="premium"?"Remove Premium":"Give Premium"}</button><a class="btn btn-ghost" href="#biz-${esc(x.slug)}">View page</a><button class="btn btn-ghost" type="button" data-act="cert">Certificate</button><button class="btn btn-ghost" type="button" data-act="wpack">Welcome pack</button><button class="btn btn-ghost" type="button" data-act="suspend">Suspend</button>`:""}
+        ${x.status==="approved"?`<button class="btn btn-ghost" type="button" data-act="verify">${x.verified?"Remove verified":"Mark verified"}</button><button class="btn btn-ghost" type="button" data-act="${feat?"unfeature":"feature"}">${feat?"Remove Standard":"Give Standard 30 days"}</button><button class="btn btn-ghost" type="button" data-act="plan">${x.plan==="premium"?"Remove Premium":"Give Premium"}</button><button class="btn btn-ghost" type="button" data-act="founding">${x.founding?"Remove Founding Partner":"Make Founding Partner"}</button><a class="btn btn-ghost" href="#biz-${esc(x.slug)}">View page</a><button class="btn btn-ghost" type="button" data-act="cert">Certificate</button><button class="btn btn-ghost" type="button" data-act="wpack">Welcome pack</button><button class="btn btn-ghost" type="button" data-act="suspend">Suspend</button>`:""}
         ${w?`<a class="btn btn-wa" href="https://wa.me/${w}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp</a>`:""}
       </div>
       <div class="reject-box" hidden><div class="fld"><label>Reason (the business will see this)</label><input data-note maxlength="200" placeholder="e.g. Please add a working phone number"></div><div class="adm-acts"><button class="btn btn-navy" type="button" data-act="reject-go">Confirm</button><button class="btn btn-ghost" type="button" data-act="reject-cancel">Cancel</button></div></div>
@@ -2002,6 +2032,7 @@ async function renderAdmin(){
     if(act==="reject-cancel"){row.querySelector(".reject-box").hidden=true;return;}
     if(act==="cert"){downloadCertificate(x,a);return;}
     if(act==="wpack"){downloadWelcomePack(x,(x.owner&&x.owner.full_name)||"",a);return;}
+    if(act==="founding"){busyBtn(a,true,"Saving…");const {error}=await sb.rpc("admin_set_founding",{p_business:id,p_on:!x.founding});busyBtn(a,false);if(error){toast(friendlyErr(error));return;}toast(x.founding?"Founding Partner removed":"Marked as Founding Partner");loadFounding();renderAdmin();return;}
     const p={p_business:id};
     if(act==="approve")p.p_status="approved";
     if(act==="reject-go"){p.p_status=row.querySelector(".reject-box").dataset.mode==="suspend"?"suspended":"rejected";p.p_note=row.querySelector("[data-note]").value.trim()||null;}
@@ -2028,13 +2059,18 @@ function toListing(r){
     svcList:svc,services:svc.map(s=>s.name).join(", "),price:prices.length?"From "+kw(Math.min.apply(null,prices)):"",
     hoursList:(r.business_hours||[]).slice().sort((a,b)=>DAY_ORDER.indexOf(a.weekday)-DAY_ORDER.indexOf(b.weekday)),hours:""};
 }
+let FOUND=new Set();
+function renderTrusted(){const w=$("#trustedWrap"),t=$("#trusted");if(!w||!t)return;
+  const ls=(LISTINGS||[]).filter(x=>x.logo&&(x.premium||x.verified||FOUND.has(x.id))).sort((a,b)=>(FOUND.has(b.id)-FOUND.has(a.id))||(b.premium-a.premium)).slice(0,10);
+  w.hidden=ls.length<3;t.innerHTML=ls.map(x=>`<a href="#biz-${esc(x.slug)}">${avatar(x,"biz-av")}${esc(x.name)}</a>`).join("");}
+function loadFounding(){if(!sb)return;sb.from("businesses").select("id").eq("founding",true).then(({data,error})=>{if(error||!data||!data.length)return;FOUND=new Set(data.map(x=>x.id));renderBiz();renderRecent();if(currentView==="biz")renderProfile();if(currentView==="join")renderTrusted();},()=>{});}
 function loadListings(){
   if(!sb){LISTINGS=[];LOAD_STATE="error";renderBiz();renderRecent();if(currentView==="biz")renderProfile();return;}
   sb.from("businesses").select("id,name,slug,category,area,phone,whatsapp,email,about,social,logo_url,verified,featured_until,plan,premium_until,rating_avg,rating_count,created_at,services(id,name,price_from,duration_minutes,description,active,sort),business_hours(weekday,opens,closes,closed)")
     .eq("status","approved").order("created_at",{ascending:false})
     .then(({data,error})=>{if(error)throw error;LISTINGS=(data||[]).map(toListing).sort((a,b)=>(b.premium-a.premium)||(b.featured-a.featured)||(b.verified-a.verified));LOAD_STATE="ready";})
     .catch(()=>{LISTINGS=LISTINGS||[];LOAD_STATE="error";})
-    .finally(()=>{renderBiz();renderRecent();if(currentView==="biz")renderProfile();if(window.ScrollTrigger)ScrollTrigger.refresh();});
+    .finally(()=>{renderBiz();renderRecent();if(currentView==="biz")renderProfile();renderTrusted();loadFounding();if(window.ScrollTrigger)ScrollTrigger.refresh();});
 }
 
 /* ---------- certificate & badge ---------- */
@@ -2132,6 +2168,7 @@ function bookingCardHTML(b){
   const now=lusakaNow(),max=new Date(now.getTime()+120*864e5);
   return `<div class="prof-card" id="bookCard"><h2>Book online</h2>
    <p class="small">Send a booking request. It is <b>not confirmed until ${esc(b.name)} accepts it</b>. You pay the business directly. You get a booking reference and email updates, and you can leave a review after the job.</p>
+   <p class="dep-note" id="bkDep" hidden></p>
    <form class="form" id="bkForm" novalidate>
     <div class="fld"><label for="bk-svc">Service *</label><select id="bk-svc" required>${svcs.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}${s.price_from!=null?" · from "+kw(s.price_from):""}</option>`).join("")}</select></div>
     <div class="f2"><div class="fld"><label for="bk-date">Date *</label><input id="bk-date" type="date" required min="${isoDate(now)}" max="${isoDate(max)}"><span class="err">Choose a date.</span></div>
@@ -2188,6 +2225,8 @@ async function loadMyBookings(){
     return `<div class="bk-row"><div class="bk-top"><div style="min-width:0"><b>${esc(k.service_name)}</b><span class="small">${esc(bz.name||"Business")} · ${esc(fmtWhen(k.booking_date,k.start_time))}</span></div>${bpill(k.status)}</div>
       <span class="small">Ref <b>${esc(k.ref)}</b>${k.price_from!=null?" · from "+kw(k.price_from):""}. ${esc(help)}</span>
       ${k.business_note?`<p class="small"><b>Note from the business:</b> ${esc(k.business_note)}</p>`:""}
+      ${k.deposit_amount!=null&&["pending","confirmed"].includes(k.status)&&!k.deposit_paid_at?`<p class="dep-note">${k.status==="pending"?`If ${esc(bz.name||"the business")} accepts, they ask for a <b>${kw(k.deposit_amount)}</b> deposit to secure your date.`:`<b>Pay a deposit of ${kw(k.deposit_amount)}</b> to ${esc(bz.name||"the business")} to secure your date.`}</p>`:""}
+      ${k.deposit_amount!=null&&k.deposit_paid_at?`<p class="small" style="color:#1F7A4D;font-weight:600">${icon("i-check")} Deposit of ${kw(k.deposit_amount)} received by the business.</p>`:""}
       ${["confirmed","completed"].includes(k.status)&&bz.pay_details?`<p class="small" style="background:#FFF7E0;border-radius:10px;padding:8px 10px"><b>How to pay ${esc(bz.name)}:</b> ${esc(bz.pay_details)}</p>`:""}
       <div class="adm-acts">${w?`<a class="mini dark" href="https://wa.me/${w}?text=${encodeURIComponent("Hello "+(bz.name||"")+", about my ServiceLink booking "+k.ref+".")}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp</a>`:""}${bz.slug?`<a class="mini dark" href="#biz-${esc(bz.slug)}">View business</a>`:""}${can?`<button class="mini dark red" type="button" data-cancel="${esc(k.id)}">Cancel</button>`:""}</div>${reviewBlock(k,mine)}</div>`;}).join("");
   wireReviewForms(el);
@@ -2218,11 +2257,14 @@ async function loadBizBookings(b){
       <div class="kv"><div><span>Customer</span><br>${esc(k.customer_name)}</div><div><span>Phone</span><br><b style="user-select:all">${esc(k.customer_phone)}</b></div><div><span>Reference</span><br>${esc(k.ref)}</div></div>
       ${k.notes?`<p class="small" style="color:var(--ink)"><b>Customer's note:</b> ${esc(k.notes)}</p>`:""}
       ${k.business_note?`<p class="small"><b>Your note:</b> ${esc(k.business_note)}</p>`:""}
+      ${k.deposit_amount!=null&&["pending","confirmed","completed"].includes(k.status)?(k.deposit_paid_at?`<div class="adm-acts" style="align-items:center"><span class="small" style="color:#1F7A4D;font-weight:700">${icon("i-check")} Deposit of ${kw(k.deposit_amount)} received</span><button class="mini dark" type="button" data-dep="0">Undo</button></div>`
+        :`<div class="dep-note" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between"><span>Deposit: <b>${kw(k.deposit_amount)}</b>${k.status==="pending"?" (asked once you accept)":" · not received yet"}</span>${k.status!=="pending"?`<button class="mini dark" type="button" data-dep="1">${icon("i-check")} Deposit received</button>`:""}</div>`):""}
       ${k.status==="pending"?`<div class="fld"><label for="note-${esc(k.id)}">Message to the customer <em>(optional)</em></label><input id="note-${esc(k.id)}" data-note maxlength="300" placeholder="e.g. Please share your exact address"></div>
         <div class="adm-acts"><button class="btn btn-gold" type="button" data-bk="accept">${icon("i-check")} Accept</button><button class="btn btn-ghost" type="button" data-bk="decline">Decline</button></div>`:""}
       ${k.status==="confirmed"?`<div class="fld"><label for="amt-${esc(k.id)}">Amount you charged (K) <em>(needed to mark completed)</em></label><input id="amt-${esc(k.id)}" data-bamt inputmode="decimal" value="${k.price_from!=null?Number(k.price_from):""}"></div><div class="adm-acts"><button class="btn btn-navy" type="button" data-bk="completed">Mark completed</button><button class="btn btn-ghost" type="button" data-bk="no_show">Customer didn't come</button><button class="btn btn-ghost" type="button" data-bk="cancelled">Cancel booking</button></div>`:""}
       <div class="adm-acts">${w?`<a class="mini dark" href="https://wa.me/${w}?text=${encodeURIComponent(wmsg)}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp customer</a><a class="mini dark" href="tel:+${w}">${icon("i-phone")} Call</a>`:""}</div></div>`;}).join(""):`<p class="hint">${empty}</p>`;
-  el.onclick=async e=>{const a=e.target.closest("[data-bk]");if(!a)return;const row=a.closest(".bk-row"),id=row.dataset.id,act=a.dataset.bk;
+  el.onclick=async e=>{const dp=e.target.closest("[data-dep]");if(dp){const id=dp.closest(".bk-row").dataset.id;busyBtn(dp,true,"Saving…");const {error}=await sb.rpc("mark_deposit",{p_booking:id,p_paid:dp.dataset.dep==="1"});if(error){busyBtn(dp,false);toast(friendlyErr(error));return;}toast(dp.dataset.dep==="1"?"Deposit marked as received":"Deposit marked as not received");loadBizBookings(b);return;}
+    const a=e.target.closest("[data-bk]");if(!a)return;const row=a.closest(".bk-row"),id=row.dataset.id,act=a.dataset.bk;
     if(act==="cancelled"&&a.dataset.sure!=="1"){a.dataset.sure="1";a.textContent="Tap again to cancel";return;}
     busyBtn(a,true,"Saving…");
     const note=row.querySelector("[data-note]")?row.querySelector("[data-note]").value.trim():"";
@@ -2364,9 +2406,16 @@ function wireReviewForms(el){
 }
 
 /* public: reviews and gallery on the business page */
+function depText(t,v,name){v=Number(v);if(t==="fixed"&&v>0)return `${name} asks for a deposit of <b>${kw(v)}</b> to secure your date. You pay it to them after they accept your request.`;if(t==="percent"&&v>0)return `${name} asks for a deposit of <b>${v}%</b> of the price to secure your date. You pay it to them after they accept your request.`;return "";}
 async function loadPublicExtras(b){
   const rv=$("#pubReviews"),gal=$("#pubGallery");
   if(!sb)return;
+  try{const k="sl_v_"+b.id;let seen=false;try{seen=sessionStorage.getItem(k)==="1";sessionStorage.setItem(k,"1");}catch(e){}
+    if(!seen)sb.rpc("log_view",{p_business:b.id,p_source:srcFor(b.slug)}).then(()=>{},()=>{});}catch(e){}
+  sb.from("businesses").select("deposit_type,deposit_value").eq("id",b.id).maybeSingle().then(({data})=>{const d=$("#bkDep");if(!d||!data)return;const t=depText(data.deposit_type,data.deposit_value,esc(b.name));d.hidden=!t;d.innerHTML=t;},()=>{});
+  sb.from("business_partners").select("partner_id,sort").eq("business_id",b.id).order("sort").then(({data,error})=>{const box=$("#pubPartners");if(!box||error||!data)return;
+    const ps=data.map(x=>(LISTINGS||[]).find(l=>l.id===x.partner_id)).filter(Boolean);box.hidden=!ps.length;
+    box.querySelector(".partner-grid").innerHTML=ps.map(x=>`<a class="partner" href="#biz-${esc(x.slug)}">${avatar(x,"biz-av")}<span style="min-width:0"><b>${esc(x.name)}</b><span class="small">${esc(x.cat)}${x.area?" · "+esc(x.area):""}</span></span></a>`).join("");},()=>{});
   try{
     const [r,g]=await Promise.all([
       sb.from("reviews").select("reviewer_name,rating,comment,created_at").eq("business_id",b.id).eq("status","published").order("created_at",{ascending:false}).limit(30),
@@ -2852,11 +2901,44 @@ async function loadBizOrders(b){
     toast({accept:"Order accepted. Contact the customer to arrange payment and delivery.",decline:"Order declined",complete:"Order completed",cancel:"Order cancelled"}[act]);loadBizOrders(b);loadCommission(b);};
 }
 
+/* business: deposits */
+function wireDeposit(b){const f=$("#depForm");if(!f)return;
+  $("#dep-type").onchange=()=>{const t=$("#dep-type").value;$("#depValFld").hidden=t==="none";$("#depValLbl").textContent=t==="percent"?"Percentage (%)":"Amount (K)";$("#dep-val").placeholder=t==="percent"?"e.g. 30":"e.g. 200";};
+  f.onsubmit=async e=>{e.preventDefault();const t=$("#dep-type").value,v=Number(String($("#dep-val").value).replace(/[^0-9.]/g,""));
+    if(t!=="none"&&!(v>0)){toast("Add the deposit amount.");return;}if(t==="percent"&&v>100){toast("The percentage must be 100 or less.");return;}
+    const btn=f.querySelector("button");busyBtn(btn,true,"Saving…");
+    const {error}=await sb.from("businesses").update({deposit_type:t,deposit_value:t==="none"?null:v}).eq("id",b.id);busyBtn(btn,false);
+    if(error){toast(/deposit/i.test(error.message||"")?"Deposits are being switched on. Please try again later.":friendlyErr(error));return;}
+    myBiz.deposit_type=t;myBiz.deposit_value=t==="none"?null:v;toast(t==="none"?"Deposit removed":"Deposit saved. New booking requests will show it.");};
+}
+/* business: recommended partners */
+async function loadPartners(b){
+  const el=$("#partBox");if(!el)return;
+  let picked=[];
+  const {data,error}=await sb.from("business_partners").select("partner_id,sort").eq("business_id",b.id).order("sort");
+  if(error){el.innerHTML=`<p class="hint">Recommended partners will be available soon.</p>`;return;}
+  picked=(data||[]).map(x=>x.partner_id);
+  const find=id=>(LISTINGS||[]).find(x=>x.id===id);
+  const draw=()=>{
+    el.innerHTML=`<div class="pchips">${picked.length?picked.map(id=>{const x=find(id);return x?`<span class="pchip">${esc(x.name)}<button type="button" data-rm="${esc(id)}" aria-label="Remove ${esc(x.name)}">×</button></span>`:"";}).join(""):`<span class="small">No partners added yet.</span>`}</div>
+      ${picked.length<6?`<div class="fld"><label for="pt-q">Add a business (${6-picked.length} left)</label><input id="pt-q" placeholder="Type a business name or category" autocomplete="off"></div><div class="presults" id="ptRes"></div>`:`<p class="small">You have added the maximum of 6.</p>`}
+      <button class="btn btn-gold" type="button" id="ptSave" style="justify-self:start">Save partners</button>`;
+    const q=$("#pt-q");if(q){const res=$("#ptRes");q.oninput=()=>{const t=q.value.trim().toLowerCase();if(t.length<2){res.innerHTML="";return;}
+      res.innerHTML=(LISTINGS||[]).filter(x=>x.id!==b.id&&!picked.includes(x.id)&&(x.name.toLowerCase().includes(t)||x.cat.toLowerCase().includes(t))).slice(0,8).map(x=>`<button type="button" data-add="${esc(x.id)}"><b>${esc(x.name)}</b> <span class="small">${esc(x.cat)}${x.area?" · "+esc(x.area):""}</span></button>`).join("")||`<p class="small">No approved business found with that name.</p>`;};}
+    el.onclick=async e=>{const r=e.target.closest("[data-rm]"),a=e.target.closest("[data-add]");
+      if(r){picked=picked.filter(x=>x!==r.dataset.rm);draw();return;}
+      if(a){if(picked.length<6)picked.push(a.dataset.add);draw();const q2=$("#pt-q");if(q2)q2.focus();return;}
+      if(e.target.closest("#ptSave")){const btn=$("#ptSave");busyBtn(btn,true,"Saving…");const {error}=await sb.rpc("set_partners",{p_ids:picked});busyBtn(btn,false);
+        if(error){toast(friendlyErr(error));return;}toast(picked.length?"Partners saved. They now show on your page.":"Partners removed");}};
+  };
+  draw();
+}
 /* business: commission */
 async function loadValue(b){
   const el=$("#valBox");if(!el)return;
-  const {data,error}=await sb.rpc("my_servicelink_value");
+  const [{data,error},pvr]=await Promise.all([sb.rpc("my_servicelink_value"),sb.rpc("my_page_views").then(r=>r,()=>({data:null}))]);
   if(error){el.innerHTML=`<p class="form-msg">${esc(friendlyErr(error))}</p>`;return;}
+  const pv=(pvr&&!pvr.error&&pvr.data)||null;
   const v=data||{},rate=Number(v.rate||0),jobs=Number(v.done||0),ords=Number(v.orders||0),val=Number(v.value||0)+Number(v.orders_value||0),list=v.list||[];
   const free=rate===0&&v.free_until&&isoDate(lusakaNow())<=String(v.free_until);
   const wa=Number(v.whatsapp||0),calls=Number(v.calls||0),reqs=Number(v.requests||0),pl=(n,w)=>`<b>${n}</b> ${w}${n===1?"":"s"}`;
@@ -2865,7 +2947,8 @@ async function loadValue(b){
   el.innerHTML=`<div class="brought"><span class="mono" style="color:#F3D98F;font-size:.75rem;letter-spacing:.12em">${esc(String(v.month||"This month").toUpperCase())}</span>
     <div class="big">${sent.length?`ServiceLink sent you ${sent.length>1?sent.slice(0,-1).join(", ")+" and "+sent.slice(-1):sent[0]}.`:`No customers from ServiceLink yet this month.`}</div>
     ${what?`<div>So far this month: ${what}, worth <b style="color:#F3D98F">${kw(val)}</b>.</div>`:""}
-    <div class="kv"><div><span>WhatsApp messages</span><br><b>${wa}</b></div><div><span>Calls</span><br><b>${calls}</b></div><div><span>Booking requests</span><br><b>${reqs}</b></div><div><span>Completed</span><br><b>${jobs+ords}</b></div><div><span>Value</span><br><b>${kw(val)}</b></div><div><span>Commission${free?"":" ("+rate+"%)"}</span><br><b>${free?"K0 · launch offer":kw(v.commission||0)}</b></div></div>
+    ${pv?`<div>Your page was viewed <b style="color:#F3D98F">${Number(pv.month||0)}</b> time${Number(pv.month)===1?"":"s"} this month${Number(pv.last||0)?` (${Number(pv.last)} last month)`:""}.${Number(pv.recommended_by||0)?` <b>${Number(pv.recommended_by)}</b> business${Number(pv.recommended_by)===1?"":"es"} recommend${Number(pv.recommended_by)===1?"s":""} you on their page.`:""}</div>`:""}
+    <div class="kv">${pv?`<div><span>Page views</span><br><b>${Number(pv.month||0)}</b></div>`:""}<div><span>WhatsApp messages</span><br><b>${wa}</b></div><div><span>Calls</span><br><b>${calls}</b></div><div><span>Booking requests</span><br><b>${reqs}</b></div><div><span>Completed</span><br><b>${jobs+ords}</b></div><div><span>Value</span><br><b>${kw(val)}</b></div><div><span>Commission${free?"":" ("+rate+"%)"}</span><br><b>${free?"K0 · launch offer":kw(v.commission||0)}</b></div></div>
     ${list.length?`<details><summary>See the customers ServiceLink brought you</summary>${list.map(x=>`<div class="vrow"><div><b>${esc(x.name)}</b><br><span>${esc(x.what)} · ${esc(fmtDay(x.at))} · ${esc(x.ref)}${x.source==="direct"?" · your own link":""}</span></div><div style="text-align:right"><b>${kw(x.amount)}</b><br><span>${Number(x.commission)>0?"Commission "+kw(x.commission):"No commission"}</span></div></div>`).join("")}</details>`:""}
     <span class="small" style="color:#B9C3D9">Last month: ${Number(v.last_contacts||0)} WhatsApp messages and calls, and ${kw(v.last_value||0)} from ${Number(v.last_done||0)} completed booking${Number(v.last_done)===1?"":"s"}. Since you joined: ${Number(v.all_contacts||0)} messages and calls, plus completed jobs and sales worth ${kw(v.all_value||0)} (${Number(v.all_done||0)} in total).</span></div>
     ${Number(v.own_requests||0)+Number(v.own_taps||0)?`<p class="small">Also this month, ${Number(v.own_requests||0)} booking${Number(v.own_requests)===1?"":"s"} and ${Number(v.own_taps||0)} message${Number(v.own_taps)===1?"":"s"} or call${Number(v.own_taps)===1?"":"s"} came from <b>your own shared link</b>. These are your customers: no commission is charged on them.</p>`:""}
