@@ -534,8 +534,8 @@ function render(ev,g,code){
           <label for="f-n">How many will attend?</label>
           <select id="f-n">${opts(party)}</select>
           ${meals.length?`<label for="f-m">Meal preference</label><select id="f-m">${meals.map(m=>`<option>${esc(m)}</option>`).join("")}</select>`:""}
-          <label for="f-d">Dietary needs (optional)</label>
-          <textarea id="f-d" maxlength="300" placeholder="Allergies or special requests"></textarea>
+          <label for="f-d">Special requests (optional)</label>
+          <textarea id="f-d" maxlength="300" placeholder="Special requests"></textarea>
           <p class="err" data-ferr></p>
           <button class="btn btn-gold block" type="submit">Confirm my attendance</button>
           <button class="backlink" type="button" data-back>Back</button>
@@ -582,7 +582,7 @@ function render(ev,g,code){
   const passNo=id=>{const h=String(id||"").replace(/[^0-9a-f]/gi,"").slice(0,8).toUpperCase();return h.length===8?h.slice(0,4)+"-"+h.slice(4):"";};
   let ref=g?g.ref:"";
   const dateTxt=`${wk}, ${d.getDate()} ${mon} ${d.getFullYear()}`;
-  const yesMsg=r=>`Hello ${who},\n\nThis is ${r.name}. ${r.n>1?"We":"I"} joyfully ACCEPT your ${wed?"wedding ":ev.event_type.toLowerCase()+" "}invitation for ${dateTxt}.\n\nAttending: ${r.n}\n`+(r.m?`Meal: ${r.m}\n`:"")+(r.d?`Dietary needs: ${r.d}\n`:"")+(ref?`Reference: ${ref}`:"")+(g&&g.table?`\nTable: ${g.table}`:"");
+  const yesMsg=r=>`Hello ${who},\n\nThis is ${r.name}. ${r.n>1?"We":"I"} joyfully ACCEPT your ${wed?"wedding ":ev.event_type.toLowerCase()+" "}invitation for ${dateTxt}.\n\nAttending: ${r.n}\n`+(r.m?`Meal: ${r.m}\n`:"")+(r.d?`Special requests: ${r.d}\n`:"")+(ref?`Reference: ${ref}`:"")+(g&&g.table?`\nTable: ${g.table}`:"");
   const noMsg=r=>`Hello ${who},\n\nThis is ${r.name}. Thank you for your kind invitation. Sadly ${g&&g.party>1?"we":"I"} will not be able to attend on ${d.getDate()} ${mon} ${d.getFullYear()}.`+(r.w?`\n\n${r.w}`:"")+(ref?`\n\nReference: ${ref}`:"");
   function showReply(r,saved){
     rs.style.display="none";pass.style.display="block";

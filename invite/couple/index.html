@@ -125,7 +125,7 @@ function draw(){
   $("#list").innerHTML=L.map(g=>`<div class="g${code&&S[g.id]?" sent":""}" data-id="${esc(g.id)}">
     <div class="top"><div style="min-width:0"><b>${esc(g.name)}</b><span class="small">${code?[g.party>1?g.party+" people":"",g.table?"Table "+esc(g.table):"",g.seats?"Seat "+esc(g.seats):""].filter(Boolean).join(" · "):"Replied "+esc(fmtDay(g.replied_at||g.created_at))}</span></div>${pill(g)}</div>
     ${code?`<p class="small">Code: <b class="code">${esc(g.code)}</b>${S[g.id]?` <span class="sentmark">✓ Sent ${esc(fmtDay(S[g.id]))}</span>`:""}</p>`:g.rsvp==="yes"?`<p class="small">Guest pass: <b class="code">${esc(passNo(g.id))}</b></p>`:""}
-    ${g.meal||g.dietary||g.message?`<p class="small">${g.meal?"<b>Meal:</b> "+esc(g.meal)+" ":""}${g.dietary?"<b>Dietary:</b> "+esc(g.dietary)+" ":""}${g.message?"<b>Message:</b> "+esc(g.message):""}</p>`:""}
+    ${g.meal||g.dietary||g.message?`<p class="small">${g.meal?"<b>Meal:</b> "+esc(g.meal)+" ":""}${g.dietary?"<b>Special requests:</b> "+esc(g.dietary)+" ":""}${g.message?"<b>Message:</b> "+esc(g.message):""}</p>`:""}
     ${code?`<div class="bar"><a class="btn btn-wa btn-sm" href="${waHref(g.phone,msg(e,g))}" target="_blank" rel="noopener" data-send>Send on WhatsApp</a><button class="btn btn-line btn-sm" type="button" data-copy>Copy message</button>${S[g.id]?`<button class="btn btn-line btn-sm" type="button" data-unsent>Mark as not sent</button>`:""}</div>`:""}
   </div>`).join("")||`<p class="note">${G.length?"No guests match.":code?"No guests have been added yet. ServiceLink will add them.":"No replies yet."}</p>`;
 }
@@ -139,7 +139,7 @@ document.addEventListener("click",e=>{
   if(g&&t.closest("[data-send]")){const S=sentGet();S[g.id]=new Date().toISOString();sentSet(S);setTimeout(()=>{render();},600);return;}
   if(g&&t.closest("[data-unsent]")){const S=sentGet();delete S[g.id];sentSet(S);render();return;}
   if(t.closest("#csv")){const code=EV.mode==="code",S=sentGet();
-    const head=code?["Name","People","Table","Seat","Code","Sent","Opened","Reply","Attending","Meal","Dietary","Message"]:["Name","Reply","Attending","Pass","Meal","Dietary","Message","Replied"];
+    const head=code?["Name","People","Table","Seat","Code","Sent","Opened","Reply","Attending","Meal","Special requests","Message"]:["Name","Reply","Attending","Pass","Meal","Special requests","Message","Replied"];
     const lines=G.map(g=>(code?[g.name,g.party,g.table,g.seats,g.code,S[g.id]?"Yes":"",g.opened?"Yes":"No",g.rsvp==="yes"?"Coming":g.rsvp==="no"?"Not coming":"",g.attending,g.meal,g.dietary,g.message]:[g.name,g.rsvp==="yes"?"Coming":"Not coming",g.attending,g.rsvp==="yes"?passNo(g.id):"",g.meal,g.dietary,g.message,fmtDay(g.replied_at)]).map(csvCell).join(","));
     const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+[head.join(",")].concat(lines).join("\n")],{type:"text/csv"}));a.download=(hosts(EV)+"-guests.csv").replace(/[^A-Za-z0-9.-]+/g,"-");document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);return;}
 });
