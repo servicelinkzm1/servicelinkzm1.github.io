@@ -85,6 +85,9 @@ h3{font-family:var(--fh);font-weight:500;font-size:22px}
 .form label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
 .form input,.form select,.form textarea{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#2a2a2a;outline:none}
 .form textarea{min-height:76px;resize:vertical}
+.form .meals{display:grid;gap:8px}.form .meals .hintm{font-size:13px;color:var(--muted);margin:0}
+.form label.meal{display:flex;align-items:center;gap:10px;margin:0;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px;letter-spacing:0;text-transform:none;color:#2a2a2a;cursor:pointer}
+.form label.meal input{width:20px;height:20px;flex:none;margin:0;padding:0;accent-color:var(--ac,#b08d57)}
 .form .btn{margin-top:16px}
 .backlink{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px}
 .err{color:#B23A3A;font-size:14px;min-height:20px;margin-top:6px}
@@ -396,7 +399,7 @@ let HOSTPV=false;
 async function start(){
   if(DEMO){const d=DS.get(DEMO);applyDesign(d.id);const s=Object.assign({slug:"demo",mode:"code",status:"live",rsvp_by:"2027-06-30",wa:"260764922544",palette:[]},SAMPLE[d.cat]);
     if(d.cat==="wedding")s.palette=[d.c.paper,d.c.accent2,d.c.accent];
-    const PK=(Q.get("pkg")||"").toLowerCase();if(PK==="basic"||PK==="standard"||PK==="premium")s.package=PK;if(PK==="basic"){s.mode="open";render(s,null,"DEMO");}else render(s,{name:"Guest",greet:"Guest",party:2,table:"1",seats:"1A 1B",ref:"ABC-1234"},"DEMO");return;}
+    const PK=(Q.get("pkg")||"").toLowerCase();if(PK==="basic"||PK==="standard"||PK==="premium")s.package=PK;if(PK==="premium"&&d.cat==="wedding")s.meals=["Beef stew","Grilled chicken","Rice","Salads"];if(PK==="basic"){s.mode="open";render(s,null,"DEMO");}else render(s,{name:"Guest",greet:"Guest",party:2,table:"1",seats:"1A 1B",ref:"ABC-1234"},"DEMO");return;}
   if(!SLUG){applyDesign("w01");message("Invitation not found","This link is missing part of its address. Please check the link with the person who sent it to you.");return;}
   screen("#loading");
   const HK=(Q.get("k")||"").trim();
@@ -533,7 +536,7 @@ function render(ev,g,code){
           ${open?`<label for="f-name">Your name</label><input id="f-name" maxlength="80" autocomplete="name" placeholder="e.g. Mr & Mrs Banda" required>`:""}
           <label for="f-n">How many will attend?</label>
           <select id="f-n">${opts(party)}</select>
-          ${meals.length?`<label for="f-m">Meal preference</label><select id="f-m">${meals.map(m=>`<option>${esc(m)}</option>`).join("")}</select>`:""}
+          ${meals.length?`<label>Your meal</label><div class="meals" id="f-m"><p class="hintm">Tick everything you would like from the menu.</p>${meals.map(m=>`<label class="meal"><input type="checkbox" value="${esc(m)}"> ${esc(m)}</label>`).join("")}</div>`:""}
           <label for="f-d">Special requests (optional)</label>
           <textarea id="f-d" maxlength="300" placeholder="Special requests"></textarea>
           <p class="err" data-ferr></p>
@@ -625,7 +628,7 @@ function render(ev,g,code){
       if(demo){showReply(r,true);return;}
       b.disabled=true;const old=b.textContent;b.textContent="Saving…";
       const s=store.get(KEY)||{};let saved=false;
-      try{const res=await rpc("invite_reply",{p_slug:SLUG,p_code:code,p_name:open?r.name:null,p_rsvp:r.yes?"yes":"no",p_attending:r.yes?r.n:0,p_meal:r.m||null,p_dietary:r.d||null,p_message:r.w||null,p_reply_id:open&&s.reply_id?s.reply_id:null});
+      try{const res=await rpc("invite_reply",{p_slug:SLUG,p_code:code,p_name:open?r.name:null,p_rsvp:r.yes?"yes":"no",p_attending:r.yes?r.n:0,p_meal:r.m?r.m.split(", ").join("|"):null,p_dietary:r.d||null,p_message:r.w||null,p_reply_id:open&&s.reply_id?s.reply_id:null});
         if(res&&res.ok){saved=true;if(res.reply_id)s.reply_id=res.reply_id;}
         else if(res&&res.reason==="closed"){b.disabled=false;b.textContent=old;fe.textContent="Replies for this invitation are now closed.";return;}
       }catch(e){saved=false;}
@@ -634,7 +637,7 @@ function render(ev,g,code){
       showReply(r,saved);
       if(!saved)$("#pass .note-sent").insertAdjacentHTML("afterbegin","We couldn't save your reply online just now, so please send it on WhatsApp. ");
     }
-    yes.onsubmit=e=>{e.preventDefault();send(yes,{yes:true,name:open?$("#f-name").value.trim():g.name,n:+$("#f-n").value,m:$("#f-m")?$("#f-m").value:"",d:$("#f-d").value.trim()});};
+    yes.onsubmit=e=>{e.preventDefault();send(yes,{yes:true,name:open?$("#f-name").value.trim():g.name,n:+$("#f-n").value,m:[...document.querySelectorAll("#f-m input:checked")].map(x=>x.value).join(", "),d:$("#f-d").value.trim()});};
     no.onsubmit=e=>{e.preventDefault();send(no,{yes:false,name:open?$("#f-name2").value.trim():g.name,w:$("#f-w").value.trim()});};
   }
   if(!demo){const s=store.get(KEY);let prev=s&&s.reply&&(open||s.code===code)?s.reply:null;
