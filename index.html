@@ -733,7 +733,7 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
       </div>
       <div class="hero-leo" data-intro>
         <button class="leo-say" type="button" data-leo-open>Hi, I'm <b>Leo</b>! Need help finding your way? <u>Ask me</u></button>
-        <img src="/img/leo-wave.webp" alt="Leo, the ServiceLink lion, waving hello" width="440" height="483" decoding="async">
+        <img src="/img/leo-wave.webp" alt="Leo, the ServiceLink mascot, waving hello" width="440" height="483" decoding="async">
       </div>
     </div>
     <div class="map-key"><i></i>Lusaka linked to Ndola, Kitwe, Livingstone, Chipata and more</div>
@@ -3686,7 +3686,7 @@ function leoSay(html,go){const d=document.createElement("div");d.className="leo-
 function leoChips(){const c=document.createElement("div");c.className="leo-chips";c.innerHTML=LEO_Q.map(x=>`<button type="button" data-leo-q="${x.k}">${esc(x.q)}</button>`).join("");leoEl.body.appendChild(c);leoEl.body.scrollTop=leoEl.body.scrollHeight;}
 function leoOpen(){leoEl.panel.hidden=false;leoEl.fab.setAttribute("aria-expanded","true");leoEl.tip.classList.remove("on");try{localStorage.setItem("leoSeen","1");}catch(e){}
   if(!leoEl.body.childElementCount){let n="";try{n=(session&&session.user&&session.user.user_metadata&&(session.user.user_metadata.full_name||session.user.user_metadata.name))||"";}catch(e){}
-    leoSay(`Hi${n?" "+esc(String(n).split(" ")[0]):""}! I'm <b>Leo</b>, the ServiceLink lion. Type any question below, or tap a topic.`);leoChips();}
+    leoSay(`Hi${n?" "+esc(String(n).split(" ")[0]):""}! I'm <b>Leo</b>, the ServiceLink mascot. Type any question below, or tap a topic.`);leoChips();}
   (window.innerWidth>=700?$("#leoIn"):$("#leoClose")).focus({preventScroll:true});}
 function leoClose(){leoEl.panel.hidden=true;leoEl.fab.setAttribute("aria-expanded","false");}
 $("#leoWa").href=waLink("Hello ServiceLink, I have a question.");
