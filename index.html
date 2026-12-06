@@ -1504,8 +1504,11 @@ function bizCard(b){
    <a class="biz-more" href="#biz-${b.slug}">View business page ${icon("i-arrow")}</a></article>`;
 }
 function bizMatches(b,q){if(!q)return true;return [b.name,b.cat,b.area,b.services,b.about].join(" ").toLowerCase().includes(q);}
+let missT=null;const MISSED=new Set();
+function logMiss(q,cat){clearTimeout(missT);if(!sb)return;const k=(q||"")+"|"+(cat||"");if(MISSED.has(k))return;
+  missT=setTimeout(()=>{MISSED.add(k);try{sb.rpc("log_search_miss",{p_q:q||"",p_cat:cat||null}).then(()=>{},()=>{});}catch(e){}},1800);}
 function renderBiz(){
-  const el=$("#bizList");if(!el)return;
+  const el=$("#bizList");if(!el)return;clearTimeout(missT);
   const q=$("#catFilter").value.trim().toLowerCase();
   $("#catOn").hidden=!curCat; $("#catOnName").textContent=curCat;
   if(LOAD_STATE==="loading"){el.innerHTML=`<div class="empty-biz"><p>Loading businesses…</p></div>`;$("#bizCount").textContent="Listed businesses";return;}
@@ -1514,6 +1517,7 @@ function renderBiz(){
   $("#bizCount").textContent=list.length?(list.length+(list.length===1?" business":" businesses")+(curCat?" · "+curCat:"")):"Listed businesses";
   if(list.length){el.innerHTML=list.map(bizCard).join("");if(HAS_G&&!RM)gsap.from("#bizList .biz",{y:18,opacity:0,duration:.5,stagger:.04,ease:"power2.out",clearProps:"opacity,transform"});return;}
   const what=curCat||(q?"“"+$("#catFilter").value.trim()+"”":"");
+  if(LOAD_STATE!=="error"&&(q.length>=2||curCat))logMiss(q,curCat);
   const msg=LOAD_STATE==="error"?"Businesses couldn't load right now. Check your connection and try again, or send us a request."
     :!all.length?"Our first businesses are being checked now and will appear here soon."
     :"No listed business matches "+esc(what||"this filter")+" yet.";
@@ -2322,6 +2326,9 @@ async function renderAdminActivity(stats){
   el.innerHTML=`<div class="dash-card"><h2>Bookings by month</h2>${months.length?`<div class="tbl"><table><thead><tr><th>Month</th><th>Requests</th><th>Confirmed</th><th>Completed</th></tr></thead><tbody>${months.map(m=>`<tr><td>${esc(m.month)}</td><td>${m.requests}</td><td>${m.confirmed}</td><td>${m.completed}</td></tr>`).join("")}</tbody></table></div>`:`<p class="hint">No bookings yet.</p>`}</div>
   <div class="dash-card"><h2>Business activity</h2><p class="hint">How each business handles its booking requests.</p>${(data||[]).length?`<div class="tbl"><table><thead><tr><th>Business</th><th>Requests</th><th>Waiting</th><th>Confirmed</th><th>Completed</th><th>Declined</th><th>Expired</th><th>Avg reply</th><th>Last request</th></tr></thead><tbody>${data.map(a=>`<tr><td>${esc(a.name)}<br><span class="small">${esc(a.status)}</span></td><td>${a.requests}</td><td>${a.pending}</td><td>${a.confirmed}</td><td>${a.completed}</td><td>${a.declined}</td><td>${a.expired}</td><td>${a.avg_reply_hours!=null?a.avg_reply_hours+" h":"-"}</td><td>${a.last_booking?fmtDay(a.last_booking):"-"}</td></tr>`).join("")}</tbody></table></div>`:`<p class="hint">No businesses yet.</p>`}</div>`;
   smsP.then(c=>{if(c&&$("#admList"))$("#admList").prepend(c);});
+  sb.rpc("admin_search_misses",{p_days:30}).then(({data,error})=>{if(error||!$("#admList"))return;const c=document.createElement("div");c.className="dash-card";
+    c.innerHTML=`<h2>Searches with no results</h2><p class="hint">What visitors looked for in the last 30 days but couldn't find. These are the businesses to sign up next.</p>${(data||[]).length?`<div class="tbl"><table><thead><tr><th>Search</th><th>Category</th><th>Times</th><th>Last searched</th></tr></thead><tbody>${data.map(m=>`<tr><td><b>${esc(m.search||"-")}</b></td><td>${esc(m.category||"-")}</td><td>${Number(m.times)}</td><td>${fmtDay(m.last_seen)}</td></tr>`).join("")}</tbody></table></div>`:`<p class="hint">Nothing yet. Every search has found a business so far.</p>`}`;
+    $("#admList").prepend(c);},()=>{});
 }
 
 /* ---------- Phase 3: reviews, plans, payments, gallery, backup ---------- */
