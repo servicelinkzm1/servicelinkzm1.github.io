@@ -394,6 +394,8 @@ img.pic{object-fit:cover;background:var(--white);border:1px solid var(--line);pa
 .contact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media (max-width:900px){.contact{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.contact{grid-template-columns:1fr}}
+.sugg{background:var(--white);color:var(--ink);border-radius:20px;padding:24px;display:grid;gap:14px;max-width:760px}
+.sugg h3{margin:0;font-size:1.35rem}.sugg .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:600px){.sugg .f2{grid-template-columns:1fr}}
 .cbox{border:1px solid var(--line-navy);border-radius:var(--r);padding:18px;display:grid;gap:6px;min-width:0}
 .cbox .mono{color:var(--on-navy-muted);font-size:.66rem}
 .cbox .val{font-family:var(--f-display);font-size:1.25rem;font-weight:650;color:var(--white);word-break:break-word;user-select:all}
@@ -1210,7 +1212,7 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
       <li><b>Digital invitations:</b> for couples and hosts, the event details you give us (names, dates, venues and times). For guests, your name, your RSVP reply and any message or special request you add. We also record when an invitation is opened.</li>
       <li><b>Text messages:</b> when we send a booking text, we keep a record of the phone number, the type of message and whether it was delivered.</li>
       <li><b>Usage counts:</b> we count visits to each business page and taps on WhatsApp or Call buttons, and we note search words that returned no results. These counts do not record who you are.</li>
-      <li><b>Messages to us:</b> anything you send us on WhatsApp, by email or through a quote or order form.</li>
+      <li><b>Messages to us:</b> anything you send us on WhatsApp, by email, through a quote or order form, or through the suggestion box (your suggestion, and your name and contact only if you choose to give them).</li>
     </ul>
 
     <h2>3. Why we use it</h2>
@@ -1412,6 +1414,15 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
       <div class="cbox"><span class="mono">Email</span><span class="val" style="font-size:1.05rem">servicelinkzm@gmail.com</span><div class="row"><a class="mini" href="mailto:servicelinkzm@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>Email</a><a class="mini" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=servicelinkzm@gmail.com&amp;su=Enquiry%20from%20the%20ServiceLink%20website" target="_blank" rel="noopener">Gmail</a><button class="mini" data-copy="servicelinkzm@gmail.com"><svg class="ic"><use href="#i-copy"/></svg>Copy</button></div></div>
       <div class="cbox"><span class="mono">Visit</span><span class="val" style="font-size:1.05rem">37112 Rockfield Chalala, Lusaka</span><div class="row"><a class="mini" href="https://www.facebook.com/search/top?q=ServiceLink%20ZM" target="_blank" rel="noopener"><svg class="ic"><use href="#i-fb"/></svg>ServiceLink ZM</a><a class="mini" href="https://www.instagram.com/servicelinkzm/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ig"/></svg>@servicelinkzm</a></div></div>
     </div>
+    <form class="sugg" id="suggestBox" novalidate data-reveal>
+      <div style="display:grid;gap:4px"><span class="eyebrow" style="color:var(--gold-700,#9a7420)">Suggestion box</span><h3>Help us make ServiceLink better</h3><p class="hint" style="margin:0">Tell us what to improve, a feature you would like, or anything that did not work for you. Every suggestion is read.</p></div>
+      <div class="fld"><label for="sg-cat">Your suggestion is about</label><select id="sg-cat"><option>A new feature or service</option><option>Making something better</option><option>Something that did not work</option><option>Businesses I would like to see listed</option><option>Something else</option></select></div>
+      <div class="fld"><label for="sg-msg">Your suggestion *</label><textarea id="sg-msg" maxlength="1000" rows="4" placeholder="Type your idea here"></textarea></div>
+      <div class="f2"><div class="fld"><label for="sg-name">Your name <em>(optional)</em></label><input id="sg-name" maxlength="80" autocomplete="name"></div>
+      <div class="fld"><label for="sg-contact">Phone or email <em>(optional, if you would like a reply)</em></label><input id="sg-contact" maxlength="120"></div></div>
+      <p class="form-msg" id="sgMsg" hidden></p>
+      <button class="btn btn-navy" type="submit" id="sgBtn" style="justify-self:start">Send suggestion</button>
+    </form>
   </div>
 </section>
 <footer>
@@ -1420,7 +1431,7 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
       <div><div class="logo-tile"><span class="logo-bg" role="img" aria-label="ServiceLink logo" style="display:block;width:100%;aspect-ratio:158/200"></span></div><p style="max-width:36ch">A local business discovery and promotion platform connecting people with businesses, products and service providers across Zambia.</p></div>
       <div><h4>Customers</h4><a href="#find">Find a business</a><a href="#find">Send a request</a><a href="#shop">2027 diaries</a></div>
       <div><h4>Businesses</h4><a href="#join">List your business</a><a href="#solutions">Business solutions</a><a href="#solutions">Request a quote</a></div>
-      <div><h4>ServiceLink</h4><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy policy</a><a href="#terms">Terms of use</a><a href="https://www.instagram.com/servicelinkzm/" target="_blank" rel="noopener">Instagram</a></div>
+      <div><h4>ServiceLink</h4><a href="#about">About</a><a href="#contact">Contact</a><a href="#suggest">Suggestion box</a><a href="#privacy">Privacy policy</a><a href="#terms">Terms of use</a><a href="https://www.instagram.com/servicelinkzm/" target="_blank" rel="noopener">Instagram</a></div>
     </div>
     <div class="big-word" aria-hidden="true">Service<b>Link</b></div>
     <div class="foot-bottom"><span>© 2026 ServiceLink Business Solutions · 37112 Rockfield Chalala, Lusaka, Zambia</span><span>Discover. Connect. Grow.</span></div>
@@ -2446,6 +2457,9 @@ async function renderAdminActivity(stats){
   el.innerHTML=`<div class="dash-card"><h2>Bookings by month</h2>${months.length?`<div class="tbl"><table><thead><tr><th>Month</th><th>Requests</th><th>Confirmed</th><th>Completed</th></tr></thead><tbody>${months.map(m=>`<tr><td>${esc(m.month)}</td><td>${m.requests}</td><td>${m.confirmed}</td><td>${m.completed}</td></tr>`).join("")}</tbody></table></div>`:`<p class="hint">No bookings yet.</p>`}</div>
   <div class="dash-card"><h2>Business activity</h2><p class="hint">How each business handles its booking requests.</p>${(data||[]).length?`<div class="tbl"><table><thead><tr><th>Business</th><th>Requests</th><th>Waiting</th><th>Confirmed</th><th>Completed</th><th>Declined</th><th>Expired</th><th>Avg reply</th><th>Last request</th></tr></thead><tbody>${data.map(a=>`<tr><td>${esc(a.name)}<br><span class="small">${esc(a.status)}</span></td><td>${a.requests}</td><td>${a.pending}</td><td>${a.confirmed}</td><td>${a.completed}</td><td>${a.declined}</td><td>${a.expired}</td><td>${a.avg_reply_hours!=null?a.avg_reply_hours+" h":"-"}</td><td>${a.last_booking?fmtDay(a.last_booking):"-"}</td></tr>`).join("")}</tbody></table></div>`:`<p class="hint">No businesses yet.</p>`}</div>`;
   smsP.then(c=>{if(c&&$("#admList"))$("#admList").prepend(c);});
+  sb.rpc("admin_suggestions",{p_limit:50}).then(({data,error})=>{if(error||!$("#admList"))return;const c=document.createElement("div");c.className="dash-card";c.id="admSugg";const open=(data||[]).filter(x=>!x.done).length;
+    c.innerHTML=`<h2>Suggestions${open?` <span class="pill b-bad" style="vertical-align:middle">${open} new</span>`:""}</h2><p class="hint">Ideas sent in through the suggestion box on the website.</p>${(data||[]).length?`<div style="display:grid;gap:10px">${data.map(x=>`<div style="border:1px solid var(--line);border-radius:12px;padding:12px;${x.done?"opacity:.6":""}"><p class="small" style="margin:0 0 4px"><b>${esc(x.category||"")}</b> · ${esc(new Date(x.created_at).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}))}${x.name?" · "+esc(x.name):""}${x.contact?" · "+esc(x.contact):""}</p><p style="margin:0 0 8px;white-space:pre-line">${esc(x.message)}</p><button class="btn btn-ghost" style="padding:8px 14px;font-size:.85rem" type="button" data-sgdone="${x.id}" data-v="${x.done?0:1}">${x.done?"Mark as new":"Mark as done"}</button></div>`).join("")}</div>`:`<p class="small">No suggestions yet.</p>`}`;
+    $("#admList").prepend(c);},()=>{});
   sb.rpc("admin_search_misses",{p_days:30}).then(({data,error})=>{if(error||!$("#admList"))return;const c=document.createElement("div");c.className="dash-card";
     c.innerHTML=`<h2>Searches with no results</h2><p class="hint">What visitors looked for in the last 30 days but couldn't find. These are the businesses to sign up next.</p>${(data||[]).length?`<div class="tbl"><table><thead><tr><th>Search</th><th>Category</th><th>Times</th><th>Last searched</th></tr></thead><tbody>${data.map(m=>`<tr><td><b>${esc(m.search||"-")}</b></td><td>${esc(m.category||"-")}</td><td>${Number(m.times)}</td><td>${fmtDay(m.last_seen)}</td></tr>`).join("")}</tbody></table></div>`:`<p class="hint">Nothing yet. Every search has found a business so far.</p>`}`;
     $("#admList").prepend(c);},()=>{});
@@ -2714,7 +2728,7 @@ async function renderAdminPrices(){
 async function downloadBackup(btn){
   busyBtn(btn,true,"Preparing backup…");
   try{
-    const tables=["profiles","businesses","services","business_hours","business_closures","bookings","booking_events","reviews","plans","payments","business_photos","business_partners","products","orders","commission_payments","site_settings","online_payments","invitation_orders","invite_events","invite_guests","contact_taps","search_misses","sms_log"],out={created:new Date().toISOString(),project:SB_URL};
+    const tables=["profiles","businesses","services","business_hours","business_closures","bookings","booking_events","reviews","plans","payments","business_photos","business_partners","products","orders","commission_payments","site_settings","online_payments","invitation_orders","invite_events","invite_guests","contact_taps","search_misses","sms_log","suggestions"],out={created:new Date().toISOString(),project:SB_URL};
     for(const t of tables){const rows=[];let f=0,err=null;while(true){const {data,error}=await sb.from(t).select("*").range(f,f+999);if(error){err=error;break;}rows.push(...(data||[]));if(!data||data.length<1000)break;f+=1000;}if(!err)out[t]=rows;}
     const blob=new Blob([JSON.stringify(out,null,1)],{type:"application/json"}),a=document.createElement("a");
     a.href=URL.createObjectURL(blob);a.download="servicelink-backup-"+isoDate(lusakaNow())+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);
@@ -3649,6 +3663,18 @@ $("#shopForm").addEventListener("click",e=>{const b=e.target.closest("[data-sq]"
 /* couple's menu: one list with "# Drinks" and "# Extras" headings */
 function menuJoin(food,drinks,extras){const a=[...food];if(drinks.length)a.push("# Drinks",...drinks);if(extras.length)a.push("# Extras",...extras);return a.slice(0,40);}
 function menuSplit(list){const o={food:[],drinks:[],extras:[]};let k="food";for(const x of list){if(x==="# Drinks"){k="drinks";continue;}if(x==="# Extras"){k="extras";continue;}if(/^#/.test(x))continue;o[k].push(x);}return o;}
+/* ---------- suggestion box ---------- */
+$("#suggestBox").addEventListener("submit",async e=>{e.preventDefault();const msg=$("#sgMsg"),btn=$("#sgBtn"),t=$("#sg-msg").value.trim();
+  if(t.length<5){setMsg(msg,"Please type your suggestion first.");$("#sg-msg").focus();return;}
+  if(!sb){setMsg(msg,"Could not connect. Please try again, or send it to us on WhatsApp 076 492 2544.");return;}
+  busyBtn(btn,true,"Sending…");
+  try{const {error}=await sb.rpc("submit_suggestion",{p_category:$("#sg-cat").value,p_message:t,p_name:$("#sg-name").value.trim()||null,p_contact:$("#sg-contact").value.trim()||null,p_page:(location.hash||"#home").slice(0,60)});
+    if(error)throw error;$("#sg-msg").value="";setMsg(msg,"Thank you! Your suggestion has been sent to the ServiceLink team.",true);}
+  catch(err){setMsg(msg,/function|does not exist|schema/i.test(err.message||"")?"The suggestion box is being switched on. Please try again soon, or send it on WhatsApp 076 492 2544.":friendlyErr(err));}
+  busyBtn(btn,false);});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-sgdone]");if(!b||!sb)return;b.disabled=true;
+  const {error}=await sb.rpc("admin_suggestion_done",{p_id:b.dataset.sgdone,p_done:b.dataset.v==="1"});
+  if(error){b.disabled=false;b.textContent="Could not save. Try again";return;}const card=b.parentElement;const done=b.dataset.v==="1";card.style.opacity=done?".6":"";b.dataset.v=done?"0":"1";b.textContent=done?"Mark as new":"Mark as done";b.disabled=false;});
 /* ---------- routing ---------- */
 const VIEWS=["home","find","solutions","shop","invitations","join","about","biz","account","dashboard","admin","privacy","terms"];
 const WORD={home:"Discover.",find:"Discover.",solutions:"Grow.",shop:"Plan.",join:"Grow.",about:"Connect.",biz:"Connect.",account:"Connect.",dashboard:"Grow.",admin:"Connect.",privacy:"Connect.",terms:"Connect."};
@@ -3672,6 +3698,7 @@ function route(){
   let h=(location.hash||"").slice(1);
   if(h==="contact"){if(currentView==null)show("home");$("#contact").scrollIntoView({behavior:RM?"auto":"smooth"});return;}
   if(h==="quoteSec"){return;}
+  if(h==="suggest"){if(currentView==null||currentView!=="home")show("home");setTimeout(()=>$("#suggestBox").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"}),currentView==null?400:150);return;}
   const isBiz=/^biz-/.test(h);
   if(isBiz)curBiz=h.slice(4);
   const v=isBiz?"biz":(VIEWS.includes(h)&&h!=="biz"?h:"home");
