@@ -85,7 +85,7 @@ h3{font-family:var(--fh);font-weight:500;font-size:22px}
 .form label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
 .form input,.form select,.form textarea{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#2a2a2a;outline:none}
 .form textarea{min-height:76px;resize:vertical}
-.form .meals{display:grid;gap:8px}.form .meals .hintm{font-size:13px;color:var(--muted);margin:0}
+.form .meals{display:grid;gap:8px}.form .meals .msec{margin:8px 0 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:600}.form .meals .hintm{font-size:13px;color:var(--muted);margin:0}
 .form label.meal{display:flex;align-items:center;gap:10px;margin:0;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px;letter-spacing:0;text-transform:none;color:#2a2a2a;cursor:pointer}
 .form label.meal input{width:20px;height:20px;flex:none;margin:0;padding:0;accent-color:var(--ac,#b08d57)}
 .form .btn{margin-top:16px}
@@ -399,7 +399,7 @@ let HOSTPV=false;
 async function start(){
   if(DEMO){const d=DS.get(DEMO);applyDesign(d.id);const s=Object.assign({slug:"demo",mode:"code",status:"live",rsvp_by:"2027-06-30",wa:"260764922544",palette:[]},SAMPLE[d.cat]);
     if(d.cat==="wedding")s.palette=[d.c.paper,d.c.accent2,d.c.accent];
-    const PK=(Q.get("pkg")||"").toLowerCase();if(PK==="basic"||PK==="standard"||PK==="premium")s.package=PK;if(PK==="premium"&&d.cat==="wedding")s.meals=["Beef stew","Grilled chicken","Rice","Salads"];if(PK==="basic"){s.mode="open";render(s,null,"DEMO");}else render(s,{name:"Guest",greet:"Guest",party:2,table:"1",seats:"1A 1B",ref:"ABC-1234"},"DEMO");return;}
+    const PK=(Q.get("pkg")||"").toLowerCase();if(PK==="basic"||PK==="standard"||PK==="premium")s.package=PK;if(PK==="premium"&&d.cat==="wedding")s.meals=["Beef stew","Grilled chicken","Rice","Salads","# Drinks","Fanta","Water","# Extras","Ice cream"];if(PK==="basic"){s.mode="open";render(s,null,"DEMO");}else render(s,{name:"Guest",greet:"Guest",party:2,table:"1",seats:"1A 1B",ref:"ABC-1234"},"DEMO");return;}
   if(!SLUG){applyDesign("w01");message("Invitation not found","This link is missing part of its address. Please check the link with the person who sent it to you.");return;}
   screen("#loading");
   const HK=(Q.get("k")||"").trim();
@@ -536,7 +536,7 @@ function render(ev,g,code){
           ${open?`<label for="f-name">Your name</label><input id="f-name" maxlength="80" autocomplete="name" placeholder="e.g. Mr & Mrs Banda" required>`:""}
           <label for="f-n">How many will attend?</label>
           <select id="f-n">${opts(party)}</select>
-          ${meals.length?`<label>Your meal</label><div class="meals" id="f-m"><p class="hintm">Tick everything you would like from the menu.</p>${meals.map(m=>`<label class="meal"><input type="checkbox" value="${esc(m)}"> ${esc(m)}</label>`).join("")}</div>`:""}
+          ${meals.some(m=>!/^#/.test(m))?`<label>Your menu choices</label><div class="meals" id="f-m"><p class="hintm">Tick everything you would like.</p>${(meals.some(m=>/^#/.test(m))?'<p class="msec">Food</p>':'')+meals.map(m=>/^#/.test(m)?`<p class="msec">${esc(m.replace(/^#+\s*/,""))}</p>`:`<label class="meal"><input type="checkbox" value="${esc(m)}"> ${esc(m)}</label>`).join("")}</div>`:""}
           <label for="f-d">Special requests (optional)</label>
           <textarea id="f-d" maxlength="300" placeholder="Special requests"></textarea>
           <p class="err" data-ferr></p>
@@ -585,7 +585,7 @@ function render(ev,g,code){
   const passNo=id=>{const h=String(id||"").replace(/[^0-9a-f]/gi,"").slice(0,8).toUpperCase();return h.length===8?h.slice(0,4)+"-"+h.slice(4):"";};
   let ref=g?g.ref:"";
   const dateTxt=`${wk}, ${d.getDate()} ${mon} ${d.getFullYear()}`;
-  const yesMsg=r=>`Hello ${who},\n\nThis is ${r.name}. ${r.n>1?"We":"I"} joyfully ACCEPT your ${wed?"wedding ":ev.event_type.toLowerCase()+" "}invitation for ${dateTxt}.\n\nAttending: ${r.n}\n`+(r.m?`Meal: ${r.m}\n`:"")+(r.d?`Special requests: ${r.d}\n`:"")+(ref?`Reference: ${ref}`:"")+(g&&g.table?`\nTable: ${g.table}`:"");
+  const yesMsg=r=>`Hello ${who},\n\nThis is ${r.name}. ${r.n>1?"We":"I"} joyfully ACCEPT your ${wed?"wedding ":ev.event_type.toLowerCase()+" "}invitation for ${dateTxt}.\n\nAttending: ${r.n}\n`+(r.m?`Menu choices: ${r.m}\n`:"")+(r.d?`Special requests: ${r.d}\n`:"")+(ref?`Reference: ${ref}`:"")+(g&&g.table?`\nTable: ${g.table}`:"");
   const noMsg=r=>`Hello ${who},\n\nThis is ${r.name}. Thank you for your kind invitation. Sadly ${g&&g.party>1?"we":"I"} will not be able to attend on ${d.getDate()} ${mon} ${d.getFullYear()}.`+(r.w?`\n\n${r.w}`:"")+(ref?`\n\nReference: ${ref}`:"");
   function showReply(r,saved){
     rs.style.display="none";pass.style.display="block";
@@ -600,7 +600,7 @@ function render(ev,g,code){
           <div class="grid"><div class="wide"><span>Guest</span><b>${esc(r.name)}</b></div>
             ${g&&g.table?`<div><span>Table</span><b>${esc(g.table)}</b></div>`:""}
             ${seats?`<div><span>Seat${seats.includes(",")?"s":""}</span><b>${esc(seats)}</b></div>`:""}
-            <div><span>Attending</span><b>${r.n}</b></div>${r.m?`<div><span>Meal</span><b>${esc(r.m)}</b></div>`:""}
+            <div><span>Attending</span><b>${r.n}</b></div>${r.m?`<div><span>Choices</span><b>${esc(r.m)}</b></div>`:""}
             ${rec?`<div class="wide"><span>Ceremony · ${esc(ev.time)} hrs</span><b>${esc(ev.venue)}${ev.area?", "+esc(ev.area):""}</b></div><div class="wide"><span>Reception · ${esc(rec.time)} hrs</span><b>${esc(rec.venue)}${rec.area?", "+esc(rec.area):""}</b></div>`:`<div class="wide"><span>Venue</span><b>${esc(ev.venue)}${ev.area?", "+esc(ev.area):""}</b></div>`}
             ${ev.dress&&!basic?`<div class="wide"><span>Dress code</span><b>${esc(ev.dress)}</b></div>`:""}</div>
           ${ref?`<p class="ref">${open?"PASS":"REF"} ${esc(ref)}</p>`:""}</div>
