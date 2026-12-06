@@ -2594,8 +2594,8 @@ async function renderAdminPrices(){
 async function downloadBackup(btn){
   busyBtn(btn,true,"Preparing backup…");
   try{
-    const tables=["profiles","businesses","services","business_hours","business_closures","bookings","booking_events","reviews","plans","payments","business_photos","products","orders","commission_payments","site_settings","online_payments"],out={created:new Date().toISOString(),project:SB_URL};
-    for(const t of tables){const {data,error}=await sb.from(t).select("*");out[t]=error?{error:error.message}:data;}
+    const tables=["profiles","businesses","services","business_hours","business_closures","bookings","booking_events","reviews","plans","payments","business_photos","business_partners","products","orders","commission_payments","site_settings","online_payments","invitation_orders","invite_events","invite_guests","contact_taps","search_misses","sms_log"],out={created:new Date().toISOString(),project:SB_URL};
+    for(const t of tables){const rows=[];let f=0,err=null;while(true){const {data,error}=await sb.from(t).select("*").range(f,f+999);if(error){err=error;break;}rows.push(...(data||[]));if(!data||data.length<1000)break;f+=1000;}if(!err)out[t]=rows;}
     const blob=new Blob([JSON.stringify(out,null,1)],{type:"application/json"}),a=document.createElement("a");
     a.href=URL.createObjectURL(blob);a.download="servicelink-backup-"+isoDate(lusakaNow())+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);
     toast("Backup downloaded");
