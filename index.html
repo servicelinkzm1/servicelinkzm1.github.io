@@ -3642,7 +3642,7 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-leo-open]")){e.
 try{if(!localStorage.getItem("leoSeen"))setTimeout(()=>{if(leoEl.panel.hidden){leoEl.tip.classList.add("on");setTimeout(()=>leoEl.tip.classList.remove("on"),6000);}},2500);}catch(e){}
 $("#shopForm").addEventListener("click",e=>{const b=e.target.closest("[data-sq]");if(b){sQty=Math.max(1,Math.min(50,sQty+Number(b.dataset.sq)));shopSync();}});
 /* Common Lusaka wedding and event catering choices (hotel banqueting, venue and caterer menus) */
-const MEAL_PRESETS=["Beef stew","Roast beef","T-bone steak","Oxtail","Fried chicken","Grilled chicken","Chicken stew","Village chicken","Fish (bream)","Kapenta","Goat meat","Pork","Boerewors sausage","Pasta","Vegetarian","Children's meal"];
+const MEAL_PRESETS=["Beef stew","Roast beef","T-bone steak","Oxtail","Fried chicken","Grilled chicken","Chicken stew","Village chicken","Fish (bream)","Goat meat","Pork","Boerewors sausage","Pasta","Rice","Potatoes","Salads","Vegetarian","Children's meal"];
 document.addEventListener("click",e=>{const c=e.target.closest("[data-meal]");if(!c)return;const inp=$("#ic-meals");if(!inp)return;
   let list=inp.value.split(",").map(x=>x.trim()).filter(Boolean);const m=c.dataset.meal;
   if(list.includes(m))list=list.filter(x=>x!==m);else if(list.length<16)list.push(m);
