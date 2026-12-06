@@ -1869,7 +1869,10 @@ async function renderDashboard(){
       <b>Deposits</b><p class="hint" style="margin:0">Ask customers for a deposit to secure their date. They see it before they book, and pay it to you after you accept. Tap <b>Deposit received</b> on the booking when it arrives.</p>
       <div class="f2"><div class="fld"><label for="dep-type">Deposit</label><select id="dep-type"><option value="none"${(b.deposit_type||"none")==="none"?" selected":""}>No deposit</option><option value="fixed"${b.deposit_type==="fixed"?" selected":""}>A fixed amount (K)</option><option value="percent"${b.deposit_type==="percent"?" selected":""}>A percentage of the price (%)</option></select></div>
       <div class="fld" id="depValFld"${(b.deposit_type||"none")==="none"?" hidden":""}><label for="dep-val" id="depValLbl">${b.deposit_type==="percent"?"Percentage (%)":"Amount (K)"}</label><input id="dep-val" inputmode="decimal" value="${b.deposit_value!=null?Number(b.deposit_value):""}" placeholder="${b.deposit_type==="percent"?"e.g. 30":"e.g. 200"}"></div></div>
-      <button class="btn btn-navy" type="submit" style="justify-self:start">Save deposit</button></form></div>
+      <button class="btn btn-navy" type="submit" style="justify-self:start">Save deposit</button></form>
+    <div style="border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px"><b>SMS alerts</b>
+      <label style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="checkbox" id="smsAl" style="width:22px;height:22px"${b.sms_alerts===false?"":" checked"}> <span>Text me on <b>${esc(b.whatsapp||b.phone||"my phone")}</b> when a new booking request arrives</span></label>
+      <p class="hint" style="margin:0">So you never miss a request. Requests you don't answer within 48 hours expire.</p></div></div>
 
   <div class="dash-card"><h2>Recommended partners</h2><p class="hint">Show up to 6 businesses you work with and trust on your page, for example your favourite venue, photographer or caterer. Customers see them under <b>Recommended by ${esc(b.name)}</b>, and partners who recommend each other get found together.</p>
     <div id="partBox" style="display:grid;gap:12px"><p class="hint">Loading…</p></div></div>`:""}
@@ -2310,11 +2313,15 @@ async function renderAdminBookings(){
 }
 async function renderAdminActivity(stats){
   const el=$("#admList");el.innerHTML=`<p class="hint">Loading activity…</p>`;
+  const smsP=sb.rpc("admin_sms_summary").then(({data,error})=>{if(error||!data)return null;const c=document.createElement("div");c.className="dash-card";
+    c.innerHTML=`<h2>SMS alerts</h2><p class="hint">Texts sent to businesses (new requests) and customers (accepted or declined).</p><div class="kv"><div><span>Sent this month</span><br><b>${Number(data.month_sent||0)}</b></div><div><span>Failed this month</span><br><b>${Number(data.month_failed||0)}</b></div><div><span>Sent in total</span><br><b>${Number(data.all_sent||0)}</b></div></div>`;
+    return c;},()=>null);
   const {data,error}=await sb.rpc("admin_business_activity");
   if(error){el.innerHTML=`<p class="form-msg">${esc(friendlyErr(error))}</p>`;return;}
   const months=(stats.by_month||[]);
   el.innerHTML=`<div class="dash-card"><h2>Bookings by month</h2>${months.length?`<div class="tbl"><table><thead><tr><th>Month</th><th>Requests</th><th>Confirmed</th><th>Completed</th></tr></thead><tbody>${months.map(m=>`<tr><td>${esc(m.month)}</td><td>${m.requests}</td><td>${m.confirmed}</td><td>${m.completed}</td></tr>`).join("")}</tbody></table></div>`:`<p class="hint">No bookings yet.</p>`}</div>
   <div class="dash-card"><h2>Business activity</h2><p class="hint">How each business handles its booking requests.</p>${(data||[]).length?`<div class="tbl"><table><thead><tr><th>Business</th><th>Requests</th><th>Waiting</th><th>Confirmed</th><th>Completed</th><th>Declined</th><th>Expired</th><th>Avg reply</th><th>Last request</th></tr></thead><tbody>${data.map(a=>`<tr><td>${esc(a.name)}<br><span class="small">${esc(a.status)}</span></td><td>${a.requests}</td><td>${a.pending}</td><td>${a.confirmed}</td><td>${a.completed}</td><td>${a.declined}</td><td>${a.expired}</td><td>${a.avg_reply_hours!=null?a.avg_reply_hours+" h":"-"}</td><td>${a.last_booking?fmtDay(a.last_booking):"-"}</td></tr>`).join("")}</tbody></table></div>`:`<p class="hint">No businesses yet.</p>`}</div>`;
+  smsP.then(c=>{if(c&&$("#admList"))$("#admList").prepend(c);});
 }
 
 /* ---------- Phase 3: reviews, plans, payments, gallery, backup ---------- */
@@ -2911,7 +2918,11 @@ async function loadBizOrders(b){
 }
 
 /* business: deposits */
-function wireDeposit(b){const f=$("#depForm");if(!f)return;
+function wireDeposit(b){
+  const sa=$("#smsAl");if(sa)sa.onchange=async()=>{const on=sa.checked;const {error}=await sb.from("businesses").update({sms_alerts:on}).eq("id",b.id);
+    if(error){sa.checked=!on;toast(/sms_alerts/i.test(error.message||"")?"SMS alerts are being switched on. Please try again later.":friendlyErr(error));return;}
+    myBiz.sms_alerts=on;toast(on?"SMS alerts on":"SMS alerts off");};
+  const f=$("#depForm");if(!f)return;
   $("#dep-type").onchange=()=>{const t=$("#dep-type").value;$("#depValFld").hidden=t==="none";$("#depValLbl").textContent=t==="percent"?"Percentage (%)":"Amount (K)";$("#dep-val").placeholder=t==="percent"?"e.g. 30":"e.g. 200";};
   f.onsubmit=async e=>{e.preventDefault();const t=$("#dep-type").value,v=Number(String($("#dep-val").value).replace(/[^0-9.]/g,""));
     if(t!=="none"&&!(v>0)){toast("Add the deposit amount.");return;}if(t==="percent"&&v>100){toast("The percentage must be 100 or less.");return;}
