@@ -172,7 +172,7 @@ body.sig{background-image:none}
 .L-heirloom .card::before{content:"";position:absolute;inset:14px;border:1px solid color-mix(in srgb,var(--ac) 45%,#d9d2c6);border-radius:228px 228px 10px 10px;pointer-events:none}
 .L-heirloom .mono{display:block;position:relative;height:176px;width:190px;margin:4px auto 6px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:150px;line-height:1;color:var(--paper);
   text-shadow:-1px -1px 0 #fff,1.5px 1.5px 1px rgba(80,70,55,.28),3px 4px 8px rgba(80,70,55,.18)}
-.L-heirloom .mono span{position:absolute;top:0;left:8px}.L-heirloom .mono span+span{left:auto;right:8px;top:30px}
+.L-heirloom .mono span{position:absolute;top:0;left:8px}.L-heirloom .mono span+span{left:auto;right:8px;top:22px}.L-heirloom .mono{margin-bottom:26px!important}
 .L-heirloom .oc.bl{display:block;bottom:-6px;left:-8px;width:120px;height:170px;transform:none;opacity:.95}
 .L-heirloom .oc.tr{display:block;top:120px;right:-4px;width:80px;height:113px;transform:scaleX(-1);opacity:.8}
 .L-heirloom .names{font-size:38px;text-transform:uppercase;letter-spacing:.2em;color:var(--ink);line-height:1.25}
