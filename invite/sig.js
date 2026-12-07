@@ -137,7 +137,7 @@ const ART={
   seal:(d,i)=>seal(d.custom?mix(d.c.accent,"#000000",.42):"#7E1A2A",i,90)},
  petal:{
   top:()=>"",
-  corner:(d)=>`<img class="pt pt-tl" src="/invite/art/${d.art}_tl.webp?v=5" alt=""><img class="pt pt-br" src="/invite/art/${d.art}_br.webp?v=5" alt="">`,
+  corner:(d)=>`<img class="pt pt-tl" src="/invite/art/${d.art}_tl.webp?v=6" alt=""><img class="pt pt-br" src="/invite/art/${d.art}_br.webp?v=6" alt="">`,
   div:(d)=>{const id=uid();return svg("0 0 160 16",`<defs>${goldG(id,[d.c.accent2,mix(d.c.accent2,"#ffffff",.35)])}</defs><path d="M14 8H70M90 8H146" stroke="url(#${id}g)" stroke-width=".8"/><path d="M80 1.5L82 6 86.5 8 82 10 80 14.5 78 10 73.5 8 78 6Z" fill="url(#${id}g)"/>`,"odiv sig");},
   seal:()=>""},
  heirloom:{
@@ -208,15 +208,15 @@ body.sig{background-image:none}
 .L-royal .sigseal{display:block}.L-royal .btn-gold{color:#1d1406}
 .L-royal .lockcard{padding-top:100px}
 /* Botanical Luxe painted collection */
-.L-petal .card{border-radius:6px;padding:150px 30px 220px;background:var(--paper);box-shadow:0 30px 60px -34px rgba(70,50,40,.35);overflow:visible}
+.L-petal .card{border-radius:6px;padding:150px 30px 220px;background:var(--paper);box-shadow:0 30px 60px -34px rgba(70,50,40,.35);overflow:hidden}
 .L-petal .card::before,.L-petal .card::after{content:"";position:absolute;pointer-events:none;border:1px solid var(--ac2)}
 .L-petal .card::before{inset:12px;border-radius:4px}.L-petal .card::after{inset:17px;opacity:.5;border-radius:3px}
 .L-petal .oc{display:block;width:auto;height:auto;z-index:2}.L-petal .oc .pt{display:block;height:auto}
 .L-petal .oc.tr,.L-petal .oc.bl,.L-petal .sprig{display:none}
-.L-petal .oc.tl{top:-10px;left:-12px}.L-petal .oc.tl .pt-br{display:none}.L-petal .oc.tl .pt-tl{width:265px;max-width:72vw}
-.L-petal .oc.br{bottom:5px;right:5px}.L-petal .oc.br .pt-tl{display:none}.L-petal .oc.br .pt-br{height:220px;width:auto;max-width:48vw;object-fit:contain;object-position:right bottom}
+.L-petal .oc.tl{top:0;left:0;z-index:0}.L-petal .oc.tl .pt-br{display:none}.L-petal .oc.tl .pt-tl{width:265px;max-width:72vw}
+.L-petal .oc.br{bottom:0;right:0;z-index:0}.L-petal .oc.br .pt-tl{display:none}.L-petal .oc.br .pt-br{height:220px;width:auto;max-width:48vw;object-fit:contain;object-position:right bottom}
 body.L-petal[data-pt=magnolia] .oc.tl .pt-tl{width:290px}
-body.L-petal[data-pt=burgundy] .oc.tl .pt-tl{width:205px}body.L-petal[data-pt=lily] .oc.tl .pt-tl{width:230px}body.L-petal[data-pt=blush] .oc.tl .pt-tl{width:250px}
+body.L-petal[data-pt=burgundy] .oc.tl .pt-tl{width:205px}body.L-petal[data-pt=burgundy] .card:not(.lockcard){padding-top:180px}body.L-petal[data-pt=lily] .oc.tl .pt-tl{width:230px}body.L-petal[data-pt=blush] .oc.tl .pt-tl{width:250px}
 .L-petal .hero .otop{display:none}
 .L-petal .names{font-size:60px;line-height:1.04}.L-petal .names .amp{font-size:24px;margin:2px 0}
 body.L-petal[data-pt=terracotta] .names,body.L-petal[data-pt=burgundy] .names{font-size:38px;text-transform:uppercase;letter-spacing:.06em;line-height:1.18}
