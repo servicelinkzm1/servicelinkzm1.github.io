@@ -78,10 +78,7 @@ function bgDamask(c){const id=uid(),gc=c.accent;let m=`<path d="M30 6C22 16 22 2
 const GOLDC=c=>[c.accent,c.accent2];
 const ART={
  botanical:{
-  top:(d)=>{const P=FP();if(!P)return "";const id=P.uid(),pal=P.palette(d.fl.p,d.fl.g),gid=uid();let g="";
-    g+=P.leaf(id,40,70,1.1,200)+P.leaf(id,96,22,1,-60)+P.leaf(id,150,38,.9,-20)+P.euca(id,18,96,.9,60,6)+P.leaf(id,22,40,1,150);
-    g+=P.peony(id,62,48,1.25,10,true)+P.rose(id,112,52,.95,30,true)+P.rose(id,26,70,.7,60,true)+P.bud(id,150,24,1,60)+P.breath(140,64,1.1)+P.breath(8,30,1);
-    return `<svg class="otop sig" viewBox="0 0 200 130" aria-hidden="true"><defs>${goldG(gid,GOLDC(d.c))}</defs>${P.defs(id,pal)}${gbranch(gid,[150,96],[180,60],[196,8],7,.9,.9)}${g}</svg>`;},
+  top:(d)=>{const gid=uid();return `<svg class="otop sig" viewBox="0 0 200 130" aria-hidden="true"><defs>${goldG(gid,GOLDC(d.c))}</defs>${gbranch(gid,[4,120],[40,40],[150,14],9,1.1,1)}${gflower(gid,150,16,.9,20)}${berries(gid,70,52,1.3)}</svg>`;},
   corner:(d)=>{const id=uid();return svg("0 0 120 320",`<defs>${goldG(id,GOLDC(d.c))}</defs>${gbranch(id,[104,318],[118,170],[60,6],11,1.25,1.1)}${gbranch(id,[110,250],[80,200],[66,150],5,1,.8)}${gflower(id,64,22,1.1,10)}${gflower(id,82,150,.85,40)}${berries(id,96,92,1.4)}${berries(id,58,210,1.2)}`);},
   div:(d)=>{const id=uid();return svg("0 0 160 22",`<defs>${goldG(id,GOLDC(d.c))}</defs><path d="M6 11H62M98 11H154" stroke="url(#${id}g)" stroke-width=".8"/>${gleaf(id,80,11,.8,-160,.4)}${gleaf(id,80,11,.8,-20,.4)}<circle cx="80" cy="11" r="2" fill="url(#${id}g)"/>`,"odiv sig");},
   seal:(d,i)=>seal(mix(d.c.accent,"#000000",.08),i)},
@@ -120,7 +117,7 @@ function apply(d){CURD=d.sig?d:null;let el=document.getElementById("sigbg");
   el.innerHTML=BG[d.sig](d.c);}
 function extras(d,ev,initials){if(!d||!d.sig)return "";const a=ART[d.sig];
   const A=String(ev.a||"").trim()[0]||"",B=String(ev.b||"").trim()[0]||"";
-  return `${d.sig==="heirloom"?`<div class="mono" aria-hidden="true"><span>${A}</span>${B?`<span>${B}</span>`:""}</div>`:""}${d.sig==="satin"?`<span class="sigfl">${a.flowers(d)}</span>`:""}`;}
+  return `${d.sig==="heirloom"?`<div class="mono" aria-hidden="true"><span>${A}</span>${B?`<span>${B}</span>`:""}</div>`:""}`;}
 function sealHtml(d,initials){if(!d||!d.sig)return "";return `<div class="sigseal">${ART[d.sig].seal(d,initials)}</div>`;}
 
 const css=`
@@ -150,7 +147,7 @@ body.sig{background-image:none}
 .L-satin .hero .otop{width:150px;margin:0 auto 10px}
 .L-satin .names{font-size:60px;line-height:1.05}.L-satin .names .amp{font-size:28px}
 .L-satin .panel{background:color-mix(in srgb,var(--paper) 80%,var(--ac2) 6%);border-radius:14px}
-.L-satin .rsvp .sprig{display:none}.L-satin .card{padding-bottom:150px}
+.L-satin .rsvp .sprig{display:none}.L-satin .card{padding-bottom:44px}
 .L-satin .sigseal{display:block;position:relative;z-index:3}
 .L-satin .lockcard{padding-top:110px}
 /* Royal Affair */
@@ -173,8 +170,8 @@ body.sig{background-image:none}
 .L-heirloom .mono{display:block;position:relative;height:176px;width:190px;margin:4px auto 6px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:150px;line-height:1;color:var(--paper);
   text-shadow:-1px -1px 0 #fff,1.5px 1.5px 1px rgba(80,70,55,.28),3px 4px 8px rgba(80,70,55,.18)}
 .L-heirloom .mono span{position:absolute;top:0;left:8px}.L-heirloom .mono span+span{left:auto;right:8px;top:22px}.L-heirloom .mono{margin-bottom:26px!important}
-.L-heirloom .oc.bl{display:block;bottom:-6px;left:-8px;width:120px;height:170px;transform:none;opacity:.95}
-.L-heirloom .oc.tr{display:block;top:120px;right:-4px;width:80px;height:113px;transform:scaleX(-1);opacity:.8}
+.L-heirloom .oc.bl{display:none;bottom:-6px;left:-8px;width:120px;height:170px;transform:none;opacity:.95}
+.L-heirloom .oc.tr{display:none;top:120px;right:-4px;width:80px;height:113px;transform:scaleX(-1);opacity:.8}
 .L-heirloom .names{font-size:38px;text-transform:uppercase;letter-spacing:.2em;color:var(--ink);line-height:1.25}
 .L-heirloom .names .amp{font-family:"Pinyon Script",cursive;font-style:normal;font-size:30px;color:var(--ac);letter-spacing:0}
 .L-heirloom .panel{background:none;border:0;border-top:1px solid var(--line);border-radius:0}
