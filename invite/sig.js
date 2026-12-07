@@ -137,7 +137,7 @@ const ART={
   seal:(d,i)=>seal(d.custom?mix(d.c.accent,"#000000",.42):"#7E1A2A",i,90)},
  petal:{
   top:()=>"",
-  corner:(d)=>`<img class="pt pt-tl" src="/invite/art/${d.art}_tl.webp?v=4" alt=""><img class="pt pt-br" src="/invite/art/${d.art}_br.webp?v=4" alt="">`,
+  corner:(d)=>`<img class="pt pt-tl" src="/invite/art/${d.art}_tl.webp?v=5" alt=""><img class="pt pt-br" src="/invite/art/${d.art}_br.webp?v=5" alt="">`,
   div:(d)=>{const id=uid();return svg("0 0 160 16",`<defs>${goldG(id,[d.c.accent2,mix(d.c.accent2,"#ffffff",.35)])}</defs><path d="M14 8H70M90 8H146" stroke="url(#${id}g)" stroke-width=".8"/><path d="M80 1.5L82 6 86.5 8 82 10 80 14.5 78 10 73.5 8 78 6Z" fill="url(#${id}g)"/>`,"odiv sig");},
   seal:()=>""},
  heirloom:{
