@@ -78,7 +78,7 @@ function bgDamask(c){const id=uid(),gc=c.accent;let m=`<path d="M30 6C22 16 22 2
 const GOLDC=c=>[c.accent,c.accent2];
 const ART={
  botanical:{
-  top:(d)=>{const gid=uid();return `<svg class="otop sig" viewBox="0 0 200 130" aria-hidden="true"><defs>${goldG(gid,GOLDC(d.c))}</defs>${gbranch(gid,[4,120],[40,40],[150,14],9,1.1,1)}${gflower(gid,150,16,.9,20)}${berries(gid,70,52,1.3)}</svg>`;},
+  top:()=>"",
   corner:(d)=>{const id=uid();return svg("0 0 120 320",`<defs>${goldG(id,GOLDC(d.c))}</defs>${gbranch(id,[104,318],[118,170],[60,6],11,1.25,1.1)}${gbranch(id,[110,250],[80,200],[66,150],5,1,.8)}${gflower(id,64,22,1.1,10)}${gflower(id,82,150,.85,40)}${berries(id,96,92,1.4)}${berries(id,58,210,1.2)}`);},
   div:(d)=>{const id=uid();return svg("0 0 160 22",`<defs>${goldG(id,GOLDC(d.c))}</defs><path d="M6 11H62M98 11H154" stroke="url(#${id}g)" stroke-width=".8"/>${gleaf(id,80,11,.8,-160,.4)}${gleaf(id,80,11,.8,-20,.4)}<circle cx="80" cy="11" r="2" fill="url(#${id}g)"/>`,"odiv sig");},
   seal:(d,i)=>seal(mix(d.c.accent,"#000000",.08),i)},
@@ -127,17 +127,17 @@ body.sig{background-image:none}
 .sigseal{text-align:center;margin:22px auto 0}.sigseal svg{display:inline-block}
 .sig .names .amp{text-transform:none;letter-spacing:0}
 /* Botanical Luxe */
-.L-botanical .card{border-radius:4px;padding:150px 30px 40px;box-shadow:0 40px 70px -30px rgba(0,0,0,.6)}
+.L-botanical .card{border-radius:4px;padding:64px 40px 40px;box-shadow:0 40px 70px -30px rgba(0,0,0,.6)}
 .L-botanical .card::before,.L-botanical .card::after{content:"";position:absolute;pointer-events:none;border:1px solid var(--ac)}
 .L-botanical .card::before{inset:12px}.L-botanical .card::after{inset:17px;opacity:.45}
 .L-botanical .hero .otop{position:absolute;top:-6px;left:-8px;width:262px;max-width:none;margin:0;z-index:1}
-.L-botanical .oc.tr{display:block;top:96px;right:-2px;width:96px;height:256px;transform:none}
+.L-botanical .oc.tr{display:block;top:150px;right:-2px;width:96px;height:256px;transform:none}
 .L-botanical .oc.bl{display:block;bottom:-6px;left:-4px;width:86px;height:230px;transform:scaleX(-1) rotate(180deg)}
 .L-botanical .names{font-size:58px;line-height:1.02}.L-botanical .names .amp{font-size:24px;margin:4px 0}
 .L-botanical .panel{background:transparent;border-radius:2px}
 .L-botanical .rsvp{border-radius:2px}.L-botanical .rsvp .sprig{display:none}
 .L-botanical .sigseal{display:block}
-.L-botanical .lockcard{padding-top:120px}.L-botanical .lockcard .otop{position:absolute;top:-4px;left:-6px;width:230px;max-width:none;margin:0}
+.L-botanical .lockcard{padding-top:56px}.L-botanical .lockcard .otop{position:absolute;top:-4px;left:-6px;width:230px;max-width:none;margin:0}
 /* Champagne Romance */
 .L-satin .card{border-radius:210px 210px 18px 18px;padding:128px 28px 40px;background:color-mix(in srgb,var(--paper) 94%,transparent);box-shadow:0 40px 70px -34px rgba(90,40,40,.45)}
 .L-satin .card::before,.L-satin .card::after{content:"";position:absolute;pointer-events:none;border:1px solid var(--ac2);border-radius:200px 200px 12px 12px}
