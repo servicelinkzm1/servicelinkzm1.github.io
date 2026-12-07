@@ -1177,14 +1177,14 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
       <div class="fld"><label for="iv-rsvp" id="ivRsvpLbl">Couple's WhatsApp for guests' replies *</label><input id="iv-rsvp" type="tel" maxlength="20" placeholder="e.g. 097…"><span class="hint" style="font-size:.8rem">Guests' Yes / No replies come to this number.</span></div></div>
       <div class="fld" id="ivDesignFld"><label id="ivDesignLbl">Choose a design *</label><p class="hint" style="margin:0 0 8px" id="ivDesignHint">Tap a design to choose it, or tap <b>See it big</b> to open a full sample. Your own names, date and details will go on it.</p><div class="dgal" id="ivDesigns"></div><input type="hidden" id="iv-design"><span class="err" id="ivDesignErr">Choose a design.</span></div>
       <div class="fld" id="ivOwnFld" hidden><label for="iv-own">Your own design idea <em>(Premium)</em></label><textarea id="iv-own" maxlength="1000" placeholder="Describe the design you would like, or paste a link (Pinterest, Instagram). You can also send us a picture on WhatsApp after your request."></textarea><span class="err">Choose a design above or describe the design you would like.</span></div>
-      <div class="fld" id="ivCardCol"><label style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="checkbox" id="iv-cuse" style="width:20px;height:20px;flex:none"> I'd like different colours on my card</label>
+      <div class="fld" id="ivCardCol" hidden><label style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="checkbox" id="iv-cuse" style="width:20px;height:20px;flex:none"> I'd like different colours on my card <em>(Premium and Luxury)</em></label>
         <div id="ivCBox" hidden style="display:grid;gap:10px;margin-top:8px">
           <div id="ivCPick" style="display:flex;gap:14px;flex-wrap:wrap"></div>
           <div style="display:grid;gap:6px;justify-items:start"><span class="small" style="color:var(--muted)">Preview</span><div class="dframe" style="width:220px;height:380px;border-radius:14px;border:1px solid var(--line)"><iframe id="ivCPrev" tabindex="-1" title="Colour preview" style="transform:translateX(-50%) scale(.56)"></iframe></div>
           <button class="mini dark" type="button" id="ivCReset">Use the design's own colours</button></div>
         </div></div>
       <div class="fld" id="ivDressFld"><label for="iv-dress">Dress code <em>(optional)</em></label><input id="iv-dress" maxlength="120" placeholder="e.g. All white, or Emerald and gold">
-        <label style="margin-top:8px;display:flex;gap:10px;align-items:center;cursor:pointer"><input type="checkbox" id="iv-paluse" style="width:20px;height:20px;flex:none"> Show our dress code colours as circles</label>
+        <label id="ivPalLbl" style="margin-top:8px;display:flex;gap:10px;align-items:center;cursor:pointer"><input type="checkbox" id="iv-paluse" style="width:20px;height:20px;flex:none"> Show our dress code colours as circles <em>(Premium and Luxury)</em></label>
         <div id="ivPal" hidden style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px"></div></div>
       <div class="fld" id="ivColFld" hidden><label for="iv-style">Your own colours <em>(Premium, optional)</em></label><input id="iv-style" maxlength="300" placeholder="Leave empty to keep the design's colours, or e.g. emerald and gold"></div>
       <div class="fld" id="ivMenuFld" hidden><label for="iv-menu">Your menu <em>(Premium and Luxury, optional)</em></label><textarea id="iv-menu" maxlength="600" placeholder="List the dishes your caterer will serve, one per line, e.g.&#10;Beef stew&#10;Grilled chicken&#10;Rice&#10;Salads"></textarea><span class="hint" style="font-size:.8rem">Your guests choose their meal from exactly these dishes. Not sure yet? You can send us the menu later on WhatsApp.</span></div>
@@ -3329,7 +3329,7 @@ function invEstSync(){const b=$("#ivEst");if(!b)return;const k=ivPkg();if(!k){b.
 document.addEventListener("input",e=>{if(e.target.id==="iv-guests")invEstSync();});
 document.addEventListener("change",e=>{if(e.target.id==="iv-express")invEstSync();});
 function invPkgSync(){invEstSync();const k=ivPkg(),prem=isPremPk(k);
-  $("#ivOwnFld").hidden=!prem;$("#ivColFld").hidden=!prem;$("#ivMenuFld").hidden=!prem;$("#ivDrinkFld").hidden=!prem;$("#ivExtraFld").hidden=!prem;$("#ivProgFld").hidden=!prem;$("#ivLuxFld").hidden=k!=="luxury";$("#ivDressFld").hidden=k==="basic";$("#ivListFld").hidden=k==="basic";
+  $("#ivOwnFld").hidden=!prem;$("#ivColFld").hidden=!prem;$("#ivMenuFld").hidden=!prem;$("#ivDrinkFld").hidden=!prem;$("#ivExtraFld").hidden=!prem;$("#ivProgFld").hidden=!prem;$("#ivLuxFld").hidden=k!=="luxury";$("#ivDressFld").hidden=k==="basic";$("#ivCardCol").hidden=!prem;$("#ivPalLbl").hidden=!prem;if(!prem)$("#ivPal").hidden=true;else ivPalDraw();$("#ivListFld").hidden=k==="basic";
   $("#ivDesignLbl").textContent=prem?"Choose a design (or describe your own below)":"Choose a design *";
   $("#ivDesignHint").innerHTML=prem?"Pick one of our designs to start from, or leave this and describe the design you would like in the box below.":"Tap a design to choose it, or tap <b>See it big</b> to open a full sample. Your own names, date and details will go on it.";}
 document.addEventListener("change",e=>{if(e.target.name==="ivpkg"){$("#ivPkgFld").classList.remove("bad");invPkgSync();}});
@@ -3378,8 +3378,8 @@ document.addEventListener("input",e=>{const c=e.target.closest&&e.target.closest
 document.addEventListener("click",e=>{if(e.target.closest("[data-ivpaladd]")){IVPAL.push("#C9A45C");ivPalDraw();ivPrev();}const d=e.target.closest("[data-ivpaldel]");if(d){IVPAL.splice(+d.dataset.ivpaldel,1);ivPalDraw();ivPrev();}
   if(e.target.id==="ivCReset"){Object.keys(IVC).forEach(k=>delete IVC[k]);ivColDraw();}
   if(e.target.closest("[data-dz]"))setTimeout(()=>{Object.keys(IVC).forEach(k=>delete IVC[k]);ivColDraw();},0);});
-function ivColNotes(){const L=[];if($("#iv-cuse").checked&&Object.keys(IVC).length)L.push("Card colours: "+Object.entries(IVC).map(([k,v])=>({accent:"main",bg:"background",paper:"card"}[k])+" "+v).join(", "));
-  const dr=$("#iv-dress").value.trim();if(dr&&ivPkg()!=="basic")L.push("Dress code: "+dr);if($("#iv-paluse").checked&&ivPkg()!=="basic")L.push("Dress colours: "+IVPAL.join(", "));return L;}
+function ivColNotes(){const L=[];if(isPremPk(ivPkg())&&$("#iv-cuse").checked&&Object.keys(IVC).length)L.push("Card colours: "+Object.entries(IVC).map(([k,v])=>({accent:"main",bg:"background",paper:"card"}[k])+" "+v).join(", "));
+  const dr=$("#iv-dress").value.trim();if(dr&&ivPkg()!=="basic")L.push("Dress code: "+dr);if(isPremPk(ivPkg())&&$("#iv-paluse").checked)L.push("Dress colours: "+IVPAL.join(", "));return L;}
 ivTypeSync();
 document.addEventListener("change",e=>{if(e.target.id==="iv-type")invGallery();});
 $("#invForm").onsubmit=async e=>{e.preventDefault();
@@ -3545,7 +3545,7 @@ function renderInviteEditor(ev,req){
       <div class="fld"><label for="ic-design">Design</label><select id="ic-design">${(()=>{const DS=window.SL_DESIGNS;if(!DS)return "";const curD=pre.design||(pre.id&&{champagne:"w01",navy:"w03",sage:"w02",blush:"w05"}[pre.theme])||(DS.catFor(pre.event_type)==="wedding"?"w11":DS.list.find(x=>x.cat===DS.catFor(pre.event_type)).id);
         return Object.entries(DS.cats).map(([c,l])=>`<optgroup label="${l}">${DS.list.filter(x=>x.cat===c).map(x=>`<option value="${x.id}" ${x.id===curD?"selected":""}>${esc(x.name)}${x.old?" (earlier design)":x.sig?" · Signature":""}</option>`).join("")}</optgroup>`).join("");})()}</select>
         <a class="small" id="ic-dzsee" href="#" target="_blank" rel="noopener">See this design</a></div></div>
-    <div class="fld"><label><input type="checkbox" id="ic-cuse" ${pre.colors&&Object.keys(pre.colors).length?"checked":""}> Use the client's own colours</label>
+    <div class="fld"><label><input type="checkbox" id="ic-cuse" ${pre.colors&&Object.keys(pre.colors).length?"checked":""}> Use the client's own colours <em>(Premium and Luxury)</em></label>
       ${req&&req.style?`<span class="small">The client asked for: <b>${esc(req.style)}</b></span>`:""}
       <div id="ic-cbox" style="display:${pre.colors&&Object.keys(pre.colors).length?"flex":"none"};gap:12px;flex-wrap:wrap;margin-top:8px">${[["accent","Main colour"],["band","Header"],["bg","Background"],["paper","Card"],["ink","Text"]].map(([k,l])=>`<label class="small" style="display:grid;gap:4px;justify-items:center">${l}<input type="color" data-ck="${k}" value="${esc((pre.colors||{})[k]||"")}" style="width:52px;height:40px;padding:2px;border-radius:10px"></label>`).join("")}</div>
       <span class="small">Leave a colour as it is to keep the design's own colour for that part.</span></div>
