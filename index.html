@@ -432,6 +432,9 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
 .tabs button[aria-pressed="true"]{background:var(--navy-900);color:var(--white)}
 .field-s{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:0 16px}
 .field-s input{border:0;outline:0;background:transparent;padding:11px 0;width:100%;min-width:0}
+.areabar{display:flex;gap:10px;flex-wrap:wrap;width:100%}.area-s{min-width:170px}.area-s select{border:0;outline:0;background:transparent;padding:11px 0;width:100%;min-width:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+.nearbtn{min-height:46px;padding:10px 18px}.nearbtn[aria-pressed="true"]{background:var(--navy-900,#0B1F3F);color:#fff;border-color:transparent}
+.dist{display:inline-block;margin-left:6px;font-size:.78rem;font-weight:600;color:var(--gold-700,#9a7420)}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .cat{position:relative;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;display:grid;gap:10px;overflow:hidden;transition:border-color .25s,transform .25s}
 .cat:hover{border-color:var(--navy-600)}
@@ -866,6 +869,8 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
         <div class="toolbar">
           <div class="tabs" id="sectorTabs" role="group" aria-label="Filter by sector"></div>
           <label class="field-s" for="catFilter"><svg class="ic"><use href="#i-search"/></svg><span class="sr">Search businesses</span><input id="catFilter" placeholder="Search businesses, services or areas" autocomplete="off"></label>
+          <div class="areabar"><label class="field-s area-s" for="areaFilter"><svg class="ic"><use href="#i-pin"/></svg><span class="sr">Area</span><select id="areaFilter"><option value="">All areas</option></select></label>
+          <button class="btn btn-ghost nearbtn" type="button" id="nearBtn" aria-pressed="false"><svg class="ic"><use href="#i-pin"/></svg> Near me</button></div>
         </div>
         <div class="filter-on" id="catOn" hidden><span>Showing <b id="catOnName"></b></span><button type="button" id="catClear">Show all</button></div>
         <div class="list-head"><h2 id="bizCount">Listed businesses</h2></div>
@@ -1647,33 +1652,57 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-gobook]"))pendi
 function bizCard(b){
   const w=waNum(b.wa), t=waNum(b.phone||b.wa);
   return `<article class="biz spot${b.premium?" prem":""}" data-tilt>
-   <div class="biz-top">${avatar(b,"biz-av")}<div><h3>${esc(b.name)}</h3><span class="where">${icon("i-pin")} ${esc(b.area||"Zambia")}</span></div></div>
+   <div class="biz-top">${avatar(b,"biz-av")}<div><h3>${esc(b.name)}</h3><span class="where">${icon("i-pin")} ${esc(b.area||"Zambia")}${NEAR&&b._km!=null?`<span class="dist">about ${b._km<1?"1":Math.round(b._km)} km</span>`:""}</span></div></div>
    <div class="badges">${b.premium?`<span class="pbadge">Premium</span>`:b.featured?`<span class="fbadge">Featured</span>`:""}${FOUND.has(b.id)?`<span class="fdbadge">Founding Partner</span>`:""}${b.verified?`<span class="vbadge"><img class="seal" src="${BADGE_SM}" alt="">ServiceLink Verified</span>`:""}<span class="catbadge">${esc(b.cat)}</span></div>
    ${ratingLine(b)}
    ${b.about||b.services?`<p>${esc(b.about||b.services)}</p>`:""}
    <div class="biz-acts">${(b.svcList||[]).length?`<a class="btn btn-gold biz-book" href="#biz-${b.slug}" data-gobook>${icon("i-check")} Book online</a>`:""}${w?`<a class="btn btn-wa" href="https://wa.me/${w}?text=${encodeURIComponent(bizMsg(b))}" target="_blank" rel="noopener" data-tap="whatsapp" data-bid="${esc(b.id)}">${icon("i-wa")} WhatsApp</a>`:""}${t?`<a class="btn btn-navy" href="tel:+${t}" data-tap="call" data-bid="${esc(b.id)}">${icon("i-phone")} Call</a>`:""}</div>
    <a class="biz-more" href="#biz-${b.slug}">View business page ${icon("i-arrow")}</a></article>`;
 }
+/* approximate centre of each area, for "Near me" (km distances are rough) */
+const AREA_GEO={chalala:[-15.461,28.346],rockfield:[-15.464,28.356],kabulonga:[-15.415,28.343],woodlands:[-15.427,28.322],roma:[-15.382,28.325],"ibex hill":[-15.437,28.368],chilenje:[-15.454,28.315],
+ kalingalinga:[-15.410,28.320],matero:[-15.378,28.248],olympia:[-15.390,28.315],"rhodes park":[-15.404,28.306],avondale:[-15.398,28.364],chelston:[-15.373,28.376],meanwood:[-15.344,28.370],libala:[-15.444,28.298],
+ kamwala:[-15.430,28.290],northmead:[-15.404,28.298],makeni:[-15.466,28.257],lilayi:[-15.512,28.312],"chamba valley":[-15.346,28.336],mtendere:[-15.409,28.350],kabwata:[-15.433,28.301],emmasdale:[-15.391,28.277],
+ longacres:[-15.415,28.305],phi:[-15.478,28.330],silverest:[-15.419,28.465],chongwe:[-15.329,28.682],kafue:[-15.767,28.181],ndola:[-12.969,28.637],kitwe:[-12.802,28.213],livingstone:[-17.842,25.854],
+ kabwe:[-14.447,28.446],chipata:[-13.633,32.646],"town centre":[-15.417,28.283],cbd:[-15.417,28.283],lusaka:[-15.417,28.283]};
+const AREA_KEYS=Object.keys(AREA_GEO).sort((a,b)=>b.length-a.length);
+function areaGeo(t){const s=String(t||"").toLowerCase();const k=AREA_KEYS.find(k=>s.includes(k));return k?AREA_GEO[k]:null;}
+function kmTo(a,b){const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+let NEAR=null;
+function areaOk(b){const a=$("#areaFilter")?$("#areaFilter").value:"";return !a||String(b.area||"").toLowerCase().includes(a.toLowerCase());}
+function fillAreas(){const sel=$("#areaFilter");if(!sel)return;const cur=sel.value;const have=new Set();(LISTINGS||[]).forEach(b=>{const k=AREA_KEYS.find(k=>String(b.area||"").toLowerCase().includes(k));if(k)have.add(AREAS.find(a=>a.toLowerCase()===k)||k.replace(/\b\w/g,c=>c.toUpperCase()));});
+  const list=[...have].sort();sel.innerHTML=`<option value="">All areas</option>`+list.map(a=>`<option ${a===cur?"selected":""}>${esc(a)}</option>`).join("")+(cur&&!list.includes(cur)?`<option selected>${esc(cur)}</option>`:"");}
 function bizMatches(b,q){if(!q)return true;return [b.name,b.cat,b.area,b.services,b.about].join(" ").toLowerCase().includes(q);}
 let missT=null;const MISSED=new Set();
 function logMiss(q,cat){clearTimeout(missT);if(!sb)return;const k=(q||"")+"|"+(cat||"");if(MISSED.has(k))return;
   missT=setTimeout(()=>{MISSED.add(k);try{sb.rpc("log_search_miss",{p_q:q||"",p_cat:cat||null}).then(()=>{},()=>{});}catch(e){}},1800);}
 function renderBiz(){
-  const el=$("#bizList");if(!el)return;clearTimeout(missT);
+  const el=$("#bizList");if(!el)return;clearTimeout(missT);fillAreas();
   const q=$("#catFilter").value.trim().toLowerCase();
   $("#catOn").hidden=!curCat; $("#catOnName").textContent=curCat;
   if(LOAD_STATE==="loading"){el.innerHTML=`<div class="empty-biz"><p>Loading businesses…</p></div>`;$("#bizCount").textContent="Listed businesses";return;}
   const all=LISTINGS||[];
-  const list=all.filter(b=>(curSector==="all"||b.sector===curSector)&&(!curCat||b.cat.toLowerCase()===curCat.toLowerCase())&&bizMatches(b,q));
-  $("#bizCount").textContent=list.length?(list.length+(list.length===1?" business":" businesses")+(curCat?" · "+curCat:"")):"Listed businesses";
+  let list=all.filter(b=>(curSector==="all"||b.sector===curSector)&&(!curCat||b.cat.toLowerCase()===curCat.toLowerCase())&&bizMatches(b,q)&&areaOk(b));
+  all.forEach(b=>{const g=NEAR&&areaGeo(b.area);b._km=g?kmTo(NEAR,g):null;});
+  if(NEAR)list=list.slice().sort((x,y)=>(x._km==null?1e9:x._km)-(y._km==null?1e9:y._km));
+  $("#bizCount").textContent=list.length?(list.length+(list.length===1?" business":" businesses")+(curCat?" · "+curCat:"")+($("#areaFilter").value?" in "+$("#areaFilter").value:"")+(NEAR?" · closest first":"")):"Listed businesses";
   if(list.length){el.innerHTML=list.map(bizCard).join("");if(HAS_G&&!RM)gsap.from("#bizList .biz",{y:18,opacity:0,duration:.5,stagger:.04,ease:"power2.out",clearProps:"opacity,transform"});return;}
-  const what=curCat||(q?"“"+$("#catFilter").value.trim()+"”":"");
+  const what=[curCat||(q?"“"+$("#catFilter").value.trim()+"”":""),$("#areaFilter").value?"in "+$("#areaFilter").value:""].filter(Boolean).join(" ");
   if(LOAD_STATE!=="error"&&(q.length>=2||curCat))logMiss(q,curCat);
   const msg=LOAD_STATE==="error"?"Businesses couldn't load right now. Check your connection and try again, or send us a request."
     :!all.length?"Our first businesses are being checked now and will appear here soon."
     :"No listed business matches "+esc(what||"this filter")+" yet.";
   el.innerHTML=`<div class="empty-biz"><h3>${all.length||LOAD_STATE==="error"?"Nothing here yet":"Coming soon"}</h3><p>${msg} Send ServiceLink a request and we will connect you with a local business that can help.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-navy" type="button" data-goreq>Send a request ${icon("i-arrow","arr")}</button><a class="btn btn-ghost" href="#join">List your business</a></div></div>`;
 }
+document.addEventListener("change",e=>{if(e.target.id==="areaFilter")renderBiz();});
+document.addEventListener("click",e=>{if(!e.target.closest("#nearBtn"))return;const b=$("#nearBtn");
+  if(NEAR){NEAR=null;b.setAttribute("aria-pressed","false");b.lastChild.textContent=" Near me";renderBiz();return;}
+  if(!navigator.geolocation){toast("Your phone can't share its location here. Choose your area instead.");return;}
+  b.lastChild.textContent=" Finding you…";
+  navigator.geolocation.getCurrentPosition(p=>{NEAR=[p.coords.latitude,p.coords.longitude];b.setAttribute("aria-pressed","true");b.lastChild.textContent=" Near me ✓";renderBiz();
+      if(!(LISTINGS||[]).some(x=>areaGeo(x.area)))toast("Showing businesses closest to you first.");},
+    err=>{b.lastChild.textContent=" Near me";toast(err&&err.code===1?"Location is turned off for this site. Allow location, or choose your area from the list.":"We couldn't find your location. Choose your area from the list instead.");},
+    {enableHighAccuracy:false,timeout:12000,maximumAge:600000});});
 document.addEventListener("click",e=>{if(e.target.closest("[data-goreq]")){$("#reqPanel").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});setTimeout(()=>$("#r-job").focus({preventScroll:true}),500);}});
 function renderRecent(){
   const all=LISTINGS||[];$("#recentSec").hidden=!all.length;
@@ -3883,7 +3912,7 @@ $("#heroSearch").addEventListener("submit",e=>{
   const hit=q&&ALLCATS.find(c=>c.name.toLowerCase().includes(q.toLowerCase())||q.toLowerCase().includes(c.name.toLowerCase().replace(/s$/,"")));
   curSector="all";
   $("#catFilter").value=hit?"":q;
-  if(a)$("#r-area").value=a;
+  if(a){$("#r-area").value=a;const k=AREA_KEYS.find(k=>a.toLowerCase().includes(k));$("#areaFilter").innerHTML=`<option value="">All areas</option><option selected>${esc(k?(AREAS.find(x=>x.toLowerCase()===k)||a):a)}</option>`;}
   if(q&&!hit){$("#r-svc").value="Something else";$("#r-job").value=q;}
   pickedCat=hit?hit.name:"";
   if(hit)$("#r-svc").value=hit.name;
