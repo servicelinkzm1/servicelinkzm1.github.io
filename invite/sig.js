@@ -45,6 +45,30 @@ function ribbon(c1,c2,pts,w){const id=uid();const P=[];
     if(!(k%2))g+=`<path d="M${sg.map(i=>R((P[i][0]*2+L[i][0])/3)+" "+R((P[i][1]*2+L[i][1])/3)).join("L")}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.4" stroke-linecap="round"/>`;});
   return g+"</g>";}
 
+/* ---------- flat twisting satin ribbon ---------- */
+const mixc=mix;
+function satinRibbon(pts,w,col,tilt,opt){opt=opt||{};const P=[];
+  const bez=(p0,p1,p2,p3,t)=>[0,1].map(k=>(1-t)**3*p0[k]+3*(1-t)**2*t*p1[k]+3*(1-t)*t*t*p2[k]+t**3*p3[k]);
+  const segs=(pts.length-1)/3,N=70;
+  for(let s=0;s<segs;s++)for(let i=(s?1:0);i<=N;i++)P.push(bez(pts[s*3],pts[s*3+1],pts[s*3+2],pts[s*3+3],i/N));
+  const n=P.length,L=[],Rt=[],sh=[];
+  for(let i=0;i<n;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)];let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy)||1;const nx=-dy/l,ny=dx/l;
+    const th=tilt(i/(n-1));const c=Math.cos(th),half=w/2*Math.max(.06,Math.abs(c));
+    // slight sideways offset when twisting gives the 3D feel
+    const off=w*.18*Math.sin(th);
+    L.push([P[i][0]+nx*(half+off),P[i][1]+ny*(half+off)]);Rt.push([P[i][0]-nx*(half-off),P[i][1]-ny*(half-off)]);
+    const front=c>=0;const light=Math.max(0,Math.min(1,.5+.5*Math.sin(th+.6)));sh.push({front,light,c});}
+  const base=col,dark=mixc(col,"#000000",.5),back=mixc(col,"#000000",.28),hi=mixc(col,"#ffffff",.55);
+  let g="";
+  for(let i=0;i<n-1;i++){const s=sh[i];let f=s.front?mixc(mixc(dark,base,.35+.65*s.light),hi,Math.pow(s.light,6)*.7):mixc(back,dark,1-s.light*.6);
+    g+=`<path d="M${R(L[i][0])} ${R(L[i][1])}L${R(L[i+1][0])} ${R(L[i+1][1])}L${R(Rt[i+1][0])} ${R(Rt[i+1][1])}L${R(Rt[i][0])} ${R(Rt[i][1])}Z" fill="${f}" stroke="${f}" stroke-width=".6"/>`;}
+  // soft satin sheen line along the front faces
+  let line="";for(let i=0;i<n;i++){if(sh[i].front&&sh[i].light>.55){const m=[(L[i][0]*.62+Rt[i][0]*.38),(L[i][1]*.62+Rt[i][1]*.38)];line+=(line&&sh[i-1]&&sh[i-1].front&&sh[i-1].light>.55?"L":"M")+R(m[0])+" "+R(m[1]);}}
+  // edges
+  const edge=`<path d="M${L.map(p=>R(p[0])+" "+R(p[1])).join("L")}" fill="none" stroke="${dark}" stroke-opacity=".35" stroke-width=".7"/><path d="M${Rt.map(p=>R(p[0])+" "+R(p[1])).join("L")}" fill="none" stroke="${dark}" stroke-opacity=".35" stroke-width=".7"/>`;
+  // V-cut tail at the end
+  return {body:g,sheen:line,edge,end:[P[n-1],L[n-1],Rt[n-1]]};}
+
 /* ---------- baroque scroll ---------- */
 function scroll(id){const S=`stroke="url(#${id}g)" fill="none" stroke-linecap="round"`;
   return `<path d="M4 118C4 60 20 22 60 10 82 4 104 6 118 4" ${S} stroke-width="2.4"/><path d="M12 118C12 70 26 34 62 20" ${S} stroke-width="1"/>
@@ -62,6 +86,15 @@ function bgSatin(c){const id=uid(),lt=mix(c.bg,"#ffffff",.75),dk=mix(c.bg,"#5a3b
   const folds=[[-60,120,180,40,260,300,520,180],[-80,360,120,260,300,520,520,420],[-40,620,160,520,320,760,520,660],[-90,880,100,780,280,980,520,900]];
   folds.forEach((f,i)=>{g+=`<path d="M${f[0]} ${f[1]}C${f[2]} ${f[3]} ${f[4]} ${f[5]} ${f[6]} ${f[7]}L${f[6]} ${f[7]+150}C${f[4]} ${f[5]+150} ${f[2]} ${f[3]+150} ${f[0]} ${f[1]+150}Z" fill="url(#${id}f)" opacity="${.95-i*.06}"/>`;});
   return svg("0 0 400 900",`<defs><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dk}" stop-opacity="0"/><stop offset=".35" stop-color="${dk}" stop-opacity=".55"/><stop offset=".5" stop-color="${lt}"/><stop offset=".62" stop-color="${lt}" stop-opacity=".7"/><stop offset=".85" stop-color="${dk}" stop-opacity=".45"/><stop offset="1" stop-color="${dk}" stop-opacity="0"/></linearGradient><filter id="${id}b"><feGaussianBlur stdDeviation="9"/></filter></defs><g filter="url(#${id}b)">${g}</g>`,"","preserveAspectRatio=\"xMidYMid slice\"");}
+function bgSilk(c){const id=uid(),bg=c.bg,lt=mix(bg,"#ffffff",.7),dk=mix(bg,"#4a2a22",.28),dd=mix(bg,"#3a1e18",.42);
+  // diagonal satin drapes: alternating soft highlight / shadow bands with curvy edges
+  let g="";const bands=[[-.15,lt,.95,90],[.05,dk,.55,60],[.2,lt,.8,70],[.36,dd,.45,50],[.5,lt,.9,80],[.66,dk,.5,60],[.8,lt,.75,70],[.95,dd,.4,60]];
+  bands.forEach(([p,col,op,wd],k)=>{const y=p*1000;g+=`<path d="M-200 ${y+300} C 0 ${y+180}, 150 ${y+260}, 260 ${y+120} S 520 ${y-40}, 640 ${y-150}" stroke="${col}" stroke-opacity="${op}" stroke-width="${wd}" fill="none" stroke-linecap="round"/>`;});
+  return `<svg viewBox="0 0 400 900" preserveAspectRatio="xMidYMid slice"><defs>
+   <filter id="${id}b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter>
+   <filter id="${id}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .02" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .18  0 0 0 .09 0"/></filter>
+   <filter id="${id}m" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".02 .9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0"/></filter></defs>
+   <rect width="400" height="900" fill="${bg}"/><g filter="url(#${id}b)">${g}</g><rect width="400" height="900" filter="url(#${id}n)"/><rect width="400" height="900" filter="url(#${id}m)"/></svg>`;}
 function bgLight(c){const id=uid();let g="";
   [[40,-40,170,-40,30,900,-120,900],[230,-40,300,-40,200,900,110,900]].forEach(p=>{g+=`<path d="M${p[0]} ${p[1]}L${p[2]} ${p[3]}L${p[4]} ${p[5]}L${p[6]} ${p[7]}Z" fill="#fff" opacity=".55"/>`;});
   let lv="";for(let i=0;i<9;i++)lv+=`<path d="M0 0C14 -10 34 -12 52 -6C36 4 16 8 0 0Z" transform="translate(${30+i*9} ${60+i*16}) rotate(${-30+i*14})" fill="#4a4036"/>`;
@@ -84,7 +117,11 @@ const ART={
   seal:(d,i)=>seal(mix(d.c.accent,"#000000",.08),i)},
  satin:{
   top:(d)=>{const id=uid();return svg("0 0 200 40",`<defs>${goldG(id,GOLDC(d.c))}</defs><path d="M20 20C50 20 70 8 100 8 130 8 150 20 180 20" stroke="url(#${id}g)" fill="none" stroke-width=".9"/><path d="M100 2L104 8 100 14 96 8Z" fill="url(#${id}g)"/>${gleaf(id,88,10,.6,190,.5)}${gleaf(id,112,10,.6,-10,.5)}`,"otop sig");},
-  corner:(d)=>svg("0 0 320 220",ribbon(d.c.accent,d.c.accent,[[-30,170],[30,80],[110,20],[170,40],[230,60],[200,150],[150,130],[100,110],[150,40],[230,20],[280,10],[320,30],[350,60]],11)+ribbon(mix(d.c.accent2,"#ffffff",.45),mix(d.c.accent2,"#ffffff",.25),[[-20,40],[40,10],[90,60],[60,110],[30,160],[120,190],[200,170]],9)),
+  corner:(d)=>{const id=uid(),tw=(k,ph)=>t=>Math.sin(t*Math.PI*k+ph)*1.25;
+    const A=satinRibbon([[-30,150],[30,110],[70,60],[120,46],[170,32],[214,56],[204,92],[194,128],[146,122],[150,84],[154,48],[210,26],[260,28],[300,30],[330,48],[350,58]],24,d.c.accent,tw(2.2,.4));
+    const B=satinRibbon([[-30,60],[20,62],[46,96],[60,128],[72,156],[110,170],[150,160]],16,mix(d.c.accent2,"#ffffff",.25),tw(1.4,1.8));
+    const sh=x=>`<path d="${x.sheen}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" filter="url(#${id}b)"/>`;
+    return svg("0 0 320 190",`<defs><filter id="${id}s" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#3a1418" flood-opacity=".3"/></filter><filter id="${id}b"><feGaussianBlur stdDeviation=".9"/></filter></defs><g filter="url(#${id}s)">${B.body}${B.edge}${sh(B)}</g><g filter="url(#${id}s)">${A.body}${A.edge}${sh(A)}</g>`);},
   flowers:(d)=>{const P=FP();if(!P)return "";const id=P.uid(),pal=P.palette(d.fl.p,d.fl.g),gid=uid();let g="";
     g+=P.leaf(id,40,110,1,250)+P.leaf(id,110,40,1,-20)+P.euca(id,30,150,.9,20,6)+P.leaf(id,140,92,.9,30);
     g+=P.rose(id,86,88,1.35,0,false)+P.rose(id,128,120,.95,40,true)+P.rose(id,52,128,.85,70,false)+P.bud(id,140,56,1,40)+P.breath(28,90,1.2)+P.breath(150,150,1);
@@ -105,7 +142,7 @@ const ART={
   div:(d)=>{const id=uid();return svg("0 0 160 14",`<defs>${goldG(id,GOLDC(d.c))}</defs><path d="M40 7H74M86 7H120" stroke="url(#${id}g)" stroke-width=".7"/><circle cx="80" cy="7" r="1.6" fill="url(#${id}g)"/>`,"odiv sig");},
   seal:(d,i)=>seal(d.custom?mix(d.c.accent,"#ffffff",.55):"#E9E3D8",i,74)}
 };
-const BG={botanical:bgLeaves,satin:bgSatin,royal:bgDamask,heirloom:bgLight};
+const BG={botanical:bgLeaves,satin:bgSilk,royal:bgDamask,heirloom:bgLight};
 
 /* hook into the shared ornament API */
 const O=window.SL_ORN;let CURD=null;
@@ -132,17 +169,17 @@ body.sig{background-image:none}
 .L-botanical .card::before{inset:12px}.L-botanical .card::after{inset:17px;opacity:.45}
 .L-botanical .hero .otop{position:absolute;top:-6px;left:-8px;width:262px;max-width:none;margin:0;z-index:1}
 .L-botanical .oc.tr{display:block;top:150px;right:-2px;width:96px;height:256px;transform:none}
-.L-botanical .oc.bl{display:block;bottom:-6px;left:-4px;width:86px;height:230px;transform:scaleX(-1) rotate(180deg)}
+.L-botanical .oc.bl{display:none;bottom:-6px;left:-4px;width:86px;height:230px;transform:scaleX(-1) rotate(180deg)}
 .L-botanical .names{font-size:58px;line-height:1.02}.L-botanical .names .amp{font-size:24px;margin:4px 0}
 .L-botanical .panel{background:transparent;border-radius:2px}
 .L-botanical .rsvp{border-radius:2px}.L-botanical .rsvp .sprig{display:none}
 .L-botanical .sigseal{display:block}
 .L-botanical .lockcard{padding-top:56px}.L-botanical .lockcard .otop{position:absolute;top:-4px;left:-6px;width:230px;max-width:none;margin:0}
 /* Champagne Romance */
-.L-satin .card{border-radius:210px 210px 18px 18px;padding:128px 28px 40px;background:color-mix(in srgb,var(--paper) 94%,transparent);box-shadow:0 40px 70px -34px rgba(90,40,40,.45)}
+.L-satin .card{border-radius:210px 210px 18px 18px;padding:168px 28px 40px;background:color-mix(in srgb,var(--paper) 94%,transparent);box-shadow:0 40px 70px -34px rgba(90,40,40,.45)}
 .L-satin .card::before,.L-satin .card::after{content:"";position:absolute;pointer-events:none;border:1px solid var(--ac2);border-radius:200px 200px 12px 12px}
 .L-satin .card::before{inset:12px}.L-satin .card::after{inset:18px;opacity:.5}
-.L-satin{overflow-x:hidden}.L-satin .card{overflow:visible}.L-satin .oc.tl{display:block;top:-34px;left:-46px;width:250px;height:172px;transform:none;z-index:2}
+.L-satin{overflow-x:hidden}.L-satin .card{overflow:visible}.L-satin .oc.tl{display:block;top:-4px;left:-36px;width:330px;height:196px;transform:none;z-index:2}
 .L-satin .sigfl{display:block;position:absolute;right:-34px;bottom:-26px;width:200px;pointer-events:none;z-index:2}
 .L-satin .hero .otop{width:150px;margin:0 auto 10px}
 .L-satin .names{font-size:60px;line-height:1.05}.L-satin .names .amp{font-size:28px}
