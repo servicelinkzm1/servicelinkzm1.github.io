@@ -351,7 +351,7 @@ footer a{color:inherit}
 <script src="/invite/designs.js?v=5"></script>
 <script src="/invite/flora.js?v=5"></script>
 <script src="/invite/orn.js?v=5"></script>
-<script src="/invite/sig.js?v=2"></script>
+<script src="/invite/sig.js?v=3"></script>
 <script>
 const Q=new URLSearchParams(location.search);
 const DEMO=(Q.get("demo")||"").toLowerCase(),THUMB=Q.has("thumb");
@@ -377,15 +377,18 @@ function lum(h){const n=parseInt(h.slice(1),16);const ch=[n>>16&255,n>>8&255,n&2
 function mix(a,b,t){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);const m=(s)=>Math.round(((A>>s)&255)*(1-t)+((B>>s)&255)*t);return "#"+[16,8,0].map(s=>m(s).toString(16).padStart(2,"0")).join("");}
 let CUR=null;
 function applyDesign(id,theme,colors){
-  const d=DS.get(id,theme);CUR=d;const c=Object.assign({},d.c);const o=colors||{};
+  const d=DS.get(id,theme);const c=Object.assign({},d.c);const o=colors||{};
   if(hexOk(o.accent)){c.accent=o.accent;c.accent2=mix(o.accent,"#ffffff",.38);if(d.c.band===d.c.accent)c.band=o.accent;}
   if(hexOk(o.bg)){c.bg=o.bg;c.bg2=mix(o.bg,lum(o.bg)>.4?"#000000":"#ffffff",.06);}
   if(hexOk(o.paper))c.paper=o.paper;
+  if((hexOk(o.paper)||hexOk(o.bg))&&!hexOk(o.ink)){const dk=lum(c.paper)>.4;if(dk!==(lum(c.ink)<.25)){c.ink=dk?"#2B2A28":"#F3ECDD";c.muted=mix(c.ink,c.paper,.4);}}
   if(hexOk(o.ink)){c.ink=o.ink;c.muted=mix(o.ink,c.paper,.4);}
+  if(hexOk(o.paper)&&!hexOk(o.band)&&d.c.band===d.c.paper){c.band=c.paper;c.onband=c.ink;}
   if(hexOk(o.band)){c.band=o.band;c.onband=lum(o.band)>.45?"#1c1c1c":"#ffffff";}
+  CUR=Object.assign({},d,{c,custom:Object.keys(o).filter(k=>hexOk(o[k])).length>0,dark:d.dark&&lum(c.paper)<.4});
   const b=document.body,F=DS.fonts,st=document.documentElement.style;
-  if(window.SL_SIG)SL_SIG.apply(d);
-  b.className=["L-"+d.layout,d.sig?"sig":"",d.gold?"gold":"",d.dark?"dark":"",d.pattern?"pattern":"",d.lines?"lines":"",THUMB?"thumb":""].filter(Boolean).join(" ");
+  if(window.SL_SIG)SL_SIG.apply(CUR);
+  b.className=["L-"+d.layout,d.sig?"sig":"",CUR.custom?"custom":"",d.gold?"gold":"",CUR.dark?"dark":"",d.pattern?"pattern":"",d.lines?"lines":"",THUMB?"thumb":""].filter(Boolean).join(" ");
   const v={"--bg":c.bg,"--bg2":c.bg2,"--paper":c.paper,"--ink":c.ink,"--muted":c.muted,"--ac":c.accent,"--ac2":c.accent2,"--band":c.band,"--onband":c.onband,
     "--onac":lum(c.accent)>.5?"#1c1c1c":"#ffffff","--onbg":lum(c.bg)>.4?mix(c.bg,"#000000",.6):mix(c.bg,"#ffffff",.75),
     "--fn":`"${F[d.f[0]][0]}",${F[d.f[0]][1]}`,"--fh":`"${F[d.f[1]][0]}",${F[d.f[1]][1]}`,"--fb":`"${F[d.f[2]][0]}",${F[d.f[2]][1]}`};
@@ -417,8 +420,8 @@ const SAMPLE={
 
 let HOSTPV=false;
 async function start(){
-  if(DEMO){const d=DS.get(DEMO);applyDesign(d.id);const s=Object.assign({slug:"demo",mode:"code",status:"live",rsvp_by:"2027-06-30",wa:"260764922544",palette:[]},SAMPLE[d.cat]);
-    if(d.cat==="wedding")s.palette=[d.c.paper,d.c.accent2,d.c.accent];
+  if(DEMO){const d=DS.get(DEMO);const hx=k=>{const v=(Q.get(k)||"").replace(/[^0-9a-f]/gi,"");return v.length===6?"#"+v:null;};const QC={};[["ac","accent"],["bgc","bg"],["pa","paper"]].forEach(([q,k])=>{if(hx(q))QC[k]=hx(q);});applyDesign(d.id,null,QC);const s=Object.assign({slug:"demo",mode:"code",status:"live",rsvp_by:"2027-06-30",wa:"260764922544",palette:[]},SAMPLE[d.cat]);
+    if(d.cat==="wedding")s.palette=[d.c.paper,d.c.accent2,d.c.accent];const QP=(Q.get("pal")||"").split("-").filter(x=>/^[0-9a-f]{6}$/i.test(x)).map(x=>"#"+x).slice(0,6);if(QP.length)s.palette=QP;
     const PK=(Q.get("pkg")||"").toLowerCase();if(["basic","standard","premium","luxury"].includes(PK))s.package=PK;if(PK==="luxury")s.lux={photos:["demo:1","demo:2","demo:3","demo:4"],story:"We met at a friend's wedding in Lusaka and talked until the music stopped. Three years, countless road trips and one very nervous proposal later, we are ready to begin forever. We would love you to be there.",gifts:"Your presence is our greatest gift. If you would like to bless us, contributions are welcome:\nAirtel Money 097 000 0000 (Bride's name)",song:"Your song plays here"};if((PK==="premium"||PK==="luxury")&&d.cat==="wedding")s.meals=["Beef stew","Grilled chicken","Rice","Salads","# Drinks","Fanta","Water","# Extras","Ice cream"];if(PK==="basic"){s.mode="open";render(s,null,"DEMO");}else render(s,{name:"Guest",greet:"Guest",party:2,table:"1",seats:"1A 1B",ref:"ABC-1234"},"DEMO");return;}
   if(!SLUG){applyDesign("w01");message("Invitation not found","This link is missing part of its address. Please check the link with the person who sent it to you.");return;}
   screen("#loading");

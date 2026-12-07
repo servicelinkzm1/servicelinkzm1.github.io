@@ -84,7 +84,7 @@ const ART={
     return `<svg class="otop sig" viewBox="0 0 200 130" aria-hidden="true"><defs>${goldG(gid,GOLDC(d.c))}</defs>${P.defs(id,pal)}${gbranch(gid,[150,96],[180,60],[196,8],7,.9,.9)}${g}</svg>`;},
   corner:(d)=>{const id=uid();return svg("0 0 120 320",`<defs>${goldG(id,GOLDC(d.c))}</defs>${gbranch(id,[104,318],[118,170],[60,6],11,1.25,1.1)}${gbranch(id,[110,250],[80,200],[66,150],5,1,.8)}${gflower(id,64,22,1.1,10)}${gflower(id,82,150,.85,40)}${berries(id,96,92,1.4)}${berries(id,58,210,1.2)}`);},
   div:(d)=>{const id=uid();return svg("0 0 160 22",`<defs>${goldG(id,GOLDC(d.c))}</defs><path d="M6 11H62M98 11H154" stroke="url(#${id}g)" stroke-width=".8"/>${gleaf(id,80,11,.8,-160,.4)}${gleaf(id,80,11,.8,-20,.4)}<circle cx="80" cy="11" r="2" fill="url(#${id}g)"/>`,"odiv sig");},
-  seal:(d,i)=>seal("#B08A3E",i)},
+  seal:(d,i)=>seal(mix(d.c.accent,"#000000",.08),i)},
  satin:{
   top:(d)=>{const id=uid();return svg("0 0 200 40",`<defs>${goldG(id,GOLDC(d.c))}</defs><path d="M20 20C50 20 70 8 100 8 130 8 150 20 180 20" stroke="url(#${id}g)" fill="none" stroke-width=".9"/><path d="M100 2L104 8 100 14 96 8Z" fill="url(#${id}g)"/>${gleaf(id,88,10,.6,190,.5)}${gleaf(id,112,10,.6,-10,.5)}`,"otop sig");},
   corner:(d)=>svg("0 0 320 220",ribbon(d.c.accent,d.c.accent,[[-30,170],[30,80],[110,20],[170,40],[230,60],[200,150],[150,130],[100,110],[150,40],[230,20],[280,10],[320,30],[350,60]],11)+ribbon(mix(d.c.accent2,"#ffffff",.45),mix(d.c.accent2,"#ffffff",.25),[[-20,40],[40,10],[90,60],[60,110],[30,160],[120,190],[200,170]],9)),
@@ -99,14 +99,14 @@ const ART={
     return svg("0 0 200 70",`<defs>${goldG(id,GOLDC(d.c))}${jewels(id)}</defs>${half}<g transform="translate(200 0) scale(-1 1)">${half}</g><path d="M100 10C108 22 108 34 100 44 92 34 92 22 100 10Z" fill="url(#${id}g)" opacity=".9"/><circle cx="100" cy="54" r="6" fill="url(#${id}j)" stroke="url(#${id}g)" stroke-width="1.4"/><circle cx="84" cy="58" r="2.2" fill="url(#${id}e)"/><circle cx="116" cy="58" r="2.2" fill="url(#${id}e)"/>`,"otop sig");},
   corner:(d)=>{const id=uid();return svg("0 0 120 120",`<defs>${goldG(id,GOLDC(d.c))}${jewels(id)}</defs>${scroll(id)}`);},
   div:(d)=>{const id=uid();return svg("0 0 160 22",`<defs>${goldG(id,GOLDC(d.c))}${jewels(id)}</defs><path d="M8 11H64M96 11H152" stroke="url(#${id}g)" stroke-width="1"/><path d="M64 11C70 4 76 4 80 11 84 4 90 4 96 11 90 18 84 18 80 11 76 18 70 18 64 11Z" fill="none" stroke="url(#${id}g)" stroke-width="1"/><circle cx="80" cy="11" r="3" fill="url(#${id}j)"/>`,"odiv sig");},
-  seal:(d,i)=>seal("#7E1A2A",i,90)},
+  seal:(d,i)=>seal(d.custom?mix(d.c.accent,"#000000",.42):"#7E1A2A",i,90)},
  heirloom:{
   top:()=>"",
   corner:(d)=>{const P=FP();if(!P)return "";const id=P.uid(),pal=P.palette("#FBF9F4","#B9B2A3"),gid=uid();let g="";
     g+=P.euca(id,30,150,.9,10,7)+P.euca(id,50,160,.8,-20,6)+P.leaf(id,40,120,.9,250)+P.peony(id,44,112,1.05,0,true)+P.breath(70,70,1.3)+P.breath(20,60,1.1)+P.breath(80,40,1);
     return `<svg viewBox="0 0 120 170" aria-hidden="true"><defs>${goldG(gid,GOLDC(d.c))}</defs>${P.defs(id,pal)}${gbranch(gid,[10,168],[30,90],[90,10],8,.8,.7,.1)}${g}</svg>`;},
   div:(d)=>{const id=uid();return svg("0 0 160 14",`<defs>${goldG(id,GOLDC(d.c))}</defs><path d="M40 7H74M86 7H120" stroke="url(#${id}g)" stroke-width=".7"/><circle cx="80" cy="7" r="1.6" fill="url(#${id}g)"/>`,"odiv sig");},
-  seal:(d,i)=>seal("#E9E3D8",i,74)}
+  seal:(d,i)=>seal(d.custom?mix(d.c.accent,"#ffffff",.55):"#E9E3D8",i,74)}
 };
 const BG={botanical:bgLeaves,satin:bgSatin,royal:bgDamask,heirloom:bgLight};
 
@@ -181,7 +181,7 @@ body.sig{background-image:none}
 .L-heirloom .rsvp{border-radius:4px;background:none}.L-heirloom .rsvp .sprig{display:none}
 .L-heirloom .sigseal{display:block}
 .L-heirloom .lockcard .oc{display:none}
-.L-royal .seal{background:radial-gradient(circle at 35% 30%,#C24A5C,#7E1A2A 60%,#3E0812)}.L-royal .seal span{color:#F3DCC0}
+.L-royal:not(.custom) .seal{background:radial-gradient(circle at 35% 30%,#C24A5C,#7E1A2A 60%,#3E0812)}.L-royal .seal span{color:#F3DCC0}
 .L-heirloom .lockcard{border-radius:240px 240px 16px 16px;padding-top:70px}
 `;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
