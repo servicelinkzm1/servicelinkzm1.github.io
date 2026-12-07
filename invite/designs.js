@@ -11,6 +11,11 @@ const d=(id,name,layout,orn,f,c,x)=>Object.assign({id,cat:{w:"wedding",k:"kitche
 const P=(bg,bg2,paper,ink,muted,accent,accent2,band,onband)=>({bg,bg2,paper,ink,muted,accent,accent2,band:band||accent,onband:onband||"#FFFFFF"});
 const D=[
  d("w11","Botanical Luxe","botanical","sig-botanical",["pinyon","corm","jost"],P("#0F3A2C","#0A2B20","#FBF8F1","#2F3A30","#7C8476","#A8833A","#E2C77E"),{gold:1,sig:"botanical",and:1,fl:{p:"#FBF7EE",g:"#5E7B5A"}}),
+ d("w15","Botanical Luxe · Blush Blossom","petal","sig-petal",["pinyon","corm","jost"],P("#F1E2D6","#E8D3C4","#FDF2E8","#5A3A33","#8E7068","#B9705A","#D4AE78"),{sig:"petal",art:"blush",and:1,also:["kitchen"]}),
+ d("w16","Botanical Luxe · Magnolia Sage","petal","sig-petal",["pinyon","corm","jost"],P("#E7E5D8","#DCDACB","#FAF4ED","#3A3F33","#767B6C","#5E7B45","#C9A86A"),{sig:"petal",art:"magnolia",and:1,also:["kitchen"]}),
+ d("w17","Botanical Luxe · Terracotta Bloom","petal","sig-petal",["cinzel","corm","jost"],P("#EADCCD","#E0CFBD","#F5EBE1","#4A2A1E","#86685A","#9A4326","#C9A25E"),{sig:"petal",art:"terracotta",caps:1,and:1,also:["kitchen"]}),
+ d("w18","Botanical Luxe · Burgundy Peony","petal","sig-petal",["cinzel","corm","jost"],P("#EBE0D9","#E1D3CB","#F7EFEA","#4A1C22","#866A6A","#6E1A24","#C9A25E"),{sig:"petal",art:"burgundy",caps:1,and:1,also:["kitchen"]}),
+ d("w19","Botanical Luxe · White Lily","petal","sig-petal",["pinyon","corm","jost"],P("#E4E6E2","#D8DBD6","#F8F8F6","#3A3D38","#7A7E77","#5F6B58","#B9BDB4"),{sig:"petal",art:"lily",and:1,also:["kitchen"]}),
  d("w12","Champagne Romance","satin","sig-satin",["vibes","corm","jost"],P("#EBD7CB","#E2C8BA","#FFF9F5","#4A2A2E","#8E6F70","#8A2E3E","#D3A39B"),{sig:"satin",and:1,fl:{p:"#E9B3AE",g:"#8C9A78"}}),
  d("w13","Royal Affair","royal","sig-royal",["cinzel","corm","jost"],P("#0B241C","#061710","#10302A","#F1E6CC","#BFB08C","#C9A24E","#F2D98C","#10302A","#F1E6CC"),{dark:1,gold:1,sig:"royal",and:1}),
  d("w14","Modern Heirloom","heirloom","sig-heirloom",["italiana","corm","jost"],P("#F3EFE9","#E8E2D8","#FFFFFF","#2B2A28","#8A847B","#B49A63","#DCC79A"),{sig:"heirloom",and:1}),

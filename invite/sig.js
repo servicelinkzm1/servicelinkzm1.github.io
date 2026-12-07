@@ -107,6 +107,7 @@ function bgLeaves(c){const id=uid(),lc=mix(c.bg,"#ffffff",.16);let g="";
 function bgDamask(c){const id=uid(),gc=c.accent;let m=`<path d="M30 6C22 16 22 26 30 30 38 26 38 16 30 6ZM30 30C20 34 12 44 18 52 24 46 28 40 30 30ZM30 30C40 34 48 44 42 52 36 46 32 40 30 30ZM30 30V56" stroke="${gc}" stroke-width=".8" fill="none"/>`;
   return svg("0 0 400 900",`<defs><pattern id="${id}p" width="60" height="64" patternUnits="userSpaceOnUse">${m}<g transform="translate(30 32)">${m.replace(/M30/g,"M0").replace(/C2|C3|C1|C4/g,x=>x)}</g></pattern><radialGradient id="${id}v" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="${mix(c.bg,"#ffffff",.08)}"/><stop offset="1" stop-color="${mix(c.bg,"#000000",.45)}"/></radialGradient></defs><rect width="400" height="900" fill="url(#${id}v)"/><rect width="400" height="900" fill="url(#${id}p)" opacity=".09"/>`,"","preserveAspectRatio=\"xMidYMid slice\"");}
 
+function bgPetal(c){const id=uid();return svg("0 0 400 900",`<defs><radialGradient id="${id}v" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="${mix(c.bg,"#ffffff",.35)}"/><stop offset="1" stop-color="${c.bg2}"/></radialGradient></defs><rect width="400" height="900" fill="url(#${id}v)"/>`,"","preserveAspectRatio=\"xMidYMid slice\"");}
 /* ---------- pieces per design ---------- */
 const GOLDC=c=>[c.accent,c.accent2];
 const ART={
@@ -134,6 +135,11 @@ const ART={
   corner:(d)=>{const id=uid();return svg("0 0 120 120",`<defs>${goldG(id,GOLDC(d.c))}${jewels(id)}</defs>${scroll(id)}`);},
   div:(d)=>{const id=uid();return svg("0 0 160 22",`<defs>${goldG(id,GOLDC(d.c))}${jewels(id)}</defs><path d="M8 11H64M96 11H152" stroke="url(#${id}g)" stroke-width="1"/><path d="M64 11C70 4 76 4 80 11 84 4 90 4 96 11 90 18 84 18 80 11 76 18 70 18 64 11Z" fill="none" stroke="url(#${id}g)" stroke-width="1"/><circle cx="80" cy="11" r="3" fill="url(#${id}j)"/>`,"odiv sig");},
   seal:(d,i)=>seal(d.custom?mix(d.c.accent,"#000000",.42):"#7E1A2A",i,90)},
+ petal:{
+  top:()=>"",
+  corner:(d)=>`<img class="pt pt-tl" src="/invite/art/${d.art}_tl.webp?v=4" alt=""><img class="pt pt-br" src="/invite/art/${d.art}_br.webp?v=4" alt="">`,
+  div:(d)=>{const id=uid();return svg("0 0 160 16",`<defs>${goldG(id,[d.c.accent2,mix(d.c.accent2,"#ffffff",.35)])}</defs><path d="M14 8H70M90 8H146" stroke="url(#${id}g)" stroke-width=".8"/><path d="M80 1.5L82 6 86.5 8 82 10 80 14.5 78 10 73.5 8 78 6Z" fill="url(#${id}g)"/>`,"odiv sig");},
+  seal:()=>""},
  heirloom:{
   top:()=>"",
   corner:(d)=>{const P=FP();if(!P)return "";const id=P.uid(),pal=P.palette("#FBF9F4","#B9B2A3"),gid=uid();let g="";
@@ -142,13 +148,13 @@ const ART={
   div:(d)=>{const id=uid();return svg("0 0 160 14",`<defs>${goldG(id,GOLDC(d.c))}</defs><path d="M40 7H74M86 7H120" stroke="url(#${id}g)" stroke-width=".7"/><circle cx="80" cy="7" r="1.6" fill="url(#${id}g)"/>`,"odiv sig");},
   seal:(d,i)=>seal(d.custom?mix(d.c.accent,"#ffffff",.55):"#E9E3D8",i,74)}
 };
-const BG={botanical:bgLeaves,satin:bgSilk,royal:bgDamask,heirloom:bgLight};
+const BG={petal:bgPetal,botanical:bgLeaves,satin:bgSilk,royal:bgDamask,heirloom:bgLight};
 
 /* hook into the shared ornament API */
 const O=window.SL_ORN;let CURD=null;
 ["top","div","corner","ring"].forEach(f=>{const old=O[f];O[f]=(k,p)=>{const a=ART[String(k||"").replace(/^sig-/,"")];if(a&&CURD&&/^sig-/.test(k))return f==="ring"?"":(a[f]?a[f](CURD):"");return old(k,p);};});
 
-function apply(d){CURD=d.sig?d:null;let el=document.getElementById("sigbg");
+function apply(d){CURD=d.sig?d:null;document.body.dataset.pt=d.art||"";let el=document.getElementById("sigbg");
   if(!d.sig){if(el)el.remove();return;}
   if(!el){el=document.createElement("div");el.id="sigbg";el.setAttribute("aria-hidden","true");document.body.prepend(el);}
   el.innerHTML=BG[d.sig](d.c);}
@@ -201,6 +207,27 @@ body.sig{background-image:none}
 .L-royal .rsvp .sprig{display:none}
 .L-royal .sigseal{display:block}.L-royal .btn-gold{color:#1d1406}
 .L-royal .lockcard{padding-top:100px}
+/* Botanical Luxe painted collection */
+.L-petal .card{border-radius:6px;padding:150px 30px 220px;background:var(--paper);box-shadow:0 30px 60px -34px rgba(70,50,40,.35);overflow:visible}
+.L-petal .card::before,.L-petal .card::after{content:"";position:absolute;pointer-events:none;border:1px solid var(--ac2)}
+.L-petal .card::before{inset:12px;border-radius:4px}.L-petal .card::after{inset:17px;opacity:.5;border-radius:3px}
+.L-petal .oc{display:block;width:auto;height:auto;z-index:2}.L-petal .oc .pt{display:block;height:auto}
+.L-petal .oc.tr,.L-petal .oc.bl,.L-petal .sprig{display:none}
+.L-petal .oc.tl{top:-10px;left:-12px}.L-petal .oc.tl .pt-br{display:none}.L-petal .oc.tl .pt-tl{width:265px;max-width:72vw}
+.L-petal .oc.br{bottom:5px;right:5px}.L-petal .oc.br .pt-tl{display:none}.L-petal .oc.br .pt-br{height:220px;width:auto;max-width:48vw;object-fit:contain;object-position:right bottom}
+body.L-petal[data-pt=magnolia] .oc.tl .pt-tl{width:290px}
+body.L-petal[data-pt=burgundy] .oc.tl .pt-tl{width:205px}body.L-petal[data-pt=lily] .oc.tl .pt-tl{width:230px}body.L-petal[data-pt=blush] .oc.tl .pt-tl{width:250px}
+.L-petal .hero .otop{display:none}
+.L-petal .names{font-size:60px;line-height:1.04}.L-petal .names .amp{font-size:24px;margin:2px 0}
+body.L-petal[data-pt=terracotta] .names,body.L-petal[data-pt=burgundy] .names{font-size:38px;text-transform:uppercase;letter-spacing:.06em;line-height:1.18}
+body.L-petal[data-pt=burgundy] .names{letter-spacing:.12em}
+body.L-petal[data-pt=terracotta] .names .amp,body.L-petal[data-pt=burgundy] .names .amp{font-family:var(--fh);text-transform:none;letter-spacing:0;font-size:24px}
+.L-petal .eyebrow{letter-spacing:.28em}
+.L-petal .panel{background:color-mix(in srgb,var(--paper) 86%,var(--ac2) 14%);border:1px solid color-mix(in srgb,var(--ac2) 70%,transparent);border-radius:16px}
+.L-petal .rsvp{border-radius:16px;background:none}
+.L-petal .btn-gold,.L-petal .btn.primary{border-radius:999px}
+.L-petal .lockcard{padding-top:150px}.L-petal .lockcard .oc.br{display:none}
+.thumb.L-petal .card{padding-top:130px}
 /* Modern Heirloom */
 .L-heirloom .card{border-radius:240px 240px 16px 16px;padding:58px 30px 42px;box-shadow:0 30px 60px -36px rgba(60,50,40,.35)}
 .L-heirloom .card::before{content:"";position:absolute;inset:14px;border:1px solid color-mix(in srgb,var(--ac) 45%,#d9d2c6);border-radius:228px 228px 10px 10px;pointer-events:none}
