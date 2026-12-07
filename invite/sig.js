@@ -203,8 +203,8 @@ body.sig{background-image:none}
 .L-royal .card::before,.L-royal .card::after{content:"";position:absolute;pointer-events:none}
 .L-royal .card::before{inset:12px;border:2px solid transparent;border-image:linear-gradient(135deg,var(--ac),var(--ac2),var(--ac),var(--ac2),var(--ac)) 1}
 .L-royal .card::after{inset:20px;border:1px solid var(--ac);opacity:.55}
-.L-royal .oc{display:block;width:118px;height:118px;z-index:1}
-.L-royal .oc.tl{top:6px;left:6px}.L-royal .oc.tr{top:6px;right:6px;transform:scaleX(-1)}.L-royal .oc.bl{bottom:6px;left:6px;transform:scaleY(-1)}.L-royal .oc.br{bottom:6px;right:6px;transform:scale(-1,-1)}
+.L-royal .oc{display:block;width:110px;height:110px;z-index:1}
+.L-royal .oc.tl{top:10px;left:10px}.L-royal .oc.tr{top:10px;right:10px;transform:scaleX(-1)}.L-royal .oc.bl{bottom:10px;left:10px;transform:scaleY(-1)}.L-royal .oc.br{bottom:10px;right:10px;transform:scale(-1,-1)}
 .L-royal .hero .otop{width:200px;margin:0 auto 14px}
 .L-royal .names{font-size:38px;text-transform:uppercase;letter-spacing:.14em;line-height:1.2}.L-royal .names .amp{font-family:var(--fh);font-size:26px;text-transform:none}
 .L-royal .eyebrow{letter-spacing:.36em}
