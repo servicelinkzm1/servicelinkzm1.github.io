@@ -7,7 +7,7 @@ const F={pinyon:["Pinyon Script","cursive"],vibes:["Great Vibes","cursive"],pari
 const GF={pinyon:"Pinyon+Script",vibes:"Great+Vibes",paris:"Parisienne",allura:"Allura",dancing:"Dancing+Script:wght@500;700",corm:"Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400",
   play:"Playfair+Display:ital,wght@0,400;0,600;0,700;1,400",cinzel:"Cinzel:wght@400;600",dmserif:"DM+Serif+Display:ital@0;1",abril:"Abril+Fatface",italiana:"Italiana",marcellus:"Marcellus",
   jost:"Jost:wght@300;400;500;600",mont:"Montserrat:wght@300;400;500;600;700",poppins:"Poppins:wght@300;400;500;600;700",bebas:"Bebas+Neue"};
-const d=(id,name,layout,orn,f,c,x)=>Object.assign({id,cat:{w:"wedding",k:"kitchen",g:"graduation",o:"other"}[id[0]],name,layout,orn,f,c},x||{});
+const d=(id,name,layout,orn,f,c,x)=>Object.assign({id,cat:{w:"wedding",k:"kitchen",b:"baby",g:"graduation",o:"other"}[id[0]],name,layout,orn,f,c},x||{});
 const P=(bg,bg2,paper,ink,muted,accent,accent2,band,onband)=>({bg,bg2,paper,ink,muted,accent,accent2,band:band||accent,onband:onband||"#FFFFFF"});
 const D=[
  d("w11","Botanical Luxe","botanical","sig-botanical",["pinyon","corm","jost"],P("#0F3A2C","#0A2B20","#FBF8F1","#2F3A30","#7C8476","#A8833A","#E2C77E"),{gold:1,sig:"botanical",and:1,fl:{p:"#FBF7EE",g:"#5E7B5A"}}),
@@ -48,6 +48,12 @@ const D=[
  d("k07","Pink Party","poster","confetti",["abril","poppins","poppins"],P("#FFE3EC","#FFD0DF","#FFF6F9","#5A0E2C","#9B4C6A","#E8336C","#FF8FAB","#E8336C","#FFFFFF")),
  d("k08","Emerald Glam","deco","deco",["cinzel","cinzel","jost"],P("#0B2E24","#06211A","#0F3A2E","#F3E9D2","#B9AE8F","#D4AF37","#F0D77B"),{dark:1,gold:1}),
  d("k09","Recipe Card","letter","utensils",["dancing","corm","poppins"],P("#C9A67A","#B8946A","#FFFDF6","#3E2F23","#8A7766","#C0392B","#E07A5F"),{lines:1}),
+ d("b01","Little Blessing","arch","bloom",["paris","corm","jost"],P("#EEF3EC","#DDE8D9","#FFFFFF","#33463A","#76887B","#6E9474","#C9B37E"),{fl:{p:"#F6E3B8",g:"#7E9C7F"}}),
+ d("b02","Baby Blue","stack","stars",["play","play","poppins"],P("#E6F2FB","#D2E7F7","#FFFFFF","#1E3A5A","#5E7891","#4A90C8","#A9D1F0","#4A90C8","#FFFFFF")),
+ d("b03","Pretty in Pink","frame","floral",["pinyon","corm","jost"],P("#FBEAEF","#F5D6E0","#FFFBFC","#5A2A3A","#9A6B7A","#D8708F","#E9B2C3"),{fl:{p:"#F2A7BD",g:"#7D9B7A"}}),
+ d("b04","Twinkle Twinkle","deco","stars",["cinzel","corm","jost"],P("#101C38","#0A1428","#14234A","#F1E9D6","#B7AE95","#D9B865","#F0D892"),{dark:1,gold:1}),
+ d("b05","Sunny Bundle","wreath","bloom",["paris","corm","jost"],P("#FFF8E1","#FDEDB5","#FFFFFF","#4A4220","#8A8050","#C99700","#F2D263"),{fl:{p:"#F5D04E",g:"#7E9C6A"}}),
+ d("b06","Sweet Sage","minimal","leaves",["italiana","corm","mont"],P("#EEF1EA","#E0E6D9","#EEF1EA","#344034","#76806F","#6B8063","#B5C2A8"),{fl:{p:"#E8D7C3",g:"#6B8063"}}),
  d("k10","Purple Reign","stack","bloom",["vibes","play","poppins"],P("#F1E8F7","#E4D3EF","#FFFFFF","#3B1F4F","#7F6A8E","#7B2D8E","#D4AF37","#6A1B7E","#F3D98B"),{fl:{p:"#9C4FB8",g:"#6E8F6A"}}),
  d("g01","Navy Honours","arch","laurel",["play","corm","jost"],P("#13284D","#0B1A36","#FFFDF9","#22304A","#7C7466","#B48A3C","#E2C98F"),{gold:1}),
  d("g02","Classic Diploma","frame","laurel",["cinzel","corm","jost"],P("#EFE8DA","#E3D8C2","#FFFCF5","#3B1E1E","#7A6560","#7A1F2B","#C9A45C")),
@@ -70,8 +76,8 @@ const D=[
  d("o09","Thank-You Note","letter","leaves",["allura","corm","jost"],P("#E4ECE4","#D3DFD3","#FFFFFF","#2F3B2F","#6D7B6D","#5E7D5E","#A3B89A"),{fl:{p:"#F0E6D8",g:"#6F8D6A"}}),
  d("o10","Sunset Soirée","stack","bloom",["paris","play","poppins"],P("#FFF1E6","#FFE0C7","#FFFFFF","#4A2511","#8E6450","#E8590C","#FAB005","#E8590C","#FFFFFF"),{fl:{p:"#F59A52",g:"#6F8F4E"}})
 ];
-const CATS={wedding:"Wedding",kitchen:"Kitchen party & showers",graduation:"Graduation",other:"Other events"};
-function catFor(type){const t=String(type||"").toLowerCase();if(/wedding|engagement/.test(t))return "wedding";if(/kitchen|shower|bridal/.test(t))return "kitchen";if(/graduat/.test(t))return "graduation";return "other";}
+const CATS={wedding:"Wedding",kitchen:"Kitchen party & bridal showers",baby:"Baby shower",graduation:"Graduation",other:"Other events"};
+function catFor(type){const t=String(type||"").toLowerCase();if(/wedding|engagement/.test(t))return "wedding";if(/baby/.test(t))return "baby";if(/kitchen|shower|bridal/.test(t))return "kitchen";if(/graduat/.test(t))return "graduation";return "other";}
 const LEGACY={champagne:"w01",navy:"w03",sage:"w02",blush:"w05"};
 function get(id,theme){return D.find(x=>x.id===id)||D.find(x=>x.id===LEGACY[theme])||D[0];}
 function fontsUrl(dz){const ks=[...new Set(dz.f)];return "https://fonts.googleapis.com/css2?"+ks.map(k=>"family="+GF[k]).join("&")+"&display=swap";}

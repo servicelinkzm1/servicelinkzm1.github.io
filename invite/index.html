@@ -355,7 +355,7 @@ body[data-d=g05] .medal{aspect-ratio:auto;width:auto;padding:10px 0}
 </main>
 <main id="invite" style="display:none" aria-live="polite"></main>
 
-<script src="/invite/designs.js?v=9"></script>
+<script src="/invite/designs.js?v=10"></script>
 <script src="/invite/flora.js?v=5"></script>
 <script src="/invite/orn.js?v=5"></script>
 <script src="/invite/sig.js?v=12"></script>
@@ -420,6 +420,8 @@ const SAMPLE={
    programme:[{time:"10:00",item:"Ceremony"},{time:"14:00",item:"Photos"},{time:"18:00",item:"Reception"}],notes:["Your notes for guests go here."],meals:[]},
  kitchen:{event_type:"Kitchen party",a:"Bride-to-be",b:null,date:"2028-01-15",time:"14:00",end:"18:00",venue:"Venue name",area:"Area, City",dress:"Your dress code",
    programme:[{time:"14:00",item:"Welcome"},{time:"15:00",item:"Games and advice"},{time:"16:30",item:"Gifts"},{time:"17:30",item:"Dinner"}],notes:["Your notes for guests go here."],meals:[]},
+ baby:{event_type:"Baby shower",a:"Mum-to-be",b:null,date:"2028-01-15",time:"14:00",end:"17:00",venue:"Venue name",area:"Area, City",dress:"Your dress code",
+   programme:[{time:"14:00",item:"Welcome"},{time:"14:30",item:"Games"},{time:"15:30",item:"Gifts and wishes"},{time:"16:30",item:"Cake and refreshments"}],notes:["Your notes for guests go here."],meals:[]},
  graduation:{event_type:"Graduation",a:"Graduate",b:null,invite_line:"on their graduation",date:"2028-01-15",time:"12:00",end:null,venue:"Venue name",area:"Area, City",dress:"Your dress code",
    programme:[{time:"12:00",item:"Welcome"},{time:"13:00",item:"Lunch"},{time:"15:00",item:"Speeches and cake"}],notes:["Your notes for guests go here."],meals:[]},
  other:{event_type:"Celebration",a:"Host's name",b:null,intro:"You are invited",invite_line:"to celebrate a special occasion",date:"2028-01-15",time:"18:00",end:null,venue:"Venue name",area:"Area, City",dress:"Your dress code",
@@ -477,7 +479,7 @@ function mapLink(q){return "https://www.google.com/maps/search/?api=1&query="+en
 function wording(ev){
   const t=typeLow(ev),cat=DS.catFor(ev.event_type),pl=!!ev.b;
   if(cat==="wedding")return [ev.intro||(/engagement/.test(t)?"Together with their families":"Together with their families"),ev.invite_line||(/engagement/.test(t)?"invite you to celebrate their engagement":"request the pleasure of your company as they celebrate their wedding")];
-  if(cat==="kitchen"){const baby=/baby/.test(t);return [ev.intro||`You are warmly invited to a ${t} in honour of`,ev.invite_line||(baby?"Come and celebrate the new baby on the way with love, gifts and laughter.":"Come and celebrate the bride-to-be with love, gifts and laughter.")];}
+  if(cat==="kitchen"||cat==="baby"){const baby=/baby/.test(t);return [ev.intro||`You are warmly invited to a ${t} in honour of`,ev.invite_line||(baby?"Come and celebrate the new baby on the way with love, gifts and laughter.":"Come and celebrate the bride-to-be with love, gifts and laughter.")];}
   if(cat==="graduation")return [ev.intro||"Please join us to celebrate",ev.invite_line||"on their graduation"];
   return [ev.intro||"You are invited",ev.invite_line||`${pl?"request":"requests"} the pleasure of your company at ${pl?"their":"the"} ${t}`];
 }
