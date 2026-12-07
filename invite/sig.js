@@ -139,7 +139,7 @@ const ART={
  regal:{
   top:()=>"",corner:()=>"",
   div:(d)=>{const id=uid();return svg("0 0 200 18",`<defs>${goldG(id,[d.c.accent2,mix(d.c.accent2,"#ffffff",.35)])}</defs><path d="M10 9H84M116 9H190" stroke="url(#${id}g)" stroke-width=".9"/><path d="M100 1C103 5 103 8 100 12 97 8 97 5 100 1ZM100 12C95 9 90 10 88 13 93 12 97 13 100 12ZM100 12C105 9 110 10 112 13 107 12 103 13 100 12Z" fill="url(#${id}g)"/><circle cx="100" cy="15" r="1.6" fill="url(#${id}g)"/>`,"odiv sig");},
-  seal:()=>""},
+  seal:(d,i)=>d.art==="mauve"?seal(d.custom?mix(d.c.paper,"#000000",.15):"#7B3F3C",i,96):""},
  petal:{
   top:()=>"",
   corner:(d)=>`<img class="pt pt-tl" src="/invite/art/${d.art}_tl.webp?v=6" alt=""><img class="pt pt-br" src="/invite/art/${d.art}_br.webp?v=6" alt="">`,
@@ -219,16 +219,31 @@ body.sig{background-image:none}
 .L-regal .eyebrow{letter-spacing:.3em}
 .L-regal .panel,.L-regal .rsvp{border-radius:4px;border-color:color-mix(in srgb,var(--ac2) 70%,transparent);background:color-mix(in srgb,var(--paper) 92%,var(--ac2) 8%)}
 .L-regal.dark .btn-gold{color:#1d1406}
-body.L-regal[data-pt=midnight] .card{background-image:url(/invite/art/r_midnight_top.webp?v=2),url(/invite/art/r_midnight_bot.webp?v=2),url(/invite/art/r_midnight_mid.webp?v=2);padding:23.6% 12.5% 36.7%;aspect-ratio:1024/796}
+body.L-regal[data-pt=midnight] .card{background-image:url(/invite/art/r_midnight_top.webp?v=3),url(/invite/art/r_midnight_bot.webp?v=3),url(/invite/art/r_midnight_mid.webp?v=3);padding:23.6% 12.5% 36.7%;aspect-ratio:1024/796}
 body.L-regal[data-pt=midnight] .hero{padding-left:16.6%;padding-right:16.6%}
-body.L-regal[data-pt=crimson] .card{background-image:url(/invite/art/r_crimson_top.webp?v=2),url(/invite/art/r_crimson_bot.webp?v=2),url(/invite/art/r_crimson_mid.webp?v=2);padding:28.8% 15.0% 36.1%;aspect-ratio:1024/976}
+body.L-regal[data-pt=crimson] .card{background-image:url(/invite/art/r_crimson_top.webp?v=3),url(/invite/art/r_crimson_bot.webp?v=3),url(/invite/art/r_crimson_mid.webp?v=3);padding:28.8% 15.0% 36.1%;aspect-ratio:1024/976}
 body.L-regal[data-pt=crimson] .hero{padding-left:6.3%;padding-right:6.3%}
-body.L-regal[data-pt=palace] .card{background-image:url(/invite/art/r_palace_top.webp?v=2),url(/invite/art/r_palace_bot.webp?v=2),url(/invite/art/r_palace_mid.webp?v=2);padding:24.9% 18.4% 37.7%;aspect-ratio:1024/966}
+body.L-regal[data-pt=palace] .card{background-image:url(/invite/art/r_palace_top.webp?v=3),url(/invite/art/r_palace_bot.webp?v=3),url(/invite/art/r_palace_mid.webp?v=3);padding:24.9% 18.4% 37.7%;aspect-ratio:1024/966}
 body.L-regal[data-pt=palace] .hero{padding-left:11.5%;padding-right:11.5%}
-body.L-regal[data-pt=powder] .card{background-image:url(/invite/art/r_powder_top.webp?v=2),url(/invite/art/r_powder_bot.webp?v=2),url(/invite/art/r_powder_mid.webp?v=2);padding:36.1% 16.2% 36.9%;aspect-ratio:1024/846}
+body.L-regal[data-pt=powder] .card{background-image:url(/invite/art/r_powder_top.webp?v=3),url(/invite/art/r_powder_bot.webp?v=3),url(/invite/art/r_powder_mid.webp?v=3);padding:36.1% 16.2% 36.9%;aspect-ratio:1024/846}
 body.L-regal[data-pt=powder] .hero{padding-left:0%;padding-right:0%}
-body.L-regal[data-pt=silver] .card{background-image:url(/invite/art/r_silver_top.webp?v=2),url(/invite/art/r_silver_bot.webp?v=2),url(/invite/art/r_silver_mid.webp?v=2);padding:35.2% 18.0% 33.2%;aspect-ratio:1024/1006}
+body.L-regal[data-pt=silver] .card{background-image:url(/invite/art/r_silver_top.webp?v=3),url(/invite/art/r_silver_bot.webp?v=3),url(/invite/art/r_silver_mid.webp?v=3);padding:35.2% 18.0% 33.2%;aspect-ratio:1024/1006}
 body.L-regal[data-pt=silver] .hero{padding-left:5.4%;padding-right:5.4%}
+body.L-regal[data-pt=arch] .card{background-image:url(/invite/art/r_arch_top.webp?v=3),url(/invite/art/r_arch_bot.webp?v=3),url(/invite/art/r_arch_mid.webp?v=3);padding:19.5% 13.0% 38.0%;aspect-ratio:1024/706}
+body.L-regal[data-pt=arch] .hero{padding-left:18.0%;padding-right:18.0%}
+body.L-regal[data-pt=oval] .card{background-image:url(/invite/art/r_oval_top.webp?v=3),url(/invite/art/r_oval_bot.webp?v=3),url(/invite/art/r_oval_mid.webp?v=3);padding:21.0% 11.0% 36.0%;aspect-ratio:1024/1436}
+body.L-regal[data-pt=oval] .hero{padding-left:14.0%;padding-right:14.0%}
+body.L-regal[data-pt=marble] .card{background-image:url(/invite/art/r_marble_top.webp?v=3),url(/invite/art/r_marble_bot.webp?v=3),url(/invite/art/r_marble_mid.webp?v=3);padding:17.0% 12.0% 24.0%;aspect-ratio:1024/1156}
+body.L-regal[data-pt=marble] .hero{padding-left:0%;padding-right:0%}
+body.L-regal[data-pt=emerald] .card{background-image:url(/invite/art/r_emerald_top.svg?v=3),url(/invite/art/r_emerald_bot.svg?v=3),url(/invite/art/r_emerald_mid.svg?v=3);padding:30.0% 12.0% 40.0%;aspect-ratio:1024/1360}
+body.L-regal[data-pt=emerald] .hero{padding-left:8.0%;padding-right:8.0%}
+body.L-regal[data-pt=mauve] .card{background-image:url(/invite/art/r_mauve_top.svg?v=3),url(/invite/art/r_mauve_bot.svg?v=3),url(/invite/art/r_mauve_mid.svg?v=3);padding:22.0% 13.0% 30.0%;aspect-ratio:1024/920}
+body.L-regal[data-pt=mauve] .hero{padding-left:6.0%;padding-right:6.0%}
+body.L-regal[data-pt=arch] .names,body.L-regal[data-pt=oval] .names{font-size:40px;letter-spacing:.03em;font-weight:500}
+body.L-regal[data-pt=arch] .eyebrow,body.L-regal[data-pt=oval] .eyebrow,body.L-regal[data-pt=marble] .eyebrow{color:var(--ac2)}
+body.L-regal[data-pt=marble] .names,body.L-regal[data-pt=emerald] .names,body.L-regal[data-pt=mauve] .names{text-transform:none;letter-spacing:0;font-size:56px;line-height:1.05}
+body.L-regal[data-pt=mauve] .sigseal{display:block;position:relative;margin:26px -40px 0;padding:18px 0;background:linear-gradient(180deg,transparent 41%,#B79A84 41%,#EAD6C4 47%,#C9AE98 53%,#9C7E6A 59%,transparent 59%)}
+body.L-regal[data-pt=mauve] .sigseal svg{position:relative;filter:drop-shadow(0 6px 8px rgba(30,8,8,.45))}
 /* Botanical Luxe painted collection */
 .L-petal .card{border-radius:6px;padding:150px 30px 220px;background:var(--paper);box-shadow:0 30px 60px -34px rgba(70,50,40,.35);overflow:hidden}
 .L-petal .card::before,.L-petal .card::after{content:"";position:absolute;pointer-events:none;border:1px solid var(--ac2)}
