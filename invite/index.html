@@ -312,6 +312,13 @@ footer a{color:inherit}
 .L-ticket .lockcard,.L-poster .lockcard{border-top:10px solid var(--ac)}
 .L-stack .lockcard{border-top:10px solid var(--band)}
 .L-deco .lockcard{padding-top:64px}
+
+/* cleaner cards: no corner sprigs on the reply box; fewer ornaments on selected designs */
+.rsvp .sprig{display:none}
+body[data-d=o01] .otop,body[data-d=g01] .otop,body[data-d=g02] .otop,body[data-d=g03] .otop,body[data-d=g08] .otop,body[data-d=g10] .otop,body[data-d=k10] .otop{display:none!important}
+body[data-d=o02] .oc,body[data-d=g02] .oc{display:none!important}
+body[data-d=g05] .medal>svg,body[data-d=g05] .medal .ring{display:none}
+body[data-d=g05] .medal{aspect-ratio:auto;width:auto;padding:10px 0}
 </style>
 </head>
 <body class="L-arch">
@@ -388,6 +395,7 @@ function applyDesign(id,theme,colors){
   CUR=Object.assign({},d,{c,custom:Object.keys(o).filter(k=>hexOk(o[k])).length>0,dark:d.dark&&lum(c.paper)<.4});
   const b=document.body,F=DS.fonts,st=document.documentElement.style;
   if(window.SL_SIG)SL_SIG.apply(CUR);
+  b.dataset.d=d.id||"";
   b.className=["L-"+d.layout,d.sig?"sig":"",CUR.custom?"custom":"",d.gold?"gold":"",CUR.dark?"dark":"",d.pattern?"pattern":"",d.lines?"lines":"",THUMB?"thumb":""].filter(Boolean).join(" ");
   const v={"--bg":c.bg,"--bg2":c.bg2,"--paper":c.paper,"--ink":c.ink,"--muted":c.muted,"--ac":c.accent,"--ac2":c.accent2,"--band":c.band,"--onband":c.onband,
     "--onac":lum(c.accent)>.5?"#1c1c1c":"#ffffff","--onbg":lum(c.bg)>.4?mix(c.bg,"#000000",.6):mix(c.bg,"#ffffff",.75),
