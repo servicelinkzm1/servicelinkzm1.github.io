@@ -239,9 +239,11 @@ body.L-regal[data-pt=emerald] .card{background-image:url(/invite/art/r_emerald_t
 body.L-regal[data-pt=emerald] .hero{padding-left:8.0%;padding-right:8.0%}
 body.L-regal[data-pt=mauve] .card{background-image:url(/invite/art/r_mauve_top.svg?v=3),url(/invite/art/r_mauve_bot.svg?v=3),url(/invite/art/r_mauve_mid.svg?v=3);padding:22.0% 13.0% 30.0%;aspect-ratio:1024/920}
 body.L-regal[data-pt=mauve] .hero{padding-left:6.0%;padding-right:6.0%}
+body.L-regal[data-pt=romance] .card{background-image:url(/invite/art/r_romance_top.webp?v=3),url(/invite/art/r_romance_bot.webp?v=3),url(/invite/art/r_romance_mid.webp?v=3);padding:34% 13% 26%;aspect-ratio:1024/920}
+body.L-regal[data-pt=romance] .hero{padding-left:0;padding-right:0}
 body.L-regal[data-pt=arch] .names,body.L-regal[data-pt=oval] .names{font-size:40px;letter-spacing:.03em;font-weight:500}
 body.L-regal[data-pt=arch] .eyebrow,body.L-regal[data-pt=oval] .eyebrow,body.L-regal[data-pt=marble] .eyebrow{color:var(--ac2)}
-body.L-regal[data-pt=marble] .names,body.L-regal[data-pt=emerald] .names,body.L-regal[data-pt=mauve] .names{text-transform:none;letter-spacing:0;font-size:56px;line-height:1.05}
+body.L-regal[data-pt=marble] .names,body.L-regal[data-pt=romance] .names,body.L-regal[data-pt=emerald] .names,body.L-regal[data-pt=mauve] .names{text-transform:none;letter-spacing:0;font-size:56px;line-height:1.05}
 body.L-regal[data-pt=mauve] .sigseal{display:block;position:relative;margin:26px -40px 0;padding:18px 0;background:linear-gradient(180deg,transparent 41%,#B79A84 41%,#EAD6C4 47%,#C9AE98 53%,#9C7E6A 59%,transparent 59%)}
 body.L-regal[data-pt=mauve] .sigseal svg{position:relative;filter:drop-shadow(0 6px 8px rgba(30,8,8,.45))}
 /* Botanical Luxe painted collection */
