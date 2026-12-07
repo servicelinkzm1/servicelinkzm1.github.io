@@ -101,6 +101,9 @@ p{margin:0}
 .drawer a.dl{font-family:var(--f-display);font-size:2.2rem;font-weight:700;text-decoration:none;padding:6px 0;border-bottom:1px solid var(--line);color:var(--navy-900);display:flex;justify-content:space-between;align-items:center}
 .drawer a.dl span{font-family:var(--f-mono);font-size:.7rem;color:var(--gold-ink);letter-spacing:.14em}
 .drawer .btn{margin-top:auto}
+.drawer:not([hidden])~.leo-fab,.drawer:not([hidden])~.leo-tip,body:has(.drawer:not([hidden])) .leo-fab,body:has(.drawer:not([hidden])) .leo-tip,body:has(.drawer:not([hidden])) .leo-chat,body:has(.drawer:not([hidden])) .leo-say{display:none!important}
+.drawer .dl-duo{margin-top:auto;display:grid;gap:10px}.drawer .dl-duo .btn{margin:0;width:100%;justify-content:center;min-height:54px;font-size:1rem}
+@media (min-width:520px){.drawer .dl-duo{grid-template-columns:1fr 1fr;padding-right:0}}
 
 /* hero */
 .hero{position:relative;background:var(--navy-950);color:var(--on-navy);overflow:hidden;isolation:isolate}
@@ -696,13 +699,12 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
     <button class="menu-btn" style="display:inline-flex" id="menuClose" aria-label="Close menu"><svg class="ic"><use href="#i-close"/></svg></button>
   </div>
   <a class="dl" href="#home">Home <span>01</span></a>
-  <a class="dl" href="#find">Find a business <span>02</span></a>
-  <a class="dl" href="#solutions">Solutions <span>03</span></a>
-  <a class="dl" href="#shop">Shop <span>04</span></a>
-  <a class="dl" href="#invitations">Invitations <span>05</span></a>
-  <a class="dl" href="#about">About <span>06</span></a>
-  <a class="dl" href="#join">List your business <span>07</span></a>
-  <a class="dl" href="#account"><span data-acct style="font:inherit;color:inherit;letter-spacing:inherit">Sign in</span> <span>08</span></a>
+  <a class="dl" href="#shop">Shop <span>02</span></a>
+  <a class="dl" href="#invitations">Invitations <span>03</span></a>
+  <a class="dl" href="#solutions">Solutions <span>04</span></a>
+  <a class="dl" href="#about">About <span>05</span></a>
+  <a class="dl" href="#account"><span data-acct style="font:inherit;color:inherit;letter-spacing:inherit">Sign in</span> <span>06</span></a>
+  <div class="dl-duo"><a class="btn btn-navy" href="#find">Find a business</a><a class="btn btn-gold" href="#join">List your business</a></div>
 </div>
 
 <main id="main">
