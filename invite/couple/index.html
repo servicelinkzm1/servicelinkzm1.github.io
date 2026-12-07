@@ -115,7 +115,9 @@ function render(){
     <div class="bar"><button class="btn btn-line btn-sm" type="button" id="reload">↻ Refresh replies</button><button class="btn btn-line btn-sm" type="button" id="csv">Download list</button><a class="btn btn-gold btn-sm" href="${esc(link(e)+"&k="+encodeURIComponent(KEY))}" target="_blank" rel="noopener">Preview my invitation</a></div>
     ${G.length?`<input type="search" id="qs" placeholder="Search name, table or code" autocomplete="off" aria-label="Search guests" value="${esc(q)}">
     <div class="chips" role="group" aria-label="Show">${[["all","All"]].concat(code?[["unsent","Not sent yet"]]:[]).concat([["yes","Coming"],["no","Not coming"],["none","No reply yet"]]).map(([k,l])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${flt===k}">${l}</button>`).join("")}</div>`:""}
-    <div id="list" class="stack" style="gap:10px"></div>`;
+    <div id="list" class="stack" style="gap:10px"></div>
+    ${e.package==="luxury"?`<div class="how" style="margin-top:14px"><b>Your QR code</b><p style="margin-top:4px">Print it on paper invitations, programmes or signs at the venue. Scanning it opens your invitation${code?" (guests still type their own code)":""}.</p><div class="bar" style="margin-top:8px;align-items:center"><img id="qrImg" alt="QR code for your invitation" width="132" height="132" style="background:#fff;border-radius:10px;padding:6px;border:1px solid #e5e5e5"><a class="btn btn-line btn-sm" id="qrDl" download="our-invitation-qr.png" href="#">Download QR code</a></div></div>`:""}`;
+  if(e.package==="luxury"){const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js";sc.onload=()=>{const q2=window.qrcode(0,"M");q2.addData(link(e));q2.make();const u=q2.createDataURL(8,4);$("#qrImg").src=u;$("#qrDl").href=u;};document.head.appendChild(sc);}
   draw();
 }
 function draw(){

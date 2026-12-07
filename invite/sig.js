@@ -1,0 +1,189 @@
+/* ServiceLink Signature Collection: Botanical Luxe, Champagne Romance, Royal Affair, Modern Heirloom.
+   Original artwork drawn in SVG (satin, gold line botanicals, baroque frames, wax seals, embossed monograms). */
+(function(){
+let N=0;const uid=()=>"g"+(++N)+Math.random().toString(36).slice(2,5);
+const R=n=>Math.round(n*10)/10;
+function hx(h){const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255];}
+function mix(a,b,t){const A=hx(a),B=hx(b);return "#"+A.map((v,i)=>Math.round(v*(1-t)+B[i]*t).toString(16).padStart(2,"0")).join("");}
+const goldG=(id,c)=>`<linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${mix(c[0],"#000000",.18)}"/><stop offset=".35" stop-color="${c[1]}"/><stop offset=".55" stop-color="${c[0]}"/><stop offset=".8" stop-color="${c[1]}"/><stop offset="1" stop-color="${mix(c[0],"#000000",.25)}"/></linearGradient>`;
+const svg=(vb,body,cls,extra)=>`<svg class="${cls||""}" viewBox="${vb}" aria-hidden="true" ${extra||""}>${body}</svg>`;
+const FP=()=>window.SL_FLORA&&window.SL_FLORA.parts;
+const qpt=(a,c,b,t)=>[(1-t)*(1-t)*a[0]+2*(1-t)*t*c[0]+t*t*b[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*c[1]+t*t*b[1]];
+const qang=(a,c,b,t)=>Math.atan2(2*(1-t)*(c[1]-a[1])+2*t*(b[1]-c[1]),2*(1-t)*(c[0]-a[0])+2*t*(b[0]-c[0]))*180/Math.PI;
+
+/* ---------- gold line botanicals ---------- */
+function gleaf(id,x,y,s,r,fill){return `<g transform="translate(${R(x)} ${R(y)}) rotate(${R(r)}) scale(${R(s)})"><path d="M0 0C4 -5 11 -7 20 -5C13 0 6 3 0 0Z" fill="url(#${id}g)" fill-opacity="${fill==null?.22:fill}" stroke="url(#${id}g)" stroke-width="${R(.9/s)}"/><path d="M1 -.6Q10 -3.4 18 -5" fill="none" stroke="url(#${id}g)" stroke-width="${R(.5/s)}"/></g>`;}
+function gbranch(id,a,c,b,n,s,w,fill){let g=`<path d="M${a[0]} ${a[1]}Q${c[0]} ${c[1]} ${b[0]} ${b[1]}" fill="none" stroke="url(#${id}g)" stroke-width="${w}" stroke-linecap="round"/>`;
+  for(let i=1;i<=n;i++){const t=i/(n+1),[x,y]=qpt(a,c,b,t),an=qang(a,c,b,t),side=i%2?1:-1;g+=gleaf(id,x,y,s*(1-t*.45),an+side*48+(side<0?180:0)*0,fill);}
+  const an=qang(a,c,b,1);g+=gleaf(id,b[0],b[1],s*.55,an,fill);return g;}
+function gflower(id,x,y,s,r){let g="";for(let i=0;i<5;i++)g+=`<path d="M0 0C-6 -5 -6 -15 0 -19 6 -15 6 -5 0 0Z" transform="rotate(${i*72})" fill="url(#${id}g)" fill-opacity=".12" stroke="url(#${id}g)" stroke-width=".8"/>`;
+  for(let i=0;i<8;i++)g+=`<circle cx="${R(Math.cos(i*.785)*4)}" cy="${R(Math.sin(i*.785)*4)}" r=".9" fill="url(#${id}g)"/>`;return `<g transform="translate(${R(x)} ${R(y)}) rotate(${r||0}) scale(${s})">${g}<circle r="1.6" fill="url(#${id}g)"/></g>`;}
+const berries=(id,x,y,s)=>[[0,0],[4,-3],[-3,-5],[2,-8],[6,-9]].map(([a,b])=>`<circle cx="${R(x+a*s)}" cy="${R(y+b*s)}" r="${R(1.3*s)}" fill="url(#${id}g)"/>`).join("");
+
+/* ---------- wax seal ---------- */
+function seal(color,initials,size){const id=uid(),c=color,pts=[];for(let i=0;i<28;i++){const a=i/28*Math.PI*2,r=46+(i%2?3.2:0)+Math.sin(i*1.7)*1.6;pts.push([50+Math.cos(a)*r,50+Math.sin(a)*r]);}
+  return svg("0 0 100 100",`<defs><radialGradient id="${id}r" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="${mix(c,"#ffffff",.32)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${mix(c,"#000000",.45)}"/></radialGradient>
+    <filter id="${id}s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".35"/></filter></defs>
+    <path d="M${pts.map(p=>R(p[0])+" "+R(p[1])).join("L")}Z" fill="url(#${id}r)" filter="url(#${id}s)"/>
+    <circle cx="50" cy="50" r="33" fill="none" stroke="${mix(c,"#000000",.35)}" stroke-width="2.2" opacity=".55"/><circle cx="50" cy="50" r="33" fill="none" stroke="${mix(c,"#ffffff",.35)}" stroke-width=".8" opacity=".6" transform="translate(-.8 -.8)"/>
+    <text x="50" y="58" text-anchor="middle" font-family="Pinyon Script,Great Vibes,cursive" font-size="26" fill="${mix(c,"#000000",.4)}">${initials}</text>
+    <text x="49.2" y="57.2" text-anchor="middle" font-family="Pinyon Script,Great Vibes,cursive" font-size="26" fill="${mix(c,"#ffffff",.38)}" opacity=".75">${initials}</text>`,"sigseal-art",`width="${size||86}" height="${size||86}"`);}
+
+/* ---------- satin ribbon ---------- */
+function ribbon(c1,c2,pts,w){const id=uid();const P=[];
+  const bez=(p0,p1,p2,p3,t)=>[0,1].map(k=>(1-t)**3*p0[k]+3*(1-t)**2*t*p1[k]+3*(1-t)*t*t*p2[k]+t**3*p3[k]);
+  for(let s=0;s<pts.length-3;s+=3)for(let i=0;i<=24;i++)P.push(bez(pts[s],pts[s+1],pts[s+2],pts[s+3],i/24));
+  const L=[],Rr=[];let segs=[],cur=[];
+  for(let i=0;i<P.length;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;
+    const tw=Math.cos(i/P.length*Math.PI*3.2),ww=w*(.18+.82*Math.abs(tw));L.push([P[i][0]+nx*ww,P[i][1]+ny*ww]);Rr.push([P[i][0]-nx*ww,P[i][1]-ny*ww]);
+    cur.push(i);if(i>0&&Math.sign(tw)!==Math.sign(Math.cos((i-1)/P.length*Math.PI*3.2))){segs.push(cur);cur=[i];}}
+  segs.push(cur);
+  let g=`<defs><linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${mix(c1,"#000000",.25)}"/><stop offset=".4" stop-color="${mix(c1,"#ffffff",.22)}"/><stop offset=".55" stop-color="${c1}"/><stop offset="1" stop-color="${mix(c1,"#000000",.3)}"/></linearGradient>
+    <linearGradient id="${id}b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(c2,"#000000",.35)}"/><stop offset=".5" stop-color="${mix(c2,"#000000",.1)}"/><stop offset="1" stop-color="${mix(c2,"#000000",.4)}"/></linearGradient>
+    <filter id="${id}s"><feDropShadow dx="1" dy="3" stdDeviation="3" flood-opacity=".22"/></filter></defs><g filter="url(#${id}s)">`;
+  segs.forEach((sg,k)=>{const a=sg.map(i=>L[i]),b=sg.map(i=>Rr[i]).reverse();g+=`<path d="M${a.concat(b).map(p=>R(p[0])+" "+R(p[1])).join("L")}Z" fill="url(#${id}${k%2?"b":"a"})"/>`;
+    if(!(k%2))g+=`<path d="M${sg.map(i=>R((P[i][0]*2+L[i][0])/3)+" "+R((P[i][1]*2+L[i][1])/3)).join("L")}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.4" stroke-linecap="round"/>`;});
+  return g+"</g>";}
+
+/* ---------- baroque scroll ---------- */
+function scroll(id){const S=`stroke="url(#${id}g)" fill="none" stroke-linecap="round"`;
+  return `<path d="M4 118C4 60 20 22 60 10 82 4 104 6 118 4" ${S} stroke-width="2.4"/><path d="M12 118C12 70 26 34 62 20" ${S} stroke-width="1"/>
+  <path d="M60 10C44 22 40 40 52 48 62 54 72 44 66 36 61 30 53 34 56 40" ${S} stroke-width="1.8"/>
+  <path d="M10 64C22 52 40 54 44 66 47 76 38 82 31 77 26 73 29 66 35 68" ${S} stroke-width="1.8"/>
+  <path d="M30 32C26 20 34 10 44 12M24 40C14 36 8 26 12 16" ${S} stroke-width="1.2"/>
+  ${[[22,24,-40],[40,22,10],[16,44,-80],[74,14,20],[14,86,-95]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0C3 -6 10 -8 16 -6 10 -2 5 2 0 0Z" fill="url(#${id}g)" opacity=".85"/></g>`).join("")}
+  <circle cx="30" cy="30" r="5" fill="url(#${id}j)" stroke="url(#${id}g)" stroke-width="1.2"/><circle cx="92" cy="8" r="2.6" fill="url(#${id}e)"/><circle cx="8" cy="92" r="2.6" fill="url(#${id}e)"/>
+  ${[[52,48],[31,77]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="url(#${id}g)"/>`).join("")}`;}
+const jewels=id=>`<radialGradient id="${id}j" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#F0A0AC"/><stop offset=".5" stop-color="#8E1B2C"/><stop offset="1" stop-color="#4A0812"/></radialGradient>
+  <radialGradient id="${id}e" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#9FE3BF"/><stop offset=".5" stop-color="#1F7A4F"/><stop offset="1" stop-color="#0B3B25"/></radialGradient>`;
+
+/* ---------- backgrounds ---------- */
+function bgSatin(c){const id=uid(),lt=mix(c.bg,"#ffffff",.75),dk=mix(c.bg,"#5a3b2e",.32);let g="";
+  const folds=[[-60,120,180,40,260,300,520,180],[-80,360,120,260,300,520,520,420],[-40,620,160,520,320,760,520,660],[-90,880,100,780,280,980,520,900]];
+  folds.forEach((f,i)=>{g+=`<path d="M${f[0]} ${f[1]}C${f[2]} ${f[3]} ${f[4]} ${f[5]} ${f[6]} ${f[7]}L${f[6]} ${f[7]+150}C${f[4]} ${f[5]+150} ${f[2]} ${f[3]+150} ${f[0]} ${f[1]+150}Z" fill="url(#${id}f)" opacity="${.95-i*.06}"/>`;});
+  return svg("0 0 400 900",`<defs><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dk}" stop-opacity="0"/><stop offset=".35" stop-color="${dk}" stop-opacity=".55"/><stop offset=".5" stop-color="${lt}"/><stop offset=".62" stop-color="${lt}" stop-opacity=".7"/><stop offset=".85" stop-color="${dk}" stop-opacity=".45"/><stop offset="1" stop-color="${dk}" stop-opacity="0"/></linearGradient><filter id="${id}b"><feGaussianBlur stdDeviation="9"/></filter></defs><g filter="url(#${id}b)">${g}</g>`,"","preserveAspectRatio=\"xMidYMid slice\"");}
+function bgLight(c){const id=uid();let g="";
+  [[40,-40,170,-40,30,900,-120,900],[230,-40,300,-40,200,900,110,900]].forEach(p=>{g+=`<path d="M${p[0]} ${p[1]}L${p[2]} ${p[3]}L${p[4]} ${p[5]}L${p[6]} ${p[7]}Z" fill="#fff" opacity=".55"/>`;});
+  let lv="";for(let i=0;i<9;i++)lv+=`<path d="M0 0C14 -10 34 -12 52 -6C36 4 16 8 0 0Z" transform="translate(${30+i*9} ${60+i*16}) rotate(${-30+i*14})" fill="#4a4036"/>`;
+  return svg("0 0 400 900",`<defs><filter id="${id}b"><feGaussianBlur stdDeviation="22"/></filter><filter id="${id}l"><feGaussianBlur stdDeviation="9"/></filter></defs><g filter="url(#${id}b)">${g}</g><g filter="url(#${id}l)" opacity=".07"><path d="M20 40Q60 200 110 260" stroke="#4a4036" stroke-width="5" fill="none"/>${lv}</g>`,"","preserveAspectRatio=\"xMidYMid slice\"");}
+function bgLeaves(c){const id=uid(),lc=mix(c.bg,"#ffffff",.16);let g="";
+  [[[-10,880],[60,560],[30,240]],[[410,40],[330,330],[380,640]],[[-20,300],[90,180],[150,-10]],[[420,900],[300,780],[250,600]]].forEach(([a,cc,b],k)=>{
+    g+=`<path d="M${a[0]} ${a[1]}Q${cc[0]} ${cc[1]} ${b[0]} ${b[1]}" stroke="${lc}" stroke-width="2" fill="none"/>`;
+    for(let i=1;i<=9;i++){const t=i/10,[x,y]=qpt(a,cc,b,t),an=qang(a,cc,b,t),sd=i%2?1:-1;g+=`<path d="M0 0C10 -14 30 -18 52 -12C34 2 16 8 0 0Z" transform="translate(${R(x)} ${R(y)}) rotate(${R(an+sd*50)}) scale(${R(1.1-t*.4)})" fill="${lc}" fill-opacity=".5" stroke="${lc}" stroke-width="1"/>`;}});
+  return svg("0 0 400 900",`<defs><radialGradient id="${id}v" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="${mix(c.bg,"#ffffff",.07)}"/><stop offset="1" stop-color="${mix(c.bg,"#000000",.35)}"/></radialGradient></defs><rect width="400" height="900" fill="url(#${id}v)"/><g opacity=".35">${g}</g>`,"","preserveAspectRatio=\"xMidYMid slice\"");}
+function bgDamask(c){const id=uid(),gc=c.accent;let m=`<path d="M30 6C22 16 22 26 30 30 38 26 38 16 30 6ZM30 30C20 34 12 44 18 52 24 46 28 40 30 30ZM30 30C40 34 48 44 42 52 36 46 32 40 30 30ZM30 30V56" stroke="${gc}" stroke-width=".8" fill="none"/>`;
+  return svg("0 0 400 900",`<defs><pattern id="${id}p" width="60" height="64" patternUnits="userSpaceOnUse">${m}<g transform="translate(30 32)">${m.replace(/M30/g,"M0").replace(/C2|C3|C1|C4/g,x=>x)}</g></pattern><radialGradient id="${id}v" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="${mix(c.bg,"#ffffff",.08)}"/><stop offset="1" stop-color="${mix(c.bg,"#000000",.45)}"/></radialGradient></defs><rect width="400" height="900" fill="url(#${id}v)"/><rect width="400" height="900" fill="url(#${id}p)" opacity=".09"/>`,"","preserveAspectRatio=\"xMidYMid slice\"");}
+
+/* ---------- pieces per design ---------- */
+const GOLDC=c=>[c.accent,c.accent2];
+const ART={
+ botanical:{
+  top:(d)=>{const P=FP();if(!P)return "";const id=P.uid(),pal=P.palette(d.fl.p,d.fl.g),gid=uid();let g="";
+    g+=P.leaf(id,40,70,1.1,200)+P.leaf(id,96,22,1,-60)+P.leaf(id,150,38,.9,-20)+P.euca(id,18,96,.9,60,6)+P.leaf(id,22,40,1,150);
+    g+=P.peony(id,62,48,1.25,10,true)+P.rose(id,112,52,.95,30,true)+P.rose(id,26,70,.7,60,true)+P.bud(id,150,24,1,60)+P.breath(140,64,1.1)+P.breath(8,30,1);
+    return `<svg class="otop sig" viewBox="0 0 200 130" aria-hidden="true"><defs>${goldG(gid,GOLDC(d.c))}</defs>${P.defs(id,pal)}${gbranch(gid,[150,96],[180,60],[196,8],7,.9,.9)}${g}</svg>`;},
+  corner:(d)=>{const id=uid();return svg("0 0 120 320",`<defs>${goldG(id,GOLDC(d.c))}</defs>${gbranch(id,[104,318],[118,170],[60,6],11,1.25,1.1)}${gbranch(id,[110,250],[80,200],[66,150],5,1,.8)}${gflower(id,64,22,1.1,10)}${gflower(id,82,150,.85,40)}${berries(id,96,92,1.4)}${berries(id,58,210,1.2)}`);},
+  div:(d)=>{const id=uid();return svg("0 0 160 22",`<defs>${goldG(id,GOLDC(d.c))}</defs><path d="M6 11H62M98 11H154" stroke="url(#${id}g)" stroke-width=".8"/>${gleaf(id,80,11,.8,-160,.4)}${gleaf(id,80,11,.8,-20,.4)}<circle cx="80" cy="11" r="2" fill="url(#${id}g)"/>`,"odiv sig");},
+  seal:(d,i)=>seal("#B08A3E",i)},
+ satin:{
+  top:(d)=>{const id=uid();return svg("0 0 200 40",`<defs>${goldG(id,GOLDC(d.c))}</defs><path d="M20 20C50 20 70 8 100 8 130 8 150 20 180 20" stroke="url(#${id}g)" fill="none" stroke-width=".9"/><path d="M100 2L104 8 100 14 96 8Z" fill="url(#${id}g)"/>${gleaf(id,88,10,.6,190,.5)}${gleaf(id,112,10,.6,-10,.5)}`,"otop sig");},
+  corner:(d)=>svg("0 0 320 220",ribbon(d.c.accent,d.c.accent,[[-30,170],[30,80],[110,20],[170,40],[230,60],[200,150],[150,130],[100,110],[150,40],[230,20],[280,10],[320,30],[350,60]],11)+ribbon(mix(d.c.accent2,"#ffffff",.45),mix(d.c.accent2,"#ffffff",.25),[[-20,40],[40,10],[90,60],[60,110],[30,160],[120,190],[200,170]],9)),
+  flowers:(d)=>{const P=FP();if(!P)return "";const id=P.uid(),pal=P.palette(d.fl.p,d.fl.g),gid=uid();let g="";
+    g+=P.leaf(id,40,110,1,250)+P.leaf(id,110,40,1,-20)+P.euca(id,30,150,.9,20,6)+P.leaf(id,140,92,.9,30);
+    g+=P.rose(id,86,88,1.35,0,false)+P.rose(id,128,120,.95,40,true)+P.rose(id,52,128,.85,70,false)+P.bud(id,140,56,1,40)+P.breath(28,90,1.2)+P.breath(150,150,1);
+    return `<svg viewBox="0 0 180 180" aria-hidden="true"><defs>${goldG(gid,GOLDC(d.c))}</defs>${P.defs(id,pal)}${gbranch(gid,[170,176],[120,150],[150,20],6,.8,.7)}${g}</svg>`;},
+  div:(d)=>{const id=uid();return svg("0 0 160 20",`<defs>${goldG(id,GOLDC(d.c))}</defs><path d="M10 10H68M92 10H150" stroke="url(#${id}g)" stroke-width=".8"/><path d="M80 4L84 10 80 16 76 10Z" fill="url(#${id}g)"/><circle cx="70" cy="10" r="1.3" fill="url(#${id}g)"/><circle cx="90" cy="10" r="1.3" fill="url(#${id}g)"/>`,"odiv sig");},
+  seal:(d,i)=>seal(d.c.accent,i,78)},
+ royal:{
+  top:(d)=>{const id=uid();const half=`<path d="M100 54C86 54 74 44 60 44 44 44 36 56 24 56M100 54C90 38 74 30 58 34M60 44C56 34 62 26 70 28 76 30 74 38 68 37" stroke="url(#${id}g)" fill="none" stroke-width="1.6" stroke-linecap="round"/>${[[40,48,200],[78,40,170],[30,54,190]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0C3 -6 10 -8 16 -6 10 -2 5 2 0 0Z" fill="url(#${id}g)"/></g>`).join("")}`;
+    return svg("0 0 200 70",`<defs>${goldG(id,GOLDC(d.c))}${jewels(id)}</defs>${half}<g transform="translate(200 0) scale(-1 1)">${half}</g><path d="M100 10C108 22 108 34 100 44 92 34 92 22 100 10Z" fill="url(#${id}g)" opacity=".9"/><circle cx="100" cy="54" r="6" fill="url(#${id}j)" stroke="url(#${id}g)" stroke-width="1.4"/><circle cx="84" cy="58" r="2.2" fill="url(#${id}e)"/><circle cx="116" cy="58" r="2.2" fill="url(#${id}e)"/>`,"otop sig");},
+  corner:(d)=>{const id=uid();return svg("0 0 120 120",`<defs>${goldG(id,GOLDC(d.c))}${jewels(id)}</defs>${scroll(id)}`);},
+  div:(d)=>{const id=uid();return svg("0 0 160 22",`<defs>${goldG(id,GOLDC(d.c))}${jewels(id)}</defs><path d="M8 11H64M96 11H152" stroke="url(#${id}g)" stroke-width="1"/><path d="M64 11C70 4 76 4 80 11 84 4 90 4 96 11 90 18 84 18 80 11 76 18 70 18 64 11Z" fill="none" stroke="url(#${id}g)" stroke-width="1"/><circle cx="80" cy="11" r="3" fill="url(#${id}j)"/>`,"odiv sig");},
+  seal:(d,i)=>seal("#7E1A2A",i,90)},
+ heirloom:{
+  top:()=>"",
+  corner:(d)=>{const P=FP();if(!P)return "";const id=P.uid(),pal=P.palette("#FBF9F4","#B9B2A3"),gid=uid();let g="";
+    g+=P.euca(id,30,150,.9,10,7)+P.euca(id,50,160,.8,-20,6)+P.leaf(id,40,120,.9,250)+P.peony(id,44,112,1.05,0,true)+P.breath(70,70,1.3)+P.breath(20,60,1.1)+P.breath(80,40,1);
+    return `<svg viewBox="0 0 120 170" aria-hidden="true"><defs>${goldG(gid,GOLDC(d.c))}</defs>${P.defs(id,pal)}${gbranch(gid,[10,168],[30,90],[90,10],8,.8,.7,.1)}${g}</svg>`;},
+  div:(d)=>{const id=uid();return svg("0 0 160 14",`<defs>${goldG(id,GOLDC(d.c))}</defs><path d="M40 7H74M86 7H120" stroke="url(#${id}g)" stroke-width=".7"/><circle cx="80" cy="7" r="1.6" fill="url(#${id}g)"/>`,"odiv sig");},
+  seal:(d,i)=>seal("#E9E3D8",i,74)}
+};
+const BG={botanical:bgLeaves,satin:bgSatin,royal:bgDamask,heirloom:bgLight};
+
+/* hook into the shared ornament API */
+const O=window.SL_ORN;let CURD=null;
+["top","div","corner","ring"].forEach(f=>{const old=O[f];O[f]=(k,p)=>{const a=ART[String(k||"").replace(/^sig-/,"")];if(a&&CURD&&/^sig-/.test(k))return f==="ring"?"":(a[f]?a[f](CURD):"");return old(k,p);};});
+
+function apply(d){CURD=d.sig?d:null;let el=document.getElementById("sigbg");
+  if(!d.sig){if(el)el.remove();return;}
+  if(!el){el=document.createElement("div");el.id="sigbg";el.setAttribute("aria-hidden","true");document.body.prepend(el);}
+  el.innerHTML=BG[d.sig](d.c);}
+function extras(d,ev,initials){if(!d||!d.sig)return "";const a=ART[d.sig];
+  const A=String(ev.a||"").trim()[0]||"",B=String(ev.b||"").trim()[0]||"";
+  return `${d.sig==="heirloom"?`<div class="mono" aria-hidden="true"><span>${A}</span>${B?`<span>${B}</span>`:""}</div>`:""}${d.sig==="satin"?`<span class="sigfl">${a.flowers(d)}</span>`:""}`;}
+function sealHtml(d,initials){if(!d||!d.sig)return "";return `<div class="sigseal">${ART[d.sig].seal(d,initials)}</div>`;}
+
+const css=`
+#sigbg{position:fixed;inset:0;z-index:-1;pointer-events:none}#sigbg svg{width:100%;height:100%;display:block}
+body.sig{background-image:none}
+.mono,.sigfl,.sigseal{display:none}
+.sigseal{text-align:center;margin:22px auto 0}.sigseal svg{display:inline-block}
+.sig .names .amp{text-transform:none;letter-spacing:0}
+/* Botanical Luxe */
+.L-botanical .card{border-radius:4px;padding:150px 30px 40px;box-shadow:0 40px 70px -30px rgba(0,0,0,.6)}
+.L-botanical .card::before,.L-botanical .card::after{content:"";position:absolute;pointer-events:none;border:1px solid var(--ac)}
+.L-botanical .card::before{inset:12px}.L-botanical .card::after{inset:17px;opacity:.45}
+.L-botanical .hero .otop{position:absolute;top:-6px;left:-8px;width:262px;max-width:none;margin:0;z-index:1}
+.L-botanical .oc.tr{display:block;top:96px;right:-2px;width:96px;height:256px;transform:none}
+.L-botanical .oc.bl{display:block;bottom:-6px;left:-4px;width:86px;height:230px;transform:scaleX(-1) rotate(180deg)}
+.L-botanical .names{font-size:58px;line-height:1.02}.L-botanical .names .amp{font-size:24px;margin:4px 0}
+.L-botanical .panel{background:transparent;border-radius:2px}
+.L-botanical .rsvp{border-radius:2px}.L-botanical .rsvp .sprig{display:none}
+.L-botanical .sigseal{display:block}
+.L-botanical .lockcard{padding-top:120px}.L-botanical .lockcard .otop{position:absolute;top:-4px;left:-6px;width:230px;max-width:none;margin:0}
+/* Champagne Romance */
+.L-satin .card{border-radius:210px 210px 18px 18px;padding:128px 28px 40px;background:color-mix(in srgb,var(--paper) 94%,transparent);box-shadow:0 40px 70px -34px rgba(90,40,40,.45)}
+.L-satin .card::before,.L-satin .card::after{content:"";position:absolute;pointer-events:none;border:1px solid var(--ac2);border-radius:200px 200px 12px 12px}
+.L-satin .card::before{inset:12px}.L-satin .card::after{inset:18px;opacity:.5}
+.L-satin{overflow-x:hidden}.L-satin .card{overflow:visible}.L-satin .oc.tl{display:block;top:-34px;left:-46px;width:250px;height:172px;transform:none;z-index:2}
+.L-satin .sigfl{display:block;position:absolute;right:-34px;bottom:-26px;width:200px;pointer-events:none;z-index:2}
+.L-satin .hero .otop{width:150px;margin:0 auto 10px}
+.L-satin .names{font-size:60px;line-height:1.05}.L-satin .names .amp{font-size:28px}
+.L-satin .panel{background:color-mix(in srgb,var(--paper) 80%,var(--ac2) 6%);border-radius:14px}
+.L-satin .rsvp .sprig{display:none}.L-satin .card{padding-bottom:150px}
+.L-satin .sigseal{display:block;position:relative;z-index:3}
+.L-satin .lockcard{padding-top:110px}
+/* Royal Affair */
+.L-royal .card{border-radius:6px;padding:104px 30px 52px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--paper) 80%,#2b6b52),var(--paper) 60%);box-shadow:0 40px 80px -30px rgba(0,0,0,.75)}
+.L-royal .card::before,.L-royal .card::after{content:"";position:absolute;pointer-events:none}
+.L-royal .card::before{inset:12px;border:2px solid transparent;border-image:linear-gradient(135deg,var(--ac),var(--ac2),var(--ac),var(--ac2),var(--ac)) 1}
+.L-royal .card::after{inset:20px;border:1px solid var(--ac);opacity:.55}
+.L-royal .oc{display:block;width:118px;height:118px;z-index:1}
+.L-royal .oc.tl{top:6px;left:6px}.L-royal .oc.tr{top:6px;right:6px;transform:scaleX(-1)}.L-royal .oc.bl{bottom:6px;left:6px;transform:scaleY(-1)}.L-royal .oc.br{bottom:6px;right:6px;transform:scale(-1,-1)}
+.L-royal .hero .otop{width:200px;margin:0 auto 14px}
+.L-royal .names{font-size:38px;text-transform:uppercase;letter-spacing:.14em;line-height:1.2}.L-royal .names .amp{font-family:var(--fh);font-size:26px;text-transform:none}
+.L-royal .eyebrow{letter-spacing:.36em}
+.L-royal .panel,.L-royal .rsvp{border-radius:2px;border-color:var(--ac);background:color-mix(in srgb,var(--paper) 88%,#000)}
+.L-royal .rsvp .sprig{display:none}
+.L-royal .sigseal{display:block}.L-royal .btn-gold{color:#1d1406}
+.L-royal .lockcard{padding-top:100px}
+/* Modern Heirloom */
+.L-heirloom .card{border-radius:240px 240px 16px 16px;padding:58px 30px 42px;box-shadow:0 30px 60px -36px rgba(60,50,40,.35)}
+.L-heirloom .card::before{content:"";position:absolute;inset:14px;border:1px solid color-mix(in srgb,var(--ac) 45%,#d9d2c6);border-radius:228px 228px 10px 10px;pointer-events:none}
+.L-heirloom .mono{display:block;position:relative;height:176px;width:190px;margin:4px auto 6px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:150px;line-height:1;color:var(--paper);
+  text-shadow:-1px -1px 0 #fff,1.5px 1.5px 1px rgba(80,70,55,.28),3px 4px 8px rgba(80,70,55,.18)}
+.L-heirloom .mono span{position:absolute;top:0;left:8px}.L-heirloom .mono span+span{left:auto;right:8px;top:30px}
+.L-heirloom .oc.bl{display:block;bottom:-6px;left:-8px;width:120px;height:170px;transform:none;opacity:.95}
+.L-heirloom .oc.tr{display:block;top:120px;right:-4px;width:80px;height:113px;transform:scaleX(-1);opacity:.8}
+.L-heirloom .names{font-size:38px;text-transform:uppercase;letter-spacing:.2em;color:var(--ink);line-height:1.25}
+.L-heirloom .names .amp{font-family:"Pinyon Script",cursive;font-style:normal;font-size:30px;color:var(--ac);letter-spacing:0}
+.L-heirloom .panel{background:none;border:0;border-top:1px solid var(--line);border-radius:0}
+.L-heirloom .rsvp{border-radius:4px;background:none}.L-heirloom .rsvp .sprig{display:none}
+.L-heirloom .sigseal{display:block}
+.L-heirloom .lockcard .oc{display:none}
+.L-royal .seal{background:radial-gradient(circle at 35% 30%,#C24A5C,#7E1A2A 60%,#3E0812)}.L-royal .seal span{color:#F3DCC0}
+.L-heirloom .lockcard{border-radius:240px 240px 16px 16px;padding-top:70px}
+`;
+const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+window.SL_SIG={apply,extras,seal:sealHtml,_rib:ribbon};
+})();

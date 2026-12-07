@@ -75,5 +75,5 @@ function ring(kind,pal){const id=uid(),P=palette(pal.p,pal.g),Rr=132;let g=`<cir
   g+=fl(id,150+Math.sin(Math.PI*1.25)*Rr,150-Math.cos(Math.PI*1.25)*Rr,.95,0,false)+rose(id,150+Math.sin(Math.PI*1.13)*Rr,150-Math.cos(Math.PI*1.13)*Rr,.6,20,true)+rose(id,150+Math.sin(Math.PI*1.38)*Rr,150-Math.cos(Math.PI*1.38)*Rr,.55,-30,false);
   g+=fl(id,150+Math.sin(Math.PI*1.92)*Rr,150-Math.cos(Math.PI*1.92)*Rr,.7,10,kind!=="bloom")+breath(150+Math.sin(Math.PI*1.05)*Rr,150-Math.cos(Math.PI*1.05)*Rr,1)+bud(id,150+Math.sin(Math.PI*1.82)*Rr,150-Math.cos(Math.PI*1.82)*Rr,.8,40);
   return `<svg class="ring real" viewBox="0 0 300 300" aria-hidden="true">${defs(id,P)}${g}</svg>`;}
-window.SL_FLORA={top,corner,div,ring,mix};
+window.SL_FLORA={top,corner,div,ring,mix,parts:{uid,defs,palette,rose,peony,bud,leaf,euca,breath}};
 })();
