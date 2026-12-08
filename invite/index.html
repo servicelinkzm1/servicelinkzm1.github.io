@@ -314,6 +314,8 @@ footer a{color:inherit}
 .L-deco .lockcard{padding-top:64px}
 
 /* cleaner cards: no corner sprigs on the reply box; fewer ornaments on selected designs */
+body.clean .otop,body.clean .oc,body.clean .sprig{display:none!important}
+body.clean .medal>svg,body.clean .medal .ring{display:none}
 .rsvp .sprig{display:none}
 body[data-d=o01] .otop,body[data-d=g01] .otop,body[data-d=g02] .otop,body[data-d=g03] .otop,body[data-d=g08] .otop,body[data-d=g10] .otop,body[data-d=k10] .otop{display:none!important}
 body[data-d=o02] .oc,body[data-d=g02] .oc{display:none!important}
@@ -357,7 +359,7 @@ body[data-d=g05] .medal{aspect-ratio:auto;width:auto;padding:10px 0}
 </main>
 <main id="invite" style="display:none" aria-live="polite"></main>
 
-<script src="/invite/designs.js?v=12"></script>
+<script src="/invite/designs.js?v=13"></script>
 <script src="/invite/flora.js?v=5"></script>
 <script src="/invite/orn.js?v=5"></script>
 <script src="/invite/sig.js?v=14"></script>
@@ -398,7 +400,7 @@ function applyDesign(id,theme,colors){
   const b=document.body,F=DS.fonts,st=document.documentElement.style;
   if(window.SL_SIG)SL_SIG.apply(CUR);
   b.dataset.d=d.id||"";
-  b.className=["L-"+d.layout,d.sig?"sig":"",CUR.custom?"custom":"",d.gold?"gold":"",CUR.dark?"dark":"",d.pattern?"pattern":"",d.lines?"lines":"",THUMB?"thumb":""].filter(Boolean).join(" ");
+  b.className=["L-"+d.layout,d.clean?"clean":"",d.sig?"sig":"",CUR.custom?"custom":"",d.gold?"gold":"",CUR.dark?"dark":"",d.pattern?"pattern":"",d.lines?"lines":"",THUMB?"thumb":""].filter(Boolean).join(" ");
   const v={"--bg":c.bg,"--bg2":c.bg2,"--paper":c.paper,"--ink":c.ink,"--muted":c.muted,"--ac":c.accent,"--ac2":c.accent2,"--band":c.band,"--onband":c.onband,
     "--onac":lum(c.accent)>.5?"#1c1c1c":"#ffffff","--onbg":lum(c.bg)>.4?mix(c.bg,"#000000",.6):mix(c.bg,"#ffffff",.75),
     "--fn":`"${F[d.f[0]][0]}",${F[d.f[0]][1]}`,"--fh":`"${F[d.f[1]][0]}",${F[d.f[1]][1]}`,"--fb":`"${F[d.f[2]][0]}",${F[d.f[2]][1]}`};
@@ -426,6 +428,14 @@ const SAMPLE={
    programme:[{time:"14:00",item:"Welcome"},{time:"14:30",item:"Games"},{time:"15:30",item:"Gifts and wishes"},{time:"16:30",item:"Cake and refreshments"}],notes:["Your notes for guests go here."],meals:[]},
  graduation:{event_type:"Graduation",a:"Graduate",b:null,invite_line:"on their graduation",date:"2028-01-15",time:"12:00",end:null,venue:"Venue name",area:"Area, City",dress:"Your dress code",
    programme:[{time:"12:00",item:"Welcome"},{time:"13:00",item:"Lunch"},{time:"15:00",item:"Speeches and cake"}],notes:["Your notes for guests go here."],meals:[]},
+ engagement:{event_type:"Engagement",a:"Partner's name",b:"Partner's name",date:"2028-01-15",time:"18:00",end:null,venue:"Venue name",area:"Area, City",dress:"Your dress code",
+   programme:[{time:"18:00",item:"Arrival"},{time:"19:00",item:"Dinner"},{time:"20:30",item:"Toasts and dancing"}],notes:["Your notes for guests go here."],meals:[]},
+ bridal:{event_type:"Bridal shower",a:"Bride-to-be",b:null,date:"2028-01-15",time:"14:00",end:"18:00",venue:"Venue name",area:"Area, City",dress:"Your dress code",
+   programme:[{time:"14:00",item:"Welcome"},{time:"15:00",item:"Games and advice"},{time:"16:30",item:"Gifts"},{time:"17:30",item:"Refreshments"}],notes:["Your notes for guests go here."],meals:[]},
+ anniversary:{event_type:"Anniversary",a:"Husband's name",b:"Wife's name",date:"2028-01-15",time:"18:00",end:null,venue:"Venue name",area:"Area, City",dress:"Your dress code",
+   programme:[{time:"18:00",item:"Arrival"},{time:"19:00",item:"Dinner"},{time:"20:30",item:"Speeches and dancing"}],notes:["Your notes for guests go here."],meals:[]},
+ corporate:{event_type:"Corporate event",a:"Company name",b:null,intro:"You are invited",invite_line:"to our annual corporate dinner",date:"2028-01-15",time:"18:00",end:null,venue:"Venue name",area:"Area, City",dress:"Business formal",
+   programme:[{time:"18:00",item:"Arrival and networking"},{time:"19:00",item:"Welcome remarks"},{time:"19:30",item:"Dinner"},{time:"21:00",item:"Awards"}],notes:["Your notes for guests go here."],meals:[]},
  other:{event_type:"Celebration",a:"Host's name",b:null,intro:"You are invited",invite_line:"to celebrate a special occasion",date:"2028-01-15",time:"18:00",end:null,venue:"Venue name",area:"Area, City",dress:"Your dress code",
    programme:[{time:"18:00",item:"Arrival"},{time:"19:00",item:"Dinner"},{time:"20:30",item:"Speeches and dancing"}],notes:["Your notes for guests go here."],meals:[]}
 };
@@ -480,8 +490,10 @@ function mapLink(q){return "https://www.google.com/maps/search/?api=1&query="+en
 
 function wording(ev){
   const t=typeLow(ev),cat=DS.catFor(ev.event_type),pl=!!ev.b;
-  if(cat==="wedding")return [ev.intro||(/engagement/.test(t)?"Together with their families":"Together with their families"),ev.invite_line||(/engagement/.test(t)?"invite you to celebrate their engagement":"request the pleasure of your company as they celebrate their wedding")];
-  if(cat==="kitchen"||cat==="baby"){const baby=/baby/.test(t);return [ev.intro||`You are warmly invited to a ${t} in honour of`,ev.invite_line||(baby?"Come and celebrate the new baby on the way with love, gifts and laughter.":"Come and celebrate the bride-to-be with love, gifts and laughter.")];}
+  if(cat==="wedding")return [ev.intro||"Together with their families",ev.invite_line||"request the pleasure of your company as they celebrate their wedding"];
+  if(cat==="engagement")return [ev.intro||"Together with their families",ev.invite_line||"invite you to celebrate their engagement"];
+  if(cat==="anniversary"&&pl)return [ev.intro||"Please join",ev.invite_line||"as they celebrate their anniversary"];
+  if(cat==="kitchen"||cat==="baby"||cat==="bridal"){const baby=/baby/.test(t);return [ev.intro||`You are warmly invited to a ${t} in honour of`,ev.invite_line||(baby?"Come and celebrate the new baby on the way with love, gifts and laughter.":"Come and celebrate the bride-to-be with love, gifts and laughter.")];}
   if(cat==="graduation")return [ev.intro||"Please join us to celebrate",ev.invite_line||"on their graduation"];
   return [ev.intro||"You are invited",ev.invite_line||`${pl?"request":"requests"} the pleasure of your company at ${pl?"their":"the"} ${t}`];
 }

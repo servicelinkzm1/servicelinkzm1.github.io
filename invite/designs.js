@@ -7,21 +7,21 @@ const F={pinyon:["Pinyon Script","cursive"],vibes:["Great Vibes","cursive"],pari
 const GF={pinyon:"Pinyon+Script",vibes:"Great+Vibes",paris:"Parisienne",allura:"Allura",dancing:"Dancing+Script:wght@500;700",corm:"Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400",
   play:"Playfair+Display:ital,wght@0,400;0,600;0,700;1,400",cinzel:"Cinzel:wght@400;600",dmserif:"DM+Serif+Display:ital@0;1",abril:"Abril+Fatface",italiana:"Italiana",marcellus:"Marcellus",
   jost:"Jost:wght@300;400;500;600",mont:"Montserrat:wght@300;400;500;600;700",poppins:"Poppins:wght@300;400;500;600;700",bebas:"Bebas+Neue"};
-const d=(id,name,layout,orn,f,c,x)=>Object.assign({id,cat:{w:"wedding",k:"kitchen",b:"baby",g:"graduation",o:"other"}[id[0]],name,layout,orn,f,c},x||{});
+const d=(id,name,layout,orn,f,c,x)=>Object.assign({id,cat:{w:"wedding",e:"engagement",k:"kitchen",s:"bridal",b:"baby",g:"graduation",a:"anniversary",c:"corporate",o:"other"}[id[0]],name,layout,orn,f,c},x||{});
 const P=(bg,bg2,paper,ink,muted,accent,accent2,band,onband)=>({bg,bg2,paper,ink,muted,accent,accent2,band:band||accent,onband:onband||"#FFFFFF"});
 const D=[
  d("w11","Botanical Luxe","botanical","sig-botanical",["pinyon","corm","jost"],P("#0F3A2C","#0A2B20","#FBF8F1","#2F3A30","#7C8476","#A8833A","#E2C77E"),{gold:1,sig:"botanical",and:1,fl:{p:"#FBF7EE",g:"#5E7B5A"}}),
- d("w15","Botanical Luxe · Blush Blossom","petal","sig-petal",["pinyon","corm","jost"],P("#F1E2D6","#E8D3C4","#FDF2E8","#5A3A33","#8E7068","#B9705A","#D4AE78"),{sig:"petal",art:"blush",and:1,also:["kitchen"]}),
- d("w16","Botanical Luxe · Magnolia Sage","petal","sig-petal",["pinyon","corm","jost"],P("#E7E5D8","#DCDACB","#FAF4ED","#3A3F33","#767B6C","#5E7B45","#C9A86A"),{sig:"petal",art:"magnolia",and:1,also:["kitchen"]}),
- d("w17","Botanical Luxe · Terracotta Bloom","petal","sig-petal",["cinzel","corm","jost"],P("#EADCCD","#E0CFBD","#F5EBE1","#4A2A1E","#86685A","#9A4326","#C9A25E"),{sig:"petal",art:"terracotta",caps:1,and:1,also:["kitchen"]}),
- d("w18","Botanical Luxe · Burgundy Peony","petal","sig-petal",["cinzel","corm","jost"],P("#EBE0D9","#E1D3CB","#F7EFEA","#4A1C22","#866A6A","#6E1A24","#C9A25E"),{sig:"petal",art:"burgundy",caps:1,and:1,also:["kitchen"]}),
- d("w19","Botanical Luxe · White Lily","petal","sig-petal",["pinyon","corm","jost"],P("#E4E6E2","#D8DBD6","#F8F8F6","#3A3D38","#7A7E77","#5F6B58","#B9BDB4"),{sig:"petal",art:"lily",and:1,also:["kitchen"]}),
+ d("w15","Botanical Luxe · Blush Blossom","petal","sig-petal",["pinyon","corm","jost"],P("#F1E2D6","#E8D3C4","#FDF2E8","#5A3A33","#8E7068","#B9705A","#D4AE78"),{sig:"petal",art:"blush",and:1}),
+ d("w16","Botanical Luxe · Magnolia Sage","petal","sig-petal",["pinyon","corm","jost"],P("#E7E5D8","#DCDACB","#FAF4ED","#3A3F33","#767B6C","#5E7B45","#C9A86A"),{sig:"petal",art:"magnolia",and:1}),
+ d("w17","Botanical Luxe · Terracotta Bloom","petal","sig-petal",["cinzel","corm","jost"],P("#EADCCD","#E0CFBD","#F5EBE1","#4A2A1E","#86685A","#9A4326","#C9A25E"),{sig:"petal",art:"terracotta",caps:1,and:1}),
+ d("w18","Botanical Luxe · Burgundy Peony","petal","sig-petal",["cinzel","corm","jost"],P("#EBE0D9","#E1D3CB","#F7EFEA","#4A1C22","#866A6A","#6E1A24","#C9A25E"),{sig:"petal",art:"burgundy",caps:1,and:1}),
+ d("w19","Botanical Luxe · White Lily","petal","sig-petal",["pinyon","corm","jost"],P("#E4E6E2","#D8DBD6","#F8F8F6","#3A3D38","#7A7E77","#5F6B58","#B9BDB4"),{sig:"petal",art:"lily",and:1}),
  d("w12","Champagne Romance","satin","sig-satin",["vibes","corm","jost"],P("#E9CFC3","#DFBDAE","#FCF4EF","#7A1626","#8E5A5E","#8B1A2B","#B8323F"),{sig:"satin",and:1,ribbon:"#E2C6A4",ribbon2:"#F2E3D1",fl:{p:"#E9B3AE",g:"#8C9A78"}}),
  d("w30","Champagne Romance · Pearl Bow","regal","sig-regal",["corm","corm","jost"],P("#EED9CC","#E5CBBB","#FBF1EA","#5E3E26","#8C7058","#8A6132","#C29A62"),{sig:"regal",art:"pearl",and:1}),
  d("w31","Champagne Romance · Jewelled Sash","regal","sig-regal",["corm","corm","jost"],P("#E9D7C9","#DFC8B7","#F7ECE3","#5A3624","#8A6E5C","#7E4E32","#C29A72"),{sig:"regal",art:"jewel",and:1}),
- d("w32","Champagne Romance · Satin Knot","regal","sig-regal",["pinyon","corm","jost"],P("#DCC6AE","#D0B89E","#F1E3D2","#5A4026","#8A7258","#8A6428","#C9A266"),{sig:"regal",art:"knot",and:1,also:["kitchen"]}),
- d("w33","Champagne Romance · Golden Ribbon","regal","sig-regal",["pinyon","corm","jost"],P("#EFE3D2","#E6D6C0","#FBF4EA","#5A4226","#8E7A60","#9A7230","#D2AE6A"),{sig:"regal",art:"gold",and:1,also:["other"]}),
- d("w34","Champagne Romance · Silk Ribbons","regal","sig-regal",["corm","corm","jost"],P("#EFE7DD","#E6DACC","#FCF8F3","#5A4630","#8E7E6A","#A0803E","#D2B47A"),{sig:"regal",art:"silk",and:1,also:["kitchen"]}),
+ d("w32","Champagne Romance · Satin Knot","regal","sig-regal",["pinyon","corm","jost"],P("#DCC6AE","#D0B89E","#F1E3D2","#5A4026","#8A7258","#8A6428","#C9A266"),{sig:"regal",art:"knot",and:1}),
+ d("w33","Champagne Romance · Golden Ribbon","regal","sig-regal",["pinyon","corm","jost"],P("#EFE3D2","#E6D6C0","#FBF4EA","#5A4226","#8E7A60","#9A7230","#D2AE6A"),{sig:"regal",art:"gold",and:1}),
+ d("w34","Champagne Romance · Silk Ribbons","regal","sig-regal",["corm","corm","jost"],P("#EFE7DD","#E6DACC","#FCF8F3","#5A4630","#8E7E6A","#A0803E","#D2B47A"),{sig:"regal",art:"silk",and:1}),
  d("w13","Royal Affair","royal","sig-royal",["cinzel","corm","jost"],P("#0B241C","#061710","#10302A","#F1E6CC","#BFB08C","#C9A24E","#F2D98C","#10302A","#F1E6CC"),{dark:1,gold:1,sig:"royal",and:1}),
  d("w20","Royal Affair · Midnight Gold","regal","sig-regal",["cinzel","corm","jost"],P("#030C1C","#020812","#061120","#EFE3C6","#B8AA88","#D2AE5E","#EED79A"),{dark:1,gold:1,sig:"regal",art:"midnight",and:1}),
  d("w21","Royal Affair · Crimson Velvet","regal","sig-regal",["cinzel","corm","jost"],P("#4E0A10","#36070B","#F9EBD5","#4A1418","#8A6A5A","#7A1A22","#C9A25E"),{sig:"regal",art:"crimson",and:1}),
@@ -70,19 +70,37 @@ const D=[
  d("g08","Black Tie Grad","deco","laurel",["cinzel","cinzel","jost"],P("#0A0A0A","#000000","#131313","#EEE6D2","#B3A88E","#C9A45C","#EBD08F"),{dark:1,gold:1}),
  d("g09","Proud Parents","letter","laurel",["allura","corm","jost"],P("#E6E9F0","#D6DBE6","#FFFFFF","#1F2A44","#6B7387","#1F3A6E","#C9A45C")),
  d("g10","Sky High","stack","stars",["play","play","poppins"],P("#E3F1FB","#CFE6F7","#FFFFFF","#0E2A47","#5C7690","#1C7ED6","#74C0FC","#1C7ED6","#FFFFFF")),
- d("o01","Silver Jubilee","arch","leaves",["vibes","corm","jost"],P("#EEF0F3","#E1E5EA","#FFFFFF","#2E3440","#77808F","#7D879A","#C3CAD5"),{fl:{p:"#FFFFFF",g:"#8FA0A0"}}),
- d("o02","Ruby Celebration","frame","floral",["pinyon","corm","jost"],P("#F5E6E8","#ECD3D7","#FFFBFB","#4A1520","#8A6168","#9B1B30","#C9A45C"),{fl:{p:"#B3243A",g:"#5E7A55"}}),
- d("o03","Corporate Navy","band","geo",["mont","mont","mont"],P("#EEF2F7","#DFE6EF","#FFFFFF","#0F1E36","#5E6B80","#0F3D73","#17A2B8","#0F3D73","#FFFFFF")),
- d("o04","Executive","minimal","geo",["marcellus","marcellus","mont"],P("#F4F2EF","#E9E5E0","#F4F2EF","#222222","#6E6A66","#A85A33","#D69A72")),
- d("o05","Golden Years","wreath","leaves",["vibes","corm","jost"],P("#FBF4E4","#F3E6C6","#FFFFFF","#4A3B1E","#8A7A58","#B08226","#E3C26F"),{gold:1,fl:{p:"#F2C96B",g:"#7D8F5A"}}),
+ d("e01","She Said Yes","arch","lines",["pinyon","corm","jost"],P("#F8E8E4","#F1D6CF","#FFFCFA","#4A2A2A","#8E6E6A","#C0566B","#E8B4B8"),{clean:1}),
+ d("e02","Diamond Promise","deco","deco",["cinzel","cinzel","jost"],P("#0E1A33","#08112A","#13224A","#F1E9D6","#B7AE95","#D9B865","#F0D892"),{dark:1,gold:1,clean:1}),
+ d("e03","Rose Gold Ring","frame","lines",["vibes","corm","jost"],P("#F6EDE8","#EEDFD7","#FFFBF8","#4A3530","#8E7770","#B76E79","#E3B7A0"),{clean:1}),
+ d("e04","Sage & Ivory","minimal","lines",["italiana","corm","mont"],P("#EEF1EA","#E0E6D9","#FAFAF5","#344034","#76806F","#6B8063","#B5C2A8"),{clean:1}),
+ d("e05","Forever Begins","letter","lines",["allura","corm","jost"],P("#E9E4F0","#DAD2E6","#FFFFFF","#2E2540","#726A86","#6A4C93","#C9B6E4"),{clean:1}),
+ d("e06","Midnight Proposal","band","lines",["play","play","mont"],P("#EEF0F6","#DDE2EE","#FFFFFF","#1B2340","#5E6680","#1F2F5C","#C9A45C"),{clean:1}),
+ d("s01","Blush & Bubbly","arch","lines",["pinyon","corm","jost"],P("#FBEDEF","#F5DCE0","#FFFCFC","#5A2A35","#9A6B75","#D87A8E","#F2C4CD"),{clean:1}),
+ d("s02","Something Blue","frame","lines",["vibes","corm","jost"],P("#EAF1FA","#D8E5F5","#FFFFFF","#1F3352","#62758F","#3E6FB0","#A9C6EA"),{clean:1}),
+ d("s03","Pearl & Lace","minimal","lines",["italiana","corm","mont"],P("#F7F3EE","#EEE7DE","#FFFDFA","#3E3630","#857A70","#A58B6F","#D8C7B2"),{clean:1}),
+ d("s04","Garden Brunch","stack","lines",["paris","play","poppins"],P("#EEF5EC","#DDEBD9","#FFFFFF","#2F4532","#6F8A72","#5E8B5A","#F2B6A8"),{clean:1}),
+ d("s05","Champagne Toast","deco","deco",["cinzel","cinzel","jost"],P("#2A2118","#1C150F","#332820","#F3E6CF","#BBA98E","#D9B26A","#F0D79A"),{dark:1,gold:1,clean:1}),
+ d("s06","Lavender Love","letter","lines",["allura","corm","jost"],P("#F1ECF7","#E3D9F0","#FFFFFF","#3B2D4F","#7D6E90","#8A6BB8","#CDBDE6"),{clean:1}),
+ d("a01","Pearl Anniversary","frame","lines",["pinyon","corm","jost"],P("#F4F1EC","#E9E4DB","#FFFEFB","#3A3530","#827A70","#9C8B74","#D6CBB8"),{clean:1}),
+ d("a02","Timeless Love","deco","deco",["cinzel","cinzel","jost"],P("#2A0F16","#1C0A0F","#331219","#F3E3E0","#C0A5A5","#D4A257","#F0D08A"),{dark:1,gold:1,clean:1}),
+ d("a03","Sapphire Years","band","lines",["play","play","mont"],P("#EAF0F8","#D7E2F1","#FFFFFF","#142849","#5B6C88","#1D4E89","#C9A45C"),{clean:1}),
+ d("c01","Boardroom","minimal","lines",["mont","mont","mont"],P("#F3F5F8","#E4E9F0","#FFFFFF","#111827","#6B7280","#1E3A8A","#93A5CF"),{clean:1}),
+ d("c02","Gala Night","deco","deco",["cinzel","cinzel","jost"],P("#0B0B0B","#000000","#141414","#EFE7D3","#B3A88E","#C9A45C","#EBD08F"),{dark:1,gold:1,clean:1}),
+ d("c03","Launch Teal","band","lines",["mont","mont","mont"],P("#E6F4F3","#CFEAE8","#FFFFFF","#0B2E33","#4D6F73","#0F766E","#5EEAD4"),{clean:1}),
+ d("o01","Silver Jubilee","arch","leaves",["vibes","corm","jost"],P("#EEF0F3","#E1E5EA","#FFFFFF","#2E3440","#77808F","#7D879A","#C3CAD5"),{fl:{p:"#FFFFFF",g:"#8FA0A0"},cat:"anniversary"}),
+ d("o02","Ruby Celebration","frame","floral",["pinyon","corm","jost"],P("#F5E6E8","#ECD3D7","#FFFBFB","#4A1520","#8A6168","#9B1B30","#C9A45C"),{fl:{p:"#B3243A",g:"#5E7A55"},cat:"anniversary"}),
+ d("o03","Corporate Navy","band","geo",["mont","mont","mont"],P("#EEF2F7","#DFE6EF","#FFFFFF","#0F1E36","#5E6B80","#0F3D73","#17A2B8","#0F3D73","#FFFFFF"),{cat:"corporate"}),
+ d("o04","Executive","minimal","geo",["marcellus","marcellus","mont"],P("#F4F2EF","#E9E5E0","#F4F2EF","#222222","#6E6A66","#A85A33","#D69A72"),{cat:"corporate"}),
+ d("o05","Golden Years","wreath","leaves",["vibes","corm","jost"],P("#FBF4E4","#F3E6C6","#FFFFFF","#4A3B1E","#8A7A58","#B08226","#E3C26F"),{gold:1,fl:{p:"#F2C96B",g:"#7D8F5A"},cat:"anniversary"}),
  d("o06","VIP Pass","ticket","stars",["bebas","mont","mont"],P("#1A0F1F","#0E0711","#FFFFFF","#1A0F1F","#6A5A70","#D6336C","#FF8FB1")),
  d("o07","Celebrate","poster","confetti",["abril","poppins","poppins"],P("#E0F7F5","#C9EFEB","#FFFFFF","#0B3B3A","#4F7A78","#FF6B5A","#FFD166","#12B5A6","#FFFFFF")),
- d("o08","Midnight Gala","deco","deco",["cinzel","cinzel","jost"],P("#140B26","#0B0618","#1C1233","#EFE6FA","#B5A8CC","#D4AF37","#F0D77B"),{dark:1,gold:1}),
+ d("o08","Midnight Gala","deco","deco",["cinzel","cinzel","jost"],P("#140B26","#0B0618","#1C1233","#EFE6FA","#B5A8CC","#D4AF37","#F0D77B"),{dark:1,gold:1,cat:"corporate"}),
  d("o09","Thank-You Note","letter","leaves",["allura","corm","jost"],P("#E4ECE4","#D3DFD3","#FFFFFF","#2F3B2F","#6D7B6D","#5E7D5E","#A3B89A"),{fl:{p:"#F0E6D8",g:"#6F8D6A"}}),
  d("o10","Sunset Soirée","stack","bloom",["paris","play","poppins"],P("#FFF1E6","#FFE0C7","#FFFFFF","#4A2511","#8E6450","#E8590C","#FAB005","#E8590C","#FFFFFF"),{fl:{p:"#F59A52",g:"#6F8F4E"}})
 ];
-const CATS={wedding:"Wedding",kitchen:"Kitchen party & bridal showers",baby:"Baby shower",graduation:"Graduation",other:"Other events"};
-function catFor(type){const t=String(type||"").toLowerCase();if(/wedding|engagement/.test(t))return "wedding";if(/baby/.test(t))return "baby";if(/kitchen|shower|bridal/.test(t))return "kitchen";if(/graduat/.test(t))return "graduation";return "other";}
+const CATS={wedding:"Wedding",engagement:"Engagement",kitchen:"Kitchen party",bridal:"Bridal shower",baby:"Baby shower",graduation:"Graduation",anniversary:"Anniversary",corporate:"Corporate event",other:"Other events"};
+function catFor(type){const t=String(type||"").toLowerCase();if(/engage/.test(t))return "engagement";if(/baby/.test(t))return "baby";if(/bridal|shower/.test(t))return "bridal";if(/kitchen/.test(t))return "kitchen";if(/graduat/.test(t))return "graduation";if(/anniversar/.test(t))return "anniversary";if(/corporate|business|company|conference|launch|award/.test(t))return "corporate";if(/wedding/.test(t))return "wedding";return "other";}
 const LEGACY={champagne:"w01",navy:"w03",sage:"w02",blush:"w05"};
 function get(id,theme){return D.find(x=>x.id===id)||D.find(x=>x.id===LEGACY[theme])||D[0];}
 function fontsUrl(dz){const ks=[...new Set(dz.f)];return "https://fonts.googleapis.com/css2?"+ks.map(k=>"family="+GF[k]).join("&")+"&display=swap";}
