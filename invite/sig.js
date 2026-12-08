@@ -251,6 +251,19 @@ body.L-regal[data-pt=arch] .eyebrow,body.L-regal[data-pt=oval] .eyebrow,body.L-r
 body.L-regal[data-pt=marble] .names,body.L-regal[data-pt=romance] .names,body.L-regal[data-pt=emerald] .names,body.L-regal[data-pt=mauve] .names{text-transform:none;letter-spacing:0;font-size:56px;line-height:1.05}
 body.L-regal[data-pt=mauve] .sigseal{display:block;position:relative;margin:26px -40px 0;padding:18px 0;background:linear-gradient(180deg,transparent 41%,#B79A84 41%,#EAD6C4 47%,#C9AE98 53%,#9C7E6A 59%,transparent 59%)}
 body.L-regal[data-pt=mauve] .sigseal svg{position:relative;filter:drop-shadow(0 6px 8px rgba(30,8,8,.45))}
+body.L-regal[data-pt=pearl] .card{background-image:url(/invite/art/c_pearl_top.webp?v=2),url(/invite/art/c_pearl_bot.webp?v=2),url(/invite/art/c_pearl_mid.webp?v=2);padding:41% 9% 15%;aspect-ratio:941/567}
+body.L-regal[data-pt=pearl] .hero{padding-left:0;padding-right:0}
+body.L-regal[data-pt=jewel] .card{background-image:url(/invite/art/c_jewel_top.webp?v=2),url(/invite/art/c_jewel_bot.webp?v=2),url(/invite/art/c_jewel_mid.webp?v=2);padding:22% 9% 60%;aspect-ratio:941/784}
+body.L-regal[data-pt=jewel] .hero{padding-left:0;padding-right:0}
+body.L-regal[data-pt=knot] .card{background-image:url(/invite/art/c_knot_top.webp?v=2),url(/invite/art/c_knot_bot.webp?v=2),url(/invite/art/c_knot_mid.webp?v=2);padding:50% 9% 14%;aspect-ratio:941/585}
+body.L-regal[data-pt=knot] .hero{padding-left:0;padding-right:0}
+body.L-regal[data-pt=gold] .card{background-image:url(/invite/art/c_gold_top.webp?v=2),url(/invite/art/c_gold_bot.webp?v=2),url(/invite/art/c_gold_mid.webp?v=2);padding:32% 13% 34%;aspect-ratio:941/1261}
+body.L-regal[data-pt=gold] .hero{padding-left:0;padding-right:0}
+body.L-regal[data-pt=silk] .card{background-image:url(/invite/art/c_silk_top.webp?v=2),url(/invite/art/c_silk_bot.webp?v=2),url(/invite/art/c_silk_mid.webp?v=2);padding:25% 13% 30%;aspect-ratio:941/847}
+body.L-regal[data-pt=silk] .hero{padding-left:0;padding-right:0}
+body.L-regal[data-pt=knot] .names,body.L-regal[data-pt=gold] .names{text-transform:none;letter-spacing:0;font-size:58px;line-height:1.05}
+body.L-regal[data-pt=silk] .names{font-style:italic;letter-spacing:.08em}
+body.L-regal[data-pt=pearl] .names,body.L-regal[data-pt=jewel] .names{letter-spacing:.14em;font-weight:500}
 /* Botanical Luxe painted collection */
 .L-petal .card{border-radius:6px;padding:150px 30px 220px;background:var(--paper);box-shadow:0 30px 60px -34px rgba(70,50,40,.35);overflow:hidden}
 .L-petal .card::before,.L-petal .card::after{content:"";position:absolute;pointer-events:none;border:1px solid var(--ac2)}
