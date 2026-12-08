@@ -16,7 +16,7 @@ const D=[
  d("w17","Botanical Luxe · Terracotta Bloom","petal","sig-petal",["cinzel","corm","jost"],P("#EADCCD","#E0CFBD","#F5EBE1","#4A2A1E","#86685A","#9A4326","#C9A25E"),{sig:"petal",art:"terracotta",caps:1,and:1,also:["kitchen"]}),
  d("w18","Botanical Luxe · Burgundy Peony","petal","sig-petal",["cinzel","corm","jost"],P("#EBE0D9","#E1D3CB","#F7EFEA","#4A1C22","#866A6A","#6E1A24","#C9A25E"),{sig:"petal",art:"burgundy",caps:1,and:1,also:["kitchen"]}),
  d("w19","Botanical Luxe · White Lily","petal","sig-petal",["pinyon","corm","jost"],P("#E4E6E2","#D8DBD6","#F8F8F6","#3A3D38","#7A7E77","#5F6B58","#B9BDB4"),{sig:"petal",art:"lily",and:1,also:["kitchen"]}),
- d("w12","Champagne Romance","regal","sig-regal",["vibes","corm","jost"],P("#E8CBBE","#DDB9AA","#FBF1EA","#7A1626","#8E5A5E","#8B1A2B","#B2333F"),{sig:"regal",art:"romance",and:1}),
+ d("w12","Champagne Romance","satin","sig-satin",["vibes","corm","jost"],P("#E9CFC3","#DFBDAE","#FCF4EF","#7A1626","#8E5A5E","#8B1A2B","#B8323F"),{sig:"satin",and:1,ribbon:"#E2C6A4",ribbon2:"#F2E3D1",fl:{p:"#E9B3AE",g:"#8C9A78"}}),
  d("w13","Royal Affair","royal","sig-royal",["cinzel","corm","jost"],P("#0B241C","#061710","#10302A","#F1E6CC","#BFB08C","#C9A24E","#F2D98C","#10302A","#F1E6CC"),{dark:1,gold:1,sig:"royal",and:1}),
  d("w20","Royal Affair · Midnight Gold","regal","sig-regal",["cinzel","corm","jost"],P("#030C1C","#020812","#061120","#EFE3C6","#B8AA88","#D2AE5E","#EED79A"),{dark:1,gold:1,sig:"regal",art:"midnight",and:1}),
  d("w21","Royal Affair · Crimson Velvet","regal","sig-regal",["cinzel","corm","jost"],P("#4E0A10","#36070B","#F9EBD5","#4A1418","#8A6A5A","#7A1A22","#C9A25E"),{sig:"regal",art:"crimson",and:1}),

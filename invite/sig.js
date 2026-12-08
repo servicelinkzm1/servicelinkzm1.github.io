@@ -120,8 +120,13 @@ const ART={
  satin:{
   top:(d)=>{const id=uid();return svg("0 0 200 40",`<defs>${goldG(id,GOLDC(d.c))}</defs><path d="M20 20C50 20 70 8 100 8 130 8 150 20 180 20" stroke="url(#${id}g)" fill="none" stroke-width=".9"/><path d="M100 2L104 8 100 14 96 8Z" fill="url(#${id}g)"/>${gleaf(id,88,10,.6,190,.5)}${gleaf(id,112,10,.6,-10,.5)}`,"otop sig");},
   corner:(d)=>{const id=uid(),tw=(k,ph)=>t=>Math.sin(t*Math.PI*k+ph)*1.25;
-    const A=satinRibbon([[-30,150],[30,110],[70,60],[120,46],[170,32],[214,56],[204,92],[194,128],[146,122],[150,84],[154,48],[210,26],[260,28],[300,30],[330,48],[350,58]],24,d.c.accent,tw(2.2,.4));
-    const B=satinRibbon([[-30,60],[20,62],[46,96],[60,128],[72,156],[110,170],[150,160]],16,mix(d.c.accent2,"#ffffff",.25),tw(1.4,1.8));
+    if(d.ribbon&&!d.custom){const tl=(a,ph)=>t=>a*Math.sin(t*Math.PI*2+ph)+(t>.78?(t-.78)/.22*1.45:0);
+      const A=satinRibbon([[-50,214],[-6,170],[40,118],[96,80],[152,42],[214,22],[270,20],[316,20],[350,34],[384,56]],40,d.ribbon,tl(.45,.2));
+      const B=satinRibbon([[-50,150],[10,112],[80,74],[170,44]],18,d.ribbon2,t=>.5*Math.sin(t*Math.PI*1.5+1.2));
+      const sh=x=>`<path d="${x.sheen}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.2" stroke-linecap="round"/>`;
+      return svg("0 0 330 196",`${B.body}${sh(B)}${B.edge}${A.body}${sh(A)}${A.edge}`,"","overflow=\"visible\"");}
+    const A=satinRibbon([[-30,150],[30,110],[70,60],[120,46],[170,32],[214,56],[204,92],[194,128],[146,122],[150,84],[154,48],[210,26],[260,28],[300,30],[330,48],[350,58]],24,(!d.custom&&d.ribbon)||d.c.accent,tw(2.2,.4));
+    const B=satinRibbon([[-30,60],[20,62],[46,96],[60,128],[72,156],[110,170],[150,160]],16,(!d.custom&&d.ribbon2)||mix(d.c.accent2,"#ffffff",.25),tw(1.4,1.8));
     const sh=x=>`<path d="${x.sheen}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" filter="url(#${id}b)"/>`;
     return svg("0 0 320 190",`<defs><filter id="${id}s" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#3a1418" flood-opacity=".3"/></filter><filter id="${id}b"><feGaussianBlur stdDeviation=".9"/></filter></defs><g filter="url(#${id}s)">${B.body}${B.edge}${sh(B)}</g><g filter="url(#${id}s)">${A.body}${A.edge}${sh(A)}</g>`);},
   flowers:(d)=>{const P=FP();if(!P)return "";const id=P.uid(),pal=P.palette(d.fl.p,d.fl.g),gid=uid();let g="";
@@ -162,7 +167,7 @@ const O=window.SL_ORN;let CURD=null;
 function apply(d){CURD=d.sig?d:null;document.body.dataset.pt=d.art||"";let el=document.getElementById("sigbg");
   if(!d.sig){if(el)el.remove();return;}
   if(!el){el=document.createElement("div");el.id="sigbg";el.setAttribute("aria-hidden","true");document.body.prepend(el);}
-  el.innerHTML=BG[d.sig](d.c);}
+  el.innerHTML=(d.ribbon&&!d.custom?bgPetal:BG[d.sig])(d.c);}
 function extras(d,ev,initials){if(!d||!d.sig)return "";const a=ART[d.sig];
   const A=String(ev.a||"").trim()[0]||"",B=String(ev.b||"").trim()[0]||"";
   return `${d.sig==="heirloom"?`<div class="mono" aria-hidden="true"><span>${A}</span>${B?`<span>${B}</span>`:""}</div>`:""}`;}
@@ -188,10 +193,10 @@ body.sig{background-image:none}
 .L-botanical .lockcard{padding-top:56px}.L-botanical .lockcard .otop{position:absolute;top:-4px;left:-6px;width:230px;max-width:none;margin:0}
 /* Champagne Romance */
 .L-satin .card{border-radius:210px 210px 18px 18px;padding:168px 28px 40px;background:color-mix(in srgb,var(--paper) 94%,transparent);box-shadow:0 40px 70px -34px rgba(90,40,40,.45)}
-.L-satin .card::before,.L-satin .card::after{content:"";position:absolute;pointer-events:none;border:1px solid var(--ac2);border-radius:200px 200px 12px 12px}
-.L-satin .card::before{inset:12px}.L-satin .card::after{inset:18px;opacity:.5}
+.L-satin .card::before,.L-satin .card::after{content:"";position:absolute;pointer-events:none;border:1.5px solid var(--ac);border-radius:198px 198px 10px 10px}
+.L-satin .card::before{inset:12px}.L-satin .card::after{inset:19px;border-width:1px;border-color:var(--ac2);opacity:.45;border-radius:191px 191px 6px 6px}
 .L-satin{overflow-x:hidden}.L-satin .card{overflow:visible}.L-satin .oc.tl{display:block;top:-4px;left:-36px;width:330px;height:196px;transform:none;z-index:2}
-.L-satin .sigfl{display:block;position:absolute;right:-34px;bottom:-26px;width:200px;pointer-events:none;z-index:2}
+.L-satin .sigfl{display:none;position:absolute;right:-34px;bottom:-26px;width:200px;pointer-events:none;z-index:2}
 .L-satin .hero .otop{width:150px;margin:0 auto 10px}
 .L-satin .names{font-size:60px;line-height:1.05}.L-satin .names .amp{font-size:28px}
 .L-satin .panel{background:color-mix(in srgb,var(--paper) 80%,var(--ac2) 6%);border-radius:14px}
