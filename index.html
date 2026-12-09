@@ -1260,7 +1260,7 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
     <h2>5. Who can see your information</h2>
     <ul>
       <li>Anyone can see approved business listings and published reviews.</li>
-      <li>When you book, the business sees your name, phone number, the booking details and your notes, so it can serve you.</li>
+      <li>When you book, the business sees your name, phone number, the booking details and your notes, so it can serve you. Each business must protect this information under the Data Protection Act and use it only for your booking.</li>
       <li>When you reply to an invitation, the couple or host can see your reply and message.</li>
       <li>ServiceLink administrators can see account, booking, order and payment records to run and protect the platform.</li>
       <li>We do not sell your information. We share it only with the service providers below, or where the law requires us to.</li>
@@ -1318,16 +1318,17 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
     <ul>
       <li><b>ServiceLink connects you with businesses.</b> The service or product is agreed between you and the business. ServiceLink is not a party to that agreement and is not responsible for the work done, its price or its quality.</li>
       <li><b>Bookings are requests</b> until the business accepts them. Requests that are not answered within 48 hours expire.</li>
-      <li><b>Payment for services is made directly to the business.</b> ServiceLink does not collect payment for services booked on the platform.</li>
+      <li><b>Payment for services is made directly to the business.</b> ServiceLink does not collect, hold or refund payments for services booked on the platform. The business is fully responsible for deposits, cancellations, refunds and any problems with its service.</li>
+      <li><b>If something goes wrong,</b> contact the business first. If the business does not resolve it fairly, report it to ServiceLink on WhatsApp 076 492 2544 or at servicelinkzm@gmail.com. We will look into it and may warn, suspend or remove the business.</li>
       <li><b>Deposits:</b> some businesses ask for a deposit to secure a date. The deposit amount is shown before you book and is paid directly to the business. Deposit refunds follow the business&#39;s cancellation policy (see section 4).</li>
       <li><b>Packages:</b> where a business offers a package, it includes only what the business lists. Anything else is agreed with the business.</li>
     </ul>
 
     <h2>4. Changing or cancelling a booking</h2>
     <ul>
-      <li><b>Each business sets its own cancellation policy.</b> This includes how much notice it needs, any cancellation fee, and whether a deposit is refunded. The business must show this in its deposit rules before you book.</li>
+      <li><b>Each business sets its own cancellation policy.</b> This includes how much notice it needs, any cancellation fee, and whether a deposit is refunded. The business must show this in its cancellation policy, which customers see before they book.</li>
       <li><b>The business is fully responsible</b> for its cancellation policy, cancellation fees and refunds. Because payment is made directly to the business, ServiceLink does not charge cancellation fees, hold deposits or issue refunds for bookings.</li>
-      <li><b>If a business has not shown a policy,</b> customers may change or cancel free of charge up to 24 hours before the booking time, and any deposit must be refunded in full. If a customer cancels less than 24 hours before, or does not arrive, the business may keep the deposit.</li>
+      <li><b>If a business has not set a policy,</b> the ServiceLink standard applies: customers may change or cancel free of charge up to 24 hours before the booking time, and any deposit must be refunded in full. If a customer cancels less than 24 hours before, or does not arrive, the business may keep the deposit.</li>
       <li><b>If the business cancels</b> a confirmed booking, it must tell the customer at least 24 hours before the booking time, except in an emergency, and refund any deposit in full within 7 days.</li>
       <li>To change or cancel, use My bookings or contact the business directly. If a business does not follow its stated policy, you can report it to us and we may suspend or remove its listing.</li>
     </ul>
@@ -1336,6 +1337,8 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
     <ul>
       <li>Businesses must give true information, hold any registration and licences their work needs, and keep their services, prices, hours and closures up to date.</li>
       <li>Businesses must answer booking requests promptly and honour bookings they accept.</li>
+      <li>Businesses must set and follow a clear cancellation policy, and handle their customers' deposits, refunds and complaints fairly.</li>
+      <li><b>Data protection:</b> when a customer books, the business receives their personal information, such as their name, phone number and booking details. The business must follow the Data Protection Act No. 3 of 2021. It must use this information only for the booking, keep it secure, not share or sell it, and not send marketing messages without the customer's permission. Any business that misuses customer information may be removed from ServiceLink.</li>
       <li>By uploading a logo, photos or text, a business confirms it has the right to use them and allows ServiceLink to show them on the platform and when promoting the business.</li>
       <li>ServiceLink checks listings before approving them and may suspend or remove a listing that breaks these terms, misleads customers or receives serious complaints.</li>
       <li>Recommended partners and the Founding Partner badge are shown at ServiceLink's discretion and are not an endorsement of every job a business does.</li>
@@ -2069,6 +2072,11 @@ async function renderDashboard(){
       <div class="f2"><div class="fld"><label for="dep-type">Deposit</label><select id="dep-type"><option value="none"${(b.deposit_type||"none")==="none"?" selected":""}>No deposit</option><option value="fixed"${b.deposit_type==="fixed"?" selected":""}>A fixed amount (K)</option><option value="percent"${b.deposit_type==="percent"?" selected":""}>A percentage of the price (%)</option></select></div>
       <div class="fld" id="depValFld"${(b.deposit_type||"none")==="none"?" hidden":""}><label for="dep-val" id="depValLbl">${b.deposit_type==="percent"?"Percentage (%)":"Amount (K)"}</label><input id="dep-val" inputmode="decimal" value="${b.deposit_value!=null?Number(b.deposit_value):""}" placeholder="${b.deposit_type==="percent"?"e.g. 30":"e.g. 200"}"></div></div>
       <button class="btn btn-navy" type="submit" style="justify-self:start">Save deposit</button></form>
+    <form class="form" id="canForm" novalidate style="border-top:1px solid var(--line);padding-top:14px">
+      <b>Cancellation policy</b><p class="hint" style="margin:0">Customers see this before they book. Say how much notice you need, any cancellation fee, and whether the deposit is refunded. You are fully responsible for following it. If you leave it empty, the ServiceLink standard applies: free changes and cancellations up to 24 hours before, and deposits refunded in full.</p>
+      <div class="fld"><label for="can-text">Your cancellation policy</label><textarea id="can-text" maxlength="600" placeholder="e.g. Cancel at least 48 hours before for a full deposit refund. Cancellations within 48 hours or no-shows lose the deposit. For weddings, 14 days' notice is needed.">${esc(b.cancellation_policy||"")}</textarea></div>
+      <button class="btn btn-navy" type="submit" style="justify-self:start">Save cancellation policy</button></form>
+    <div class="dep-note" style="display:grid;gap:4px"><b>Your responsibilities</b><span>Customers pay you directly, so you handle deposits, cancellations, refunds and any problems with your service. Customers can report unresolved issues to ServiceLink.</span><span>Customers' names, phone numbers and booking details are personal information protected by the <b>Data Protection Act No. 3 of 2021</b>. Use them only for the booking, keep them safe, do not share them, and do not send marketing messages without the customer's permission.</span></div>
     <div style="border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px"><b>SMS alerts</b>
       <label style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="checkbox" id="smsAl" style="width:22px;height:22px"${b.sms_alerts===false?"":" checked"}> <span>Text me on <b>${esc(b.whatsapp||b.phone||"my phone")}</b> when a new booking request arrives</span></label>
       <p class="hint" style="margin:0">So you never miss a request. Requests you don't answer within 48 hours expire.</p></div></div>
@@ -2147,7 +2155,7 @@ async function renderDashboard(){
       <button class="btn btn-ghost" type="submit" style="justify-self:start">Add closed day</button>
     </form>
   </div>`;
-  loadBizBookings(b);loadClosures(b);loadPromote(b);if(b.status==="approved")loadPartners(b);wireDeposit(b);loadGallery(b);loadBizReviews(b);loadBizOrders(b);loadBizProducts(b);loadCommission(b);loadValue(b);
+  loadBizBookings(b);loadClosures(b);loadPromote(b);if(b.status==="approved")loadPartners(b);wireDeposit(b);wireCancel(b);loadGallery(b);loadBizReviews(b);loadBizOrders(b);loadBizProducts(b);loadCommission(b);loadValue(b);
   {const pf=$("#payDetForm");if(pf)pf.onsubmit=async e=>{e.preventDefault();const t=$("#pd-text").value.trim();const btn=pf.querySelector("button");busyBtn(btn,true,"Saving…");
     const {error}=await sb.from("businesses").update({pay_details:t||null}).eq("id",b.id);busyBtn(btn,false);if(error){toast(friendlyErr(error));return;}myBiz.pay_details=t||null;toast("Payment details saved");};}
   recheckPending().then(p=>{if(p)sb.from("businesses").select("*").eq("id",b.id).maybeSingle().then(({data})=>{if(data){myBiz=data;renderDashboard();}});});
@@ -2378,8 +2386,10 @@ function bookingCardHTML(b){
   const svcs=b.svcList||[];if(!svcs.length||!sb)return "";
   const now=lusakaNow(),max=new Date(now.getTime()+120*864e5);
   return `<div class="prof-card" id="bookCard"><h2>Book online</h2>
-   <p class="small">Send a booking request. It is <b>not confirmed until ${esc(b.name)} accepts it</b>. You pay the business directly. You get a booking reference and email updates, and you can leave a review after the job.</p>
+   <p class="small">Send a booking request. It is <b>not confirmed until ${esc(b.name)} accepts it</b>. You get a booking reference and email updates, and you can leave a review after the job.</p>
    <p class="dep-note" id="bkDep" hidden></p>
+   <div class="dep-note" id="bkCan" hidden></div>
+   <p class="small" style="margin:0"><b>You pay ${esc(b.name)} directly.</b> Deposits, cancellations, refunds and any problems with the service are handled by the business. If the business does not resolve an issue, <a href="#contact" style="text-decoration:underline">report it to ServiceLink</a>.</p>
    <form class="form" id="bkForm" novalidate>
     <div class="fld"><label for="bk-svc">Service *</label><select id="bk-svc" required>${svcs.map(s=>`<option value="${esc(s.id)}">${s.is_package?"Package: ":""}${esc(s.name)}${s.price_from!=null?" · from "+kw(s.price_from):""}</option>`).join("")}</select></div>
     <div class="f2"><div class="fld"><label for="bk-date">Date *</label><input id="bk-date" type="date" required min="${isoDate(now)}" max="${isoDate(max)}"><span class="err">Choose a date.</span></div>
@@ -2634,6 +2644,8 @@ async function loadPublicExtras(b){
   try{const k="sl_v_"+b.id;let seen=false;try{seen=sessionStorage.getItem(k)==="1";sessionStorage.setItem(k,"1");}catch(e){}
     if(!seen)sb.rpc("log_view",{p_business:b.id,p_source:srcFor(b.slug)}).then(()=>{},()=>{});}catch(e){}
   sb.from("businesses").select("deposit_type,deposit_value").eq("id",b.id).maybeSingle().then(({data})=>{const d=$("#bkDep");if(!d||!data)return;const t=depText(data.deposit_type,data.deposit_value,esc(b.name));d.hidden=!t;d.innerHTML=t;},()=>{});
+  sb.from("businesses").select("cancellation_policy").eq("id",b.id).maybeSingle().then(({data,error})=>{const d=$("#bkCan");if(!d||error||!data)return;const t=(data.cancellation_policy||"").trim();
+    d.innerHTML=t?`<b>${esc(b.name)}'s cancellation policy</b><br>${esc(t).replace(/\n/g,"<br>")}`:`<b>Cancellation policy</b><br>${esc(b.name)} has not set its own policy, so the ServiceLink standard applies: change or cancel free up to 24 hours before your booking, and any deposit is refunded in full. <a href="#terms" style="text-decoration:underline">See terms</a>.`;d.hidden=false;},()=>{});
   sb.from("business_partners").select("partner_id,sort").eq("business_id",b.id).order("sort").then(({data,error})=>{const box=$("#pubPartners");if(!box||error||!data)return;
     const ps=data.map(x=>(LISTINGS||[]).find(l=>l.id===x.partner_id)).filter(Boolean);box.hidden=!ps.length;
     box.querySelector(".partner-grid").innerHTML=ps.map(x=>`<a class="partner" href="#biz-${esc(x.slug)}">${avatar(x,"biz-av")}<span style="min-width:0"><b>${esc(x.name)}</b><span class="small">${esc(x.cat)}${x.area?" · "+esc(x.area):""}</span></span></a>`).join("");},()=>{});
@@ -3136,6 +3148,12 @@ function wireDeposit(b){
     if(error){toast(/deposit/i.test(error.message||"")?"Deposits are being switched on. Please try again later.":friendlyErr(error));return;}
     myBiz.deposit_type=t;myBiz.deposit_value=t==="none"?null:v;toast(t==="none"?"Deposit removed":"Deposit saved. New booking requests will show it.");};
 }
+/* business: cancellation policy */
+function wireCancel(b){const f=$("#canForm");if(!f)return;
+  f.onsubmit=async e=>{e.preventDefault();const t=$("#can-text").value.trim().slice(0,600);const btn=f.querySelector("button");busyBtn(btn,true,"Saving…");
+    const {error}=await sb.from("businesses").update({cancellation_policy:t||null}).eq("id",b.id);busyBtn(btn,false);
+    if(error){toast(/cancellation/i.test(error.message||"")?"Cancellation policies are being switched on. Please try again later.":friendlyErr(error));return;}
+    myBiz.cancellation_policy=t||null;toast(t?"Cancellation policy saved. Customers will see it before they book.":"Policy cleared. The ServiceLink standard applies.");};}
 /* business: recommended partners */
 async function loadPartners(b){
   const el=$("#partBox");if(!el)return;
