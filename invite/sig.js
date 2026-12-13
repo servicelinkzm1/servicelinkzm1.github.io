@@ -66,7 +66,11 @@ function satinRibbon(pts,w,col,tilt,opt){opt=opt||{};const P=[];
   let line="";for(let i=0;i<n;i++){if(sh[i].front&&sh[i].light>.55){const m=[(L[i][0]*.62+Rt[i][0]*.38),(L[i][1]*.62+Rt[i][1]*.38)];line+=(line&&sh[i-1]&&sh[i-1].front&&sh[i-1].light>.55?"L":"M")+R(m[0])+" "+R(m[1]);}}
   // edges
   const edge=`<path d="M${L.map(p=>R(p[0])+" "+R(p[1])).join("L")}" fill="none" stroke="${dark}" stroke-opacity=".35" stroke-width=".7"/><path d="M${Rt.map(p=>R(p[0])+" "+R(p[1])).join("L")}" fill="none" stroke="${dark}" stroke-opacity=".35" stroke-width=".7"/>`;
-  // V-cut tail at the end
+  // V-cut tails at both ends, so the ribbon finishes neatly instead of stopping flat
+  const vcut=(i,j)=>{const dx=P[i][0]-P[j][0],dy=P[i][1]-P[j][1],l=Math.hypot(dx,dy)||1,ex=dx/l*w*.55,ey=dy/l*w*.55;const s0=sh[i];
+    const f=s0.front?mixc(dark,base,.35+.65*s0.light):mixc(back,dark,1-s0.light*.6);
+    return `<path d="M${R(L[i][0])} ${R(L[i][1])}L${R(L[i][0]+ex)} ${R(L[i][1]+ey)}L${R(P[i][0]+ex*.15)} ${R(P[i][1]+ey*.15)}L${R(Rt[i][0]+ex)} ${R(Rt[i][1]+ey)}L${R(Rt[i][0])} ${R(Rt[i][1])}Z" fill="${f}" stroke="${f}" stroke-width=".6" stroke-linejoin="round"/>`;};
+  if(opt.cut!==false)g=vcut(0,3)+g+vcut(n-1,n-4);
   return {body:g,sheen:line,edge,end:[P[n-1],L[n-1],Rt[n-1]]};}
 
 /* ---------- baroque scroll ---------- */
@@ -121,10 +125,10 @@ const ART={
   top:(d)=>{const id=uid();return svg("0 0 200 40",`<defs>${goldG(id,GOLDC(d.c))}</defs><path d="M20 20C50 20 70 8 100 8 130 8 150 20 180 20" stroke="url(#${id}g)" fill="none" stroke-width=".9"/><path d="M100 2L104 8 100 14 96 8Z" fill="url(#${id}g)"/>${gleaf(id,88,10,.6,190,.5)}${gleaf(id,112,10,.6,-10,.5)}`,"otop sig");},
   corner:(d)=>{const id=uid(),tw=(k,ph)=>t=>Math.sin(t*Math.PI*k+ph)*1.25;
     if(d.ribbon&&!d.custom){const tl=(a,ph)=>t=>a*Math.sin(t*Math.PI*2+ph)+(t>.78?(t-.78)/.22*1.45:0);
-      const A=satinRibbon([[-50,214],[-6,170],[40,118],[96,80],[152,42],[214,22],[270,20],[316,20],[350,34],[384,56]],40,d.ribbon,tl(.45,.2));
-      const B=satinRibbon([[-50,150],[10,112],[80,74],[170,44]],18,d.ribbon2,t=>.5*Math.sin(t*Math.PI*1.5+1.2));
-      const sh=x=>`<path d="${x.sheen}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.2" stroke-linecap="round"/>`;
-      return svg("0 0 330 196",`${B.body}${sh(B)}${B.edge}${A.body}${sh(A)}${A.edge}`,"","overflow=\"visible\"");}
+      const A=satinRibbon([[44,206],[52,170],[70,124],[110,88],[152,50],[214,24],[270,20],[316,20],[346,32],[366,48]],38,d.ribbon,tl(.45,.2));
+      const B=satinRibbon([[50,150],[66,118],[104,80],[176,50]],17,d.ribbon2,t=>.5*Math.sin(t*Math.PI*1.5+1.2));
+      const sh=x=>`<path d="${x.sheen}" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2" stroke-linecap="round" filter="url(#${id}b)"/>`;
+      return svg("0 0 330 196",`<defs><filter id="${id}s" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="1.5" dy="5" stdDeviation="4" flood-color="#5a3a2a" flood-opacity=".28"/></filter><filter id="${id}b"><feGaussianBlur stdDeviation=".8"/></filter></defs><g filter="url(#${id}s)">${B.body}${B.edge}${sh(B)}</g><g filter="url(#${id}s)">${A.body}${A.edge}${sh(A)}</g>`,"","overflow=\"visible\"");}
     const A=satinRibbon([[-30,150],[30,110],[70,60],[120,46],[170,32],[214,56],[204,92],[194,128],[146,122],[150,84],[154,48],[210,26],[260,28],[300,30],[330,48],[350,58]],24,(!d.custom&&d.ribbon)||d.c.accent,tw(2.2,.4));
     const B=satinRibbon([[-30,60],[20,62],[46,96],[60,128],[72,156],[110,170],[150,160]],16,(!d.custom&&d.ribbon2)||mix(d.c.accent2,"#ffffff",.25),tw(1.4,1.8));
     const sh=x=>`<path d="${x.sheen}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" filter="url(#${id}b)"/>`;
@@ -261,6 +265,8 @@ body.L-regal[data-pt=gold] .card{background-image:url(/invite/art/c_gold_top.web
 body.L-regal[data-pt=gold] .hero{padding-left:0;padding-right:0}
 body.L-regal[data-pt=silk] .card{background-image:url(/invite/art/c_silk_top.webp?v=2),url(/invite/art/c_silk_bot.webp?v=2),url(/invite/art/c_silk_mid.webp?v=2);padding:25% 13% 30%;aspect-ratio:941/847}
 body.L-regal[data-pt=silk] .hero{padding-left:0;padding-right:0}
+body.L-regal[data-pt=drape] .card{background-image:url(/invite/art/c_drape_top.webp?v=1),url(/invite/art/c_drape_bot.webp?v=1),url(/invite/art/c_drape_mid.webp?v=1);padding:34% 16% 42%;aspect-ratio:720/840}
+body.L-regal[data-pt=drape] .hero{padding-left:0;padding-right:0}
 body.L-regal[data-pt=knot] .names,body.L-regal[data-pt=gold] .names{text-transform:none;letter-spacing:0;font-size:58px;line-height:1.05}
 body.L-regal[data-pt=silk] .names{font-style:italic;letter-spacing:.08em}
 body.L-regal[data-pt=pearl] .names,body.L-regal[data-pt=jewel] .names{letter-spacing:.14em;font-weight:500}

@@ -22,6 +22,7 @@ const D=[
  d("w32","Champagne Romance · Satin Knot","regal","sig-regal",["pinyon","corm","jost"],P("#DCC6AE","#D0B89E","#F1E3D2","#5A4026","#8A7258","#8A6428","#C9A266"),{sig:"regal",art:"knot",and:1}),
  d("w33","Champagne Romance · Golden Ribbon","regal","sig-regal",["pinyon","corm","jost"],P("#EFE3D2","#E6D6C0","#FBF4EA","#5A4226","#8E7A60","#9A7230","#D2AE6A"),{sig:"regal",art:"gold",and:1}),
  d("w34","Champagne Romance · Silk Ribbons","regal","sig-regal",["corm","corm","jost"],P("#EFE7DD","#E6DACC","#FCF8F3","#5A4630","#8E7E6A","#A0803E","#D2B47A"),{sig:"regal",art:"silk",and:1}),
+d("w35","Champagne Romance · Satin Drape","regal","sig-regal",["corm","corm","jost"],P("#EDE3D6","#E3D7C8","#F3ECE2","#6E5030","#8E7A60","#9A7A44","#B8955A"),{sig:"regal",art:"drape",and:1}),
  d("w13","Royal Affair","royal","sig-royal",["cinzel","corm","jost"],P("#0B241C","#061710","#10302A","#F1E6CC","#BFB08C","#C9A24E","#F2D98C","#10302A","#F1E6CC"),{dark:1,gold:1,sig:"royal",and:1}),
  d("w20","Royal Affair · Midnight Gold","regal","sig-regal",["cinzel","corm","jost"],P("#030C1C","#020812","#061120","#EFE3C6","#B8AA88","#D2AE5E","#EED79A"),{dark:1,gold:1,sig:"regal",art:"midnight",and:1}),
  d("w21","Royal Affair · Crimson Velvet","regal","sig-regal",["cinzel","corm","jost"],P("#4E0A10","#36070B","#F9EBD5","#4A1418","#8A6A5A","#7A1A22","#C9A25E"),{sig:"regal",art:"crimson",and:1}),
