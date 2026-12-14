@@ -643,6 +643,7 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
 .cursor.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(217,169,46,.12)}
 @media (hover:none),(pointer:coarse){.cursor{display:none}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}.cursor{display:none}}
+#dc-msg:empty{display:none}
 </style>
 </head>
 <body>
@@ -1871,6 +1872,7 @@ $("#quoteForm").addEventListener("submit",e=>{
   const r=ref("SLB");
   const svcs=[...picked].map(i=>SOL[i].t);
   const m=`Hello ServiceLink Business Solutions, I would like a quote.\n\nRef: ${r}\nServices: ${svcs.length?svcs.join(", "):"Not sure yet, please recommend"}\nDetails: ${$("#q-details").value.trim()}\nNeeded by: ${$("#q-when").value?fmtDate($("#q-when").value):"Flexible"}\nName: ${$("#q-name").value.trim()}\nBusiness: ${$("#q-biz").value.trim()||"-"}\nPhone: ${$("#q-phone").value.trim()}`;
+  try{if(sb)sb.rpc("submit_quote_request",{p_ref:r,p_name:$("#q-name").value.trim(),p_phone:$("#q-phone").value.trim(),p_business:$("#q-biz").value.trim()||null,p_services:svcs.join(", ")||null,p_details:$("#q-details").value.trim(),p_needed_by:$("#q-when").value||null}).then(()=>{},()=>{});}catch(err){}
   showDone($("#quoteDone"),$("#quoteFormWrap"),r,"Your quote request is ready",m,"Send it on WhatsApp and we will recommend the right service and confirm the price.",()=>{});
 });
 
@@ -2272,7 +2274,7 @@ async function renderAdmin(){
   const tile=(n,l)=>`<div class="tile"><span>${l}</span><b>${Number(n||0).toLocaleString("en-US")}</b></div>`;
   $("#admTiles").innerHTML=tile(bz.pending,"Awaiting approval")+tile(bz.approved,"Live businesses")+tile(Object.values(bk).reduce((a,c)=>a+c,0),"Booking requests")+tile((bk.confirmed||0)+(bk.completed||0),"Confirmed + completed")+tile(stats.customers,"Customers");
   const groups={pending:list.filter(x=>x.status==="pending"),approved:list.filter(x=>x.status==="approved"),other:list.filter(x=>x.status==="rejected"||x.status==="suspended")};
-  $("#admTabs").innerHTML=[["pending","Awaiting approval"],["approved","Live"],["other","Not approved / suspended"],["payments","Payments"],["shop","Shop"],["invitations","Invitations"],["commission","Commission"],["bookings","Bookings"],["reviews","Reviews"],["activity","Reports"],["settings","Prices & backup"]].map(([k,l])=>`<button type="button" data-at="${k}" aria-pressed="${adminTab===k}">${l}${groups[k]?" ("+groups[k].length+")":""}</button>`).join("");
+  $("#admTabs").innerHTML=[["pending","Awaiting approval"],["approved","Live"],["other","Not approved / suspended"],["payments","Payments"],["shop","Shop"],["invitations","Invitations"],["commission","Commission"],["bookings","Bookings"],["reviews","Reviews"],["docs","Quotes & invoices"],["activity","Reports"],["settings","Prices & backup"]].map(([k,l])=>`<button type="button" data-at="${k}" aria-pressed="${adminTab===k}">${l}${groups[k]?" ("+groups[k].length+")":""}</button>`).join("");
   $("#admTabs").onclick=e=>{const t=e.target.closest("[data-at]");if(!t)return;adminTab=t.dataset.at;renderAdmin();};
   if(adminTab==="bookings"){renderAdminBookings();return;}
   if(adminTab==="activity"){renderAdminActivity(stats);return;}
@@ -2281,6 +2283,7 @@ async function renderAdmin(){
   if(adminTab==="invitations"){renderAdminInvitations();return;}
   if(adminTab==="commission"){renderAdminCommission();return;}
   if(adminTab==="reviews"){renderAdminReviews();return;}
+  if(adminTab==="docs"){renderAdminDocs();return;}
   if(adminTab==="settings"){$("#admList").innerHTML=`<div class="dash-card" id="admPrices"><p class="hint">Loading…</p></div>
     <div class="dash-card"><h2>Backup</h2><p class="hint">Download a copy of everything on ServiceLink (businesses, services, bookings, reviews, payments and accounts) as one file. Do this every week and keep it somewhere safe, such as your Google Drive.</p><button class="btn btn-gold" type="button" id="bkupBtn" style="justify-self:start">Download backup</button></div>`;
     renderAdminPrices();$("#bkupBtn").onclick=()=>downloadBackup($("#bkupBtn"));return;}
@@ -2828,6 +2831,74 @@ async function renderAdminPayments(){
     if(!yes&&a.dataset.sure!=="1"){a.dataset.sure="1";a.textContent="Tap again to reject";return;}
     busyBtn(a,true,"Saving…");const {error}=await sb.rpc("admin_decide_payment",{p_payment:r.dataset.pay,p_accept:yes,p_note:(r.querySelector("[data-pnote]")||{}).value||null});
     if(error){busyBtn(a,false);toast(friendlyErr(error));return;}toast(yes?"Confirmed. The plan is now active.":"Marked as not received");renderAdminPayments();loadListings();};
+}
+/* admin: quote requests, quotations, invoices and receipts */
+const DOC_KIND={quote:"Quotation",invoice:"Invoice",receipt:"Receipt"};
+const DOC_ST={sent:"Sent",accepted:"Accepted",declined:"Declined",invoiced:"Invoiced",part_paid:"Part paid",paid:"Paid",cancelled:"Cancelled"};
+const PAY_METHODS=["Cash","Airtel Money","MTN MoMo","Zamtel Kwacha","Bank transfer","Card","Other"];
+let docCache=[],reqCache=[];
+function docLink(d){return location.origin+"/doc/?t="+d.token;}
+function docWa(d){const msg=`Hello ${d.customer_name}, here is your ${DOC_KIND[d.kind].toLowerCase()} ${d.number} from ServiceLink Business Solutions${d.kind!=="receipt"?" ("+kw(d.total)+")":""}:\n${docLink(d)}\n\nThank you.`;const n=waNum(d.customer_phone);return n?`https://wa.me/${n}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;}
+async function renderAdminDocs(){
+  const L=$("#admList");L.innerHTML=`<div class="dash-card"><h2>Quotations, invoices &amp; receipts</h2><p class="hint">Create a document, send its link on WhatsApp, and the customer can view, download or accept it. Numbers run as QT-W0001, INV-W0001 and RCT-W0001, separate from your paper books.</p>
+    <div class="adm-acts"><button class="btn btn-gold" type="button" data-newdoc="quote">+ New quotation</button><button class="btn btn-navy" type="button" data-newdoc="invoice">+ New invoice</button><button class="btn" type="button" data-newdoc="receipt">+ New receipt</button></div></div>
+    <div id="docEditor"></div><div class="dash-card" id="docReqs"><h2>Quote requests</h2><p class="hint">Loading…</p></div><div class="dash-card" id="docList"><h2>Documents</h2><p class="hint">Loading…</p></div>`;
+  L.onclick=docClick;
+  const [r,d]=await Promise.all([sb.rpc("admin_quote_requests",{p_limit:60}),sb.rpc("admin_documents",{p_limit:200})]);
+  if(r.error||d.error){const e=r.error||d.error;$("#docReqs").innerHTML=`<h2>Quote requests</h2><p class="form-msg">${/function|does not exist/i.test(e.message||"")?"Quotes and invoices are being switched on. Run servicelink_documents.sql in Supabase first.":esc(friendlyErr(e))}</p>`;$("#docList").remove();return;}
+  reqCache=r.data||[];docCache=d.data||[];
+  const open=reqCache.filter(x=>x.status==="new");
+  $("#docReqs").innerHTML=`<h2>Quote requests${open.length?` <span class="pill b-bad" style="vertical-align:middle">${open.length} new</span>`:""}</h2>`+(reqCache.length?reqCache.slice(0,30).map(x=>`<article class="adm-row" style="${x.status!=="new"?"opacity:.6":""}"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(x.name)}${x.business?" · "+esc(x.business):""}</b><span class="small">${fmtDay(x.created_at)} · ${esc(x.ref||"")} · ${x.status}</span></div>
+    <div class="small"><b>Phone:</b> ${esc(x.phone)}${x.needed_by?" · <b>Needed by:</b> "+fmtDay(x.needed_by):""}<br><b>Services:</b> ${esc(x.services||"Not sure yet")}<br>${esc(x.details||"")}</div>
+    <div class="adm-acts"><button class="btn btn-gold" type="button" data-fromreq="${x.id}">Create quotation</button><a class="btn" href="https://wa.me/${waNum(x.phone)}" target="_blank" rel="noopener">WhatsApp</a>${x.status!=="closed"?`<button class="btn" type="button" data-reqclose="${x.id}">Close</button>`:""}</div></article>`).join(""):`<p class="hint">No quote requests yet. They appear here when someone uses "Request a quote" on the website.</p>`);
+  $("#docList").innerHTML=`<h2>Documents</h2>`+(docCache.length?docCache.map(x=>`<article class="adm-row"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><b>${x.number}</b> · ${DOC_KIND[x.kind]} · ${esc(x.customer_name)}</div><div class="badges"><span class="pill">${DOC_ST[x.status]||x.status}</span><b>${kw(x.kind==="receipt"?x.amount_paid:x.total)}</b></div></div>
+    <span class="small">${fmtDay(x.issue_date)}${x.kind==="receipt"&&x.balance>0?" · balance "+kw(x.balance):""}${x.accepted_name?" · accepted by "+esc(x.accepted_name):""}</span>
+    <div class="adm-acts"><a class="btn" href="${docLink(x)}" target="_blank" rel="noopener">View / PDF</a><a class="btn btn-gold" href="${docWa(x)}" target="_blank" rel="noopener">Send on WhatsApp</a>
+    ${x.status!=="cancelled"&&x.kind!=="receipt"&&!["invoiced","paid"].includes(x.status)?`<button class="btn" type="button" data-editdoc="${x.id}">Edit</button>`:""}
+    ${x.kind==="quote"&&["sent","accepted"].includes(x.status)?`<button class="btn btn-navy" type="button" data-toinv="${x.id}">Make invoice</button>`:""}
+    ${x.kind==="invoice"&&["sent","part_paid"].includes(x.status)?`<button class="btn btn-navy" type="button" data-pay="${x.id}">Record payment</button>`:""}
+    ${x.status!=="cancelled"&&x.status!=="paid"?`<button class="btn" type="button" data-canceldoc="${x.id}">Cancel</button>`:""}</div><div data-payform="${x.id}"></div></article>`).join(""):`<p class="hint">No documents yet.</p>`);
+}
+function docEditor(kind,src){const d=src||{};const isR=kind==="receipt";const items=(d.items&&d.items.length?d.items:[{d:"",q:1,u:""}]);
+  const today=new Date().toISOString().slice(0,10);
+  $("#docEditor").innerHTML=`<form class="dash-card form" id="docForm" novalidate><h2>${d.id?"Edit":"New"} ${DOC_KIND[kind].toLowerCase()}${d.number?" "+d.number:""}</h2>
+   <div class="f2"><div class="fld"><label>${isR?"Received from":kind==="quote"?"Quote to":"Bill to"} *</label><input id="dc-name" value="${esc(d.customer_name||"")}" required></div><div class="fld"><label>Phone (WhatsApp)</label><input id="dc-phone" type="tel" value="${esc(d.customer_phone||"")}"></div></div>
+   <div class="f2"><div class="fld"><label>Email</label><input id="dc-email" type="email" value="${esc(d.customer_email||"")}"></div><div class="fld"><label>Address</label><input id="dc-addr" value="${esc(d.customer_address||"")}"></div></div>
+   <div class="f2"><div class="fld"><label>Date</label><input id="dc-date" type="date" value="${d.issue_date||today}"></div>${kind==="quote"?`<div class="fld"><label>Valid until</label><input id="dc-valid" type="date" value="${d.valid_until||new Date(Date.now()+14*864e5).toISOString().slice(0,10)}"></div>`:"<div></div>"}</div>
+   ${isR?`<div class="fld"><label>Being payment for *</label><input id="dc-for" value="${esc(d.payment_for||"")}" placeholder="e.g. The Calm &amp; Organised Mum Planner"></div>
+     <div class="f2"><div class="fld"><label>Amount received (K) *</label><input id="dc-amt" type="number" min="0" step="0.01" value="${d.amount_paid??""}"></div><div class="fld"><label>Balance still owed (K)</label><input id="dc-bal" type="number" min="0" step="0.01" value="${d.balance??""}"></div></div>
+     <div class="f2"><div class="fld"><label>Payment method</label><select id="dc-meth">${PAY_METHODS.map(m=>`<option${d.payment_method===m?" selected":""}>${m}</option>`).join("")}</select></div><div class="fld"><label>Transaction / ref no.</label><input id="dc-txn" value="${esc(d.txn_ref||"")}"></div></div>
+     <div class="fld"><label>Received by</label><input id="dc-by" value="${esc(d.received_by||"Lisa P Mwale Seta")}"></div>`
+   :`<div class="fld"><label>Items</label><div id="dc-items" style="display:grid;gap:8px">${items.map(docItemRow).join("")}</div><button class="btn" type="button" id="dc-add" style="justify-self:start;margin-top:8px">+ Add item</button></div>
+     <div class="f2"><div class="fld"><label>Discount (K)</label><input id="dc-disc" type="number" min="0" step="0.01" value="${d.discount||""}"></div><div class="fld"><label>Prices are</label><select id="dc-vat"><option value="none"${d.vat_mode==="none"||!d.vat_mode?" selected":""}>VAT not applicable</option><option value="excl"${d.vat_mode==="excl"?" selected":""}>Exclusive of VAT</option><option value="incl"${d.vat_mode==="incl"?" selected":""}>Inclusive of VAT</option></select></div></div>
+     <p class="small" id="dc-tot" style="font-size:1rem"></p>
+     <div class="fld"><label>${kind==="quote"?"Notes / terms":"Payment details / notes"}</label><textarea id="dc-notes" placeholder="${kind==="quote"?"e.g. 50% deposit to start. Two rounds of revisions included.":"e.g. MTN MoMo 076 492 2544 (Lisa Seta). Use the invoice number as reference."}">${esc(d.notes||"")}</textarea></div>`}
+   <div class="adm-acts"><button class="btn btn-gold" type="submit">${d.id?"Save changes":"Create "+DOC_KIND[kind].toLowerCase()}</button><button class="btn" type="button" id="dc-cancel">Close</button></div><p class="form-msg" id="dc-msg" style="min-height:0"></p></form>`;
+  const f=$("#docForm");f.dataset.kind=kind;f.dataset.id=d.id||"";f.dataset.req=d.request_id||"";
+  const sync=()=>{if(isR)return;let s=0;$$("#dc-items .dc-row").forEach(r=>{const q=+r.querySelector(".dq").value||0,u=+r.querySelector(".du").value||0;s+=q*u;r.querySelector(".dl").textContent=kw(q*u)||"K0";});const disc=Math.min(+$("#dc-disc").value||0,s);$("#dc-tot").innerHTML=`Subtotal <b>${kw(s)||"K0"}</b> · Discount ${kw(disc)||"K0"} · <b>Total ${kw(s-disc)||"K0"}</b>`;};
+  f.addEventListener("input",sync);sync();
+  if(!isR)$("#dc-add").onclick=()=>{$("#dc-items").insertAdjacentHTML("beforeend",docItemRow({d:"",q:1,u:""}));};
+  f.addEventListener("click",e=>{const x=e.target.closest("[data-rmitem]");if(x){x.closest(".dc-row").remove();sync();}});
+  $("#dc-cancel").onclick=()=>{$("#docEditor").innerHTML="";};
+  f.onsubmit=async e=>{e.preventDefault();const msg=$("#dc-msg");msg.textContent="";const name=$("#dc-name").value.trim();if(!name){msg.textContent="Add the customer's name.";return;}
+    const p={kind,id:f.dataset.id||null,request_id:f.dataset.req||null,customer_name:name,customer_phone:$("#dc-phone").value,customer_email:$("#dc-email").value,customer_address:$("#dc-addr").value,issue_date:$("#dc-date").value,valid_until:kind==="quote"?$("#dc-valid").value:null};
+    if(isR){Object.assign(p,{payment_for:$("#dc-for").value,amount_paid:$("#dc-amt").value,balance:$("#dc-bal").value,payment_method:$("#dc-meth").value,txn_ref:$("#dc-txn").value,received_by:$("#dc-by").value});if(!(+p.amount_paid>0)){msg.textContent="Enter the amount received.";return;}}
+    else{p.items=$$("#dc-items .dc-row").map(r=>({d:r.querySelector(".dd").value,q:r.querySelector(".dq").value,u:r.querySelector(".du").value})).filter(x=>x.d.trim());if(!p.items.length){msg.textContent="Add at least one item.";return;}p.discount=$("#dc-disc").value;p.vat_mode=$("#dc-vat").value;p.notes=$("#dc-notes").value;}
+    const btn=f.querySelector("[type=submit]");busyBtn(btn,true,"Saving…");const {data,error}=await sb.rpc("admin_save_document",{p});busyBtn(btn,false);
+    if(error){msg.textContent=friendlyErr(error);return;}toast(`${data.number} saved. Tap "Send on WhatsApp" to share it.`);$("#docEditor").innerHTML="";renderAdminDocs();};
+  f.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});}
+function docItemRow(x){return `<div class="dc-row" style="display:grid;grid-template-columns:64px 1fr auto auto;gap:6px;align-items:center;padding-bottom:8px;border-bottom:1px dashed var(--line,#ddd)"><input class="dd" style="grid-column:1/-1" placeholder="Description (e.g. Logo design)" value="${esc(x.d||"")}"><input class="dq" type="number" min="0" step="1" value="${x.q??1}" aria-label="Quantity" title="Quantity"><input class="du" type="number" min="0" step="0.01" placeholder="Unit price (K)" value="${x.u??""}" aria-label="Unit price (K)"><span class="dl small" style="min-width:64px;text-align:right"></span><button type="button" class="btn" data-rmitem aria-label="Remove item" style="padding:6px 10px">✕</button></div>`;}
+async function docClick(e){const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.newdoc){docEditor(t.dataset.newdoc);return;}
+  if(t.dataset.fromreq){const r=reqCache.find(x=>x.id===t.dataset.fromreq);docEditor("quote",{request_id:r.id,customer_name:r.name+(r.business?" ("+r.business+")":""),customer_phone:r.phone,items:(r.services?r.services.split(/,\s*/):[""]).map(s=>({d:s,q:1,u:""}))});return;}
+  if(t.dataset.reqclose){await sb.rpc("admin_quote_request_status",{p_id:t.dataset.reqclose,p_status:"closed"});renderAdminDocs();return;}
+  if(t.dataset.editdoc){const d=docCache.find(x=>x.id===t.dataset.editdoc);docEditor(d.kind,d);return;}
+  if(t.dataset.toinv){busyBtn(t,true,"Creating…");const {data,error}=await sb.rpc("admin_quote_to_invoice",{p_id:t.dataset.toinv});busyBtn(t,false);if(error){toast(friendlyErr(error));return;}toast(`Invoice ${data.number} created.`);renderAdminDocs();return;}
+  if(t.dataset.canceldoc){if(!confirm("Cancel this document? It stays in your records, marked as cancelled."))return;await sb.rpc("admin_document_status",{p_id:t.dataset.canceldoc,p_status:"cancelled"});renderAdminDocs();return;}
+  if(t.dataset.pay){const inv=docCache.find(x=>x.id===t.dataset.pay);const paid=docCache.filter(x=>x.parent_id===inv.id&&x.kind==="receipt"&&x.status!=="cancelled").reduce((a,x)=>a+Number(x.amount_paid||0),0);const due=Math.max(0,Number(inv.total)-paid);
+    const box=document.querySelector(`[data-payform="${inv.id}"]`);box.innerHTML=`<form class="form" style="background:var(--paper,#f6f7fb);padding:12px;border-radius:14px;margin-top:6px"><div class="f2"><div class="fld"><label>Amount paid (K)</label><input class="pa" type="number" min="0" step="0.01" value="${due}"></div><div class="fld"><label>Method</label><select class="pm">${PAY_METHODS.map(m=>`<option>${m}</option>`).join("")}</select></div></div><div class="f2"><div class="fld"><label>Transaction / ref no.</label><input class="pt"></div><div class="fld"><label>Date</label><input class="pd" type="date" value="${new Date().toISOString().slice(0,10)}"></div></div><button class="btn btn-gold" type="submit">Save payment &amp; create receipt</button></form>`;
+    box.querySelector("form").onsubmit=async ev=>{ev.preventDefault();const b=ev.target.querySelector("button");busyBtn(b,true,"Saving…");const {data,error}=await sb.rpc("admin_record_payment",{p_invoice:inv.id,p_amount:+box.querySelector(".pa").value,p_method:box.querySelector(".pm").value,p_txn:box.querySelector(".pt").value,p_date:box.querySelector(".pd").value,p_received_by:"Lisa P Mwale Seta"});busyBtn(b,false);
+      if(error){toast(friendlyErr(error));return;}toast(`Receipt ${data.number} created.`);renderAdminDocs();};return;}
 }
 async function renderAdminReviews(){
   const el=$("#admList");el.innerHTML=`<p class="hint">Loading reviews…</p>`;

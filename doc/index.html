@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ServiceLink Business Solutions</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">
+<style>
+:root{--navy:#0A1F44;--gold:#C9A227;--gold2:#B08A2E;--ink:#1B2433;--muted:#6B7385;--line:#D9DEE8;--soft:#F3F5FA}
+*{box-sizing:border-box;margin:0}
+body{font-family:Figtree,system-ui,sans-serif;background:#E9ECF2;color:var(--ink);padding:24px 12px 60px}
+.bar{max-width:820px;margin:0 auto 14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.btn{font:600 15px Figtree,sans-serif;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;background:var(--navy);color:#fff;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.paper{max-width:820px;margin:0 auto;background:#fff;box-shadow:0 20px 50px -20px rgba(10,31,68,.35);position:relative;overflow:hidden}
+.in{padding:44px 48px 28px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.brand{display:flex;gap:12px;align-items:center}
+.brand img{width:62px;height:62px}
+.brand b{font:800 28px Poppins,sans-serif;color:var(--navy);letter-spacing:-.5px}.brand b span{color:var(--gold2)}
+.brand small{display:block;font:600 10px Poppins,sans-serif;letter-spacing:.32em;color:var(--muted);margin-top:2px}
+.title{text-align:right}.title h1{font:800 40px Poppins,sans-serif;color:var(--navy);letter-spacing:1px;line-height:1}
+.title .no{font:600 14px Poppins,sans-serif;color:var(--muted);margin-top:6px}.title .no b{color:var(--gold2);font-size:20px;margin-left:6px}
+.rule{height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));margin:18px 0 10px}
+.co{text-align:center;font-size:12px;color:var(--muted);line-height:1.6}.co b{color:var(--ink)}
+.meta{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin-top:26px}
+.lbl{font:700 11px Poppins,sans-serif;letter-spacing:.18em;color:var(--gold2);text-transform:uppercase;margin-bottom:6px}
+.who{font-size:17px;font-weight:700}.sub{font-size:14px;color:var(--muted);line-height:1.5}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}.kv span{font:700 11px Poppins,sans-serif;letter-spacing:.14em;color:var(--gold2);text-transform:uppercase;padding-top:2px}
+table{width:100%;border-collapse:collapse;margin-top:26px;font-size:14px}
+th{background:var(--navy);color:#fff;font:600 11px Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:11px 12px;text-align:left}
+th.r,td.r{text-align:right}td{padding:12px;border-bottom:1px solid var(--line)}td.n{color:var(--muted);width:34px}
+.sum{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;margin-top:20px;align-items:start}
+.notes{background:var(--soft);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.55;white-space:pre-line;min-height:70px}
+.tot div{display:flex;justify-content:space-between;padding:7px 4px;font-size:14px}.tot div span{font:700 11px Poppins,sans-serif;letter-spacing:.14em;color:var(--gold2);text-transform:uppercase;padding-top:2px}
+.tot .big{background:var(--navy);color:#fff;border-radius:10px;padding:13px 16px;margin-top:6px;font-size:18px;font-weight:800}.tot .big span{color:#F3D98F}
+.row{margin-top:22px;font-size:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.chk{display:inline-flex;gap:6px;align-items:center;margin-right:10px}.chk i{width:15px;height:15px;border:1.5px solid var(--navy);border-radius:3px;display:inline-grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:var(--navy)}
+.rec{margin-top:26px;display:grid;gap:0}.rec>div{display:grid;grid-template-columns:240px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rec span{font:700 11px Poppins,sans-serif;letter-spacing:.16em;color:var(--gold2);text-transform:uppercase}.rec b{font-size:16px}
+.rec .chk{font:500 14px Figtree,sans-serif;letter-spacing:0;color:var(--ink);text-transform:none}
+.amtbox{border:2px solid var(--navy);border-radius:12px;padding:12px 18px;text-align:right}.amtbox span{font:700 11px Poppins,sans-serif;letter-spacing:.14em;color:var(--gold2)}.amtbox b{display:block;font:800 28px Poppins,sans-serif;color:var(--navy)}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:34px;font-size:13px;color:var(--muted)}.sig div{border-top:1.5px solid var(--ink);padding-top:8px}.sig b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.thanks{text-align:center;font-style:italic;color:var(--muted);margin-top:26px;font-size:14px}
+.foot{background:var(--navy);color:#fff;text-align:center;font:600 12px Poppins,sans-serif;letter-spacing:.5em;padding:14px}
+.stamp{position:absolute;top:150px;right:40px;transform:rotate(-12deg);border:4px solid;border-radius:12px;padding:6px 18px;font:800 30px Poppins,sans-serif;letter-spacing:.12em;opacity:.8}
+.stamp.paid,.stamp.accepted{color:#1F7A4D;border-color:#1F7A4D}.stamp.cancelled{color:#A32D2D;border-color:#A32D2D}.stamp.part{color:#B07A12;border-color:#B07A12}
+.accept{max-width:820px;margin:16px auto 0;background:#fff;border-radius:16px;padding:20px;display:grid;gap:10px;box-shadow:0 10px 30px -18px rgba(10,31,68,.4)}
+.accept input{font:16px Figtree,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;width:100%}
+.msg{max-width:820px;margin:60px auto;background:#fff;border-radius:16px;padding:32px;text-align:center}
+@media (max-width:640px){.in{padding:26px 18px 20px}.top{flex-direction:column}.title{text-align:left}.meta,.sum,.sig{grid-template-columns:1fr}.rec>div{grid-template-columns:1fr;gap:4px}.brand b{font-size:24px}.title h1{font-size:32px}th,td{padding:9px 6px}.stamp{top:110px;right:14px;font-size:22px}}
+@media print{@page{size:A4;margin:10mm}body{background:#fff;padding:0}.bar,.accept,.noprint{display:none!important}.paper{box-shadow:none;max-width:none}th,.tot .big,.foot{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div id="app"><div class="msg">Loading your document…</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script>
+const SB_URL="https://lhzqthvzsiiceipznaoc.supabase.co",SB_KEY="sb_publishable_bcaNthjP9jF_FcvK9RBlww__-72Xf80";
+const T=new URLSearchParams(location.search).get("t")||"";
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const day=d=>{if(!d)return"";const x=new Date(d+(String(d).length===10?"T00:00:00":""));return x.toLocaleDateString("en-GB",{day:"2-digit",month:"2-digit",year:"numeric"});};
+const NAMES={quote:"QUOTATION",invoice:"INVOICE",receipt:"RECEIPT"};
+const METHODS=["Cash","Airtel Money","MTN MoMo","Zamtel Kwacha","Bank transfer"];
+function words(n){n=Math.round(Number(n||0)*100);let k=Math.floor(n/100),ng=n%100;
+  const a=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"],t=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+  const h=x=>{let s="";if(x>=100){s+=a[Math.floor(x/100)]+" Hundred";x%=100;if(x)s+=" and ";}if(x>=20){s+=t[Math.floor(x/10)];if(x%10)s+="-"+a[x%10];}else if(x)s+=a[x];return s;};
+  const w=x=>{if(!x)return"Zero";const p=[[1e9,"Billion"],[1e6,"Million"],[1e3,"Thousand"]];let s="";for(const [v,nm] of p){if(x>=v){s+=h(Math.floor(x/v))+" "+nm+" ";x%=v;}}if(x){if(s&&x<100)s+="and ";s+=h(x);}return s.trim();};
+  return w(k)+" Kwacha"+(ng?" and "+w(ng)+" Ngwee":"")+" only";}
+function head(d){return `<div class="top"><div class="brand"><img src="/img/icon-192.png" alt=""><div><b>Service<span>Link</span></b><small>BUSINESS SOLUTIONS</small></div></div>
+  <div class="title"><h1>${NAMES[d.kind]}</h1><div class="no">No.<b>${esc(d.number)}</b></div></div></div><div class="rule"></div>
+  <div class="co"><b>SERVICELINK BUSINESS SOLUTIONS</b> • 37112 Rockfield Chalala, Lusaka, Zambia<br>097 965 0844 • WhatsApp 076 492 2544 • servicelinkzm@gmail.com<br><b>TPIN: 1007565770 • PACRA Reg. No.: 320261079964</b></div>`;}
+function cust(d){return `<div class="who">${esc(d.customer_name)}</div><div class="sub">${[d.customer_address,d.customer_phone,d.customer_email].filter(Boolean).map(esc).join("<br>")}</div>`;}
+function itemsTable(d){return `<table><thead><tr><th>#</th><th>Description</th><th class="r">Qty</th><th class="r">Unit price (ZMW)</th><th class="r">Amount (ZMW)</th></tr></thead><tbody>${(d.items||[]).map((x,i)=>`<tr><td class="n">${i+1}</td><td>${esc(x.d)}</td><td class="r">${Number(x.q)}</td><td class="r">${money(x.u)}</td><td class="r">${money(x.q*x.u)}</td></tr>`).join("")}</tbody></table>`;}
+function totals(d){return `<div class="tot"><div><span>Subtotal (ZMW)</span><b>${money(d.subtotal)}</b></div><div><span>Discount (ZMW)</span><b>${money(d.discount)}</b></div><div class="big"><span>TOTAL (ZMW)</span>${money(d.total)}</div></div>`;}
+function methods(sel){return METHODS.map(m=>`<span class="chk"><i>${sel===m?"✓":""}</i>${m}</span>`).join("")+(sel&&!METHODS.includes(sel)?`<span class="chk"><i>✓</i>${esc(sel)}</span>`:"");}
+function stamp(d){const s=d.status;if(s==="cancelled")return`<div class="stamp cancelled">CANCELLED</div>`;if(d.kind==="invoice"&&s==="paid")return`<div class="stamp paid">PAID</div>`;if(d.kind==="invoice"&&s==="part_paid")return`<div class="stamp part">PART PAID</div>`;if(d.kind==="quote"&&(s==="accepted"||s==="invoiced"))return`<div class="stamp accepted">ACCEPTED</div>`;return"";}
+function render(d){let body="";
+  if(d.kind==="receipt"){body=`<div class="meta"><div class="kv"><span>Date</span><b>${day(d.issue_date)}</b></div><div class="amtbox"><span>AMOUNT (ZMW)</span><b>${money(d.amount_paid)}</b></div></div>
+    <div class="rec"><div><span>Received with thanks from</span><b>${esc(d.customer_name)}</b></div><div><span>The sum of (in words)</span><b>${words(d.amount_paid)}</b></div>
+    <div><span>Being payment for</span><b>${esc(d.payment_for||"")}</b></div><div><span>Payment method</span><div>${methods(d.payment_method)}</div></div>
+    <div><span>Invoice / ref no.</span><b>${esc(d.parent_number||"-")}</b></div><div><span>Transaction / ref no.</span><b>${esc(d.txn_ref||"-")}</b></div>
+    <div><span>Balance outstanding (ZMW)</span><b>${d.balance!=null?money(d.balance):"-"}</b></div></div>
+    <div class="sig"><div><b>${esc(d.received_by||"")}</b>Received by (name &amp; signature)</div><div><b>&nbsp;</b>Company stamp</div></div><p class="thanks">Thank you for your payment.</p>`;}
+  else{const q=d.kind==="quote";body=`<div class="meta"><div><div class="lbl">${q?"Quote to":"Bill to"}</div>${cust(d)}</div><div class="kv"><span>Date</span><b>${day(d.issue_date)}</b>${q&&d.valid_until?`<span>Valid until</span><b>${day(d.valid_until)}</b>`:""}<span>Ref / order no.</span><b>${esc(d.parent_number||"-")}</b></div></div>
+    ${itemsTable(d)}<div class="sum"><div><div class="lbl">${q?"Notes / terms":"Payment details / notes"}</div><div class="notes">${esc(d.notes||(q&&d.valid_until?"Valid until "+day(d.valid_until)+". Prices in ZMW.":""))}</div></div>${totals(d)}</div>
+    ${q?`<div class="row"><span class="lbl" style="margin:0">Prices are</span>${[["excl","Exclusive of VAT"],["incl","Inclusive of VAT"],["none","VAT not applicable"]].map(([k,l])=>`<span class="chk"><i>${d.vat_mode===k?"✓":""}</i>${l}</span>`).join("")}</div>`
+      :`<div class="row"><span class="lbl" style="margin:0">Payment method</span>${methods(null)}</div><div class="row"><span class="lbl" style="margin:0">Payment terms</span>Payment is due on receipt of this invoice unless otherwise agreed in writing.</div>`}
+    <div class="sig"><div><b>Lisa P Mwale Seta</b>Prepared by</div><div><b>${q&&d.accepted_name?esc(d.accepted_name)+" · "+day(String(d.accepted_at).slice(0,10)):"&nbsp;"}</b>${q?"Client acceptance (signature &amp; date)":"Authorised signature"}</div></div>
+    <p class="thanks">${q?"We look forward to working with you.":"Thank you for choosing ServiceLink."}</p>`;}
+  document.title=`${NAMES[d.kind][0]+NAMES[d.kind].slice(1).toLowerCase()} ${d.number} · ServiceLink`;
+  const canAccept=d.kind==="quote"&&d.status==="sent"&&!(d.valid_until&&new Date(d.valid_until+"T23:59:59")<new Date());
+  document.getElementById("app").innerHTML=`<div class="bar"><a class="btn ghost" href="/">← servicelinkzm.com</a><button class="btn gold" type="button" onclick="window.print()">⬇ Download PDF</button></div>
+   <div class="paper">${stamp(d)}<div class="in">${head(d)}${body}</div><div class="foot">DISCOVER. CONNECT. GROW.</div></div>
+   ${canAccept?`<form class="accept" id="acc"><b style="font-size:18px">Happy with this quotation?</b><span style="color:var(--muted)">Type your full name to accept it. We'll then send your invoice.</span><input id="accName" placeholder="Your full name" autocomplete="name"><button class="btn gold" type="submit" style="justify-self:start">Accept quotation</button><span id="accMsg" style="color:#A32D2D"></span></form>`:""}
+   <p class="noprint" style="text-align:center;color:var(--muted);font-size:13px;margin-top:14px">Tip: tap "Download PDF", then choose "Save as PDF".</p>`;
+  const f=document.getElementById("acc");if(f)f.onsubmit=async e=>{e.preventDefault();const n=document.getElementById("accName").value.trim(),m=document.getElementById("accMsg");if(n.length<2){m.textContent="Please type your full name.";return;}
+    const b=f.querySelector("button");b.disabled=true;b.textContent="Accepting…";const {data,error}=await sb.rpc("accept_quote",{p_token:T,p_name:n});
+    if(error||!data||!data.ok){b.disabled=false;b.textContent="Accept quotation";m.textContent=data&&data.reason==="expired"?"This quotation has expired. Please contact us for an updated one.":"Sorry, that didn't work. Please try again or WhatsApp 076 492 2544.";return;}
+    load();};}
+let sb=null;try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});}catch(e){}
+async function load(){const app=document.getElementById("app");
+  if(!sb||!/^[0-9a-f-]{36}$/i.test(T)){app.innerHTML=`<div class="msg"><h2>Document not found</h2><p style="color:var(--muted);margin-top:8px">Please check the link, or WhatsApp us on 076 492 2544.</p></div>`;return;}
+  const {data,error}=await sb.rpc("get_document",{p_token:T});
+  if(error||!data){app.innerHTML=`<div class="msg"><h2>Document not found</h2><p style="color:var(--muted);margin-top:8px">Please check the link, or WhatsApp us on 076 492 2544.</p></div>`;return;}
+  render(data);}
+load();
+</script>
+</body>
+</html>
