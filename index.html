@@ -490,6 +490,7 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
 .leo-fab:hover{transform:translateY(-2px)}
 .leo-fab::after{content:"Chat";position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);background:#C9962B;color:#0B1F3F;font-family:inherit;font-weight:700;font-size:.9rem;line-height:1;padding:8px 14px;border-radius:999px;box-shadow:0 8px 18px -8px rgba(11,31,63,.6);white-space:nowrap}
 .leo-fab[aria-expanded="true"]::after{display:none}.leo-fab:focus-visible{outline:3px solid #0b2a6b;outline-offset:3px}
+body.tray-on .leo-tip{display:none!important}
 .leo-tip{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:90;background:#0B1F3F;color:#fff;border-radius:14px;padding:8px 12px;font-size:.85rem;box-shadow:0 10px 22px -10px rgba(0,0,0,.5);pointer-events:none;opacity:0;transform:translateX(6px);transition:.3s}
 .leo-tip.on{opacity:1;transform:none}
 .leo-panel{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:91;width:min(380px,calc(100vw - 24px));max-height:min(620px,calc(100vh - 120px));display:flex;flex-direction:column;background:#fff;color:#1b2333;border-radius:22px;box-shadow:0 30px 60px -20px rgba(11,31,63,.55),0 0 0 1px rgba(11,31,63,.08);overflow:hidden}
@@ -541,9 +542,21 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
 .sol details[open] summary::after{content:"–"}
 .sol ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 .sol li{font-size:.8rem;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.sol .opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.opt-chip{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.82rem;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px 6px 10px;cursor:pointer;color:var(--ink,#14213D);text-align:left;transition:background .2s,border-color .2s}
+.opt-chip:hover{border-color:var(--gold)}
+.opt-chip .on-ic{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:.62rem;color:transparent;flex:none}
+.opt-chip .pr{font-weight:700;color:var(--gold-ink);font-size:.76rem;white-space:nowrap}
+.opt-chip[aria-pressed="true"]{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+.opt-chip[aria-pressed="true"] .on-ic{background:var(--gold);border-color:var(--gold);color:var(--navy-900)}
+.opt-chip[aria-pressed="true"] .pr{color:#F3D98F}
+.q-sel{display:grid;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.q-row{display:grid;grid-template-columns:1fr auto 26px;gap:10px;align-items:center;font-size:.88rem;color:var(--ink,#14213D)}
+.q-row button{border:0;background:none;cursor:pointer;color:var(--muted);font-size:.85rem}
+.q-tot{border-top:1px solid var(--line);padding-top:6px;margin-top:2px;font-weight:700}
 .sol .gtk{font-size:.82rem;color:var(--muted);background:#FBF6E9;border:1px solid #EEDFB4;border-radius:10px;padding:10px 12px;margin-top:10px}
 .sol .add{margin-top:auto;align-self:flex-start;border:1.5px solid var(--navy-900);background:transparent;border-radius:999px;padding:8px 14px;font-weight:600;font-size:.86rem;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
-.sol.on .add{background:var(--navy-900);color:var(--white)}
+.sol .add[aria-pressed="true"]{background:var(--navy-900);color:var(--white)}
 .tray{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;background:var(--navy-950);color:var(--white);border-radius:999px;padding:8px 8px 8px 20px;display:flex;gap:14px;align-items:center;box-shadow:0 20px 40px -12px rgba(6,19,48,.55);max-width:calc(100% - 32px)}
 .tray span{font-size:.92rem;white-space:nowrap}
 .tray .btn{padding:10px 16px;font-size:.9rem}
@@ -634,6 +647,7 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
 .values span{font-size:.9rem;color:var(--muted)}
 
 /* misc */
+@media (max-width:720px){.tray{left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:none;max-width:none;justify-content:space-between;padding-left:16px;gap:8px;font-size:.88rem}.tray .btn{padding-left:14px;padding-right:14px;white-space:nowrap}}
 .curtain{position:fixed;inset:0;z-index:90;background:var(--navy-950);transform:scaleY(0);transform-origin:bottom;display:grid;place-items:center;pointer-events:none}
 .curtain b{font-family:var(--f-display);font-weight:800;font-size:clamp(2.6rem,9vw,6rem);letter-spacing:-.04em;color:var(--gold)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--navy-950);color:var(--white);border:1px solid rgba(217,169,46,.5);border-radius:999px;padding:12px 20px;font-size:.92rem;z-index:95;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;max-width:calc(100% - 32px)}
@@ -1840,11 +1854,26 @@ $("#reqForm").addEventListener("submit",e=>{
 });
 
 /* ---------- SOLUTIONS view ---------- */
-const picked=new Set();
-$("#solGrid").innerHTML=SOL.map((s,i)=>`<article class="sol spot" id="sol-${i}" data-reveal>
+/* each option can be picked on its own; prices come from site_settings.sol_prices (set in admin) */
+const picked=new Map();
+let SOLP={};
+function optSplit(raw){const m=String(raw).match(/^(.*?)(?::\s*|\s+\+)K([\d,]+)\s*$/);return m?{name:m[1].trim(),def:+m[2].replace(/,/g,"")}:{name:String(raw),def:null};}
+function optPrice(name,def){const v=SOLP[name];
+  if(v&&+v.p>0)return {p:+v.p,f:!!v.f};return def?{p:def,f:false}:null;}
+function priceTxt(pr){return pr?(pr.f?"from ":"")+kw(pr.p):"Price on request";}
+function solOpts(i){return SOL[i].items.map(optSplit);}
+function drawSol(){
+  $("#solGrid").innerHTML=SOL.map((s,i)=>`<article class="sol spot${[...picked.values()].some(x=>x.i===i)?" on":""}" id="sol-${i}" data-reveal>
   <span class="tag">${s.g}</span><h3>${s.t}</h3><p>${s.d}</p>
-  <details><summary>${s.items.length} options</summary><ul>${s.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="gtk" style="white-space:pre-line"><b>Good to know.</b> ${esc(s.n)}</div></details>
-  <button class="add" type="button" data-add="${i}" aria-pressed="false">${icon("i-check")} <span>Add to quote</span></button></article>`).join("");
+  <details${[...picked.values()].some(x=>x.i===i)?" open":""}><summary>Choose from ${s.items.length} options</summary><div class="opts">${solOpts(i).map(o=>{const k=i+"|"+o.name,pr=optPrice(o.name,o.def);
+    return `<button type="button" class="opt-chip" data-opt="${esc(k)}" aria-pressed="${picked.has(k)}"><span class="on-ic" aria-hidden="true">✓</span><span class="nm">${esc(o.name)}</span><span class="pr">${priceTxt(pr)}</span></button>`;}).join("")}</div>
+  <div class="gtk" style="white-space:pre-line"><b>Good to know.</b> ${esc(s.n)}</div></details>
+  <button class="add" type="button" data-add="${i}" aria-pressed="${picked.has(i+"|*")}">${icon("i-check")} <span>${picked.has(i+"|*")?"Added":"Not sure? Ask about this service"}</span></button></article>`).join("");
+}
+drawSol();
+/* once prices load, update the price labels in place */
+function refreshSolPrices(){$$("#solGrid [data-opt]").forEach(c=>{const k=c.dataset.opt,i=+k.split("|")[0],name=k.slice(k.indexOf("|")+1),o=solOpts(i).find(x=>x.name===name);c.querySelector(".pr").textContent=priceTxt(optPrice(name,o&&o.def));});syncTray();}
+setTimeout(()=>getSettings().then(st=>{SOLP=(st&&st.sol_prices)||{};refreshSolPrices();}),0);
 let curPillar="All";
 $("#pillars").innerHTML=["All",...PILLARS].map(x=>`<button class="chip" type="button" data-pillar="${esc(x)}" aria-pressed="${x==="All"}">${esc(x)}</button>`).join("");
 $("#pillars").addEventListener("click",e=>{const b=e.target.closest("[data-pillar]");if(!b)return;curPillar=b.dataset.pillar;
@@ -1852,28 +1881,47 @@ $("#pillars").addEventListener("click",e=>{const b=e.target.closest("[data-pilla
   const shown=[];SOL.forEach((s,i)=>{const el=$("#sol-"+i);const on=curPillar==="All"||s.g===curPillar;el.hidden=!on;if(on)shown.push(el);});
   if(HAS_G&&!RM)gsap.from(shown,{y:20,opacity:0,duration:.45,stagger:.05,ease:"power2.out",clearProps:"opacity,transform"});
   if(window.ScrollTrigger)ScrollTrigger.refresh();});
+function pickedList(){return [...picked.values()].map(x=>{const pr=x.name==="*"?null:optPrice(x.name,x.def);return {...x,label:x.name==="*"?SOL[x.i].t+" (not sure which option)":x.name,pr};});}
+function estimate(){let t=0,from=false,ask=false;pickedList().forEach(x=>{if(x.pr){t+=x.pr.p;if(x.pr.f)from=true;}else ask=true;});return {t,from,ask};}
 function syncTray(){
-  const n=picked.size, tray=$("#tray");
-  $("#trayText").textContent=n+(n===1?" service":" services")+" selected";
-  const was=!tray.hidden; tray.hidden=n===0||currentView!=="solutions";
+  const n=picked.size, tray=$("#tray"), est=estimate();
+  $("#trayText").innerHTML=`${n} selected${est.t?` · <b>${est.from?"from ":""}${kw(est.t)}</b>`:""}`;
+  const was=!tray.hidden; tray.hidden=n===0||currentView!=="solutions";document.body.classList.toggle("tray-on",!tray.hidden);
   if(!tray.hidden&&!was&&HAS_G&&!RM)gsap.from(tray,{y:80,duration:.5,ease:"back.out(1.6)"});
-  $("#quotePicked").textContent=n?"Selected: "+[...picked].map(i=>SOL[i].t).join(", "):"Pick services above, or describe what you need below.";
+  const L=pickedList();
+  $("#quotePicked").innerHTML=n?`<span style="display:block;margin-bottom:6px">Your selection:</span><span class="q-sel">${L.map(x=>`<span class="q-row"><span>${esc(x.label)}</span><b>${priceTxt(x.pr)}</b><button type="button" data-unpick="${esc(x.i+"|"+x.name)}" aria-label="Remove ${esc(x.label)}">✕</button></span>`).join("")}
+    <span class="q-row q-tot"><span>Estimated total</span><b>${est.t?(est.from?"from ":"")+kw(est.t):"To be quoted"}</b><span></span></span></span><span class="small" style="display:block;margin-top:6px">${est.ask?"Some options are priced on request. ":""}Final prices are confirmed in your quotation.</span>`
+    :"Pick options above, or describe what you need below.";
 }
+function togglePick(k,i,name,def){if(picked.has(k))picked.delete(k);else picked.set(k,{i,name,def});}
 $("#solGrid").addEventListener("click",e=>{
-  const b=e.target.closest("[data-add]");if(!b)return;const i=+b.dataset.add, card=b.closest(".sol");
-  if(picked.has(i)){picked.delete(i);}else{picked.add(i);}
-  const on=picked.has(i);card.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.querySelector("span").textContent=on?"Added":"Add to quote";
+  const c=e.target.closest("[data-opt]");
+  if(c){const k=c.dataset.opt,i=+k.split("|")[0],name=k.slice(k.indexOf("|")+1),o=solOpts(i).find(x=>x.name===name);
+    togglePick(k,i,name,o&&o.def);c.setAttribute("aria-pressed",picked.has(k));
+    $("#sol-"+i).classList.toggle("on",[...picked.values()].some(x=>x.i===i));
+    if(HAS_G&&!RM)gsap.fromTo(c,{scale:.92},{scale:1,duration:.45,ease:"elastic.out(1,.45)"});syncTray();return;}
+  const b=e.target.closest("[data-add]");if(!b)return;const i=+b.dataset.add, card=b.closest(".sol"),k=i+"|*";
+  togglePick(k,i,"*",null);
+  const on=picked.has(k);card.classList.toggle("on",[...picked.values()].some(x=>x.i===i));b.setAttribute("aria-pressed",on);b.querySelector("span").textContent=on?"Added":"Not sure? Ask about this service";
   if(HAS_G&&!RM)gsap.fromTo(b,{scale:.9},{scale:1,duration:.5,ease:"elastic.out(1,.4)"});
   syncTray();
 });
+$("#quotePicked").addEventListener("click",e=>{const b=e.target.closest("[data-unpick]");if(!b)return;const k=b.dataset.unpick;picked.delete(k);
+  const i=+k.split("|")[0];const el=$("#sol-"+i);
+  if(el){const c=el.querySelector(`[data-opt="${CSS.escape(k)}"]`);if(c)c.setAttribute("aria-pressed","false");
+    const a=el.querySelector("[data-add]");if(k.endsWith("|*")&&a){a.setAttribute("aria-pressed","false");a.querySelector("span").textContent="Not sure? Ask about this service";}
+    el.classList.toggle("on",[...picked.values()].some(x=>x.i===i));}
+  syncTray();});
 $("#trayGo").addEventListener("click",e=>{e.preventDefault();$("#quoteSec").scrollIntoView({behavior:RM?"auto":"smooth"});setTimeout(()=>$("#q-name").focus({preventScroll:true}),600);});
 $("#quoteForm").addEventListener("submit",e=>{
   e.preventDefault();if(!check(e.target))return;
   const r=ref("SLB");
-  const svcs=[...picked].map(i=>SOL[i].t);
-  const m=`Hello ServiceLink Business Solutions, I would like a quote.\n\nRef: ${r}\nServices: ${svcs.length?svcs.join(", "):"Not sure yet, please recommend"}\nDetails: ${$("#q-details").value.trim()}\nNeeded by: ${$("#q-when").value?fmtDate($("#q-when").value):"Flexible"}\nName: ${$("#q-name").value.trim()}\nBusiness: ${$("#q-biz").value.trim()||"-"}\nPhone: ${$("#q-phone").value.trim()}`;
-  try{if(sb)sb.rpc("submit_quote_request",{p_ref:r,p_name:$("#q-name").value.trim(),p_phone:$("#q-phone").value.trim(),p_business:$("#q-biz").value.trim()||null,p_services:svcs.join(", ")||null,p_details:$("#q-details").value.trim(),p_needed_by:$("#q-when").value||null}).then(()=>{},()=>{});}catch(err){}
-  showDone($("#quoteDone"),$("#quoteFormWrap"),r,"Your quote request is ready",m,"Send it on WhatsApp and we will recommend the right service and confirm the price.",()=>{});
+  const L=pickedList(),est=estimate();
+  const lines=L.map(x=>`- ${x.label}: ${priceTxt(x.pr)}`);
+  const svcSave=L.map(x=>x.pr?`${x.label} (${x.pr.f?"from ":""}K${x.pr.p})`:x.label).join("; ");
+  const m=`Hello ServiceLink Business Solutions, I would like a quote.\n\nRef: ${r}\nServices:\n${lines.length?lines.join("\n"):"Not sure yet, please recommend"}${est.t?`\nEstimated total: ${est.from?"from ":""}${kw(est.t)}`:""}\n\nDetails: ${$("#q-details").value.trim()}\nNeeded by: ${$("#q-when").value?fmtDate($("#q-when").value):"Flexible"}\nName: ${$("#q-name").value.trim()}\nBusiness: ${$("#q-biz").value.trim()||"-"}\nPhone: ${$("#q-phone").value.trim()}`;
+  try{if(sb)sb.rpc("submit_quote_request",{p_ref:r,p_name:$("#q-name").value.trim(),p_phone:$("#q-phone").value.trim(),p_business:$("#q-biz").value.trim()||null,p_services:svcSave||null,p_details:$("#q-details").value.trim(),p_needed_by:$("#q-when").value||null}).then(()=>{},()=>{});}catch(err){}
+  showDone($("#quoteDone"),$("#quoteFormWrap"),r,"Your quote request is ready",m,"Send it on WhatsApp and we will confirm the final price in your quotation.",()=>{});
 });
 
 /* ---------- SHOP view ---------- */
@@ -2285,8 +2333,9 @@ async function renderAdmin(){
   if(adminTab==="reviews"){renderAdminReviews();return;}
   if(adminTab==="docs"){renderAdminDocs();return;}
   if(adminTab==="settings"){$("#admList").innerHTML=`<div class="dash-card" id="admPrices"><p class="hint">Loading…</p></div>
+    <div class="dash-card" id="admSolPrices"><p class="hint">Loading…</p></div>
     <div class="dash-card"><h2>Backup</h2><p class="hint">Download a copy of everything on ServiceLink (businesses, services, bookings, reviews, payments and accounts) as one file. Do this every week and keep it somewhere safe, such as your Google Drive.</p><button class="btn btn-gold" type="button" id="bkupBtn" style="justify-self:start">Download backup</button></div>`;
-    renderAdminPrices();$("#bkupBtn").onclick=()=>downloadBackup($("#bkupBtn"));return;}
+    renderAdminPrices();renderAdminSolPrices();$("#bkupBtn").onclick=()=>downloadBackup($("#bkupBtn"));return;}
   const now=Date.now();
   const rows=groups[adminTab];
   $("#admList").innerHTML=rows.length?rows.map(x=>{
@@ -2839,6 +2888,24 @@ const PAY_METHODS=["Cash","Airtel Money","MTN MoMo","Zamtel Kwacha","Bank transf
 let docCache=[],reqCache=[];
 function docLink(d){return location.origin+"/doc/?t="+d.token;}
 function docWa(d){const msg=`Hello ${d.customer_name}, here is your ${DOC_KIND[d.kind].toLowerCase()} ${d.number} from ServiceLink Business Solutions${d.kind!=="receipt"?" ("+kw(d.total)+")":""}:\n${docLink(d)}\n\nThank you.`;const n=waNum(d.customer_phone);return n?`https://wa.me/${n}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;}
+/* admin: prices for each option on the Business solutions page */
+async function renderAdminSolPrices(){const box=$("#admSolPrices");const st=await getSettings(true);
+  if(!("sol_prices" in (st||{}))){box.innerHTML=`<h2>Business solutions prices</h2><p class="form-msg">Run servicelink_option_prices.sql in Supabase first, then refresh this page.</p>`;return;}
+  const P=st.sol_prices||{};const seen=new Set();
+  box.innerHTML=`<h2>Business solutions prices</h2><p class="hint">Set a price for each option customers can pick on the Business solutions page. Leave a price empty to show "Price on request". Tick "from" when the price can go up depending on the job.</p>
+   <form id="solPriceForm" style="display:grid;gap:8px">${SOL.map((sv,i)=>{const rows=solOpts(i).filter(o=>{if(seen.has(o.name))return false;seen.add(o.name);return true;});
+     const set=rows.filter(o=>P[o.name]&&+P[o.name].p>0||o.def).length;
+     return `<details class="adm-row" style="padding:12px 14px"><summary style="cursor:pointer;font-weight:700;display:flex;justify-content:space-between;gap:10px"><span>${esc(sv.t)}</span><span class="small">${set}/${rows.length} priced</span></summary>
+      <div style="display:grid;gap:6px;margin-top:10px">${rows.map(o=>{const v=P[o.name]||{};return `<div class="sp-row" style="display:grid;grid-template-columns:1fr 110px auto;gap:8px;align-items:center"><span style="font-size:.9rem">${esc(o.name)}</span>
+        <input type="number" min="0" step="1" inputmode="numeric" data-sp="${esc(o.name)}" value="${v.p??""}" placeholder="${o.def?o.def:"K"}" aria-label="Price for ${esc(o.name)} (K)" style="padding:8px 10px">
+        <label class="small" style="display:inline-flex;gap:4px;align-items:center;white-space:nowrap"><input type="checkbox" data-spf="${esc(o.name)}" ${v.f?"checked":""}> from</label></div>`;}).join("")}</div></details>`;}).join("")}
+   <button class="btn btn-gold" type="submit" style="justify-self:start;margin-top:6px">Save prices</button></form>`;
+  $("#solPriceForm").onsubmit=async e=>{e.preventDefault();const out={};
+    $$("#solPriceForm [data-sp]").forEach(inp=>{const n=inp.dataset.sp,v=+inp.value;if(inp.value!==""&&v>0){out[n]={p:Math.round(v*100)/100};if(document.querySelector(`[data-spf="${CSS.escape(n)}"]`).checked)out[n].f=1;}});
+    const btn=e.target.querySelector("[type=submit]");busyBtn(btn,true,"Saving…");
+    const {error}=await sb.from("site_settings").update({sol_prices:out}).eq("id",1);busyBtn(btn,false);
+    if(error){toast(friendlyErr(error));return;}SOLP=out;refreshSolPrices();toast(Object.keys(out).length+" prices saved. They now show on the Business solutions page.");renderAdminSolPrices();};
+}
 async function renderAdminDocs(){
   const L=$("#admList");L.innerHTML=`<div class="dash-card"><h2>Quotations, invoices &amp; receipts</h2><p class="hint">Create a document, send its link on WhatsApp, and the customer can view, download or accept it. Numbers run as QT-W0001, INV-W0001 and RCT-W0001, separate from your paper books.</p>
     <div class="adm-acts"><button class="btn btn-gold" type="button" data-newdoc="quote">+ New quotation</button><button class="btn btn-navy" type="button" data-newdoc="invoice">+ New invoice</button><button class="btn" type="button" data-newdoc="receipt">+ New receipt</button></div></div>
@@ -2890,7 +2957,7 @@ function docEditor(kind,src){const d=src||{};const isR=kind==="receipt";const it
 function docItemRow(x){return `<div class="dc-row" style="display:grid;grid-template-columns:64px 1fr auto auto;gap:6px;align-items:center;padding-bottom:8px;border-bottom:1px dashed var(--line,#ddd)"><input class="dd" style="grid-column:1/-1" placeholder="Description (e.g. Logo design)" value="${esc(x.d||"")}"><input class="dq" type="number" min="0" step="1" value="${x.q??1}" aria-label="Quantity" title="Quantity"><input class="du" type="number" min="0" step="0.01" placeholder="Unit price (K)" value="${x.u??""}" aria-label="Unit price (K)"><span class="dl small" style="min-width:64px;text-align:right"></span><button type="button" class="btn" data-rmitem aria-label="Remove item" style="padding:6px 10px">✕</button></div>`;}
 async function docClick(e){const t=e.target.closest("button");if(!t)return;
   if(t.dataset.newdoc){docEditor(t.dataset.newdoc);return;}
-  if(t.dataset.fromreq){const r=reqCache.find(x=>x.id===t.dataset.fromreq);docEditor("quote",{request_id:r.id,customer_name:r.name+(r.business?" ("+r.business+")":""),customer_phone:r.phone,items:(r.services?r.services.split(/,\s*/):[""]).map(s=>({d:s,q:1,u:""}))});return;}
+  if(t.dataset.fromreq){const r=reqCache.find(x=>x.id===t.dataset.fromreq);docEditor("quote",{request_id:r.id,customer_name:r.name+(r.business?" ("+r.business+")":""),customer_phone:r.phone,items:(r.services?r.services.split(/;\s*/):[""]).map(s=>{const m=s.match(/^(.*?)\s*\((?:from\s+)?K([\d,.]+)\)\s*$/);return m?{d:m[1],q:1,u:+m[2].replace(/,/g,"")}:{d:s,q:1,u:""};})});return;}
   if(t.dataset.reqclose){await sb.rpc("admin_quote_request_status",{p_id:t.dataset.reqclose,p_status:"closed"});renderAdminDocs();return;}
   if(t.dataset.editdoc){const d=docCache.find(x=>x.id===t.dataset.editdoc);docEditor(d.kind,d);return;}
   if(t.dataset.toinv){busyBtn(t,true,"Creating…");const {data,error}=await sb.rpc("admin_quote_to_invoice",{p_id:t.dataset.toinv});busyBtn(t,false);if(error){toast(friendlyErr(error));return;}toast(`Invoice ${data.number} created.`);renderAdminDocs();return;}
