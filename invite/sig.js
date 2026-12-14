@@ -265,7 +265,7 @@ body.L-regal[data-pt=gold] .card{background-image:url(/invite/art/c_gold_top.web
 body.L-regal[data-pt=gold] .hero{padding-left:0;padding-right:0}
 body.L-regal[data-pt=silk] .card{background-image:url(/invite/art/c_silk_top.webp?v=2),url(/invite/art/c_silk_bot.webp?v=2),url(/invite/art/c_silk_mid.webp?v=2);padding:25% 13% 30%;aspect-ratio:941/847}
 body.L-regal[data-pt=silk] .hero{padding-left:0;padding-right:0}
-body.L-regal[data-pt=drape] .card{background-image:url(/invite/art/c_drape_top.webp?v=1),url(/invite/art/c_drape_bot.webp?v=1),url(/invite/art/c_drape_mid.webp?v=1);padding:34% 16% 42%;aspect-ratio:720/840}
+body.L-regal[data-pt=drape] .card{background-image:url(/invite/art/c_drape_top.webp?v=2),url(/invite/art/c_drape_bot.webp?v=2),url(/invite/art/c_drape_mid.webp?v=2);padding:40% 14% 44%;aspect-ratio:720/840}
 body.L-regal[data-pt=drape] .hero{padding-left:0;padding-right:0}
 body.L-regal[data-pt=knot] .names,body.L-regal[data-pt=gold] .names{text-transform:none;letter-spacing:0;font-size:58px;line-height:1.05}
 body.L-regal[data-pt=silk] .names{font-style:italic;letter-spacing:.08em}
