@@ -1871,7 +1871,7 @@ function drawSol(){
   <span class="tag">${s.g}</span><h3>${s.t}</h3><p>${s.d}</p>
   <details${[...picked.values()].some(x=>x.i===i)?" open":""}><summary>${s.items.length>1?`Choose from ${s.items.length} options`:"See price &amp; what's included"}</summary>${s.inc?`<ul class="inc">${s.inc.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="opts">${solOpts(i).map(o=>{const k=i+"|"+o.name,pr=optPrice(o.name,o.def);
     return `<button type="button" class="opt-chip" data-opt="${esc(k)}" aria-pressed="${picked.has(k)}"><span class="on-ic" aria-hidden="true">✓</span><span class="nm">${esc(o.name)}</span><span class="pr">${priceTxt(pr)}</span></button>`;}).join("")}</div>
-  <div class="gtk" style="white-space:pre-line"><b>Good to know.</b> ${esc(s.n)}</div></details>
+  <div class="gtk" style="white-space:pre-line"><b>Good to know.</b> ${esc(s.n)}${s.g==="Digital products"?`\n\nInvitations follow our <a href="#invitations">digital invitation packages</a>: Basic K400, Standard K750, Premium K1,800 and Luxury K2,500.`:""}</div></details>
   <button class="add" type="button" data-add="${i}" aria-pressed="${picked.has(i+"|*")}">${icon("i-check")} <span>${picked.has(i+"|*")?"Added":"Not sure? Ask about this service"}</span></button></article>`).join("");
 }
 drawSol();
