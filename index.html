@@ -1857,7 +1857,7 @@ $("#reqForm").addEventListener("submit",e=>{
 /* each option can be picked on its own; prices come from site_settings.sol_prices (set in admin) */
 const picked=new Map();
 let SOLP={};
-function optSplit(raw){const m=String(raw).match(/^(.*?)(?::\s*|\s+\+)K([\d,]+)\s*$/);return m?{name:m[1].trim(),def:+m[2].replace(/,/g,"")}:{name:String(raw),def:null};}
+function optSplit(raw){const m=String(raw).match(/^(.*?):?\s*\+?K([\d,]+)\s*$/);return m?{name:m[1].trim(),def:+m[2].replace(/,/g,"")}:{name:String(raw),def:null};}
 function optPrice(name,def){const v=SOLP[name];
   if(v&&+v.p>0)return {p:+v.p,f:!!v.f};return def?{p:def,f:false}:null;}
 function priceTxt(pr){return pr?(pr.f?"from ":"")+kw(pr.p):"Price on request";}
