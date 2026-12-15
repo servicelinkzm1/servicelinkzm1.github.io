@@ -664,6 +664,7 @@ body.tray-on .leo-tip{display:none!important}
 @media (hover:none),(pointer:coarse){.cursor{display:none}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}.cursor{display:none}}
 #dc-msg:empty{display:none}
+.sl-prod.just-added{outline:3px solid var(--gold,#C9A227);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -3505,8 +3506,8 @@ async function renderAdminShop(){
      <div class="fld"><label for="na-img">Picture</label><input id="na-img" type="file" accept="image/*"></div>
      <p class="small">After saving, upload the download file under the product below, then tick <b>On sale</b>.</p>
      <button class="btn btn-gold" type="submit" style="justify-self:start">Add product</button></form>
-   ${P.filter(p=>!p.seller_id).map(p=>{const vs=variantsOf(p);return `<form class="dash-card sl-prod" data-pid="${esc(p.id)}" style="gap:10px">
-     <div class="bk-top"><b>${esc(p.name)}</b><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-pactive ${p.active?"checked":""}> On sale</label></div>
+   ${P.filter(p=>!p.seller_id).sort((x,y)=>(x.id===window.__newPid?-1:y.id===window.__newPid?1:0)||(!!x.active-!!y.active)||String(y.created_at).localeCompare(String(x.created_at))).map(p=>{const vs=variantsOf(p);return `<form class="dash-card sl-prod${p.id===window.__newPid?" just-added":""}" data-pid="${esc(p.id)}" style="gap:10px">
+     <div class="bk-top"><b>${esc(p.name)}${p.active?"":` <span class="pill pending">Not on sale yet</span>`}</b><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-pactive ${p.active?"checked":""}> On sale</label></div>${p.id===window.__newPid?`<p class="small" style="color:var(--ink)"><b>Just added.</b> ${p.kind==="digital"?"1) Upload the download file below. 2) ":""}Tick <b>On sale</b> and tap <b>Save</b> to show it in the shop.</p>`:""}
      <div class="fld"><label>Product name</label><input data-pname maxlength="80" value="${esc(p.name)}"></div>
      ${Object.values(DIARY_ID).includes(p.id)?"":`<div class="fld"><label>Picture</label>${p.image_url?`<img src="${esc(p.image_url)}" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid var(--line)">`:`<span class="small">No picture yet</span>`}<input type="file" accept="image/*" data-pimg><span class="small">Choose a new picture only if you want to change it.</span></div>`}
      ${vs?`<div class="f2">${vs.map((v,i)=>v.custom?`<div class="fld"><label>${esc(v.name)}</label><p class="small" style="margin:0;padding:12px 0">Ask for a quote · no price needed</p></div>`:`<div class="fld"><label>${esc(v.name)} (K)</label><input data-vprice="${i}" inputmode="decimal" value="${Number(v.price)}"></div>`).join("")}</div>`:`<div class="fld"><label>Price (K)</label><input data-pprice inputmode="decimal" value="${p.price!=null?Number(p.price):""}" placeholder="Set a price to sell it"></div>`}
@@ -3567,8 +3568,8 @@ async function renderAdminShop(){
       if($("#na-print").checked&&row.kind==="digital")row.print_price=1;
       const img=$("#na-img").files[0];
       if(img){const blob=await wideJpeg(img,900),path=session.user.id+"/slproduct-"+Date.now()+".jpg";const up=await sb.storage.from("logos").upload(path,blob,{contentType:"image/jpeg",cacheControl:"3600"});if(up.error)throw up.error;row.image_url=sb.storage.from("logos").getPublicUrl(path).data.publicUrl;}
-      const {error}=await sb.from("products").insert(row);if(error)throw error;
-      toast(row.kind==="digital"?"Product added. Upload its file below, then tick On sale.":"Product added. Tick On sale to show it in the shop.");renderAdminShop();
+      const {data:nw,error}=await sb.from("products").insert(row).select("id").single();if(error)throw error;window.__newPid=nw&&nw.id;
+      toast(row.kind==="digital"?"Product added. Upload its file, then tick On sale and Save.":"Product added. Tick On sale and Save to show it in the shop.");await renderAdminShop();const jn=document.querySelector(".sl-prod.just-added");if(jn)jn.scrollIntoView({block:"center",behavior:"smooth"});
     }catch(err){toast(friendlyErr(err));}finally{busyBtn(btn,false);}};
   el.querySelectorAll(".sl-prod").forEach(f=>f.onsubmit=async e=>{e.preventDefault();const p=P.find(x=>x.id===f.dataset.pid),vs=variantsOf(p),row={active:f.querySelector("[data-pactive]").checked,description:f.querySelector("[data-pdesc]").value.trim()||null};
     {const nm=f.querySelector("[data-pname]").value.trim();if(!nm){toast("Add a product name.");return;}row.name=nm;}
@@ -3579,7 +3580,7 @@ async function renderAdminShop(){
     {const pp=f.querySelector("[data-pprint]");if(pp)row.print_price=pp.checked?1:null;}
     if(vs){row.variants=vs.map((v,i)=>{const inp=f.querySelector(`[data-vprice="${i}"]`);return inp?Object.assign({},v,{price:Number(String(inp.value).replace(/[^0-9.]/g,""))||v.price}):v;});}
     else{const pr=String(f.querySelector("[data-pprice]").value).replace(/[^0-9.]/g,"");row.price=pr?Number(pr):null;if(row.active&&!row.price){toast("Set a price before putting it on sale.");return;}}
-    const {error}=await sb.from("products").update(row).eq("id",p.id);if(error){toast(friendlyErr(error));return;}toast("Saved");loadShop();if(row.name!==p.name||row.image_url)renderAdminShop();});
+    const {error}=await sb.from("products").update(row).eq("id",p.id);if(error){toast(friendlyErr(error));return;}toast(row.active&&!p.active?"Saved. It is now on sale in the shop.":"Saved");loadShop();if(row.name!==p.name||row.image_url||row.active!==!!p.active){window.__newPid=null;renderAdminShop();}});
 }
 
 /* admin: commission */
