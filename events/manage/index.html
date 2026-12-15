@@ -199,7 +199,7 @@ function scanner(e){
 
 /* ---------- pay fees online with Lenco ---------- */
 const LENCO_FN="rapid-processor";let lencoJs=null,lencoMode=null,SETS=null;
-async function settings(){if(SETS)return SETS;const {data}=await sb.from("site_settings").select("online_payments,lenco_public_key,lenco_mode,lenco_cards").eq("id",1).maybeSingle();SETS=data||{};return SETS;}
+async function settings(){if(SETS)return SETS;const {data}=await sb.from("site_settings").select("online_payments,manual_payments,lenco_public_key,lenco_mode,lenco_cards").eq("id",1).maybeSingle();SETS=data||{};return SETS;}
 function loadLenco(mode){if(window.LencoPay&&lencoMode===mode)return Promise.resolve();if(lencoJs&&lencoMode===mode)return lencoJs;lencoMode=mode;
   lencoJs=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src=mode==="live"?"https://pay.lenco.co/js/v1/inline.js":"https://pay.sandbox.lenco.co/js/v1/inline.js";
     sc.onload=()=>res();sc.onerror=()=>{lencoJs=null;rej(new Error("Could not open the payment window. Check your internet connection and try again."));};document.head.appendChild(sc);});return lencoJs;}
@@ -226,7 +226,7 @@ async function fees(){
   app.innerHTML=tabs()+`<p class="muted">Loading…</p>`;
   const [{data:f,error},st]=await Promise.all([sb.rpc("my_ticket_fees"),settings().catch(()=>({}))]);
   if(error){app.innerHTML=tabs()+`<p class="msg">${esc(errText(error))}</p>`;return;}
-  const online=!!(st&&st.online_payments&&st.lenco_public_key),due=Math.max(0,Math.round((+f.balance-+f.waiting)*100)/100);
+  const online=!!(st&&st.online_payments&&st.lenco_public_key),manual=!online||st.manual_payments!==false,due=Math.max(0,Math.round((+f.balance-+f.waiting)*100)/100);
   app.innerHTML=tabs()+`<div class="two"><div class="card" style="display:grid;gap:12px"><h3>ServiceLink fees</h3>
     <p class="small muted">ServiceLink charges ${+f.rate}% on every paid ticket you confirm. Free tickets have no fee.</p>
     <div class="stats"><div class="stat"><b>${f.tickets}</b><span>paid tickets</span></div><div class="stat"><b>${kw(f.sales).replace("Free","K0")}</b><span>ticket sales</span></div>
@@ -237,17 +237,18 @@ async function fees(){
    <form class="card form" id="feeForm" novalidate><h3>Pay your fees</h3>
     ${online&&due>0?`<div style="display:grid;gap:8px"><button class="btn gold" type="button" id="payNow">Pay ${kw(due)} now</button>
       <p class="small muted">Pay instantly with Airtel Money or MTN MoMo${(SETS&&SETS.lenco_cards)?" or a card":""}. Choose your network, enter your number, then approve the payment on your phone. It is confirmed automatically.</p><p class="msg" id="payNowMsg"></p>
-      <div class="small muted" style="text-align:center">or pay manually</div></div>`:""}
+      ${manual?`<div class="small muted" style="text-align:center">or pay manually</div>`:""}</div>`:""}
+    ${!manual?(due>0?"":`<p class="small muted">Nothing to pay right now.</p>`)+`</form></div>`:""}${manual?`
     <div class="pay">Pay to <b>${SL_PAY}</b>. Check the name shows as Lisa Mwale, then enter the details from your SMS.</div>
     <div class="f2"><div class="fld"><label for="p-amt">Amount (K) *</label><input id="p-amt" type="number" min="1" step="0.01" value="${+f.balance||""}"></div>
     <div class="fld"><label for="p-m">Paid with *</label><select id="p-m"><option value="airtel">Airtel Money</option><option value="mtn">MTN MoMo</option></select></div></div>
     <div class="f2"><div class="fld"><label for="p-ph">Number you paid from *</label><input id="p-ph" type="tel"></div>
     <div class="fld"><label for="p-tx">Transaction ID *</label><input id="p-tx"></div></div>
-    <p class="msg" id="feeMsg"></p><button class="btn gold" type="submit">Submit payment</button></form></div>`;
+    <p class="msg" id="feeMsg"></p><button class="btn gold" type="submit">Submit payment</button></form></div>`:""}`;
   const pn=$("#payNow");if(pn)pn.onclick=async()=>{busy(pn,true,"Opening payment…");$("#payNowMsg").textContent="";const r=await payFeesOnline();busy(pn,false);
     if(r.status==="paid"){toast("Payment received. Thank you!");fees();return;}
     $("#payNowMsg").textContent=r.status==="closed"?"Payment not completed.":r.status==="failed"?(r.message||"The payment did not go through."):r.status==="pending"?"We are still waiting for confirmation. Refresh this page in a few minutes.":(r.message||"Something went wrong. Please try again.");};
-  $("#feeForm").onsubmit=async x=>{x.preventDefault();const m=$("#feeMsg");m.textContent="";const b=x.submitter||$("#feeForm button[type=submit]");busy(b,true,"Sending…");
+  if($("#feeForm"))$("#feeForm").onsubmit=async x=>{x.preventDefault();const m=$("#feeMsg");m.textContent="";const b=x.submitter||$("#feeForm button[type=submit]");busy(b,true,"Sending…");
     const {error}=await sb.rpc("submit_ticket_fee",{p_amount:+$("#p-amt").value,p_method:$("#p-m").value,p_phone:$("#p-ph").value.trim(),p_txn:$("#p-tx").value.trim()});busy(b,false);
     if(error)return m.textContent=errText(error);toast("Payment sent. ServiceLink will confirm it shortly.");fees();};
 }
