@@ -326,6 +326,7 @@ p{margin:0}
 .rv{display:grid;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}.rv:last-child{border-bottom:0}.rv p{margin:0}
 .plan-grid{display:grid;gap:10px}.plan-opt .p{margin-left:auto;font-weight:800;color:var(--navy-900);white-space:nowrap}
 .pay-man{display:grid;gap:12px}
+.tix-promo{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:center;border:1.5px solid var(--gold);background:linear-gradient(135deg,#FFFBF0,#fff)}@media (max-width:760px){.tix-promo{grid-template-columns:1fr}}
 .inv-feats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.inv-feats>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:6px}.inv-feats h3{font-size:1.05rem}.inv-feats p{color:var(--muted);font-size:.92rem;margin:0}
 .pkgs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.pkg{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;position:relative}.pkg.pop{border:2px solid #C9962B;box-shadow:0 18px 40px -24px rgba(11,31,63,.45)}.pkg .tag{position:absolute;top:-12px;left:20px;background:#C9962B;color:#0B1F3F;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px}.pkg h3{font-size:1.3rem}.pkg .pp{font-size:1.05rem;font-weight:700;color:var(--navy-900,#0B1F3F)}.pkg .pd{color:var(--muted);font-size:.9rem;margin:0}.pkg ul{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:.9rem}.pkg li{padding-left:22px;position:relative}.pkg li::before{content:"✓";position:absolute;left:0;color:#C9962B;font-weight:700}.pkg .btn{margin-top:auto;justify-content:center}
 .pkpick{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:0;padding:0;margin:0}.pkpick label{border:2px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:2px;cursor:pointer;background:#fff}.pkpick label{position:relative}
@@ -1187,6 +1188,12 @@ body.tray-on .leo-tip{display:none!important}
       <div><h3>RSVP on WhatsApp</h3><p>Guests reply on WhatsApp with one tap, straight to the number you choose.</p></div>
       <div><h3>Share in seconds</h3><p>Send each link on WhatsApp, SMS or email. No printing, no delivery costs.</p></div>
     </div>
+    <div class="dash-card tix-promo">
+      <div style="display:grid;gap:8px"><span class="eyebrow">New · Event tickets</span><h2>Selling tickets for an event?</h2>
+      <p>Concerts, shows, conferences, parties, sports and more. Create your event, share one link, and customers get a digital ticket with a QR code on their phone. They pay you directly by mobile money, and you scan tickets at the door with your phone. Free events are welcome too.</p>
+      <p class="hint" style="margin:0">ServiceLink charges 5% on paid tickets. Free tickets have no fee. Church and religious events are not included.</p></div>
+      <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;align-self:end"><a class="btn btn-gold" href="/events/manage/">Sell tickets</a><a class="btn btn-navy" href="/events/">See upcoming events</a></div>
+    </div>
     <ol class="inv-steps">
       <li><span class="n">01</span><b>Send your request</b><span>Fill in the form below with your event details.</span></li>
       <li><span class="n">02</span><b>We confirm on WhatsApp</b><span>We confirm your price and delivery date.</span></li>
@@ -1325,7 +1332,7 @@ body.tray-on .leo-tip{display:none!important}
   <div class="phead"><div class="phead-orb"></div><div class="wrap">
     <span class="eyebrow">Terms of use</span>
     <h1>The rules that keep <span class="gold">ServiceLink fair.</span></h1>
-    <p class="lead">Last updated 9 December 2026. By using ServiceLink or creating an account, you agree to these terms. Please also read our <a href="#privacy" style="text-decoration:underline">privacy policy</a>.</p>
+    <p class="lead">Last updated 15 December 2026. By using ServiceLink or creating an account, you agree to these terms. Please also read our <a href="#privacy" style="text-decoration:underline">privacy policy</a>.</p>
   </div></div>
   <div class="sec" style="padding-top:36px"><div class="wrap legal">
     <h2>1. About ServiceLink</h2>
@@ -1395,6 +1402,14 @@ body.tray-on .leo-tip{display:none!important}
       <li>Digital products such as planners and printables are for your personal use. Please do not resell or share the files.</li>
       <li>Because digital files cannot be returned, they are not refundable once delivered. If a file is faulty or does not open, contact us and we will fix or replace it. See our <a href="#refunds" style="text-decoration:underline">refund policy</a>.</li>
       <li>For digital invitations, the couple or host is responsible for the guest list and the event details they give us. Please check the details before the invitation is sent.</li>
+    </ul>
+    <h3 style="margin-top:14px">Event tickets</h3>
+    <ul>
+      <li>Organisers can sell digital tickets for their events on ServiceLink after we approve the event. Church and religious events are not accepted.</li>
+      <li>Customers pay the organiser directly. ServiceLink does not collect, hold or refund ticket money. A ticket becomes valid when the organiser confirms the payment, and each ticket can be used once at the door.</li>
+      <li>The organiser is fully responsible for the event, the information on the event page, entry at the door, and any refunds if the event changes or is cancelled, following the refund policy shown on the event page.</li>
+      <li>ServiceLink charges organisers a fee of 5% on every confirmed paid ticket. Free tickets have no fee. Organisers pay this fee to ServiceLink from their event dashboard. We may take down an event or stop an organiser selling tickets if fees are not paid or these terms are not followed.</li>
+      <li>Keep your ticket QR code private. Anyone who shows it at the door can use the ticket once.</li>
     </ul>
 
     <h2>11. Acceptable use</h2>
@@ -1551,8 +1566,8 @@ body.tray-on .leo-tip{display:none!important}
   <div class="wrap">
     <div class="foot">
       <div><div class="logo-tile"><span class="logo-bg" role="img" aria-label="ServiceLink logo" style="display:block;width:100%;aspect-ratio:158/200"></span></div><p style="max-width:36ch">A local business discovery and promotion platform connecting people with businesses, products and service providers across Zambia.</p></div>
-      <div><h4>Customers</h4><a href="#find">Find a business</a><a href="#find">Send a request</a><a href="#shop">2027 diaries</a></div>
-      <div><h4>Businesses</h4><a href="#join">List your business</a><a href="#solutions">Business solutions</a><a href="#solutions">Request a quote</a></div>
+      <div><h4>Customers</h4><a href="#find">Find a business</a><a href="#find">Send a request</a><a href="/events/">Event tickets</a><a href="#shop">2027 diaries</a></div>
+      <div><h4>Businesses</h4><a href="#join">List your business</a><a href="#solutions">Business solutions</a><a href="#solutions">Request a quote</a><a href="/events/manage/">Sell event tickets</a></div>
       <div><h4>ServiceLink</h4><a href="#about">About</a><a href="#contact">Contact</a><a href="#suggest">Suggestion box</a><a href="#privacy">Privacy policy</a><a href="#terms">Terms of use</a><a href="#refunds">Refund policy</a><a href="https://www.facebook.com/servicelinkzm" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/servicelinkzm/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@servicelinkzm" target="_blank" rel="noopener">TikTok</a></div>
     </div>
     <div class="big-word" aria-hidden="true">Service<b>Link</b></div>
@@ -2027,7 +2042,7 @@ async function refreshMe(){
   if(typeof currentView!=="undefined"&&["account","dashboard","admin","join"].includes(currentView))renderView(currentView);
 }
 function updateAuthUI(){$$("[data-acct]").forEach(a=>a.textContent=session?"My account":"Sign in");}
-if(sb){sb.auth.onAuthStateChange((ev,s)=>{session=s;if(ev==="PASSWORD_RECOVERY"){recovery=true;setTimeout(()=>{location.hash="account";},0);}setTimeout(refreshMe,0);});}
+if(sb){sb.auth.onAuthStateChange((ev,s)=>{session=s;if(ev==="PASSWORD_RECOVERY"){recovery=true;setTimeout(()=>{location.hash="account";},0);}if(s&&ev==="SIGNED_IN"){try{const r=localStorage.getItem("sl_return_url");if(r&&/^\/[a-z\/]*$/.test(r)){localStorage.removeItem("sl_return_url");setTimeout(()=>{location.href=r;},300);}}catch(e){}}setTimeout(refreshMe,0);});}
 function renderView(v){if(v==="account")renderAccount();else if(v==="dashboard")renderDashboard();else if(v==="admin")renderAdmin();else if(v==="join")renderJoinGate();}
 function needSignIn(box,eyebrow,title,lead,back){
   afterLogin=back;
@@ -2327,7 +2342,7 @@ async function renderAdmin(){
   const tile=(n,l)=>`<div class="tile"><span>${l}</span><b>${Number(n||0).toLocaleString("en-US")}</b></div>`;
   $("#admTiles").innerHTML=tile(bz.pending,"Awaiting approval")+tile(bz.approved,"Live businesses")+tile(Object.values(bk).reduce((a,c)=>a+c,0),"Booking requests")+tile((bk.confirmed||0)+(bk.completed||0),"Confirmed + completed")+tile(stats.customers,"Customers");
   const groups={pending:list.filter(x=>x.status==="pending"),approved:list.filter(x=>x.status==="approved"),other:list.filter(x=>x.status==="rejected"||x.status==="suspended")};
-  $("#admTabs").innerHTML=[["pending","Awaiting approval"],["approved","Live"],["other","Not approved / suspended"],["payments","Payments"],["shop","Shop"],["invitations","Invitations"],["commission","Commission"],["bookings","Bookings"],["reviews","Reviews"],["docs","Quotes & invoices"],["activity","Reports"],["settings","Prices & backup"]].map(([k,l])=>`<button type="button" data-at="${k}" aria-pressed="${adminTab===k}">${l}${groups[k]?" ("+groups[k].length+")":""}</button>`).join("");
+  $("#admTabs").innerHTML=[["pending","Awaiting approval"],["approved","Live"],["other","Not approved / suspended"],["payments","Payments"],["shop","Shop"],["invitations","Invitations"],["events","Events & tickets"],["commission","Commission"],["bookings","Bookings"],["reviews","Reviews"],["docs","Quotes & invoices"],["activity","Reports"],["settings","Prices & backup"]].map(([k,l])=>`<button type="button" data-at="${k}" aria-pressed="${adminTab===k}">${l}${groups[k]?" ("+groups[k].length+")":""}</button>`).join("");
   $("#admTabs").onclick=e=>{const t=e.target.closest("[data-at]");if(!t)return;adminTab=t.dataset.at;renderAdmin();};
   if(adminTab==="bookings"){renderAdminBookings();return;}
   if(adminTab==="activity"){renderAdminActivity(stats);return;}
@@ -2337,6 +2352,7 @@ async function renderAdmin(){
   if(adminTab==="commission"){renderAdminCommission();return;}
   if(adminTab==="reviews"){renderAdminReviews();return;}
   if(adminTab==="docs"){renderAdminDocs();return;}
+  if(adminTab==="events"){renderAdminEvents();return;}
   if(adminTab==="settings"){$("#admList").innerHTML=`<div class="dash-card" id="admPrices"><p class="hint">Loading…</p></div>
     <div class="dash-card" id="admSolPrices"><p class="hint">Loading…</p></div>
     <div class="dash-card"><h2>Backup</h2><p class="hint">Download a copy of everything on ServiceLink (businesses, services, bookings, reviews, payments and accounts) as one file. Do this every week and keep it somewhere safe, such as your Google Drive.</p><button class="btn btn-gold" type="button" id="bkupBtn" style="justify-self:start">Download backup</button></div>`;
@@ -2893,6 +2909,37 @@ const PAY_METHODS=["Cash","Airtel Money","MTN MoMo","Zamtel Kwacha","Bank transf
 let docCache=[],reqCache=[];
 function docLink(d){return location.origin+"/doc/?t="+d.token;}
 function docWa(d){const msg=`Hello ${d.customer_name}, here is your ${DOC_KIND[d.kind].toLowerCase()} ${d.number} from ServiceLink Business Solutions${d.kind!=="receipt"?" ("+kw(d.total)+")":""}:\n${docLink(d)}\n\nThank you.`;const n=waNum(d.customer_phone);return n?`https://wa.me/${n}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;}
+/* admin: event tickets */
+async function renderAdminEvents(){
+  const L=$("#admList");L.innerHTML=`<p class="hint">Loading events…</p>`;
+  const {data,error}=await sb.rpc("admin_events");
+  if(error){L.innerHTML=`<div class="dash-card"><p class="form-msg">${/function|does not exist|schema cache/i.test(error.message||"")?"Event tickets are being switched on. Run servicelink_event_tickets.sql in Supabase first.":esc(friendlyErr(error))}</p></div>`;return;}
+  const E=data.events||[],F=data.fees||[],P=data.payments||[];
+  const SP={pending:`<span class="pill b-bad">Needs approval</span>`,approved:`<span class="pill">Live</span>`,rejected:`<span class="pill">Rejected</span>`,cancelled:`<span class="pill">Cancelled</span>`};
+  const when=d=>new Date(d).toLocaleString("en-GB",{timeZone:"Africa/Lusaka",dateStyle:"medium",timeStyle:"short"});
+  L.innerHTML=`<div class="dash-card"><h2>Events (${E.length})</h2><p class="hint">Check each new event before it goes live. Church and religious events are not allowed. <a href="/events/" target="_blank" rel="noopener">Open the public events page</a></p>
+    ${E.length?E.map(e=>`<article class="adm-row"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(e.title)}</b>${SP[e.status]||esc(e.status)}</div>
+      <div class="small">${esc(e.category)} · ${esc(when(e.starts_at))} · ${esc(e.venue)}${e.area?", "+esc(e.area):""}<br>Organiser: <b>${esc(e.organiser_name)}</b> · ${esc(e.organiser_phone)}<br>
+      Tickets: ${e.types.map(t=>esc(t.name)+" "+(+t.price?kw(t.price):"Free")+" ×"+t.qty).join(", ")}<br>Pay details: ${esc(e.pay_details||"-")}<br>
+      Sold ${e.stats.sold}/${e.stats.capacity} · Sales ${kw(e.stats.sales)||"K0"} · Fee ${kw(e.stats.fees)||"K0"} · Checked in ${e.stats.checked_in}</div>
+      ${e.description?`<details><summary class="small">Description</summary><p class="small" style="white-space:pre-line">${esc(e.description)}</p></details>`:""}
+      <div class="adm-acts">${e.status!=="approved"&&e.status!=="cancelled"?`<button class="btn btn-gold" type="button" data-evok="${e.id}">Approve</button>`:""}${e.status==="pending"||e.status==="approved"?`<button class="btn" type="button" data-evno="${e.id}">${e.status==="approved"?"Take down":"Reject"}</button>`:""}
+      <a class="btn" href="/events/?e=${encodeURIComponent(e.slug)}" target="_blank" rel="noopener">View</a><a class="btn" href="https://wa.me/${waNum(e.organiser_phone)}" target="_blank" rel="noopener">WhatsApp</a></div></article>`).join(""):`<p class="hint">No events yet.</p>`}</div>
+   <div class="dash-card"><h2>Ticket fees owed</h2><p class="hint">5% of every confirmed paid ticket.</p>
+    ${F.length?F.map(f=>`<div class="adm-row"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(f.name||"Organiser")}</b><b>Balance ${kw(f.balance)||"K0"}</b></div><span class="small">${f.tickets} paid tickets · sales ${kw(f.sales)} · fees ${kw(f.earned)} · paid ${kw(f.paid)||"K0"}${+f.waiting?" · waiting "+kw(f.waiting):""} · ${esc(f.phone||"")}</span>
+      ${+f.balance>0?`<div class="adm-acts"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${waNum(f.phone)}?text=${encodeURIComponent("Hello "+(f.name||"")+", your ServiceLink ticket fee balance is "+kw(f.balance)+" (5% of paid tickets). Please pay to Airtel Money 097 965 0844 or MTN MoMo 076 492 2544 (Lisa Mwale), then submit the transaction ID under ServiceLink fees on servicelinkzm.com/events/manage. Thank you.")}">Remind on WhatsApp</a></div>`:""}</div>`).join(""):`<p class="hint">No ticket fees yet.</p>`}</div>
+   <div class="dash-card"><h2>Fee payments</h2>${P.length?P.map(p=>`<div class="adm-row"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(p.name||"Organiser")} · ${kw(p.amount)}</b><span class="pill">${p.status}</span></div>
+      <span class="small">${esc(p.ref)} · ${p.method==="mtn"?"MTN MoMo":p.method==="airtel"?"Airtel Money":"Bank"} from ${esc(p.payer_phone)} · Txn <b>${esc(p.txn_id)}</b> · ${esc(when(p.created_at))}</span>
+      ${p.status==="submitted"?`<div class="adm-acts"><button class="btn btn-gold" type="button" data-feeok="${p.id}">Confirm received</button><button class="btn" type="button" data-feeno="${p.id}">Not received</button></div>`:""}</div>`).join(""):`<p class="hint">No fee payments yet.</p>`}</div>`;
+  L.onclick=async ev=>{const b=ev.target.closest("[data-evok],[data-evno],[data-feeok],[data-feeno]");if(!b)return;
+    let r;
+    if(b.dataset.evok)r=await sb.rpc("admin_decide_event",{p_event:b.dataset.evok,p_approve:true});
+    else if(b.dataset.evno){const n=prompt("Reason (the organiser will see this)");if(n===null)return;r=await sb.rpc("admin_decide_event",{p_event:b.dataset.evno,p_approve:false,p_note:n});}
+    else if(b.dataset.feeok)r=await sb.rpc("admin_decide_ticket_fee",{p_payment:b.dataset.feeok,p_accept:true});
+    else{const n=prompt("Note for the organiser (optional)");if(n===null)return;r=await sb.rpc("admin_decide_ticket_fee",{p_payment:b.dataset.feeno,p_accept:false,p_note:n});}
+    if(r.error){toast(friendlyErr(r.error));return;}toast("Saved");renderAdminEvents();};
+}
+
 /* admin: prices for each option on the Business solutions page */
 async function renderAdminSolPrices(){const box=$("#admSolPrices");const st=await getSettings(true);
   if(!("sol_prices" in (st||{}))){box.innerHTML=`<h2>Business solutions prices</h2><p class="form-msg">Run servicelink_option_prices.sql in Supabase first, then refresh this page.</p>`;return;}
