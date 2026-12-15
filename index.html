@@ -665,6 +665,8 @@ body.tray-on .leo-tip{display:none!important}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}.cursor{display:none}}
 #dc-msg:empty{display:none}
 .sl-prod.just-added{outline:3px solid var(--gold,#C9A227);outline-offset:2px}
+#slGrid .pimg{aspect-ratio:1/1.414;background:#F3EFE8}
+#slGrid .pimg img{object-fit:contain}
 </style>
 </head>
 <body>
@@ -3567,7 +3569,7 @@ async function renderAdminShop(){
     try{const row={name:val("#na-name"),description:$("#na-desc").value.trim()||null,kind:$("#na-kind").value,price:price||(opts[0]&&opts[0].price),variants,active:false,sort:100,seller_id:null};
       if($("#na-print").checked&&row.kind==="digital")row.print_price=1;
       const img=$("#na-img").files[0];
-      if(img){const blob=await wideJpeg(img,900),path=session.user.id+"/slproduct-"+Date.now()+".jpg";const up=await sb.storage.from("logos").upload(path,blob,{contentType:"image/jpeg",cacheControl:"3600"});if(up.error)throw up.error;row.image_url=sb.storage.from("logos").getPublicUrl(path).data.publicUrl;}
+      if(img){const blob=await wideJpeg(img,1400),path=session.user.id+"/slproduct-"+Date.now()+".jpg";const up=await sb.storage.from("logos").upload(path,blob,{contentType:"image/jpeg",cacheControl:"3600"});if(up.error)throw up.error;row.image_url=sb.storage.from("logos").getPublicUrl(path).data.publicUrl;}
       const {data:nw,error}=await sb.from("products").insert(row).select("id").single();if(error)throw error;window.__newPid=nw&&nw.id;
       toast(row.kind==="digital"?"Product added. Upload its file, then tick On sale and Save.":"Product added. Tick On sale and Save to show it in the shop.");await renderAdminShop();const jn=document.querySelector(".sl-prod.just-added");if(jn)jn.scrollIntoView({block:"center",behavior:"smooth"});
     }catch(err){toast(friendlyErr(err));}finally{busyBtn(btn,false);}};
@@ -3575,7 +3577,7 @@ async function renderAdminShop(){
     {const nm=f.querySelector("[data-pname]").value.trim();if(!nm){toast("Add a product name.");return;}row.name=nm;}
     {const im=f.querySelector("[data-pimg]");const file=im&&im.files[0];
       if(file){const sb2=f.querySelector("button[type=submit]");busyBtn(sb2,true,"Uploading picture…");
-        try{const blob=await wideJpeg(file,900),path=session.user.id+"/slproduct-"+Date.now()+".jpg";const up=await sb.storage.from("logos").upload(path,blob,{contentType:"image/jpeg",cacheControl:"3600"});if(up.error)throw up.error;row.image_url=sb.storage.from("logos").getPublicUrl(path).data.publicUrl;}
+        try{const blob=await wideJpeg(file,1400),path=session.user.id+"/slproduct-"+Date.now()+".jpg";const up=await sb.storage.from("logos").upload(path,blob,{contentType:"image/jpeg",cacheControl:"3600"});if(up.error)throw up.error;row.image_url=sb.storage.from("logos").getPublicUrl(path).data.publicUrl;}
         catch(err){busyBtn(sb2,false);toast(friendlyErr(err));return;}busyBtn(sb2,false);}}
     {const pp=f.querySelector("[data-pprint]");if(pp)row.print_price=pp.checked?1:null;}
     if(vs){row.variants=vs.map((v,i)=>{const inp=f.querySelector(`[data-vprice="${i}"]`);return inp?Object.assign({},v,{price:Number(String(inp.value).replace(/[^0-9.]/g,""))||v.price}):v;});}
