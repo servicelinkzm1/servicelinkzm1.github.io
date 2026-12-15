@@ -2042,7 +2042,7 @@ async function refreshMe(){
   if(typeof currentView!=="undefined"&&["account","dashboard","admin","join"].includes(currentView))renderView(currentView);
 }
 function updateAuthUI(){$$("[data-acct]").forEach(a=>a.textContent=session?"My account":"Sign in");}
-if(sb){sb.auth.onAuthStateChange((ev,s)=>{session=s;if(ev==="PASSWORD_RECOVERY"){recovery=true;setTimeout(()=>{location.hash="account";},0);}if(s&&ev==="SIGNED_IN"){try{const r=localStorage.getItem("sl_return_url");if(r&&/^\/[a-z\/]*$/.test(r)){localStorage.removeItem("sl_return_url");setTimeout(()=>{location.href=r;},300);}}catch(e){}}setTimeout(refreshMe,0);});}
+if(sb){sb.auth.onAuthStateChange((ev,s)=>{session=s;if(ev==="PASSWORD_RECOVERY"){recovery=true;setTimeout(()=>{location.hash="account";},0);}if(s&&ev==="SIGNED_IN"){try{const r=localStorage.getItem("sl_return_url");if(r&&/^\/[a-z\/]*$/.test(r)){localStorage.removeItem("sl_return_url");setTimeout(()=>{location.href=r;},300);}if(localStorage.getItem("sl_after")==="join"){localStorage.removeItem("sl_after");setTimeout(()=>{location.hash="join";},300);}}catch(e){}}setTimeout(refreshMe,0);});}
 function renderView(v){if(v==="account")renderAccount();else if(v==="dashboard")renderDashboard();else if(v==="admin")renderAdmin();else if(v==="join")renderJoinGate();}
 function needSignIn(box,eyebrow,title,lead,back){
   afterLogin=back;
@@ -4152,8 +4152,13 @@ function show(v){
   revealIn(v);
   if(v==="home")globe&&globe.wake();else globe&&globe.sleep();
 }
+function registerLink(){let signed=!!session;try{signed=signed||Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k));if(!signed)localStorage.setItem("sl_after","join");}catch(e){}
+  if(!signed){acctMode="signup";acctType="business";afterLogin="join";}
+  const h=signed?"join":"account";history.replaceState(null,"","#"+h);return h;}
 function route(){
   let h=(location.hash||"").slice(1);
+  /* servicelinkzm.com/#register: one link for business owners. Signed in -> the business form; new -> create a business account, then back to the form */
+  if(h==="register")h=registerLink();
   if(h==="contact"){if(currentView==null)show("home");$("#contact").scrollIntoView({behavior:RM?"auto":"smooth"});return;}
   if(h==="quoteSec"){return;}
   if(h==="suggest"){if(currentView==null||currentView!=="home")show("home");setTimeout(()=>$("#suggestBox").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"}),currentView==null?400:150);return;}
@@ -4393,6 +4398,7 @@ renderCats(); shopSync(); joinSync();
 renderJoinGate();refreshMe();
 loadListings();
 globe=initGlobe();
+if(location.hash==="#register")registerLink();
 const startView=(location.hash||"").slice(1);
 if(/^biz-/.test(startView)){curBiz=startView.slice(4);show("biz");}else show(VIEWS.includes(startView)&&startView!=="biz"?startView:"home");
 if(startView==="contact")$("#contact").scrollIntoView();
