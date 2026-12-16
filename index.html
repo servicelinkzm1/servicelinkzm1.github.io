@@ -1609,10 +1609,10 @@ const icon=(id,cls)=>`<svg class="ic ${cls||""}"><use href="#${id}"/></svg>`;
 const SECTORS=[
  {id:"home",short:"Home",name:"Home services",icon:"i-home",blurb:"Repairs, installations and upkeep for your home.",items:["Plumbers","Electricians","Carpenters","Painters","Cleaners","Gardeners","Appliance repair"]},
  {id:"beauty",short:"Beauty",name:"Beauty & wellness",icon:"i-beauty",blurb:"Hair, makeup, nails, spa and bridal beauty.",items:["Hair salons","Barbers","Makeup artists","Nail technicians","Spa services","Bridal beauty"]},
- {id:"events",short:"Events",name:"Events",icon:"i-event",blurb:"Everything for weddings, kitchen parties and functions.",items:["Photographers","Videographers","Caterers","Decorators","DJs","MCs","Event planners","Tent and chair hire"]},
- {id:"food",short:"Food",name:"Food & drink",icon:"i-food",blurb:"Places to eat, cakes and food to order.",items:["Restaurants","Cafés","Bakeries and cakes","Takeaways","Home cooks"]},
+ {id:"events",short:"Events",name:"Events",icon:"i-event",blurb:"Everything for weddings, kitchen parties and functions.",items:["Photographers","Videographers","Content creators","Caterers","Cake bakers","Decorators","Florists","Venues","DJs","MCs","Event planners","Tent and chair hire"]},
+ {id:"food",short:"Food",name:"Food & drink",icon:"i-food",blurb:"Places to eat, cakes and food to order.",items:["Restaurants","Cafés","Bakeries and cakes","Cake bakers","Takeaways","Home cooks"]},
  {id:"shops",short:"Shops",name:"Shops & products",icon:"i-bag",blurb:"Local shops and sellers of products you can buy.",items:["Boutiques and clothing","Furniture","Home décor","Cosmetics and skincare","Gifts and hampers","Groceries"]},
- {id:"pro",short:"Business",name:"Business & professional",icon:"i-brief",blurb:"Services that keep people and businesses running.",items:["Printing","Consultants","Tutors and training","Tailors","Car repair","Transport and delivery","Web designers"]},
+ {id:"pro",short:"Business",name:"Business & professional",icon:"i-brief",blurb:"Services that keep people and businesses running.",items:["Printing","Graphic designers","Web designers","Marketing and social media","Accountants and bookkeepers","Lawyers","Consultants","Insurance agents","Architects and draughtsmen","Engineers","IT support","Phone and computer repair","Security services","Tutors and training","Driving schools","Tailors","Car repair","Transport and delivery","Courier services","Translators"]},
  {id:"property",short:"Property",name:"Property & real estate",icon:"i-building",blurb:"Houses, land and space to rent or buy, from estate agents and owners.",items:["Estate agents","Houses to rent","Houses for sale","Land and plots","Offices and shops","Property managers"]}
 ];
 const ALLCATS=SECTORS.flatMap(s=>s.items.map(n=>({name:n,sector:s.id,sectorName:s.name})));
@@ -1706,8 +1706,20 @@ $("#homeDiaries").innerHTML=EDITIONS.map(e=>diaryHTML(e)).join("");
 /* ---------- FIND view ---------- */
 let curSector="all", pickedCat="";
 $("#sectorTabs").innerHTML=[["all","All"],...SECTORS.map(s=>[s.id,s.short])].map(([id,n])=>`<button type="button" data-tab="${id}" aria-pressed="${id==="all"}">${n}</button>`).join("");
+/* business category picker with "Other: type it in" per group. Typed categories are saved as "What they do (Group)" */
+const SEC_SHORTS=()=>SECTORS.map(x=>x.short).join("|");
+function splitOtherCat(v){const m=new RegExp("^(.+) \\(("+SEC_SHORTS()+")\\)$").exec(v||"");return m?{text:m[1],short:m[2]}:null;}
+function catSector(n){n=n||"";const c=ALLCATS.find(c=>c.name.toLowerCase()===n.toLowerCase());if(c)return c.sector;const o=splitOtherCat(n);if(o){const s=SECTORS.find(x=>x.short===o.short);if(s)return s.id;}return "other";}
+function wireCatOther(sel,required){if(!sel||sel.dataset.other)return;sel.dataset.other="1";const fld=sel.closest(".fld");
+  const box=document.createElement("div");box.className="fld";box.hidden=true;
+  box.innerHTML=`<label>What do you do? ${required===false?"":"*"}</label><input class="cat-other-in" maxlength="40" placeholder="e.g. Lash technician" ${required===false?"":"required"}><span class="err">Type what your business does.</span>`;
+  fld.after(box);sel._other=box.querySelector("input");
+  const sync=()=>{box.hidden=!String(sel.value).startsWith("__other:");};sel.addEventListener("change",sync);sync();}
+function setCatValue(sel,v){if(!sel)return;sel.value=v||"";if(v&&sel.value!==v){const o=splitOtherCat(v);if(o&&sel._other){sel.value="__other:"+o.short;sel._other.value=o.text;}else if(sel._other){sel.value="__other:";sel._other.value=v;}else{sel.insertAdjacentHTML("beforeend",`<option>${esc(v)}</option>`);sel.value=v;}}sel.dispatchEvent(new Event("change"));}
+function catValue(sel){const v=sel.value;if(!String(v).startsWith("__other:"))return v;const t=(sel._other&&sel._other.value||"").replace(/[<>()]/g,"").replace(/\s+/g," ").trim();if(!t)return "";const sh=v.slice(8);return sh?t+" ("+sh+")":t;}
 const svcOptions=`<option value="">Choose a category</option>`+SECTORS.map(s=>`<optgroup label="${s.name}">${s.items.map(i=>`<option>${esc(i)}</option>`).join("")}</optgroup>`).join("")+`<option>Something else</option>`;
-$("#r-svc").innerHTML=svcOptions; $("#j-cat").innerHTML=svcOptions;
+const bizCatOptions=`<option value="">Choose a category</option>`+SECTORS.map(s=>`<optgroup label="${s.name}">${s.items.map(i=>`<option>${esc(i)}</option>`).join("")}<option value="__other:${s.short}">Other (${esc(s.name.toLowerCase())}): type it in</option></optgroup>`).join("")+`<option value="__other:">Something else: type it in</option>`;
+$("#r-svc").innerHTML=svcOptions; $("#j-cat").innerHTML=bizCatOptions; wireCatOther($("#j-cat"));
 function renderCats(){
   const q=$("#catFilter").value.trim().toLowerCase();
   const list=ALLCATS.filter(c=>(curSector==="all"||c.sector===curSector)&&(!q||c.name.toLowerCase().includes(q)||c.sectorName.toLowerCase().includes(q)));
@@ -1986,7 +1998,7 @@ $("#joinForm").addEventListener("submit",async e=>{
   if(!session){acctMode="signup";acctType="business";afterLogin="join";location.hash="account";return;}
   const btn=e.target.querySelector("button[type=submit]"),msg=$("#joinMsg");setMsg(msg,"");busyBtn(btn,true,"Registering…");
   try{
-    const {data:biz,error}=await sb.from("businesses").insert({owner_id:session.user.id,name:val("#j-biz"),category:$("#j-cat").value,area:val("#j-area"),phone:val("#j-phone"),whatsapp:val("#j-wa")||null,email:val("#j-email")||null,about:val("#j-about")||null,social:val("#j-social")||null}).select().single();
+    const {data:biz,error}=await sb.from("businesses").insert({owner_id:session.user.id,name:val("#j-biz"),category:catValue($("#j-cat")),area:val("#j-area"),phone:val("#j-phone"),whatsapp:val("#j-wa")||null,email:val("#j-email")||null,about:val("#j-about")||null,social:val("#j-social")||null}).select().single();
     if(error)throw error;
     if(val("#j-s1")){const pr=parseFloat(val("#j-p1").replace(/[^0-9.]/g,""));await sb.from("services").insert({business_id:biz.id,name:val("#j-s1"),price_from:isFinite(pr)?pr:null});}
     if(val("#j-owner")&&me&&!me.full_name)await sb.from("profiles").update({full_name:val("#j-owner")}).eq("id",session.user.id);
@@ -2246,8 +2258,8 @@ async function renderDashboard(){
       ${b.logo_url?`<button class="link" type="button" id="logoRemove" style="justify-self:start">Remove picture</button>`:""}</div></div>
     <form class="form" id="dForm" novalidate>
       <div class="f2"><div class="fld"><label for="d-name">Business name *</label><input id="d-name" required maxlength="80" value="${esc(b.name)}"><span class="err">Add your business name.</span></div>
-      <div class="fld"><label for="d-cat">Main category *</label><select id="d-cat" required>${svcOptions}</select><span class="err">Choose a category.</span></div></div>
-<div class="f2"><div class="fld"><label for="d-cat2">Also listed under (optional)</label><select id="d-cat2"><option value="">None</option>${svcOptions}</select></div><div class="fld"><label for="d-cat3">And (optional)</label><select id="d-cat3"><option value="">None</option>${svcOptions}</select></div></div><p class="small muted" style="margin:-4px 0 4px">Do more than one thing? Add up to 2 more categories so customers find you in each one.</p>
+      <div class="fld"><label for="d-cat">Main category *</label><select id="d-cat" required>${bizCatOptions}</select><span class="err">Choose a category.</span></div></div>
+<div class="f2"><div class="fld"><label for="d-cat2">Also listed under (optional)</label><select id="d-cat2">${bizCatOptions.replace('<option value="">Choose a category</option>','<option value="">None</option>')}</select></div><div class="fld"><label for="d-cat3">And (optional)</label><select id="d-cat3">${bizCatOptions.replace('<option value="">Choose a category</option>','<option value="">None</option>')}</select></div></div><p class="small muted" style="margin:-4px 0 4px">Do more than one thing? Add up to 2 more categories so customers find you in each one.</p>
       <div class="f2"><div class="fld"><label for="d-area">Area *</label><input id="d-area" list="areas" required maxlength="60" value="${esc(b.area)}"><span class="err">Add your area.</span></div>
       <div class="fld"><label for="d-phone">Phone *</label><input id="d-phone" type="tel" required value="${esc(b.phone)}"><span class="err">Add a Zambian phone number.</span></div></div>
       <div class="f2"><div class="fld"><label for="d-wa">WhatsApp <em>(if different)</em></label><input id="d-wa" type="tel" value="${esc(b.whatsapp||"")}"><span class="err">Check this number.</span></div>
@@ -2305,10 +2317,9 @@ async function renderDashboard(){
       myBiz=data;toast("Picture updated");renderDashboard();loadListings();
     }catch(err){toast(friendlyErr(err));}};
   const lr=$("#logoRemove");if(lr)lr.onclick=async()=>{const {data,error}=await sb.from("businesses").update({logo_url:null}).eq("id",b.id).select().single();if(error){toast(friendlyErr(error));return;}myBiz=data;toast("Picture removed");renderDashboard();loadListings();};
-  $("#d-cat").value=b.category;if($("#d-cat").value!==b.category){$("#d-cat").insertAdjacentHTML("beforeend",`<option>${esc(b.category)}</option>`);$("#d-cat").value=b.category;}
-(b.extra_categories||[]).slice(0,2).forEach((c,k)=>{const el=$(k?"#d-cat3":"#d-cat2");el.value=c;if(el.value!==c){el.insertAdjacentHTML("beforeend",`<option>${esc(c)}</option>`);el.value=c;}});
+  wireCatOther($("#d-cat"));wireCatOther($("#d-cat2"),false);wireCatOther($("#d-cat3"),false);setCatValue($("#d-cat"),b.category);(b.extra_categories||[]).slice(0,2).forEach((c,k)=>setCatValue($(k?"#d-cat3":"#d-cat2"),c));
   $("#dForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const btn=e.target.querySelector("button[type=submit]");busyBtn(btn,true,"Saving…");
-    const mainCat=$("#d-cat").value,extraCats=[...new Set([$("#d-cat2").value,$("#d-cat3").value].filter(x=>x&&x!==mainCat))];
+    const mainCat=catValue($("#d-cat")),extraCats=[...new Set([catValue($("#d-cat2")),catValue($("#d-cat3"))].filter(x=>x&&x!==mainCat))];
     const {data,error}=await sb.from("businesses").update({name:val("#d-name"),category:mainCat,extra_categories:extraCats,area:val("#d-area"),phone:val("#d-phone"),whatsapp:val("#d-wa")||null,email:val("#d-email")||null,social:val("#d-social")||null,about:val("#d-about")||null}).eq("id",b.id).select().single();
     busyBtn(btn,false);if(error){setMsg($("#dMsg"),friendlyErr(error));return;}myBiz=data;setMsg($("#dMsg"),"Saved.",true);toast("Details saved");loadListings();};
   if($("#sv-pkg"))$("#sv-pkg").onchange=()=>{$("#svIncFld").hidden=!$("#sv-pkg").checked;$("#sForm button[type=submit]").textContent=$("#sv-pkg").checked?"Add package":"Add service";};
@@ -2412,7 +2423,7 @@ function toListing(r){
   const prices=svc.map(s=>s.price_from).filter(p=>p!=null);
   const cat=r.category||"Local business";
   const cats=[cat].concat((r.extra_categories||[]).filter(x=>x&&x.toLowerCase()!==cat.toLowerCase()));
-  const secOf=n=>(ALLCATS.find(c=>c.name.toLowerCase()===n.toLowerCase())||{}).sector||"other";
+  const secOf=catSector;
   return {id:r.id,name:r.name,slug:r.slug,cat,cats,sectors:[...new Set(cats.map(secOf))],sector:secOf(cat),
     area:r.area||"",phone:r.phone||"",wa:r.whatsapp||r.phone||"",email:r.email||"",about:r.about||"",social:r.social||"",
     logo:r.logo_url||"",verified:!!r.verified,featured:!!(r.featured_until&&new Date(r.featured_until).getTime()>Date.now()),premium:r.plan==="premium"&&(!r.premium_until||new Date(r.premium_until).getTime()>Date.now()),rating:r.rating_avg!=null?Number(r.rating_avg):0,ratingCount:r.rating_count||0,
@@ -2448,7 +2459,7 @@ async function makeCertificate(b){
   const d=t=>t.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
   x.fillStyle="#0B2A5C";x.textAlign="center";x.textBaseline="alphabetic";
   fitFont(x,b.name,W*0.53,Math.round(H*0.052),'bold {s}px "Times New Roman", Georgia, serif');x.fillText(b.name,W*0.5,H*0.468);
-  const certCat=(SECTORS.find(z=>z.items.includes(b.category))||{}).name||b.category;fitFont(x,certCat,W*0.43,Math.round(H*0.034),'600 {s}px Figtree, Arial, sans-serif');x.fillText(certCat,W*0.5,H*0.596);
+  const certCat=(SECTORS.find(z=>z.id===catSector(b.category))||{}).name||b.category;fitFont(x,certCat,W*0.43,Math.round(H*0.034),'600 {s}px Figtree, Arial, sans-serif');x.fillText(certCat,W*0.5,H*0.596);
   x.font=`600 ${Math.round(H*0.019)}px Figtree, Arial, sans-serif`;x.fillText(certNo(b),W*0.8616,H*0.124);
   x.textAlign="left";x.font=`600 ${Math.round(H*0.022)}px Figtree, Arial, sans-serif`;
   x.fillText(d(appr),W*0.0832,H*0.746);x.fillText(d(until),W*0.0832,H*0.824);
