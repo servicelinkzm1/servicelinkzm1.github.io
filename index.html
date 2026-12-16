@@ -526,6 +526,7 @@ body.tray-on .leo-tip{display:none!important}
 .msg{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.88rem;max-height:220px;overflow:auto;font-family:var(--f-body)}
 .done .row{display:flex;gap:10px;flex-wrap:wrap}
 .small{font-size:.84rem;color:var(--muted)}
+.tile-go{text-align:left;border:0;cursor:pointer;font:inherit;display:grid;gap:4px;transition:transform .15s,box-shadow .15s}.tile-go:hover,.tile-go:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 2px #D4A82A}.tile-go small{color:#D4A82A;font-size:.78rem;font-weight:600;letter-spacing:.04em}
 .bk-where{border:0;padding:0;margin:0;display:grid;gap:6px}.bk-opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:.95rem;cursor:pointer}.bk-opt input{width:20px!important;height:20px;flex:none;margin:0;padding:0;accent-color:#14284B}.bk-opt{justify-content:flex-start;text-align:left}.bk-opt:has(input:checked){border-color:var(--navy,#14284B);background:var(--paper)}
 .small b{color:var(--ink);user-select:all}
 
@@ -2359,12 +2360,15 @@ async function renderAdmin(){
     if(s.error)throw s.error;if(l.error)throw l.error;stats=s.data||{};list=l.data||[];
   }catch(err){$("#admList").innerHTML=`<p class="form-msg">${esc(friendlyErr(err))}</p>`;$("#admTiles").innerHTML="";return;}
   const bz=stats.businesses||{},bk=stats.bookings||{};
-  const tile=(n,l)=>`<div class="tile"><span>${l}</span><b>${Number(n||0).toLocaleString("en-US")}</b></div>`;
-  $("#admTiles").innerHTML=tile(bz.pending,"Awaiting approval")+tile(bz.approved,"Live businesses")+tile(Object.values(bk).reduce((a,c)=>a+c,0),"Booking requests")+tile((bk.confirmed||0)+(bk.completed||0),"Confirmed + completed")+tile(stats.customers,"Customers");
+  const tile=(n,l,go)=>`<button type="button" class="tile tile-go" data-go="${go}"><span>${l}</span><b>${Number(n||0).toLocaleString("en-US")}</b><small>Open ›</small></button>`;
+  $("#admTiles").innerHTML=tile(bz.pending,"Awaiting approval","pending")+tile(bz.approved,"Live businesses","approved")+tile(Object.values(bk).reduce((a,c)=>a+c,0),"Booking requests","bookings:all")+tile((bk.confirmed||0)+(bk.completed||0),"Confirmed + completed","bookings:done")+tile(stats.customers,"Customers","customers");
+  $("#admTiles").onclick=e=>{const t=e.target.closest("[data-go]");if(!t)return;const [tab,f]=t.dataset.go.split(":");adminTab=tab;admBkPreset=f||"all";renderAdmin();
+    setTimeout(()=>{const a=$("#admTabs");if(a)a.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});},300);};
   const groups={pending:list.filter(x=>x.status==="pending"),approved:list.filter(x=>x.status==="approved"),other:list.filter(x=>x.status==="rejected"||x.status==="suspended")};
-  $("#admTabs").innerHTML=[["pending","Awaiting approval"],["approved","Live"],["other","Not approved / suspended"],["payments","Payments"],["shop","Shop"],["invitations","Invitations"],["events","Events & tickets"],["commission","Commission"],["bookings","Bookings"],["reviews","Reviews"],["docs","Quotes & invoices"],["activity","Reports"],["settings","Prices & backup"]].map(([k,l])=>`<button type="button" data-at="${k}" aria-pressed="${adminTab===k}">${l}${groups[k]?" ("+groups[k].length+")":""}</button>`).join("");
+  $("#admTabs").innerHTML=[["pending","Awaiting approval"],["approved","Live"],["other","Not approved / suspended"],["payments","Payments"],["shop","Shop"],["invitations","Invitations"],["events","Events & tickets"],["commission","Commission"],["bookings","Bookings"],["customers","Customers"],["reviews","Reviews"],["docs","Quotes & invoices"],["activity","Reports"],["settings","Prices & backup"]].map(([k,l])=>`<button type="button" data-at="${k}" aria-pressed="${adminTab===k}">${l}${groups[k]?" ("+groups[k].length+")":""}</button>`).join("");
   $("#admTabs").onclick=e=>{const t=e.target.closest("[data-at]");if(!t)return;adminTab=t.dataset.at;renderAdmin();};
   if(adminTab==="bookings"){renderAdminBookings();return;}
+  if(adminTab==="customers"){renderAdminCustomers();return;}
   if(adminTab==="activity"){renderAdminActivity(stats);return;}
   if(adminTab==="payments"){renderAdminPayments();return;}
   if(adminTab==="shop"){renderAdminShop();return;}
@@ -2717,13 +2721,23 @@ async function renderAdminBookings(){
   const el=$("#admList");el.innerHTML=`<p class="hint">Loading bookings…</p>`;
   const {data,error}=await sb.from("bookings").select("*, business:businesses(name,slug)").order("created_at",{ascending:false}).limit(300);
   if(error){el.innerHTML=`<p class="form-msg">${esc(friendlyErr(error))}</p>`;return;}
-  const all=data||[];let f="all";
-  const draw=()=>{const rows=all.filter(k=>f==="all"||k.status===f);
-    el.innerHTML=`<div class="fld" style="max-width:260px"><label for="admBkFilter">Show</label><select id="admBkFilter"><option value="all">All bookings (${all.length})</option>${Object.keys(BSTAT).map(s=>`<option value="${s}"${f===s?" selected":""}>${BSTAT[s]} (${all.filter(k=>k.status===s).length})</option>`).join("")}</select></div>`+
+  const all=data||[];let f=admBkPreset||"all";admBkPreset="all";
+  const draw=()=>{const rows=all.filter(k=>f==="all"||k.status===f||(f==="done"&&(k.status==="confirmed"||k.status==="completed")));
+    el.innerHTML=`<div class="fld" style="max-width:260px"><label for="admBkFilter">Show</label><select id="admBkFilter"><option value="all">All bookings (${all.length})</option><option value="done">Confirmed + completed (${all.filter(k=>k.status==="confirmed"||k.status==="completed").length})</option>${Object.keys(BSTAT).map(s=>`<option value="${s}"${f===s?" selected":""}>${BSTAT[s]} (${all.filter(k=>k.status===s).length})</option>`).join("")}</select></div>`+
     (rows.length?rows.map(k=>`<div class="bk-row"><div class="bk-top"><div style="min-width:0"><b>${esc(k.service_name)}</b><span class="small">${esc((k.business||{}).name||"Business")} · ${esc(fmtWhen(k.booking_date,k.start_time))}</span></div>${bpill(k.status)}</div>
       <span class="small">Ref ${esc(k.ref)} · Customer ${esc(k.customer_name)} (${esc(k.customer_phone)}) · requested ${fmtDay(k.created_at)}</span></div>`).join(""):`<p class="hint">No bookings to show.</p>`);
     $("#admBkFilter").value=f;$("#admBkFilter").onchange=e=>{f=e.target.value;draw();};};
   draw();
+}
+let admBkPreset="all";
+async function renderAdminCustomers(){
+  const el=$("#admList");el.innerHTML=`<p class="hint">Loading customers…</p>`;
+  const [p,b,o]=await Promise.all([sb.from("profiles").select("*").eq("role","customer").order("created_at",{ascending:false}).limit(1000),
+    sb.from("bookings").select("customer_id").limit(5000),sb.from("orders").select("customer_id").limit(5000)]);
+  if(p.error){el.innerHTML=`<p class="form-msg">${esc(friendlyErr(p.error))}</p>`;return;}
+  const cnt=(r,id)=>((r&&r.data)||[]).filter(x=>x.customer_id===id).length,L=p.data||[];
+  el.innerHTML=`<h3 style="font-size:1.2rem">Customers (${L.length})</h3><p class="hint">People who signed up to book or buy. Tap WhatsApp to contact them.</p>`+(L.length?L.map(c=>{const w=waNum(c.phone);return `<div class="bk-row"><div class="bk-top"><div style="min-width:0"><b>${esc(c.full_name||"No name yet")}</b><span class="small">${c.phone?`<span style="user-select:all">${esc(c.phone)}</span> · `:""}Joined ${c.created_at?fmtDay(c.created_at):"–"}</span></div></div>
+    <span class="small">${cnt(b,c.id)} booking${cnt(b,c.id)===1?"":"s"} · ${cnt(o,c.id)} shop order${cnt(o,c.id)===1?"":"s"}</span>${w?`<div class="adm-acts"><a class="mini dark" href="https://wa.me/${w}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp</a><a class="mini dark" href="tel:+${w}">${icon("i-phone")} Call</a></div>`:""}</div>`;}).join(""):`<p class="hint">No customers yet.</p>`);
 }
 async function renderAdminActivity(stats){
   const el=$("#admList");el.innerHTML=`<p class="hint">Loading activity…</p>`;
