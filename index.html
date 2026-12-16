@@ -2501,7 +2501,7 @@ async function downloadWelcomePack(b,owner,btn){
       if(i===2){
         x.fillStyle="#FFFFFF";
         const line=(t,y)=>{fitFont(x,t,850,30,'600 {s}px Poppins, Figtree, Arial, sans-serif');x.fillText(t,167,y);};
-        line(owner||b.name,503);line(b.name,599);line(b.category||"",695);
+        line(owner||b.name,503);line(b.name,599);line((SECTORS.find(z=>z.id===catSector(b.category))||{}).name||b.category||"",695);
         x.fillStyle=WP_GOLD;fitFont(x,certNo(b),450,32,'700 {s}px Poppins, Figtree, Arial, sans-serif');x.fillText(certNo(b),167,801);
         x.fillStyle="#FFFFFF";x.font='500 21px Poppins, Figtree, Arial, sans-serif';x.fillText(d(appr),692,801);x.fillText(d(until),879,801);
       }
