@@ -526,6 +526,7 @@ body.tray-on .leo-tip{display:none!important}
 .msg{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.88rem;max-height:220px;overflow:auto;font-family:var(--f-body)}
 .done .row{display:flex;gap:10px;flex-wrap:wrap}
 .small{font-size:.84rem;color:var(--muted)}
+.bk-where{border:0;padding:0;margin:0;display:grid;gap:6px}.bk-opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:.95rem;cursor:pointer}.bk-opt input{width:20px!important;height:20px;flex:none;margin:0;padding:0;accent-color:#14284B}.bk-opt{justify-content:flex-start;text-align:left}.bk-opt:has(input:checked){border-color:var(--navy,#14284B);background:var(--paper)}
 .small b{color:var(--ink);user-select:all}
 
 /* solutions view */
@@ -2550,7 +2551,17 @@ function bookingCardHTML(b){
     <p class="small" id="bkSlotMsg" hidden></p>
     ${session?`<div class="f2"><div class="fld"><label for="bk-name">Your name *</label><input id="bk-name" required autocomplete="name"><span class="err">Add your name.</span></div>
     <div class="fld"><label for="bk-phone">Phone *</label><input id="bk-phone" type="tel" required autocomplete="tel"><span class="err">Add a Zambian phone number.</span></div></div>
-    <div class="fld"><label for="bk-notes">Notes for the business</label><textarea id="bk-notes" maxlength="600" placeholder="Your address, what needs doing, number of guests…"></textarea></div>`:`<p class="small">You need a free ServiceLink account to book, so you can track your request.</p>`}
+    <fieldset class="fld bk-where"><legend style="font-weight:600;font-size:.92rem;margin-bottom:6px">Where will the service happen? *</legend>
+     <label class="bk-opt"><input type="radio" name="bk-where" value="in" checked> At ${esc(b.name)}</label>
+     <label class="bk-opt"><input type="radio" name="bk-where" value="out"> Come to me (home, hotel, venue)</label></fieldset>
+    <div id="bkOut" hidden style="display:grid;gap:12px">
+     <div class="fld"><label for="bk-venue">Address or venue *</label><input id="bk-venue" maxlength="140" placeholder="e.g. House 23, Kabulonga, or Protea Hotel Cairo Road, room 12"><span class="err">Add where they should come.</span></div>
+     <div class="f2"><div class="fld"><label for="bk-ready">Time you must be ready <em>(optional)</em></label><input id="bk-ready" type="time"></div>
+     <div class="fld"><label for="bk-people">Number of people *</label><input id="bk-people" type="number" min="1" max="60" inputmode="numeric" value="1"><span class="err">How many people?</span></div></div>
+     <div class="fld"><label for="bk-who">Who needs what <em>(optional)</em></label><textarea id="bk-who" maxlength="220" placeholder="e.g. Bride: makeup and hair. 4 bridesmaids: makeup only. Mother: makeup."></textarea></div>
+     <p class="small" style="margin:0">The business may add a <b>transport or call-out fee</b>. They will agree it with you before the booking is confirmed.</p>
+    </div>
+    <div class="fld"><label for="bk-notes">Notes for the business</label><textarea id="bk-notes" maxlength="200" placeholder="Anything else they should know…"></textarea></div>`:`<p class="small">You need a free ServiceLink account to book, so you can track your request.</p>`}
     <p class="form-msg" id="bkMsg" hidden></p>
     <button class="btn btn-navy" type="submit">${session?"Send booking request":"Sign in to book"}</button>
     ${session?"":`<button class="link" type="button" id="bkSignup" style="justify-self:start">New to ServiceLink? Create a free account</button>`}
@@ -2565,18 +2576,28 @@ async function wireBooking(b){
     sel.innerHTML=`<option value="">${$("#bk-date").value?(r.slots.length?"Choose a time":"No times available"):"Choose a date first"}</option>`+r.slots.map(s=>`<option${s===prev?" selected":""}>${s}</option>`).join("");
     const m=$("#bkSlotMsg");m.hidden=!r.msg;m.textContent=r.msg;};
   $("#bk-date").addEventListener("change",upd);
+  const isOut=()=>!!f.querySelector('input[name="bk-where"][value="out"]:checked');
+  f.querySelectorAll('input[name="bk-where"]').forEach(r=>r.addEventListener("change",()=>{const o=$("#bkOut");if(o){o.hidden=!isOut();o.style.display=isOut()?"grid":"none";}}));
+  {const o=$("#bkOut");if(o)o.style.display="none";}
   const su=$("#bkSignup");if(su)su.onclick=()=>{acctMode="signup";acctType="customer";afterLogin="biz-"+b.slug;location.hash="account";};
   f.onsubmit=async e=>{
     e.preventDefault();
     if(!session){acctMode="signin";afterLogin="biz-"+b.slug;location.hash="account";return;}
     if(!check(f))return;
     const btn=f.querySelector("button[type=submit]");setMsg($("#bkMsg"),"");busyBtn(btn,true,"Sending…");
-    const {data,error}=await sb.rpc("create_booking",{p_service:$("#bk-svc").value,p_date:$("#bk-date").value,p_time:$("#bk-time").value,p_name:val("#bk-name"),p_phone:val("#bk-phone"),p_notes:val("#bk-notes")||null});
+    let notes=val("#bk-notes");
+    if(isOut()){const v=$("#bk-venue"),pp=$("#bk-people"),n=parseInt(pp.value,10);
+      v.closest(".fld").classList.toggle("bad",!v.value.trim());pp.closest(".fld").classList.toggle("bad",!(n>=1&&n<=60));
+      if(!v.value.trim()||!(n>=1&&n<=60)){(v.value.trim()?pp:v).focus();return;}
+      const r=$("#bk-ready").value;
+      notes=`COME TO ME (out of office)\nWhere: ${v.value.trim()}${r?`\nReady by: ${r}`:""}\nPeople: ${n}${val("#bk-who")?`\nWho needs what: ${val("#bk-who")}`:""}${notes?`\n\nNote: ${notes}`:""}`;}
+    if(notes.length>600){setMsg($("#bkMsg"),"Your details are a little long. Please shorten them.");return;}
+    const {data,error}=await sb.rpc("create_booking",{p_service:$("#bk-svc").value,p_date:$("#bk-date").value,p_time:$("#bk-time").value,p_name:val("#bk-name"),p_phone:val("#bk-phone"),p_notes:notes||null});
     busyBtn(btn,false);
     if(error){setMsg($("#bkMsg"),friendlyErr(error));return;}
     const k=Array.isArray(data)?data[0]:data,w=waNum(b.wa);
     if(srcFor(b.slug)==="direct"){try{await sb.rpc("mark_booking_direct",{p_booking:k.id});}catch(e){}}
-    const msg=`Hello ${b.name}, I have sent you a booking request on ServiceLink.\n\nRef: ${k.ref}\nService: ${k.service_name}\nWhen: ${fmtWhen(k.booking_date,k.start_time)}\n\nPlease accept or decline it in your ServiceLink dashboard.`;
+    const msg=`Hello ${b.name}, I have sent you a booking request on ServiceLink.\n\nRef: ${k.ref}\nService: ${k.service_name}\nWhen: ${fmtWhen(k.booking_date,k.start_time)}${isOut()?`\n\n${notes}`:""}\n\nPlease accept or decline it in your ServiceLink dashboard.`;
     f.hidden=true;const d=$("#bkDone");d.hidden=false;
     d.innerHTML=`<div class="ref"><span class="mono" style="color:var(--on-navy-muted)">Request sent</span><b>${esc(k.ref)}</b></div>
       <p class="hint"><b>Waiting for ${esc(b.name)} to reply.</b> Your booking is only confirmed once they accept it. Track it under <a href="#account">My account → My bookings</a>.</p>
@@ -2629,7 +2650,7 @@ async function loadBizBookings(b){
     return `<div class="bk-row" data-id="${esc(k.id)}"><div class="bk-top"><div style="min-width:0"><b>${esc(k.service_name)}</b><span class="small">${esc(when)}</span></div>${bpill(k.status)}</div>
       <span class="small" style="font-weight:600;color:${k.source==="direct"?"var(--muted)":"#8A6A12"}">${k.source==="direct"?"Came from your own link · no commission":"★ Found you on ServiceLink"}</span>
       <div class="kv"><div><span>Customer</span><br>${esc(k.customer_name)}</div><div><span>Phone</span><br><b style="user-select:all">${esc(k.customer_phone)}</b></div><div><span>Reference</span><br>${esc(k.ref)}</div></div>
-      ${k.notes?`<p class="small" style="color:var(--ink)"><b>Customer's note:</b> ${esc(k.notes)}</p>`:""}
+      ${k.notes?`<p class="small" style="color:var(--ink);white-space:pre-line">${/^COME TO ME/.test(k.notes)?`<span class="pill pending" style="margin-bottom:4px;display:inline-block">Come to me</span>\n`:"<b>Customer's note:</b> "}${esc(k.notes.replace(/^COME TO ME \(out of office\)\n/,""))}</p>`:""}
       ${k.business_note?`<p class="small"><b>Your note:</b> ${esc(k.business_note)}</p>`:""}
       ${k.deposit_amount!=null&&["pending","confirmed","completed"].includes(k.status)?(k.deposit_paid_at?`<div class="adm-acts" style="align-items:center"><span class="small" style="color:#1F7A4D;font-weight:700">${icon("i-check")} Deposit of ${kw(k.deposit_amount)} received</span><button class="mini dark" type="button" data-dep="0">Undo</button></div>`
         :`<div class="dep-note" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between"><span>Deposit: <b>${kw(k.deposit_amount)}</b>${k.status==="pending"?" (asked once you accept)":" · not received yet"}</span>${k.status!=="pending"?`<button class="mini dark" type="button" data-dep="1">${icon("i-check")} Deposit received</button>`:""}</div>`):""}
