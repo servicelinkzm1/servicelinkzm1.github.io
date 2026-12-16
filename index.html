@@ -1769,7 +1769,7 @@ function bizCard(b){
   const w=waNum(b.wa), t=waNum(b.phone||b.wa);
   return `<article class="biz spot${b.premium?" prem":""}" data-tilt>
    <div class="biz-top">${avatar(b,"biz-av")}<div><h3>${esc(b.name)}</h3><span class="where">${icon("i-pin")} ${esc(b.area||"Zambia")}${NEAR&&b._km!=null?`<span class="dist">about ${b._km<1?"1":Math.round(b._km)} km</span>`:""}</span></div></div>
-   <div class="badges">${b.premium?`<span class="pbadge">Premium</span>`:b.featured?`<span class="fbadge">Featured</span>`:""}${FOUND.has(b.id)?`<span class="fdbadge">Founding Partner</span>`:""}${b.verified?`<span class="vbadge"><img class="seal" src="${BADGE_SM}" alt="">ServiceLink Verified</span>`:""}<span class="catbadge">${esc(b.cat)}</span></div>
+   <div class="badges">${b.premium?`<span class="pbadge">Premium</span>`:b.featured?`<span class="fbadge">Featured</span>`:""}${FOUND.has(b.id)?`<span class="fdbadge">Founding Partner</span>`:""}${b.verified?`<span class="vbadge"><img class="seal" src="${BADGE_SM}" alt="">ServiceLink Verified</span>`:""}${catBadges(b)}</div>
    ${ratingLine(b)}
    ${b.about||b.services?`<p>${esc(b.about||b.services)}</p>`:""}
    <div class="biz-acts">${(b.svcList||[]).length?`<a class="btn btn-gold biz-book" href="#biz-${b.slug}" data-gobook>${icon("i-check")} Book online</a>`:""}${w?`<a class="btn btn-wa" href="https://wa.me/${w}?text=${encodeURIComponent(bizMsg(b))}" target="_blank" rel="noopener" data-tap="whatsapp" data-bid="${esc(b.id)}">${icon("i-wa")} WhatsApp</a>`:""}${t?`<a class="btn btn-navy" href="tel:+${t}" data-tap="call" data-bid="${esc(b.id)}">${icon("i-phone")} Call</a>`:""}</div>
@@ -1788,7 +1788,8 @@ let NEAR=null;
 function areaOk(b){const a=$("#areaFilter")?$("#areaFilter").value:"";return !a||String(b.area||"").toLowerCase().includes(a.toLowerCase());}
 function fillAreas(){const sel=$("#areaFilter");if(!sel)return;const cur=sel.value;const have=new Set();(LISTINGS||[]).forEach(b=>{const k=AREA_KEYS.find(k=>String(b.area||"").toLowerCase().includes(k));if(k)have.add(AREAS.find(a=>a.toLowerCase()===k)||k.replace(/\b\w/g,c=>c.toUpperCase()));});
   const list=[...have].sort();sel.innerHTML=`<option value="">All areas</option>`+list.map(a=>`<option ${a===cur?"selected":""}>${esc(a)}</option>`).join("")+(cur&&!list.includes(cur)?`<option selected>${esc(cur)}</option>`:"");}
-function bizMatches(b,q){if(!q)return true;return [b.name,b.cat,b.area,b.services,b.about].join(" ").toLowerCase().includes(q);}
+function bizMatches(b,q){if(!q)return true;return [b.name,(b.cats||[b.cat]).join(" "),b.area,b.services,b.about].join(" ").toLowerCase().includes(q);}
+function catBadges(b){return (b.cats||[b.cat]).map(c=>`<span class="catbadge">${esc(c)}</span>`).join("");}
 let missT=null;const MISSED=new Set();
 function logMiss(q,cat){clearTimeout(missT);if(!sb)return;const k=(q||"")+"|"+(cat||"");if(MISSED.has(k))return;
   missT=setTimeout(()=>{MISSED.add(k);try{sb.rpc("log_search_miss",{p_q:q||"",p_cat:cat||null}).then(()=>{},()=>{});}catch(e){}},1800);}
@@ -1798,7 +1799,7 @@ function renderBiz(){
   $("#catOn").hidden=!curCat; $("#catOnName").textContent=curCat;
   if(LOAD_STATE==="loading"){el.innerHTML=`<div class="empty-biz"><p>Loading businesses…</p></div>`;$("#bizCount").textContent="Listed businesses";return;}
   const all=LISTINGS||[];
-  let list=all.filter(b=>(curSector==="all"||b.sector===curSector)&&(!curCat||b.cat.toLowerCase()===curCat.toLowerCase())&&bizMatches(b,q)&&areaOk(b));
+  let list=all.filter(b=>(curSector==="all"||(b.sectors||[b.sector]).includes(curSector))&&(!curCat||(b.cats||[b.cat]).some(c=>c.toLowerCase()===curCat.toLowerCase()))&&bizMatches(b,q)&&areaOk(b));
   all.forEach(b=>{const g=NEAR&&areaGeo(b.area);b._km=g?kmTo(NEAR,g):null;});
   if(NEAR)list=list.slice().sort((x,y)=>(x._km==null?1e9:x._km)-(y._km==null?1e9:y._km));
   $("#bizCount").textContent=list.length?(list.length+(list.length===1?" business":" businesses")+(curCat?" · "+curCat:"")+($("#areaFilter").value?" in "+$("#areaFilter").value:"")+(NEAR?" · closest first":"")):"Listed businesses";
@@ -1837,7 +1838,7 @@ function renderProfile(){
     <a class="back" href="#find">${icon("i-arrow")} All businesses</a>
     <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${avatar(b,"ph-av")}${b.verified?`<img src="${BADGE_SM}" alt="ServiceLink approved service provider badge" style="width:84px;height:84px">`:""}
     <div style="display:grid;gap:10px;min-width:0"><h1 style="font-size:clamp(2.2rem,6vw,4.2rem);overflow-wrap:anywhere">${esc(b.name)}</h1>
-    <div class="badges">${b.premium?`<span class="pbadge">Premium</span>`:""}${FOUND.has(b.id)?`<span class="fdbadge">Founding Partner</span>`:""}${b.verified?`<span class="vbadge"><img class="seal" src="${BADGE_SM}" alt="">ServiceLink Verified</span>`:""}<span class="catbadge">${esc(b.cat)}</span><span class="catbadge">${icon("i-pin")} ${esc(b.area||"Zambia")}</span></div>${ratingLine(b)}</div></div>
+    <div class="badges">${b.premium?`<span class="pbadge">Premium</span>`:""}${FOUND.has(b.id)?`<span class="fdbadge">Founding Partner</span>`:""}${b.verified?`<span class="vbadge"><img class="seal" src="${BADGE_SM}" alt="">ServiceLink Verified</span>`:""}${catBadges(b)}<span class="catbadge">${icon("i-pin")} ${esc(b.area||"Zambia")}</span></div>${ratingLine(b)}</div></div>
   </div></div>
   <div class="sec" style="padding-top:36px"><div class="wrap prof">
     <div style="display:grid;gap:16px">
@@ -2245,7 +2246,8 @@ async function renderDashboard(){
       ${b.logo_url?`<button class="link" type="button" id="logoRemove" style="justify-self:start">Remove picture</button>`:""}</div></div>
     <form class="form" id="dForm" novalidate>
       <div class="f2"><div class="fld"><label for="d-name">Business name *</label><input id="d-name" required maxlength="80" value="${esc(b.name)}"><span class="err">Add your business name.</span></div>
-      <div class="fld"><label for="d-cat">Category *</label><select id="d-cat" required>${svcOptions}</select><span class="err">Choose a category.</span></div></div>
+      <div class="fld"><label for="d-cat">Main category *</label><select id="d-cat" required>${svcOptions}</select><span class="err">Choose a category.</span></div></div>
+<div class="f2"><div class="fld"><label for="d-cat2">Also listed under (optional)</label><select id="d-cat2"><option value="">None</option>${svcOptions}</select></div><div class="fld"><label for="d-cat3">And (optional)</label><select id="d-cat3"><option value="">None</option>${svcOptions}</select></div></div><p class="small muted" style="margin:-4px 0 4px">Do more than one thing? Add up to 2 more categories so customers find you in each one.</p>
       <div class="f2"><div class="fld"><label for="d-area">Area *</label><input id="d-area" list="areas" required maxlength="60" value="${esc(b.area)}"><span class="err">Add your area.</span></div>
       <div class="fld"><label for="d-phone">Phone *</label><input id="d-phone" type="tel" required value="${esc(b.phone)}"><span class="err">Add a Zambian phone number.</span></div></div>
       <div class="f2"><div class="fld"><label for="d-wa">WhatsApp <em>(if different)</em></label><input id="d-wa" type="tel" value="${esc(b.whatsapp||"")}"><span class="err">Check this number.</span></div>
@@ -2304,8 +2306,10 @@ async function renderDashboard(){
     }catch(err){toast(friendlyErr(err));}};
   const lr=$("#logoRemove");if(lr)lr.onclick=async()=>{const {data,error}=await sb.from("businesses").update({logo_url:null}).eq("id",b.id).select().single();if(error){toast(friendlyErr(error));return;}myBiz=data;toast("Picture removed");renderDashboard();loadListings();};
   $("#d-cat").value=b.category;if($("#d-cat").value!==b.category){$("#d-cat").insertAdjacentHTML("beforeend",`<option>${esc(b.category)}</option>`);$("#d-cat").value=b.category;}
+(b.extra_categories||[]).slice(0,2).forEach((c,k)=>{const el=$(k?"#d-cat3":"#d-cat2");el.value=c;if(el.value!==c){el.insertAdjacentHTML("beforeend",`<option>${esc(c)}</option>`);el.value=c;}});
   $("#dForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const btn=e.target.querySelector("button[type=submit]");busyBtn(btn,true,"Saving…");
-    const {data,error}=await sb.from("businesses").update({name:val("#d-name"),category:$("#d-cat").value,area:val("#d-area"),phone:val("#d-phone"),whatsapp:val("#d-wa")||null,email:val("#d-email")||null,social:val("#d-social")||null,about:val("#d-about")||null}).eq("id",b.id).select().single();
+    const mainCat=$("#d-cat").value,extraCats=[...new Set([$("#d-cat2").value,$("#d-cat3").value].filter(x=>x&&x!==mainCat))];
+    const {data,error}=await sb.from("businesses").update({name:val("#d-name"),category:mainCat,extra_categories:extraCats,area:val("#d-area"),phone:val("#d-phone"),whatsapp:val("#d-wa")||null,email:val("#d-email")||null,social:val("#d-social")||null,about:val("#d-about")||null}).eq("id",b.id).select().single();
     busyBtn(btn,false);if(error){setMsg($("#dMsg"),friendlyErr(error));return;}myBiz=data;setMsg($("#dMsg"),"Saved.",true);toast("Details saved");loadListings();};
   if($("#sv-pkg"))$("#sv-pkg").onchange=()=>{$("#svIncFld").hidden=!$("#sv-pkg").checked;$("#sForm button[type=submit]").textContent=$("#sv-pkg").checked?"Add package":"Add service";};
   $("#sForm").onsubmit=async e=>{e.preventDefault();if(!check(e.target))return;const btn=e.target.querySelector("button[type=submit]");busyBtn(btn,true,"Adding…");
@@ -2407,7 +2411,9 @@ function toListing(r){
   const svc=(r.services||[]).filter(s=>s.active!==false).sort((a,b)=>(a.sort||0)-(b.sort||0));
   const prices=svc.map(s=>s.price_from).filter(p=>p!=null);
   const cat=r.category||"Local business";
-  return {id:r.id,name:r.name,slug:r.slug,cat,sector:(ALLCATS.find(c=>c.name.toLowerCase()===cat.toLowerCase())||{}).sector||"other",
+  const cats=[cat].concat((r.extra_categories||[]).filter(x=>x&&x.toLowerCase()!==cat.toLowerCase()));
+  const secOf=n=>(ALLCATS.find(c=>c.name.toLowerCase()===n.toLowerCase())||{}).sector||"other";
+  return {id:r.id,name:r.name,slug:r.slug,cat,cats,sectors:[...new Set(cats.map(secOf))],sector:secOf(cat),
     area:r.area||"",phone:r.phone||"",wa:r.whatsapp||r.phone||"",email:r.email||"",about:r.about||"",social:r.social||"",
     logo:r.logo_url||"",verified:!!r.verified,featured:!!(r.featured_until&&new Date(r.featured_until).getTime()>Date.now()),premium:r.plan==="premium"&&(!r.premium_until||new Date(r.premium_until).getTime()>Date.now()),rating:r.rating_avg!=null?Number(r.rating_avg):0,ratingCount:r.rating_count||0,
     svcList:svc,services:svc.map(s=>s.name).join(", "),price:prices.length?"From "+kw(Math.min.apply(null,prices)):"",
@@ -2420,7 +2426,7 @@ function renderTrusted(){const w=$("#trustedWrap"),t=$("#trusted");if(!w||!t)ret
 function loadFounding(){if(!sb)return;sb.from("businesses").select("id").eq("founding",true).then(({data,error})=>{if(error||!data||!data.length)return;FOUND=new Set(data.map(x=>x.id));renderBiz();renderRecent();if(currentView==="biz")renderProfile();if(currentView==="join")renderTrusted();},()=>{});}
 function loadListings(){
   if(!sb){LISTINGS=[];LOAD_STATE="error";renderBiz();renderRecent();if(currentView==="biz")renderProfile();return;}
-  const BCOLS=x=>`id,name,slug,category,area,phone,whatsapp,email,about,social,logo_url,verified,featured_until,plan,premium_until,rating_avg,rating_count,created_at,services(id,name,price_from,duration_minutes,description,active,sort${x?",is_package,includes":""}),business_hours(weekday,opens,closes,closed)`;
+  const BCOLS=x=>`id,name,slug,category,extra_categories,area,phone,whatsapp,email,about,social,logo_url,verified,featured_until,plan,premium_until,rating_avg,rating_count,created_at,services(id,name,price_from,duration_minutes,description,active,sort${x?",is_package,includes":""}),business_hours(weekday,opens,closes,closed)`;
   const qx=x=>sb.from("businesses").select(BCOLS(x)).eq("status","approved").order("created_at",{ascending:false});
   qx(true).then(r=>r.error&&/is_package|includes/i.test(r.error.message||"")?qx(false):r)
     .then(({data,error})=>{if(error)throw error;LISTINGS=(data||[]).map(toListing).sort((a,b)=>(b.premium-a.premium)||(b.featured-a.featured)||(b.verified-a.verified));LOAD_STATE="ready";})
@@ -4080,8 +4086,8 @@ function leoScore(t,kws){let sc=0;for(const k of kws){if(t.includes(" "+k+" ")||
 function leoFindBiz(t){const all=LISTINGS||[];if(!all.length)return [];
   const words=t.trim().split(" ").filter(w=>w.length>=3&&!LEO_STOP.has(w));if(!words.length)return [];
   const stem=w=>w.replace(/(ers|ies|es|s)$/,"");
-  let res=all.map(b=>{const hay=" "+[b.name,b.cat,b.area,b.services,b.about].join(" ").toLowerCase()+" ";let sc=0,cat=false;
-      for(const w of words){const st=stem(w);if(st.length>=3&&hay.includes(st)){if(b.cat.toLowerCase().includes(st)){sc+=3;cat=true;}else sc+=b.area.toLowerCase().includes(st)?2:1;}}
+  let res=all.map(b=>{const hay=" "+[b.name,(b.cats||[b.cat]).join(" "),b.area,b.services,b.about].join(" ").toLowerCase()+" ";let sc=0,cat=false;
+      for(const w of words){const st=stem(w);if(st.length>=3&&hay.includes(st)){if((b.cats||[b.cat]).join(" ").toLowerCase().includes(st)){sc+=3;cat=true;}else sc+=b.area.toLowerCase().includes(st)?2:1;}}
       return {b,sc,cat};}).filter(x=>x.sc>=2||(words.length===1&&x.sc>=1));
   if(res.some(x=>x.cat))res=res.filter(x=>x.cat);
   return res.sort((a,c)=>(c.sc-a.sc)||(c.b.premium-a.b.premium)||(c.b.verified-a.b.verified)).slice(0,3).map(x=>x.b);}
