@@ -2442,7 +2442,7 @@ async function makeCertificate(b){
   const d=t=>t.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
   x.fillStyle="#0B2A5C";x.textAlign="center";x.textBaseline="alphabetic";
   fitFont(x,b.name,W*0.53,Math.round(H*0.052),'bold {s}px "Times New Roman", Georgia, serif');x.fillText(b.name,W*0.5,H*0.468);
-  fitFont(x,b.category,W*0.43,Math.round(H*0.034),'600 {s}px Figtree, Arial, sans-serif');x.fillText(b.category,W*0.5,H*0.596);
+  const certCat=(SECTORS.find(z=>z.items.includes(b.category))||{}).name||b.category;fitFont(x,certCat,W*0.43,Math.round(H*0.034),'600 {s}px Figtree, Arial, sans-serif');x.fillText(certCat,W*0.5,H*0.596);
   x.font=`600 ${Math.round(H*0.019)}px Figtree, Arial, sans-serif`;x.fillText(certNo(b),W*0.8616,H*0.124);
   x.textAlign="left";x.font=`600 ${Math.round(H*0.022)}px Figtree, Arial, sans-serif`;
   x.fillText(d(appr),W*0.0832,H*0.746);x.fillText(d(until),W*0.0832,H*0.824);
