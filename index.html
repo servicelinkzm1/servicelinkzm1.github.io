@@ -1859,7 +1859,7 @@ function renderProfile(){
       ${(b.svcList||[]).some(s=>s.is_package)?`<div class="prof-card"><h2>Packages</h2><div class="pkg-grid">${b.svcList.filter(s=>s.is_package).map(s=>`<div class="pkg"><b>${esc(s.name)}</b><span class="pkg-price">${s.price_from!=null?"From "+kw(s.price_from):"Ask for price"}</span>${s.description?`<span class="small">${esc(s.description)}</span>`:""}${s.includes?`<ul>${String(s.includes).split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${sb?`<button class="btn btn-gold" type="button" data-pkgbook="${esc(s.id)}">${icon("i-check")} Book this package</button>`:""}</div>`).join("")}</div></div>`:""}
       ${(b.svcList||[]).some(s=>!s.is_package)?`<div class="prof-card"><h2>Services and prices</h2><div class="svc-list-pub">${b.svcList.filter(s=>!s.is_package).map(s=>`<div><span><b>${esc(s.name)}</b>${s.description?`<small>${esc(s.description)}</small>`:""}</span><b style="white-space:nowrap">${s.price_from!=null?"From "+kw(s.price_from):"Ask for price"}</b></div>`).join("")}</div></div>`:""}
       ${(b.hoursList||[]).length?`<div class="prof-card"><h2>Working hours</h2><div class="svc-list-pub">${b.hoursList.map(h=>`<div><span>${DAYS[h.weekday]}</span><b>${h.closed?"Closed":String(h.opens).slice(0,5)+" – "+String(h.closes).slice(0,5)}</b></div>`).join("")}</div></div>`:""}
-      ${b.premium?`<div class="prof-card" hidden><h2>Photos</h2><div class="gal" id="pubGallery"></div></div>`:""}
+      ${(b.premium||b.featured)?`<div class="prof-card" hidden><h2>Photos</h2><div class="gal" id="pubGallery"></div></div>`:""}
       <div class="prof-card" id="pubPartners" hidden><h2>Recommended by ${esc(b.name)}</h2><p class="small">Businesses ${esc(b.name)} works with and trusts.</p><div class="partner-grid"></div></div>
       <div class="prof-card"><h2>Reviews</h2>${b.ratingCount?`<p>${ratingLine(b)}</p>`:""}<div id="pubReviews"><p class="hint">Loading reviews…</p></div></div>
       ${social?`<div class="prof-card"><h2>Find them online</h2><div class="numrow" style="border:0;padding:0"><span>Social page</span>${social}</div></div>`:""}
@@ -2231,7 +2231,7 @@ async function renderDashboard(){
     <div id="partBox" style="display:grid;gap:12px"><p class="hint">Loading…</p></div></div>`:""}
 
   <div class="dash-card"><h2>Your listing plan</h2>
-    <p class="hint">Every business starts on Basic, which is free. Standard shows you first. Premium adds a gold frame, the top spots in search and a photo gallery.</p>
+    <p class="hint">Every business starts on Basic, which is free. Standard shows you first and adds a gallery of 5 photos. Premium adds a gold frame, the top spots in search and 10 photos.</p>
     <div id="promoteBox" style="display:grid;gap:14px"><p class="hint">Loading…</p></div></div>
 
   <div class="dash-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Bookings</h2></div>
@@ -2249,7 +2249,7 @@ async function renderDashboard(){
 
   <div class="dash-card"><h2>Your reviews</h2><div id="bizRv"><p class="hint">Loading…</p></div></div>
 
-  <div class="dash-card"><h2>Photo gallery <span class="pbadge" style="vertical-align:middle">Premium</span></h2><div id="galBox" style="display:grid;gap:12px"><p class="hint">Loading…</p></div></div>
+  <div class="dash-card"><h2>Photo gallery <span class="pill" style="vertical-align:middle">Standard &amp; Premium</span></h2><div id="galBox" style="display:grid;gap:12px"><p class="hint">Loading…</p></div></div>
 
   <div class="dash-card"><h2>Business details</h2>
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${avatar(b,"ph-av")}<div style="display:grid;gap:8px;flex:1;min-width:200px">
@@ -2805,7 +2805,7 @@ async function loadPublicExtras(b){
   try{
     const [r,g]=await Promise.all([
       sb.from("reviews").select("reviewer_name,rating,comment,created_at").eq("business_id",b.id).eq("status","published").order("created_at",{ascending:false}).limit(30),
-      b.premium?sb.from("business_photos").select("url,sort").eq("business_id",b.id).order("sort").order("created_at"):Promise.resolve({data:[]})
+      (b.premium||b.featured)?sb.from("business_photos").select("url,sort").eq("business_id",b.id).order("sort").order("created_at").limit(b.premium?10:5):Promise.resolve({data:[]})
     ]);
     if(rv){const list=(r.data||[]);
       rv.innerHTML=list.length?list.map(x=>`<div class="rv"><div class="bk-top"><b>${esc(x.reviewer_name)}</b>${stars(x.rating)}</div>${x.comment?`<p>${esc(x.comment)}</p>`:""}<span class="small">${fmtDay(x.created_at)} · verified booking</span></div>`).join("")
@@ -2827,8 +2827,8 @@ async function loadPromote(b){
   const tier=prem?"premium":feat?"standard":"basic",until=prem?b.premium_until:feat?b.featured_until:null;
   const pp=c=>{const x=(plans||[]).find(y=>y.code===c);return x?kw(x.price)+" / 30 days":"";};
   const TIERS=[["basic","Basic","Free",["Your business page","Services and prices","Booking requests","WhatsApp and call buttons","Customer reviews"]],
-    ["standard","Standard",pp("featured_30"),["Everything in Basic","Shown first in the directory","Shown first in category searches","Shown on the home page","Featured label"]],
-    ["premium","Premium",pp("premium_30"),["Everything in Standard","Gold Premium frame and label","Top spots in search","Photo gallery of up to 8 pictures"]]];
+    ["standard","Standard",pp("featured_30"),["Everything in Basic","Shown first in the directory","Shown first in category searches","Shown on the home page","Featured label","Photo gallery of up to 5 pictures"]],
+    ["premium","Premium",pp("premium_30"),["Everything in Standard","Gold Premium frame and label","Top spots in search","Photo gallery of up to 10 pictures"]]];
   const status=`<div class="info" style="margin:0"><svg class="ic"><use href="#i-check"/></svg><span>Your plan: <b>${tier==="basic"?"Basic (free)":tier==="standard"?"Standard":"Premium"}</b>${until?" · active until "+fmtDay(until):""}</span></div>
    <div class="tier-grid">${TIERS.map(([k,n,pr,f])=>`<div class="tier${k===tier?" cur":""}"><b>${n}</b><span class="tp">${esc(pr)}</span><ul>${f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${k===tier?`<span class="pill">Your plan</span>`:""}</div>`).join("")}</div>`;
   const hist=pays.length?`<div style="display:grid;gap:8px"><b style="font-size:.95rem">Your payments</b>${pays.map(p=>{const pl=(PLANS||[]).find(x=>x.code===p.plan_code)||{};const endT=new Date(p.decided_at||p.created_at).getTime()+(Number(pl.days)||30)*864e5,ended=p.status==="confirmed"&&endT<Date.now();
@@ -2875,14 +2875,16 @@ async function loadPromote(b){
 async function loadGallery(b){
   const el=$("#galBox");if(!el)return;
   const prem=b.plan==="premium"&&(!b.premium_until||new Date(b.premium_until).getTime()>Date.now());
-  if(!prem){el.innerHTML=`<p class="hint">Premium businesses can show up to 8 photos of their work on their page. Get Premium in <b>Promote your business</b> above.</p>`;return;}
+  const std=!!(b.featured_until&&new Date(b.featured_until).getTime()>Date.now());
+  const LIM=prem?10:std?5:0;
+  if(!LIM){el.innerHTML=`<p class="hint">Show photos of your work on your page: <b>5 photos with Standard</b> or <b>10 with Premium</b>. Upgrade in <b>Your listing plan</b> above.</p>`;return;}
   const {data}=await sb.from("business_photos").select("*").eq("business_id",b.id).order("sort").order("created_at");
   const ph=data||[];
   el.innerHTML=`<div class="gal">${ph.map(p=>`<div class="gal-item"><img src="${esc(p.url)}" alt=""><button class="mini dark red" type="button" data-ph="${esc(p.id)}">Remove</button></div>`).join("")}</div>
-    ${ph.length<8?`<label class="btn btn-ghost" for="galFile" style="cursor:pointer;justify-self:start">Add photos (${8-ph.length} left)</label><input id="galFile" class="sr" type="file" accept="image/*" multiple>`:`<p class="small">You have used all 8 photo spaces. Remove one to add another.</p>`}`;
+    ${ph.length<LIM?`<label class="btn btn-ghost" for="galFile" style="cursor:pointer;justify-self:start">Add photos (${LIM-ph.length} left)</label><input id="galFile" class="sr" type="file" accept="image/*" multiple>`:`<p class="small">You have used all ${LIM} photo spaces. Remove one to add another.${prem?"":" Premium gives you 10."}</p>`}`;
   el.querySelectorAll("[data-ph]").forEach(x=>x.onclick=async()=>{if(x.dataset.sure!=="1"){x.dataset.sure="1";x.textContent="Tap again";return;}
     const {error}=await sb.from("business_photos").delete().eq("id",x.dataset.ph);if(error){toast(friendlyErr(error));return;}toast("Photo removed");loadGallery(b);});
-  const gf=$("#galFile");if(gf)gf.onchange=async()=>{const files=[...gf.files].slice(0,8-ph.length);if(!files.length)return;toast("Uploading "+files.length+" photo"+(files.length>1?"s":"")+"…");
+  const gf=$("#galFile");if(gf)gf.onchange=async()=>{const files=[...gf.files].slice(0,Math.max(0,LIM-ph.length));if(!files.length)return;toast("Uploading "+files.length+" photo"+(files.length>1?"s":"")+"…");
     try{for(let i=0;i<files.length;i++){const blob=await wideJpeg(files[i],1200),path=session.user.id+"/gallery-"+Date.now()+"-"+i+".jpg";
         const up=await sb.storage.from("logos").upload(path,blob,{contentType:"image/jpeg",cacheControl:"3600"});if(up.error)throw up.error;
         const url=sb.storage.from("logos").getPublicUrl(path).data.publicUrl;
@@ -4069,7 +4071,7 @@ new MutationObserver(addPwEyes).observe(document.body,{childList:true,subtree:tr
 const LEO_Q=[
  {k:"find",kw:["book","booking","find","search","service","need a","looking for","appointment","hire"],q:"How do I find and book a service?",a:"Type what you need and your area in the search box, then open a business. Tap <b>Book online</b> to send a booking request, or message them on WhatsApp. You'll see your bookings in <b>My account</b>.",go:["#find","Find a business"]},
  {k:"list",kw:["list my","add my business","register my business","join","sign up my business","my business on","advertise my business","put my business"],q:"How do I list my business?",a:"Tap <b>List your business</b> and create a free <b>Business</b> account. Add your details, photos and how customers pay you. ServiceLink checks it, and once approved it shows in search.",go:["#join","List your business"]},
- {k:"plans",kw:["basic","standard","premium listing","plan","k100","k250","upgrade","listing cost","listing price","subscription","featured"],q:"What do Basic, Standard and Premium listings include?",a:"<b>Basic is free</b>: your business page, services and prices, booking requests, WhatsApp and call buttons, and reviews. <b>Standard (K100 a month)</b> shows you first in the directory, in category searches and on the home page. <b>Premium (K250 a month)</b> adds a gold frame, the top spots in search and a photo gallery. Upgrade in your business dashboard under <b>Your listing plan</b>.",go:["#join","List your business"]},
+ {k:"plans",kw:["basic","standard","premium listing","plan","k100","k250","upgrade","listing cost","listing price","subscription","featured"],q:"What do Basic, Standard and Premium listings include?",a:"<b>Basic is free</b>: your business page, services and prices, booking requests, WhatsApp and call buttons, and reviews. <b>Standard (K100 a month)</b> shows you first in the directory, in category searches and on the home page, with a gallery of 5 photos. <b>Premium (K250 a month)</b> adds a gold frame, the top spots in search and 10 photos. Upgrade in your business dashboard under <b>Your listing plan</b>.",go:["#join","List your business"]},
  {k:"inv",kw:["invitation","invite","wedding card","card","rsvp","guest","kitchen party","bridal shower"],q:"How do digital invitations work?",a:"Pick a package: Basic K400 (one link for all your guests, up to 100 guests, each guest gets a guest pass, 3 working days), Standard K750 (a personal code for every guest, map and dress code, up to 150 guests, 5 working days), Premium K1,800 (your own colours or design, programme, menu choices and tables, up to 200 guests, 7 working days) or Luxury K2,500 (a complete wedding website with your photos, love story, gift details, your song and a QR code, up to 250 guests, 10 working days). Need it urgently? Express is 50% extra, when we have space. Choose a design, add your details and send the request. Nothing to pay yet: ServiceLink confirms the price on WhatsApp, and replies come to you on WhatsApp.",go:["#invitations","See invitations"]},
  {k:"shop",kw:["shop","planner","workbook","diary","diaries","buy","journal","printable","pdf"],q:"How do I buy a planner or workbook?",a:"Open the <b>Shop</b> and choose a product. Pick <b>PDF download</b> to get it after payment, or <b>Printed copy</b> and we'll arrange the price and delivery with you.",go:["#shop","Go to the Shop"]},
  {k:"pay",kw:["pay","payment","airtel","mtn","momo","mobile money","card","deposit"],q:"How do I pay?",a:"For ServiceLink products, the payment details show when you order (Airtel Money or MTN MoMo). For bookings and orders with other businesses, you pay the business directly: once they confirm, <b>How to pay</b> shows in <b>My account</b>.",go:["#account","My account"]},
