@@ -2599,7 +2599,7 @@ async function wireBooking(b){
     if(error){setMsg($("#bkMsg"),friendlyErr(error));return;}
     const k=Array.isArray(data)?data[0]:data,w=waNum(b.wa);
     if(srcFor(b.slug)==="direct"){try{await sb.rpc("mark_booking_direct",{p_booking:k.id});}catch(e){}}
-    const msg=`Hello ${b.name}, I have sent you a booking request on ServiceLink.\n\nRef: ${k.ref}\nService: ${k.service_name}\nWhen: ${fmtWhen(k.booking_date,k.start_time)}${isOut()?`\n\n${notes}`:""}\n\nPlease accept or decline it in your ServiceLink dashboard.`;
+    const msg=`Hello ${b.name}, I have sent you a booking request on ServiceLink.\n\nRef: ${k.ref}\nService: ${k.service_name}\nWhen: ${fmtWhen(k.booking_date,k.start_time)}${isOut()?`\n\n${notes}`:""}\n\n${isOut()?"Please send me the extra cost for coming to me. ":""}Open the request here: https://servicelinkzm.com/#bizbk-${k.ref}`;
     f.hidden=true;const d=$("#bkDone");d.hidden=false;
     d.innerHTML=`<div class="ref"><span class="mono" style="color:var(--on-navy-muted)">Request sent</span><b>${esc(k.ref)}</b></div>
       <p class="hint"><b>Waiting for ${esc(b.name)} to reply.</b> Your booking is only confirmed once they accept it. Track it under <a href="#account">My account → My bookings</a>.</p>
@@ -2619,21 +2619,24 @@ async function loadMyBookings(){
   const mine={};try{const r=await sb.from("reviews").select("booking_id,rating").eq("customer_id",session.user.id);(r.data||[]).forEach(x=>mine[x.booking_id]=x);}catch(e){}
   el.innerHTML=data.map(k=>{const bz=k.business||{},w=waNum(bz.whatsapp||bz.phone),can=k.status==="pending"||k.status==="confirmed";
     const help={pending:"The business has not replied yet. This is a request, not a confirmed booking.",confirmed:"Confirmed by the business. Pay them directly.",declined:"The business could not take this booking.",expired:"The business did not reply in time, so this request has expired.",cancelled:"This booking was cancelled.",completed:"Job completed.",no_show:"Marked as a no-show by the business."}[k.status]||"";
-    return `<div class="bk-row"><div class="bk-top"><div style="min-width:0"><b>${esc(k.service_name)}</b><span class="small">${esc(bz.name||"Business")} · ${esc(fmtWhen(k.booking_date,k.start_time))}</span></div>${bpill(k.status)}</div>
+    return `<div class="bk-row" data-ref="${esc(k.ref)}"><div class="bk-top"><div style="min-width:0"><b>${esc(k.service_name)}</b><span class="small">${esc(bz.name||"Business")} · ${esc(fmtWhen(k.booking_date,k.start_time))}</span></div>${bpill(k.status)}</div>
       <span class="small">Ref <b>${esc(k.ref)}</b>${k.price_from!=null?" · from "+kw(k.price_from):""}. ${esc(help)}</span>
       ${k.business_note?`<p class="small"><b>Note from the business:</b> ${esc(k.business_note)}</p>`:""}
-      ${k.extra_fee!=null&&!["declined","expired","cancelled"].includes(k.status)?`<div class="dep-note">${extraLine(k)}${k.extra_agreed_at?`<br><b style="color:#1F7A4D">✓ You agreed to this cost</b>`:can?`<div class="adm-acts" style="margin-top:8px"><button class="btn btn-gold" type="button" data-agree="${esc(k.id)}">${icon("i-check")} I agree</button></div><span class="small">Not happy with the cost? WhatsApp ${esc(bz.name||"the business")} or cancel the request.</span>`:""}</div>`:""}
+      ${k.extra_fee!=null&&!["declined","expired","cancelled"].includes(k.status)?`<div class="dep-note">${extraLine(k)}${k.extra_agreed_at?`<br><b style="color:#1F7A4D">✓ You agreed to this cost</b>${k.status==="pending"&&w?`<div class="adm-acts" style="margin-top:8px"><a class="btn btn-wa" href="https://wa.me/${w}?text=${encodeURIComponent(`Hello ${bz.name||""}, I agree to the extra cost of ${kw(k.extra_fee)} for my booking ${k.ref}. Please accept it here: https://servicelinkzm.com/#bizbk-${k.ref}`)}" target="_blank" rel="noopener">${icon("i-wa")} Tell ${esc(bz.name||"the business")} on WhatsApp</a></div><span class="small">Send this so they can confirm your booking.</span>`:""}`:can?`<div class="adm-acts" style="margin-top:8px"><button class="btn btn-gold" type="button" data-agree="${esc(k.id)}">${icon("i-check")} I agree</button></div><span class="small">Not happy with the cost? WhatsApp ${esc(bz.name||"the business")} or cancel the request.</span>`:""}</div>`:""}
       ${k.deposit_amount!=null&&["pending","confirmed"].includes(k.status)&&!k.deposit_paid_at?`<p class="dep-note">${k.status==="pending"?`If ${esc(bz.name||"the business")} accepts, they ask for a <b>${kw(k.deposit_amount)}</b> deposit to secure your date.`:`<b>Pay a deposit of ${kw(k.deposit_amount)}</b> to ${esc(bz.name||"the business")} to secure your date.`}</p>`:""}
       ${k.deposit_amount!=null&&k.deposit_paid_at?`<p class="small" style="color:#1F7A4D;font-weight:600">${icon("i-check")} Deposit of ${kw(k.deposit_amount)} received by the business.</p>`:""}
       ${["confirmed","completed"].includes(k.status)&&bz.pay_details?`<p class="small" style="background:#FFF7E0;border-radius:10px;padding:8px 10px"><b>How to pay ${esc(bz.name)}:</b> ${esc(bz.pay_details)}</p>`:""}
       <div class="adm-acts">${w?`<a class="mini dark" href="https://wa.me/${w}?text=${encodeURIComponent("Hello "+(bz.name||"")+", about my ServiceLink booking "+k.ref+".")}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp</a>`:""}${bz.slug?`<a class="mini dark" href="#biz-${esc(bz.slug)}">View business</a>`:""}${can?`<button class="mini dark red" type="button" data-cancel="${esc(k.id)}">Cancel</button>`:""}</div>${reviewBlock(k,mine)}</div>`;}).join("");
-  wireReviewForms(el);
-  el.onclick=async e=>{const ag=e.target.closest("[data-agree]");if(ag){busyBtn(ag,true,"Saving…");const {error}=await sb.rpc("agree_extra_cost",{p_booking:ag.dataset.agree});if(error){busyBtn(ag,false);toast(friendlyErr(error));return;}toast("Thank you. The business can now confirm your booking.");loadMyBookings();return;}
+  wireReviewForms(el);focusBooking(el);
+  el.onclick=async e=>{const ag=e.target.closest("[data-agree]");if(ag){busyBtn(ag,true,"Saving…");const {error}=await sb.rpc("agree_extra_cost",{p_booking:ag.dataset.agree});if(error){busyBtn(ag,false);toast(friendlyErr(error));return;}toast("Thank you. Now tell the business on WhatsApp.");focusBk=ag.closest(".bk-row").dataset.ref;loadMyBookings();return;}
     const c=e.target.closest("[data-cancel]");if(!c)return;if(c.dataset.sure!=="1"){c.dataset.sure="1";c.textContent="Tap again to cancel";return;}
     const {error}=await sb.rpc("update_booking_status",{p_booking:c.dataset.cancel,p_status:"cancelled"});if(error){toast(friendlyErr(error));return;}toast("Booking cancelled");loadMyBookings();};
 }
 
 /* extra cost for coming to the client */
+let focusBk=null;
+function focusBooking(el){if(!focusBk||!el)return;const r=[...el.querySelectorAll(".bk-row[data-ref]")].find(x=>x.dataset.ref===focusBk);if(!r)return;focusBk=null;
+  setTimeout(()=>{r.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});r.style.transition="box-shadow .4s";r.style.boxShadow="0 0 0 3px #D4A82A";setTimeout(()=>r.style.boxShadow="",4000);},400);}
 const isOutBk=k=>/^COME TO ME/.test(k.notes||"");
 function extraLine(k){if(k.extra_fee==null)return "";const svc=k.price_from!=null?Number(k.price_from):null,x=Number(k.extra_fee);
   return `Extra for coming to you: <b>${kw(x)}</b>${k.extra_note?` (${esc(k.extra_note)})`:""}${svc!=null?`<br>Service from ${kw(svc)} + extra ${kw(x)} = <b>about ${kw(svc+x)}</b>`:""}`;}
@@ -2646,22 +2649,23 @@ async function loadBizBookings(b){
   if(error){el.innerHTML=`<p class="form-msg">${esc(friendlyErr(error))}</p>`;return;}
   const all=data||[];
   const g={requests:all.filter(k=>k.status==="pending"),upcoming:all.filter(k=>k.status==="confirmed"),past:all.filter(k=>!["pending","confirmed"].includes(k.status)).reverse()};
+  if(focusBk){const t=Object.keys(g).find(t=>g[t].some(k=>k.ref===focusBk));if(t)bizBkTab=t;}
   $("#bkTabs").innerHTML=[["requests","New requests"],["upcoming","Confirmed"],["past","Past"]].map(([k,l])=>`<button type="button" data-bt="${k}" aria-pressed="${bizBkTab===k}">${l} (${g[k].length})</button>`).join("");
   $("#bkTabs").onclick=e=>{const t=e.target.closest("[data-bt]");if(!t)return;bizBkTab=t.dataset.bt;loadBizBookings(b);};
   const rows=g[bizBkTab];
   const empty={requests:"No new requests. When a customer books, the request appears here for you to accept or decline.",upcoming:"No confirmed bookings yet.",past:"Nothing here yet."}[bizBkTab];
   el.innerHTML=rows.length?rows.map(k=>{
     const w=waNum(k.customer_phone),when=fmtWhen(k.booking_date,k.start_time);
-    const wmsg={pending:`Hello ${k.customer_name}, this is ${b.name}. About your ServiceLink booking request ${k.ref} for ${k.service_name} on ${when}:${k.extra_fee!=null?`\n\nExtra for coming to you: ${kw(k.extra_fee)}${k.extra_note?" ("+k.extra_note+")":""}.${k.price_from!=null?` Service from ${kw(k.price_from)}, so about ${kw(Number(k.price_from)+Number(k.extra_fee))} in total.`:""}\n\nPlease tap "I agree" under My bookings on ServiceLink: https://servicelinkzm.com/#account`:""}`,
+    const wmsg={pending:`Hello ${k.customer_name}, this is ${b.name}. About your ServiceLink booking request ${k.ref} for ${k.service_name} on ${when}:${k.extra_fee!=null?`\n\nExtra for coming to you: ${kw(k.extra_fee)}${k.extra_note?" ("+k.extra_note+")":""}.${k.price_from!=null?` Service from ${kw(k.price_from)}, so about ${kw(Number(k.price_from)+Number(k.extra_fee))} in total.`:""}\n\nTo agree, open your booking and tap "I agree": https://servicelinkzm.com/#mybk-${k.ref}`:""}`,
       confirmed:`Hello ${k.customer_name}, this is ${b.name}. Your booking ${k.ref} for ${k.service_name} on ${when} is confirmed. See you then.`,
       declined:`Hello ${k.customer_name}, this is ${b.name}. Sorry, we can't take your booking ${k.ref} for ${when}.`}[k.status]||`Hello ${k.customer_name}, this is ${b.name}, about your ServiceLink booking ${k.ref}.`;
-    return `<div class="bk-row" data-id="${esc(k.id)}"><div class="bk-top"><div style="min-width:0"><b>${esc(k.service_name)}</b><span class="small">${esc(when)}</span></div>${bpill(k.status)}</div>
+    return `<div class="bk-row" data-id="${esc(k.id)}" data-ref="${esc(k.ref)}"><div class="bk-top"><div style="min-width:0"><b>${esc(k.service_name)}</b><span class="small">${esc(when)}</span></div>${bpill(k.status)}</div>
       <span class="small" style="font-weight:600;color:${k.source==="direct"?"var(--muted)":"#8A6A12"}">${k.source==="direct"?"Came from your own link · no commission":"★ Found you on ServiceLink"}</span>
       <div class="kv"><div><span>Customer</span><br>${esc(k.customer_name)}</div><div><span>Phone</span><br><b style="user-select:all">${esc(k.customer_phone)}</b></div><div><span>Reference</span><br>${esc(k.ref)}</div></div>
       ${k.notes?`<p class="small" style="color:var(--ink);white-space:pre-line">${/^COME TO ME/.test(k.notes)?`<span class="pill pending" style="margin-bottom:4px;display:inline-block">Come to me</span>\n`:"<b>Customer's note:</b> "}${esc(k.notes.replace(/^COME TO ME \(out of office\)\n/,""))}</p>`:""}
       ${k.business_note?`<p class="small"><b>Your note:</b> ${esc(k.business_note)}</p>`:""}
-      ${k.extra_fee!=null?`<div class="dep-note">${extraLine(k)}<br><b style="color:${k.extra_agreed_at?"#1F7A4D":"#8A6A12"}">${k.extra_agreed_at?"✓ Customer agreed to this cost":"Waiting for the customer to agree"}</b></div>`:""}
-      ${k.status==="pending"&&(isOutBk(k)||k.extra_fee!=null)?`<div class="xcost" style="display:grid;gap:8px;border:1px dashed var(--line);border-radius:12px;padding:12px">
+      ${k.extra_fee!=null?`<div class="dep-note">${extraLine(k)}<br><b style="color:${k.extra_agreed_at?"#1F7A4D":"#8A6A12"}">${k.extra_agreed_at?"✓ Customer agreed to this cost":"Waiting for the customer to agree"}</b>${k.extra_agreed_at&&k.status==="pending"?`<br><span class="small" style="color:var(--ink)">Now tap <b>Accept</b> below to confirm the booking.</span>`:""}${!k.extra_agreed_at&&k.status==="pending"&&w?`<div class="adm-acts" style="margin-top:8px"><a class="btn btn-wa" href="https://wa.me/${w}?text=${encodeURIComponent(wmsg)}" target="_blank" rel="noopener">${icon("i-wa")} Send the cost on WhatsApp</a></div>`:""}</div>`:""}
+      ${k.status==="pending"&&!k.extra_agreed_at&&(isOutBk(k)||k.extra_fee!=null)?`<div class="xcost" style="display:grid;gap:8px;border:1px dashed var(--line);border-radius:12px;padding:12px">
         <b style="font-size:.95rem">${k.extra_fee!=null?"Change the extra cost":"Step 1: Send the extra cost for coming to them"}</b>
         <div class="f2"><div class="fld"><label for="xa-${esc(k.id)}">Extra cost (K)</label><input id="xa-${esc(k.id)}" data-xamt inputmode="decimal" placeholder="e.g. 700" value="${k.extra_fee!=null?Number(k.extra_fee):""}"></div>
         <div class="fld"><label for="xn-${esc(k.id)}">How you worked it out</label><input id="xn-${esc(k.id)}" data-xnote maxlength="300" placeholder="e.g. 3 people × K150 + transport K250" value="${esc(k.extra_note||"")}"></div></div>
@@ -2673,11 +2677,12 @@ async function loadBizBookings(b){
         <div class="adm-acts"><button class="btn btn-gold" type="button" data-bk="accept">${icon("i-check")} Accept</button><button class="btn btn-ghost" type="button" data-bk="decline">Decline</button></div>`:""}
       ${k.status==="confirmed"?`<div class="fld"><label for="amt-${esc(k.id)}">Amount you charged (K) <em>(needed to mark completed)</em></label><input id="amt-${esc(k.id)}" data-bamt inputmode="decimal" value="${k.price_from!=null?Number(k.price_from)+Number(k.extra_fee||0):k.extra_fee!=null?Number(k.extra_fee):""}"></div><div class="adm-acts"><button class="btn btn-navy" type="button" data-bk="completed">Mark completed</button><button class="btn btn-ghost" type="button" data-bk="no_show">Customer didn't come</button><button class="btn btn-ghost" type="button" data-bk="cancelled">Cancel booking</button></div>`:""}
       <div class="adm-acts">${w?`<a class="mini dark" href="https://wa.me/${w}?text=${encodeURIComponent(wmsg)}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp customer</a><a class="mini dark" href="tel:+${w}">${icon("i-phone")} Call</a>`:""}</div></div>`;}).join(""):`<p class="hint">${empty}</p>`;
+  focusBooking(el);
   el.onclick=async e=>{const dp=e.target.closest("[data-dep]");if(dp){const id=dp.closest(".bk-row").dataset.id;busyBtn(dp,true,"Saving…");const {error}=await sb.rpc("mark_deposit",{p_booking:id,p_paid:dp.dataset.dep==="1"});if(error){busyBtn(dp,false);toast(friendlyErr(error));return;}toast(dp.dataset.dep==="1"?"Deposit marked as received":"Deposit marked as not received");loadBizBookings(b);return;}
     const xs=e.target.closest("[data-xsend]");if(xs){const row=xs.closest(".bk-row"),amt=Number(String(row.querySelector("[data-xamt]").value).replace(/[^0-9.]/g,""));
       if(row.querySelector("[data-xamt]").value.trim()===""||!(amt>=0)){toast("Add the extra cost in Kwacha.");return;}
       busyBtn(xs,true,"Sending…");const {error}=await sb.rpc("send_extra_cost",{p_booking:row.dataset.id,p_amount:amt,p_note:row.querySelector("[data-xnote]").value.trim()||null});
-      if(error){busyBtn(xs,false);toast(friendlyErr(error));return;}toast("Cost sent. Tap WhatsApp customer to let them know.");loadBizBookings(b);return;}
+      if(error){busyBtn(xs,false);toast(friendlyErr(error));return;}toast("Cost saved. Now tap Send the cost on WhatsApp.");focusBk=row.dataset.ref;loadBizBookings(b);return;}
     const a=e.target.closest("[data-bk]");if(!a)return;const row=a.closest(".bk-row"),id=row.dataset.id,act=a.dataset.bk;
     if(act==="accept"&&row.querySelector(".xcost")&&!all.find(k=>k.id===id).extra_agreed_at&&a.dataset.sure!=="1"){a.dataset.sure="1";a.textContent=all.find(k=>k.id===id).extra_fee!=null?"Customer hasn't agreed yet. Tap again to accept":"No extra cost sent. Tap again to accept";return;}
     if(act==="cancelled"&&a.dataset.sure!=="1"){a.dataset.sure="1";a.textContent="Tap again to cancel";return;}
@@ -4223,6 +4228,7 @@ function route(){
   let h=(location.hash||"").slice(1);
   /* servicelinkzm.com/#register: one link for business owners. Signed in -> the business form; new -> create a business account, then back to the form */
   if(h==="register")h=registerLink();
+  {const m=h.match(/^(biz|my)bk-([A-Za-z0-9-]{3,24})$/);if(m){focusBk=m[2];h=m[1]==="biz"?"dashboard":"account";try{history.replaceState(null,"","#"+h);}catch(e){}}}
   if(h==="contact"){if(currentView==null)show("home");$("#contact").scrollIntoView({behavior:RM?"auto":"smooth"});return;}
   if(h==="quoteSec"){return;}
   if(h==="suggest"){if(currentView==null||currentView!=="home")show("home");setTimeout(()=>$("#suggestBox").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"}),currentView==null?400:150);return;}
@@ -4463,6 +4469,7 @@ renderJoinGate();refreshMe();
 loadListings();
 globe=initGlobe();
 if(location.hash==="#register")registerLink();
+{const m=(location.hash||"").match(/^#(biz|my)bk-([A-Za-z0-9-]{3,24})$/);if(m){focusBk=m[2];try{history.replaceState(null,"","#"+(m[1]==="biz"?"dashboard":"account"));}catch(e){}}}
 const startView=(location.hash||"").slice(1);
 if(/^biz-/.test(startView)){curBiz=startView.slice(4);show("biz");}else show(VIEWS.includes(startView)&&startView!=="biz"?startView:"home");
 if(startView==="contact")$("#contact").scrollIntoView();
