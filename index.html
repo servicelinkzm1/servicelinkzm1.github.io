@@ -2634,9 +2634,15 @@ async function loadMyBookings(){
 }
 
 /* extra cost for coming to the client */
-let focusBk=null;
-function focusBooking(el){if(!focusBk||!el)return;const r=[...el.querySelectorAll(".bk-row[data-ref]")].find(x=>x.dataset.ref===focusBk);if(!r)return;focusBk=null;
-  setTimeout(()=>{r.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});r.style.transition="box-shadow .4s";r.style.boxShadow="0 0 0 3px #D4A82A";setTimeout(()=>r.style.boxShadow="",4000);},400);}
+let focusBk=null,seekT=null;
+/* links in emails, SMS and WhatsApp: #admord-REF, #bizbk-REF, #mybk-REF ... open the exact item */
+const DEEP={bizbk:["dashboard"],mybk:["account"],bizord:["dashboard"],myord:["account"],myinv:["account"],admord:["admin","shop"],adminv:["admin","invitations"],admbk:["admin","bookings"],admpay:["admin","payments"]};
+function deepLink(h){const m=String(h||"").match(/^([a-z]{4,6})-([A-Za-z0-9-]{3,30})$/);if(!m||!DEEP[m[1]])return null;
+  const [v,tab]=DEEP[m[1]];focusBk=m[2];if(tab)adminTab=tab;try{history.replaceState(null,"","#"+v);}catch(e){}seekFocus();return v;}
+function seekFocus(){clearInterval(seekT);let n=0;seekT=setInterval(()=>{if(!focusBk||++n>750){clearInterval(seekT);return;}
+  const ref=focusBk,r=[...document.querySelectorAll(".bk-row")].find(x=>x.offsetParent&&(x.dataset.ref===ref||x.textContent.includes(ref)));if(!r)return;
+  clearInterval(seekT);focusBk=null;setTimeout(()=>{r.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});r.style.transition="box-shadow .4s";r.style.boxShadow="0 0 0 3px #D4A82A";setTimeout(()=>r.style.boxShadow="",5000);},350);},400);}
+function focusBooking(){if(focusBk)seekFocus();}
 const isOutBk=k=>/^COME TO ME/.test(k.notes||"");
 function extraLine(k){if(k.extra_fee==null)return "";const svc=k.price_from!=null?Number(k.price_from):null,x=Number(k.extra_fee);
   return `Extra for coming to you: <b>${kw(x)}</b>${k.extra_note?` (${esc(k.extra_note)})`:""}${svc!=null?`<br>Service from ${kw(svc)} + extra ${kw(x)} = <b>about ${kw(svc+x)}</b>`:""}`;}
@@ -3827,7 +3833,7 @@ async function renderAdminInvitations(){
   const evRes=await sb.from("invite_events").select("*").not("request_id","is",null).limit(500);const EV=evRes.error?[]:(evRes.data||[]);
   if(error){el.innerHTML=`<p class="form-msg">${esc(friendlyErr(error))}</p>`;return;}
   const L=data||[],open=L.filter(r=>!["ready","cancelled"].includes(r.status)),done=L.filter(r=>["ready","cancelled"].includes(r.status));
-  const card=r=>`<div class="bk-row" data-iid="${esc(r.id)}"><div class="bk-top"><div style="min-width:0"><b>${esc(r.event_type)} · ${esc(r.host_names)}</b><span class="small">${esc(r.customer_name)} · <span style="user-select:all">${esc(r.customer_phone)}</span> · ${esc(fmtDay(r.created_at))}</span></div><span class="pill b-${INV_CL[r.status]||"pending"}">${esc(INV_ST[r.status]||r.status)}</span></div>
+  const card=r=>`<div class="bk-row" data-iid="${esc(r.id)}"><div class="bk-top"><div style="min-width:0"><b>${esc(r.event_type)} · ${esc(r.host_names)}</b><span class="small">${esc(r.customer_name)} · <span style="user-select:all">${esc(r.customer_phone)}</span> · ${esc(fmtDay(r.created_at))} · ${esc(r.ref)}</span></div><span class="pill b-${INV_CL[r.status]||"pending"}">${esc(INV_ST[r.status]||r.status)}</span></div>
     ${r.package?`<p class="small"><span class="pbadge" style="vertical-align:middle">${esc(pkName(r.package))}</span>${r.express?` <span class="pill b-bad" style="vertical-align:middle">EXPRESS</span>`:""} Estimate ${kw(invEstimate(r.package,r.guest_count,r.express).total)} · ${r.package==="basic"?"One link for everyone · up to 100 guests · no map or dress code":r.package==="standard"?"Personal codes · map and dress code · up to 150 guests":"Personal codes · own colours or own design · programme, meals, tables"}</p>`:""}
     <div class="kv"><div><span>Date</span><br>${r.event_date?esc(fmtDay(r.event_date)):"Not set"}${r.event_time?" · "+esc(r.event_time):""}</div><div><span>Guests</span><br>${r.guest_count||"Not set"}</div><div><span>Reference</span><br>${esc(r.ref)}</div></div>
     ${r.venue?`<p class="small"><b>Ceremony venue:</b> ${esc(r.venue)}</p>`:""}${r.rsvp_whatsapp?`<p class="small"><b>RSVP WhatsApp:</b> ${esc(r.rsvp_whatsapp)}</p>`:""}${r.design?`<p class="small"><b>Design:</b> ${esc(dzName(r.design))} <a href="/invite/?demo=${esc(r.design)}" target="_blank" rel="noopener">see it</a></p>`:""}${r.style?`<p class="small"><b>Own colours:</b> ${esc(r.style)}</p>`:""}${r.own_design?`<p class="small"><b>Own design idea:</b> ${esc(r.own_design)}</p>`:""}
@@ -4228,7 +4234,7 @@ function route(){
   let h=(location.hash||"").slice(1);
   /* servicelinkzm.com/#register: one link for business owners. Signed in -> the business form; new -> create a business account, then back to the form */
   if(h==="register")h=registerLink();
-  {const m=h.match(/^(biz|my)bk-([A-Za-z0-9-]{3,24})$/);if(m){focusBk=m[2];h=m[1]==="biz"?"dashboard":"account";try{history.replaceState(null,"","#"+h);}catch(e){}}}
+  {const d=deepLink(h);if(d)h=d;}
   if(h==="contact"){if(currentView==null)show("home");$("#contact").scrollIntoView({behavior:RM?"auto":"smooth"});return;}
   if(h==="quoteSec"){return;}
   if(h==="suggest"){if(currentView==null||currentView!=="home")show("home");setTimeout(()=>$("#suggestBox").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"}),currentView==null?400:150);return;}
@@ -4469,7 +4475,7 @@ renderJoinGate();refreshMe();
 loadListings();
 globe=initGlobe();
 if(location.hash==="#register")registerLink();
-{const m=(location.hash||"").match(/^#(biz|my)bk-([A-Za-z0-9-]{3,24})$/);if(m){focusBk=m[2];try{history.replaceState(null,"","#"+(m[1]==="biz"?"dashboard":"account"));}catch(e){}}}
+deepLink((location.hash||"").slice(1));
 const startView=(location.hash||"").slice(1);
 if(/^biz-/.test(startView)){curBiz=startView.slice(4);show("biz");}else show(VIEWS.includes(startView)&&startView!=="biz"?startView:"home");
 if(startView==="contact")$("#contact").scrollIntoView();
