@@ -245,7 +245,7 @@ p{margin:0}
 .diary[data-ed="Student"]{--c1:#0E3050}
 
 .cover3d{position:relative;width:150px;border-radius:3px;box-shadow:0 26px 44px -18px rgba(0,0,0,.75);transform-style:preserve-3d;cursor:pointer;flex:none}
-.cover3d img{width:100%;border-radius:3px}
+.cover3d img{width:100%;border-radius:3px;aspect-ratio:440/624;object-fit:cover;display:block}
 .cover3d figcaption{position:absolute;left:0;right:0;top:calc(100% + 10px);text-align:center;font-family:var(--f-mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-muted)}
 .diaries{row-gap:40px;padding-bottom:22px}
 .stage .cover3d{width:min(290px,66vw);cursor:grab}
@@ -1702,7 +1702,7 @@ $("#sectorCards").innerHTML=SECTORS.map(s=>`<article class="sector spot" data-re
 $("#hsTrack").innerHTML=`<div class="hs-card lead-card"><span class="tag" style="color:var(--gold)">What we offer</span><h3>Advertising. Branding. Business support. Marketing materials. Digital products. Websites. Publishing. Real estate.</h3><p>Practical support for businesses that need professional materials without unnecessary complexity.</p><a class="btn btn-gold" href="#solutions" style="align-self:flex-start">See all solutions ${icon("i-arrow","arr")}</a></div>`+
  SOL.map((s,i)=>`<div class="hs-card spot"><span class="tag">${s.g}</span><h3>${s.t}</h3><p>${s.d}</p><ul>${s.items.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><a class="link" href="#solutions" data-sol="${i}">${s.items.length} options ${icon("i-arrow")}</a></div>`).join("");
 
-function diaryHTML(ed){return `<figure class="cover3d" data-tilt style="margin:0"><img src="${COVERS[ed]}" alt="2027 ${esc(ED_TITLE[ed])} cover" loading="lazy"><figcaption>${esc(ED_TITLE[ed])}</figcaption></figure>`;}
+function diaryHTML(ed){return `<figure class="cover3d" data-tilt data-ed="${esc(ed)}" style="margin:0"><img src="${COVERS[ed]}" alt="2027 ${esc(ED_TITLE[ed])} cover" loading="lazy"><figcaption>${esc(ED_TITLE[ed])}</figcaption></figure>`;}
 $("#homeDiaries").innerHTML=EDITIONS.map(e=>diaryHTML(e)).join("");
 
 /* ---------- FIND view ---------- */
@@ -3158,6 +3158,11 @@ const OSTAT={awaiting:"Waiting for payment",new:"Waiting for the seller",submitt
 const OCLS={awaiting:"pending",new:"pending",submitted:"pending",accepted:"confirmed",paid:"confirmed",declined:"declined",rejected:"declined",cancelled:"cancelled",completed:"completed",delivered:"completed"};
 function opill(s,o){const pr=o&&!o.seller_id&&o.kind==="physical",lab=pr&&s==="new"?"Order received":pr&&s==="accepted"?"In progress":(OSTAT[s]||s);return `<span class="pill b-${OCLS[s]||"pending"}">${esc(lab)}</span>`;}
 let SHOP=[],SHOP_LOADED=false;
+const DIARY_KEY={"Business":"business","Productivity":"productivity","Women's":"womens","Student":"student"};
+// the picture shown for a diary edition: the one uploaded in Admin > Shop, otherwise the built-in cover
+function diaryCustomImg(e){const p=SHOP.find(x=>x.id===DIARY_ID[e]),u=p&&p.image_url||"";return u&&!u.startsWith("builtin:")?u:"";}
+function diaryCover(e){return diaryCustomImg(e)||COVERS[e];}
+function refreshDiaryCovers(){document.querySelectorAll("#homeDiaries [data-ed]").forEach(f=>{const im=f.querySelector("img"),src=diaryCover(f.dataset.ed);if(im&&im.getAttribute("src")!==src)im.src=src;});}
 function prodImg(p){const u=p.image_url||"";if(u.startsWith("builtin:")){const k=u.slice(8);
   if(k==="planner"){const im=$("#plannerImgSrc");return im?im.src:"";}
   return COVERS[{business:"Business",productivity:"Productivity",womens:"Women's",student:"Student"}[k]]||"";}return u;}
@@ -3180,7 +3185,7 @@ async function loadShop(){
   if(!sb)return;
   try{const {data,error}=await sb.from("products").select("*, seller:businesses(name,slug,area)").order("sort").order("created_at",{ascending:false});
     if(error)throw error;SHOP=data||[];SHOP_LOADED=true;}catch(e){SHOP_LOADED=false;}
-  shopSync();renderPlannerBuy();renderMarket();
+  shopSync();renderPlannerBuy();renderMarket();refreshDiaryCovers();
 }
 function diaryProduct(){return SHOP.find(p=>p.id===DIARY_ID[ed]);}
 function diaryVariants(){const p=diaryProduct(),v=p&&variantsOf(p);
@@ -3213,7 +3218,8 @@ function shopSync(){
   $("#shopPay").style.display=quote||printed?"none":"grid";
   const nm=$("#s-name").value.trim();
   const w=$("#bdWho");w.hidden=!v.custom;w.textContent=nm||(brand?"Your company name & logo":"Your name here");w.style.setProperty("--nc",ED_INK[ed]);w.style.top=ed==="Business"?"82%":"70%";
-  const img=$("#bdImg");if(img.dataset.ed!==ed){img.src=COVERS[ed];img.dataset.ed=ed;img.alt="2027 "+ED_TITLE[ed]+" cover";}
+  const img=$("#bdImg"),cust=diaryCustomImg(ed),ck=ed+"|"+cust;if(img.dataset.ck!==ck){img.src=cust||COVERS[ed];img.dataset.ck=ck;img.alt="2027 "+ED_TITLE[ed]+(cust?"":" cover");}
+  if(cust)w.hidden=true;
   $("#bdCap").textContent="2027 "+ED_TITLE[ed]+" · drag to turn";
   const gate=$("#shopGate");if(gate)gate.innerHTML=session||quote?"":signInPrompt();
   const uidNow=session&&me?session.user.id:"";
@@ -3596,7 +3602,9 @@ async function renderAdminShop(){
    ${P.filter(p=>!p.seller_id).sort((x,y)=>(x.id===window.__newPid?-1:y.id===window.__newPid?1:0)||(!!x.active-!!y.active)||String(y.created_at).localeCompare(String(x.created_at))).map(p=>{const vs=variantsOf(p);return `<form class="dash-card sl-prod${p.id===window.__newPid?" just-added":""}" data-pid="${esc(p.id)}" style="gap:10px">
      <div class="bk-top"><b>${esc(p.name)}${p.active?"":` <span class="pill pending">Not on sale yet</span>`}</b><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-pactive ${p.active?"checked":""}> On sale</label></div>${p.id===window.__newPid?`<p class="small" style="color:var(--ink)"><b>Just added.</b> ${p.kind==="digital"?"1) Upload the download file below. 2) ":""}Tick <b>On sale</b> and tap <b>Save</b> to show it in the shop.</p>`:""}
      <div class="fld"><label>Product name</label><input data-pname maxlength="80" value="${esc(p.name)}"></div>
-     ${Object.values(DIARY_ID).includes(p.id)?"":`<div class="fld"><label>Picture</label>${p.image_url?`<img src="${esc(p.image_url)}" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid var(--line)">`:`<span class="small">No picture yet</span>`}<input type="file" accept="image/*" data-pimg><span class="small">Choose a new picture only if you want to change it.</span></div>`}
+     ${(()=>{const de=Object.keys(DIARY_ID).find(k=>DIARY_ID[k]===p.id);
+       if(de){const cu=p.image_url&&!p.image_url.startsWith("builtin:");return `<div class="fld"><label>Picture</label><img src="${esc(cu?p.image_url:COVERS[de])}" alt="" style="width:72px;aspect-ratio:440/624;object-fit:cover;border-radius:6px;border:1px solid var(--line)"><span class="small">${cu?"Your own picture is showing in the shop.":"The original cover is showing in the shop."}</span><input type="file" accept="image/*" data-pimg><span class="small">Choose a new picture only if you want to change it. Portrait pictures fit best (about 7 wide by 10 tall).</span>${cu?`<label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-preset="${esc(DIARY_KEY[de])}"> Go back to the original cover</label>`:""}</div>`;}
+       return `<div class="fld"><label>Picture</label>${p.image_url?`<img src="${esc(prodImg(p))}" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid var(--line)">`:`<span class="small">No picture yet</span>`}<input type="file" accept="image/*" data-pimg><span class="small">Choose a new picture only if you want to change it.</span></div>`;})()}
      ${vs?`<div class="f2">${vs.map((v,i)=>v.custom?`<div class="fld"><label>${esc(v.name)}</label><p class="small" style="margin:0;padding:12px 0">Ask for a quote · no price needed</p></div>`:`<div class="fld"><label>${esc(v.name)} (K)</label><input data-vprice="${i}" inputmode="decimal" value="${Number(v.price)}"></div>`).join("")}</div>`:`<div class="fld"><label>Price (K)</label><input data-pprice inputmode="decimal" value="${p.price!=null?Number(p.price):""}" placeholder="Set a price to sell it"></div>`}
      ${p.kind==="digital"?`<label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-pprint ${p.print_price!=null?"checked":""}> Also offer printed copies (customers place an order, you confirm the price)</label>`:""}
      <div class="fld"><label>Description</label><textarea data-pdesc maxlength="1200">${esc(p.description||"")}</textarea></div>
@@ -3664,6 +3672,7 @@ async function renderAdminShop(){
       if(file){const sb2=f.querySelector("button[type=submit]");busyBtn(sb2,true,"Uploading picture…");
         try{const blob=await wideJpeg(file,1400),path=session.user.id+"/slproduct-"+Date.now()+".jpg";const up=await sb.storage.from("logos").upload(path,blob,{contentType:"image/jpeg",cacheControl:"3600"});if(up.error)throw up.error;row.image_url=sb.storage.from("logos").getPublicUrl(path).data.publicUrl;}
         catch(err){busyBtn(sb2,false);toast(friendlyErr(err));return;}busyBtn(sb2,false);}}
+    {const rs=f.querySelector("[data-preset]");if(rs&&rs.checked&&!row.image_url)row.image_url="builtin:"+rs.dataset.preset;}
     {const pp=f.querySelector("[data-pprint]");if(pp)row.print_price=pp.checked?1:null;}
     if(vs){row.variants=vs.map((v,i)=>{const inp=f.querySelector(`[data-vprice="${i}"]`);return inp?Object.assign({},v,{price:Number(String(inp.value).replace(/[^0-9.]/g,""))||v.price}):v;});}
     else{const pr=String(f.querySelector("[data-pprice]").value).replace(/[^0-9.]/g,"");row.price=pr?Number(pr):null;if(row.active&&!row.price){toast("Set a price before putting it on sale.");return;}}
