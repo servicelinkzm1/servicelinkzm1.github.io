@@ -246,6 +246,7 @@ p{margin:0}
 
 .cover3d{position:relative;width:150px;border-radius:3px;box-shadow:0 26px 44px -18px rgba(0,0,0,.75);transform-style:preserve-3d;cursor:pointer;flex:none}
 .cover3d img{width:100%;border-radius:3px;aspect-ratio:440/624;object-fit:cover;display:block}
+.dtl-box:not([hidden]){display:grid;gap:14px;padding:16px;border:1px solid var(--line);border-radius:14px}
 .cover3d figcaption{position:absolute;left:0;right:0;top:calc(100% + 10px);text-align:center;font-family:var(--f-mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-muted)}
 .diaries{row-gap:40px;padding-bottom:22px}
 .stage .cover3d{width:min(290px,66vw);cursor:grab}
@@ -1042,7 +1043,13 @@ body.tray-on .leo-tip{display:none!important}
           </div>
         </div>
         <div class="fld" id="fmtFld" hidden><span style="font-size:.78rem;font-weight:600">Format</span><div class="opts" id="fmtList"></div></div>
-        <div class="fld" id="nameFld" hidden><label for="s-name">Name to print on the cover *</label><input id="s-name" maxlength="60" placeholder="e.g. Mutale Holdings"><span class="err">Add the details.</span></div>
+        <div class="dtl-box" id="nameFld" hidden>
+          <p class="small" id="dtlIntro" style="margin:0;color:var(--ink)"><b>Tell us what you want in your diary</b></p>
+          <div class="fld"><label for="s-name">Name(s) to appear in the diary *</label><input id="s-name" maxlength="120" placeholder="e.g. Mary Banda"><span class="err">Add the details.</span></div>
+          <div class="fld"><label for="s-colors" id="s-colors-lbl">Colours you would like</label><input id="s-colors" maxlength="120" placeholder="e.g. navy blue and gold"></div>
+          <div class="fld" id="logoFld" hidden><label for="s-logo">Upload your logo</label><input id="s-logo" type="file" accept="image/*,.pdf,.svg"><span class="small" id="logoHint">A picture (PNG or JPG) or PDF of your logo, up to 10 MB. You need to be signed in to upload. No file at hand? Leave this empty and send it to us on WhatsApp.</span></div>
+          <div class="fld"><label for="s-specs" id="s-specs-lbl">Anything else you would like in your diary</label><textarea id="s-specs" maxlength="1000" placeholder="e.g. a favourite verse or quote on the cover, a birthday page"></textarea></div>
+        </div>
         <div class="f2">
           <div class="fld"><label for="s-buyer">Your name *</label><input id="s-buyer" required autocomplete="name"><span class="err">Add your name.</span></div>
           <div class="fld"><label for="s-phone">Phone or WhatsApp *</label><input id="s-phone" type="tel" required autocomplete="tel"><span class="err">Add a Zambian phone number.</span></div>
@@ -3194,7 +3201,7 @@ function diaryVariants(){const p=diaryProduct(),v=p&&variantsOf(p);
   return ed==="Business"?all:all.filter(x=>!/brand/i.test(x.name));}
 function renderDiaryOptions(){
   const box=$("#optList");if(!box)return;const cur=(box.querySelector("input:checked")||{}).value,vs=diaryVariants();
-  const desc={"Ready-made":"The edition as designed · download as soon as your payment is confirmed","Personalised":"Your name or company name added to the cover · price by quote","Branded company diary":"Your logo and brand colours throughout · price by quote"};
+  const desc={"Ready-made":"The edition as designed · download as soon as your payment is confirmed","Personalised":"Your name(s), the colours you like and any extras · price by quote","Branded company diary":"Your company name, logo and brand colours throughout · price by quote"};
   box.innerHTML=vs.map((v,i)=>`<label class="opt"><input type="radio" name="opt" value="${esc(v.name)}" ${(cur?cur===v.name:i===0)?"checked":""}><span class="t"><b>${esc(v.name)}</b><span>${esc(desc[v.name]||v.hint||"")}</span></span><span class="p"${v.custom?' style="font-size:.85rem;text-align:right"':""}>${v.custom?"Ask for a quote":kw(v.price)}</span></label>`).join("");
   if(!box.querySelector("input:checked"))box.querySelector("input").checked=true;
 }
@@ -3212,7 +3219,13 @@ function shopSync(){
     $("#fmtList").innerHTML=`<label class="opt"><input type="radio" name="sfmt" value="pdf" ${sFmt==="pdf"?"checked":""}><span class="t"><b>PDF download</b><span>Download and print it yourself, right after payment</span></span><span class="p">${kw(ready.price)}</span></label>
       <label class="opt"><input type="radio" name="sfmt" value="print" ${sFmt==="print"?"checked":""}><span class="t"><b>Printed copy</b><span>Place your order now · we contact you with the price and delivery</span></span><span class="p" style="font-size:.85rem;text-align:right">Price on order</span></label>`;}
   const printed=canPrint&&sFmt==="print";
-  $("#nameFld").hidden=!v.custom;$("label[for=s-name]").textContent=(v.hint||"Name to print on the cover")+" *";
+  $("#nameFld").hidden=!v.custom;$("#logoFld").hidden=!brand;
+  $("label[for=s-name]").textContent=brand?"Company name *":"Name(s) to appear in the diary *";
+  $("#s-name").placeholder=brand?"e.g. Mutale Holdings Ltd":"e.g. Mary Banda";
+  $("#s-colors-lbl").textContent=brand?"Brand colours":"Colours you would like";
+  $("#s-colors").placeholder=brand?"e.g. our navy blue and orange (or colour codes like #0D2552)":"e.g. navy blue and gold, or soft pink";
+  $("#s-specs-lbl").textContent=brand?"Other details for your branded diary":"Anything else you would like in your diary";
+  $("#s-specs").placeholder=brand?"e.g. our slogan on the cover, mission and values on the first page, contact details, staff names for each copy":"e.g. a favourite verse or quote on the cover, a birthday page, a photo page";
   const quote=!!v.custom&&!printed;
   $("#sQtyFld").hidden=!printed;$("#sAddrFld").hidden=!printed;$("#sQty").textContent=sQty;
   const sPrice=Number(v.price);
@@ -3242,6 +3255,22 @@ function quoteDone(box,item,details,name){
     <p class="hint">WhatsApp has opened with your request for <b>${esc(item)}</b>. Send the message and ServiceLink will reply with a price and timeline. If WhatsApp did not open, tap the button below.</p></div>
     <div class="row"><a class="btn btn-wa" href="${waLink(details)}" target="_blank" rel="noopener">${icon("i-wa")} Open WhatsApp</a></div>`;
   box.hidden=false;box.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});}
+// the personalisation / branding details as one line for the order note and WhatsApp
+function diaryDetails(v,logoUrl){const brand=/brand/i.test(v.name),parts=[];
+  const nm=$("#s-name").value.trim(),co=$("#s-colors").value.trim(),sp=$("#s-specs").value.trim();
+  parts.push((brand?"Company name: ":"Name(s): ")+nm);
+  if(co)parts.push((brand?"Brand colours: ":"Colours: ")+co);
+  if(brand)parts.push("Logo: "+(logoUrl||"will send on WhatsApp"));
+  if(sp)parts.push("Other details: "+sp);
+  return parts.join(". ");}
+// upload the customer's logo (needs sign-in); returns the link, "" when there is no file, or null when it could not upload
+async function uploadOrderLogo(){const f=$("#s-logo")&&$("#s-logo").files[0];if(!f)return "";
+  if(f.size>10*1024*1024){setMsg($("#shopMsg"),"That logo file is bigger than 10 MB. Please choose a smaller file.");return null;}
+  if(!session){$("#shopGate").innerHTML=`<div class="info" style="margin:0"><svg class="ic"><use href="#i-spark"/></svg><span>To upload your logo, please <a href="#account" data-return="shop"><b>sign in or create a free account</b></a>. Or remove the file and send your logo on WhatsApp instead.</span></div>`;$("#shopGate").scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});return null;}
+  const ext=(f.name.split(".").pop()||"png").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||"png",path=session.user.id+"/order-logo-"+Date.now()+"."+ext;
+  const up=await sb.storage.from("logos").upload(path,f,{contentType:f.type||"application/octet-stream",cacheControl:"3600"});
+  if(up.error){setMsg($("#shopMsg"),"Your logo could not upload: "+friendlyErr(up.error));return null;}
+  return sb.storage.from("logos").getPublicUrl(path).data.publicUrl;}
 async function submitShop(e){
   e.preventDefault();
   {const v=curVariant(),pr=printOn(diaryProduct())&&sFmt==="print";
@@ -3249,20 +3278,22 @@ async function submitShop(e){
     const nm=$("#s-name").value.trim(),who=$("#s-buyer").value.trim(),ph=$("#s-phone").value.trim(),ad=$("#s-addr").value.trim();
     if((v.custom&&!nm)||!who||ph.replace(/\D/g,"").length<9||ad.length<3){setMsg($("#shopMsg"),(v.custom?"Add the name or company for the cover, ":"Add ")+"your name, your phone number and the delivery area.");return;}
     const btn=$("#shopSubmit");busyBtn(btn,true,"Placing order…");$("#shopMsg").hidden=true;
-    const {data,error}=await sb.rpc("place_order",{p_product:DIARY_ID[ed],p_variant:v.name,p_qty:sQty,p_note:v.custom?nm:null,p_name:who,p_phone:ph,p_format:"print",p_address:ad});
+    let logo="";if(v.custom&&/brand/i.test(v.name)){logo=await uploadOrderLogo();if(logo===null){busyBtn(btn,false);return;}}
+    const {data,error}=await sb.rpc("place_order",{p_product:DIARY_ID[ed],p_variant:v.name,p_qty:sQty,p_note:v.custom?diaryDetails(v,logo):null,p_name:who,p_phone:ph,p_format:"print",p_address:ad});
     busyBtn(btn,false);if(error){setMsg($("#shopMsg"),friendlyErr(error));return;}
     printDone($("#shopDone"),Array.isArray(data)?data[0]:data);return;}
   if(v.custom){
     const nm=$("#s-name").value.trim(),who=$("#s-buyer").value.trim(),ph=$("#s-phone").value.trim(),ad=$("#s-addr").value.trim();
-    if((v.custom&&!nm)||!who||ph.replace(/\D/g,"").length<9||(pr&&ad.length<3)){setMsg($("#shopMsg"),(v.custom?"Add the name or company for the cover, ":"Add ")+"your name, your phone number"+(pr?" and the delivery area":"")+".");return;}
+    if((v.custom&&!nm)||!who||ph.replace(/\D/g,"").length<9||(pr&&ad.length<3)){setMsg($("#shopMsg"),(v.custom?(/brand/i.test(v.name)?"Add the company name, ":"Add the name(s) for the diary, "):"Add ")+"your name, your phone number"+(pr?" and the delivery area":"")+".");return;}
     $("#shopMsg").hidden=true;const item="2027 "+ED_TITLE[ed]+" · "+v.name+(pr?" (printed copy)":"");
-    const msg=`Hello ServiceLink, I would like a quote for the ${item}.`+(v.custom?` ${v.hint||"Details"}: ${nm}.`:"")+(pr?` Copies: ${sQty}. Deliver to: ${ad}.`:"")+` My name: ${who}. Phone: ${ph}.`;
+    let logo="";if(/brand/i.test(v.name)){const btn=$("#shopSubmit");busyBtn(btn,true,"Uploading logo…");logo=await uploadOrderLogo();busyBtn(btn,false);if(logo===null)return;}
+    const msg=`Hello ServiceLink, I would like a quote for the ${item}. ${diaryDetails(v,logo)}.`+(pr?` Copies: ${sQty}. Deliver to: ${ad}.`:"")+` My name: ${who}. Phone: ${ph}.`;
     window.open(waLink(msg),"_blank");quoteDone($("#shopDone"),item,msg,who);return;}}
   if(!session){$("#shopGate").innerHTML=signInPrompt();$("#shopGate").scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});return;}
   const v=curVariant();$("#s-name").required=!!v.custom;const printed=false;$("#s-addr").required=false;
   if(!check(e.target))return;
   const btn=$("#shopSubmit"),online=payIsOnline($("#shopForm"),"sp");busyBtn(btn,true,online?"Opening payment…":"Placing order…");$("#shopMsg").hidden=true;
-  const {data,error}=await sb.rpc("place_order",{p_product:DIARY_ID[ed],p_variant:v.name,p_qty:printed?sQty:1,p_note:v.custom?$("#s-name").value.trim():null,
+  const {data,error}=await sb.rpc("place_order",{p_product:DIARY_ID[ed],p_variant:v.name,p_qty:printed?sQty:1,p_note:v.custom?diaryDetails(v,""):null,
     p_name:val("#s-buyer"),p_phone:val("#s-phone"),p_method:online?"lenco":$("#sp-method").value,p_payer:online?null:val("#sp-payer"),p_txn:online?null:val("#sp-txn"),
     p_format:printed?"print":"digital",p_address:printed?$("#s-addr").value.trim():null});
   if(error){busyBtn(btn,false);setMsg($("#shopMsg"),friendlyErr(error));return;}
