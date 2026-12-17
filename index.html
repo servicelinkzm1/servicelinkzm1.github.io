@@ -1048,7 +1048,7 @@ body.tray-on .leo-tip{display:none!important}
           <div class="fld"><label for="s-name">Name(s) to appear in the diary *</label><input id="s-name" maxlength="120" placeholder="e.g. Mary Banda"><span class="err">Add the details.</span></div>
           <div class="fld"><label for="s-colors" id="s-colors-lbl">Colours you would like</label><input id="s-colors" maxlength="120" placeholder="e.g. navy blue and gold"></div>
           <div class="fld" id="logoFld" hidden><label for="s-logo">Upload your logo</label><input id="s-logo" type="file" accept="image/*,.pdf,.svg"><span class="small" id="logoHint">A picture (PNG or JPG) or PDF of your logo, up to 10 MB. You need to be signed in to upload. No file at hand? Leave this empty and send it to us on WhatsApp.</span></div>
-          <div class="fld"><label for="s-specs" id="s-specs-lbl">Anything else you would like in your diary</label><textarea id="s-specs" maxlength="1000" placeholder="e.g. a favourite verse or quote on the cover, a birthday page"></textarea></div>
+          <div class="fld"><label for="s-specs" id="s-specs-lbl">Anything else you would like in your diary</label><textarea id="s-specs" maxlength="1000" placeholder="e.g. a favourite verse or quote on the cover, an events page"></textarea></div>
         </div>
         <div class="f2">
           <div class="fld"><label for="s-buyer">Your name *</label><input id="s-buyer" required autocomplete="name"><span class="err">Add your name.</span></div>
@@ -3225,7 +3225,7 @@ function shopSync(){
   $("#s-colors-lbl").textContent=brand?"Brand colours":"Colours you would like";
   $("#s-colors").placeholder=brand?"e.g. our navy blue and orange (or colour codes like #0D2552)":"e.g. navy blue and gold, or soft pink";
   $("#s-specs-lbl").textContent=brand?"Other details for your branded diary":"Anything else you would like in your diary";
-  $("#s-specs").placeholder=brand?"e.g. our slogan on the cover, mission and values on the first page, contact details, staff names for each copy":"e.g. a favourite verse or quote on the cover, a birthday page, a photo page";
+  $("#s-specs").placeholder=brand?"e.g. our slogan on the cover, mission and values on the first page, contact details, staff names for each copy":"e.g. a favourite verse or quote on the cover, an events page, a photo page";
   const quote=!!v.custom&&!printed;
   $("#sQtyFld").hidden=!printed;$("#sAddrFld").hidden=!printed;$("#sQty").textContent=sQty;
   const sPrice=Number(v.price);
