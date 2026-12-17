@@ -3189,7 +3189,9 @@ async function loadShop(){
 }
 function diaryProduct(){return SHOP.find(p=>p.id===DIARY_ID[ed]);}
 function diaryVariants(){const p=diaryProduct(),v=p&&variantsOf(p);
-  return v||[{name:"Ready-made",price:150,custom:false},{name:"Personalised",price:300,custom:true,hint:"Name to print on the cover"},{name:"Branded company diary",price:450,custom:true,hint:"Company name, and we will ask for your logo on WhatsApp"}];}
+  const all=v||[{name:"Ready-made",price:150,custom:false},{name:"Personalised",price:300,custom:true,hint:"Name to print on the cover"},{name:"Branded company diary",price:450,custom:true,hint:"Company name, and we will ask for your logo on WhatsApp"}];
+  // only the Business Diary offers the branded company option; the other editions are personal
+  return ed==="Business"?all:all.filter(x=>!/brand/i.test(x.name));}
 function renderDiaryOptions(){
   const box=$("#optList");if(!box)return;const cur=(box.querySelector("input:checked")||{}).value,vs=diaryVariants();
   const desc={"Ready-made":"The edition as designed · download as soon as your payment is confirmed","Personalised":"Your name or company name added to the cover · price by quote","Branded company diary":"Your logo and brand colours throughout · price by quote"};
