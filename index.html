@@ -90,13 +90,14 @@ p{margin:0}
 .brand-name b{color:var(--gold-ink);font-weight:700}
 .brand-tag{display:block;font-family:var(--f-mono);font-size:.56rem;letter-spacing:.2em;color:var(--muted);margin-top:3px;text-transform:uppercase}
 .nav{display:flex;align-items:center;gap:4px}
-.nav a{font-size:.93rem;font-weight:500;text-decoration:none;padding:9px 13px;border-radius:999px;color:var(--ink);transition:background .2s,color .2s}
+.nav a{font-size:.93rem;font-weight:500;text-decoration:none;padding:9px 11px;white-space:nowrap;border-radius:999px;color:var(--ink);transition:background .2s,color .2s}
+@media (max-width:1360px){.nav a{font-size:.86rem;padding:8px 8px}.brand-tag{display:none}}
 .nav a:hover{background:var(--paper)}
 .nav a[aria-current="page"]{color:var(--navy-900);background:#EEF2FA;font-weight:600}
 .top .btn{padding:10px 18px;font-size:.9rem}
 .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:999px;width:44px;height:44px;align-items:center;justify-content:center;color:var(--navy-900);cursor:pointer}
 .menu-btn .ic{width:22px;height:22px}
-@media (max-width:980px){
+@media (max-width:1060px){
   .nav,.top .btn-desk{display:none}
   .menu-btn{display:inline-flex}
 }
@@ -527,6 +528,30 @@ body.tray-on .leo-tip{display:none!important}
 .msg{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.88rem;max-height:220px;overflow:auto;font-family:var(--f-body)}
 .done .row{display:flex;gap:10px;flex-wrap:wrap}
 .small{font-size:.84rem;color:var(--muted)}
+.lc-why{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:14px}
+.lc-why div{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:4px}
+.lc-why b{color:var(--navy-900);font-size:1rem}.lc-why span{font-size:.9rem;color:var(--muted)}
+.lc-join{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.lc-filter{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
+.lc-filter button{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:8px 14px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;color:var(--ink)}
+.lc-filter button[aria-pressed=true]{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+.lc-feed{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.lc-post{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:8px;align-content:start}
+.lc-post h3{font-size:1.08rem;line-height:1.3;color:var(--navy-900)}
+.lc-post p{font-size:.92rem;white-space:pre-line;color:var(--ink)}
+.lc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.lc-kind{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:#EEF2FB;color:var(--navy-900)}
+.lc-kind.k-job{background:#E7F5EE;color:#1F7A4D}.lc-kind.k-offer,.lc-kind.k-sale{background:#FDF3DC;color:#8A6A12}.lc-kind.k-event{background:#F3E8FD;color:#6B2FA0}.lc-kind.k-ad{background:#EEF2FB;color:var(--navy-900)}
+.lc-price{font-weight:700;color:var(--navy-900);font-size:.95rem}
+.lc-by{font-size:.84rem;color:var(--muted)}.lc-by a{color:var(--navy-900);font-weight:600}
+.lc-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.lc-link{background:none;border:0;font:inherit;font-size:.8rem;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
+.lc-kinds{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.lc-kinds label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:.92rem}
+.lc-kinds label:has(input:checked){border-color:var(--navy-900);background:var(--paper)}
+.lc-kinds label.off{opacity:.5;cursor:not-allowed}
+.lc-kinds input{width:18px!important;height:18px;flex:none;margin:2px 0 0;accent-color:#14284B}
+.lc-kinds small{display:block;color:var(--muted);font-size:.78rem}
 .tile-go{text-align:left;border:0;cursor:pointer;font:inherit;display:grid;gap:4px;transition:transform .15s,box-shadow .15s}.tile-go:hover,.tile-go:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 2px #D4A82A}.tile-go small{color:#D4A82A;font-size:.78rem;font-weight:600;letter-spacing:.04em}
 .bk-where{border:0;padding:0;margin:0;display:grid;gap:6px}.bk-opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:.95rem;cursor:pointer}.bk-opt input{width:20px!important;height:20px;flex:none;margin:0;padding:0;accent-color:#14284B}.bk-opt{justify-content:flex-start;text-align:left}.bk-opt:has(input:checked){border-color:var(--navy,#14284B);background:var(--paper)}
 .small b{color:var(--ink);user-select:all}
@@ -717,6 +742,7 @@ body.tray-on .leo-tip{display:none!important}
       <a href="#solutions">Business solutions</a>
       <a href="#shop">Shop</a>
       <a href="#invitations">Invitations</a>
+      <a href="#connect">Lusaka Connect</a>
       <a href="#about">About</a>
       <a href="#account" data-acct>Sign in</a>
     </nav>
@@ -734,8 +760,9 @@ body.tray-on .leo-tip{display:none!important}
   <a class="dl" href="#shop">Shop <span>02</span></a>
   <a class="dl" href="#invitations">Invitations <span>03</span></a>
   <a class="dl" href="#solutions">Solutions <span>04</span></a>
-  <a class="dl" href="#about">About <span>05</span></a>
-  <a class="dl" href="#account"><span data-acct style="font:inherit;color:inherit;letter-spacing:inherit">Sign in</span> <span>06</span></a>
+  <a class="dl" href="#connect">Lusaka Connect <span>05</span></a>
+  <a class="dl" href="#about">About <span>06</span></a>
+  <a class="dl" href="#account"><span data-acct style="font:inherit;color:inherit;letter-spacing:inherit">Sign in</span> <span>07</span></a>
   <div class="dl-duo"><a class="btn btn-navy" href="#find">Find a business</a><a class="btn btn-gold" href="#join">List your business</a></div>
 </div>
 
@@ -1502,6 +1529,8 @@ body.tray-on .leo-tip{display:none!important}
   </div></div>
 </section>
 
+<section class="view" id="v-connect" data-view="connect" hidden><div id="connectBox"></div></section>
+
 <section class="view" id="v-about" data-view="about" hidden>
   <div class="phead"><div class="phead-orb"></div><div class="wrap">
     <span class="eyebrow">About us</span>
@@ -2068,7 +2097,7 @@ async function refreshMe(){
 }
 function updateAuthUI(){$$("[data-acct]").forEach(a=>a.textContent=session?"My account":"Sign in");}
 if(sb){sb.auth.onAuthStateChange((ev,s)=>{session=s;if(ev==="PASSWORD_RECOVERY"){recovery=true;setTimeout(()=>{location.hash="account";},0);}if(s&&ev==="SIGNED_IN"){try{const r=localStorage.getItem("sl_return_url");if(r&&/^\/[a-z\/]*$/.test(r)){localStorage.removeItem("sl_return_url");setTimeout(()=>{location.href=r;},300);}if(localStorage.getItem("sl_after")==="join"){localStorage.removeItem("sl_after");setTimeout(()=>{location.hash="join";},300);}}catch(e){}}setTimeout(refreshMe,0);});}
-function renderView(v){if(v==="account")renderAccount();else if(v==="dashboard")renderDashboard();else if(v==="admin")renderAdmin();else if(v==="join")renderJoinGate();}
+function renderView(v){if(v==="connect")renderConnect();else if(v==="account")renderAccount();else if(v==="dashboard")renderDashboard();else if(v==="admin")renderAdmin();else if(v==="join")renderJoinGate();}
 function needSignIn(box,eyebrow,title,lead,back){
   afterLogin=back;
   box.innerHTML=phead(eyebrow,title,lead)+`<div class="sec" style="padding-top:32px"><div class="wrap" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-navy" href="#account" data-am-go="signin">Sign in</a><a class="btn btn-ghost" href="#account" data-am-go="signup">Create an account</a></div></div>`;
@@ -2372,10 +2401,11 @@ async function renderAdmin(){
   $("#admTiles").onclick=e=>{const t=e.target.closest("[data-go]");if(!t)return;const [tab,f]=t.dataset.go.split(":");adminTab=tab;admBkPreset=f||"all";renderAdmin();
     setTimeout(()=>{const a=$("#admTabs");if(a)a.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});},300);};
   const groups={pending:list.filter(x=>x.status==="pending"),approved:list.filter(x=>x.status==="approved"),other:list.filter(x=>x.status==="rejected"||x.status==="suspended")};
-  $("#admTabs").innerHTML=[["pending","Awaiting approval"],["approved","Live"],["other","Not approved / suspended"],["payments","Payments"],["shop","Shop"],["invitations","Invitations"],["events","Events & tickets"],["commission","Commission"],["bookings","Bookings"],["customers","Customers"],["reviews","Reviews"],["docs","Quotes & invoices"],["activity","Reports"],["settings","Prices & backup"]].map(([k,l])=>`<button type="button" data-at="${k}" aria-pressed="${adminTab===k}">${l}${groups[k]?" ("+groups[k].length+")":""}</button>`).join("");
+  $("#admTabs").innerHTML=[["pending","Awaiting approval"],["approved","Live"],["other","Not approved / suspended"],["payments","Payments"],["shop","Shop"],["invitations","Invitations"],["events","Events & tickets"],["commission","Commission"],["bookings","Bookings"],["customers","Customers"],["connect","Lusaka Connect"],["reviews","Reviews"],["docs","Quotes & invoices"],["activity","Reports"],["settings","Prices & backup"]].map(([k,l])=>`<button type="button" data-at="${k}" aria-pressed="${adminTab===k}">${l}${groups[k]?" ("+groups[k].length+")":""}</button>`).join("");
   $("#admTabs").onclick=e=>{const t=e.target.closest("[data-at]");if(!t)return;adminTab=t.dataset.at;renderAdmin();};
   if(adminTab==="bookings"){renderAdminBookings();return;}
   if(adminTab==="customers"){renderAdminCustomers();return;}
+  if(adminTab==="connect"){renderAdminConnect();return;}
   if(adminTab==="activity"){renderAdminActivity(stats);return;}
   if(adminTab==="payments"){renderAdminPayments();return;}
   if(adminTab==="shop"){renderAdminShop();return;}
@@ -2737,6 +2767,21 @@ async function renderAdminBookings(){
   draw();
 }
 let admBkPreset="all";
+async function renderAdminConnect(){
+  const el=$("#admList");el.innerHTML=`<p class="hint">Loading posts…</p>`;
+  const {data,error}=await sb.from("lc_posts").select("*").order("created_at",{ascending:false}).limit(300);
+  if(error){el.innerHTML=`<p class="form-msg">${esc(friendlyErr(error))}</p>`;return;}
+  const L=data||[],now=Date.now();
+  const stat=p=>p.status==="live"&&new Date(p.expires_at).getTime()<now?"expired":p.status;
+  const lab={live:"Live",awaiting:"Waiting for payment",hidden:"Hidden by you",removed:"Deleted by poster",expired:"Expired"};
+  const reported=L.filter(p=>p.reports>0&&p.status==="live").length;
+  el.innerHTML=`<h3 style="font-size:1.2rem">Lusaka Connect posts (${L.length})</h3><p class="hint">Posts go live straight away. Hide anything that breaks the rules.${reported?` <b>${reported} live post${reported===1?" has":"s have"} been reported.</b>`:""}</p>`+
+   (L.length?L.map(p=>`<div class="bk-row"><div class="bk-top"><div style="min-width:0"><b>${esc(p.title)}</b><span class="small">${esc(LC_KINDS[p.kind]||p.kind)} · ${esc(p.poster_name)} · ${esc(fmtDay(p.created_at))} · ${esc(p.ref)}${p.fee!=null?` · ${p.paid_at?"Paid "+kw(p.fee):"Unpaid"}`:" · Free"}</span></div><span class="pill ${stat(p)==="live"?"b-ok":"b-mute"}">${lab[stat(p)]||stat(p)}</span></div>
+     <p class="small" style="white-space:pre-line;color:var(--ink)">${esc(p.body)}</p>${p.reports?`<p class="small" style="color:#B42318"><b>Reported ${p.reports} time${p.reports===1?"":"s"}</b></p>`:""}
+     <div class="adm-acts">${p.status==="live"?`<button class="btn btn-ghost" type="button" data-lcset="hidden" data-id="${esc(p.id)}">Hide</button>`:p.status==="hidden"||p.status==="awaiting"?`<button class="btn btn-navy" type="button" data-lcset="live" data-id="${esc(p.id)}">${p.status==="awaiting"?"Publish free":"Show again"}</button>`:""}</div></div>`).join(""):`<p class="hint">No posts yet.</p>`);
+  el.onclick=async e=>{const b=e.target.closest("[data-lcset]");if(!b)return;busyBtn(b,true,"Saving…");
+    const {error}=await sb.rpc("lc_admin_set",{p_post:b.dataset.id,p_status:b.dataset.lcset});if(error){busyBtn(b,false);toast(friendlyErr(error));return;}toast("Saved.");renderAdminConnect();};
+}
 async function renderAdminCustomers(){
   const el=$("#admList");el.innerHTML=`<p class="hint">Loading customers…</p>`;
   const [p,b,o]=await Promise.all([sb.from("profiles").select("*").eq("role","customer").order("created_at",{ascending:false}).limit(1000),
@@ -2763,6 +2808,103 @@ async function renderAdminActivity(stats){
   sb.rpc("admin_search_misses",{p_days:30}).then(({data,error})=>{if(error||!$("#admList"))return;const c=document.createElement("div");c.className="dash-card";
     c.innerHTML=`<h2>Searches with no results</h2><p class="hint">What visitors looked for in the last 30 days but couldn't find, plus questions Leo couldn't answer (category <b>Leo chat</b>). Sign up these businesses, and tell us which answers to add to Leo.</p>${(data||[]).length?`<div class="tbl"><table><thead><tr><th>Search</th><th>Category</th><th>Times</th><th>Last searched</th></tr></thead><tbody>${data.map(m=>`<tr><td><b>${esc(m.search||"-")}</b></td><td>${esc(m.category||"-")}</td><td>${Number(m.times)}</td><td>${fmtDay(m.last_seen)}</td></tr>`).join("")}</tbody></table></div>`:`<p class="hint">Nothing yet. Every search has found a business so far.</p>`}`;
     $("#admList").prepend(c);},()=>{});
+}
+
+/* ---------- Lusaka Connect: community board ---------- */
+const LC_KINDS={job:"Job alert",offer:"Offer",sale:"Sale",event:"Event",ad:"Services & products"};
+const LC_DESC={job:"You are hiring",offer:"A special offer or promotion",sale:"A sale or discount",event:"An event or announcement",ad:"Advertise your services or products"};
+let lcFilter="all";
+async function renderConnect(){
+  const box=$("#connectBox");if(!box)return;
+  const head=phead("Lusaka Connect","The community for <span class=\"gold\">Lusaka businesses.</span>","Where business owners, service providers and job seekers meet. See job alerts, offers and sales from local businesses, and get your own services seen.");
+  if(!sb){box.innerHTML=head+`<div class="sec"><div class="wrap"><p>Lusaka Connect is not available right now. Please try again later.</p></div></div>`;return;}
+  box.innerHTML=head+`<div class="sec" style="padding-top:28px"><div class="wrap"><p class="hint">Loading the community…</p></div></div>`;
+  let st={};try{const {data}=await sb.rpc("lc_stats");st=data||{};}catch(e){}
+  const {data:posts}=await sb.from("lc_posts").select("*").eq("status","live").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:false}).limit(200);
+  let mine=[];if(session){const {data}=await sb.from("lc_posts").select("*").eq("author_id",session.user.id).in("status",["awaiting","live"]).order("created_at",{ascending:false});mine=data||[];}
+  const fee=st.ad_fee||50,days=st.ad_days||14;
+  const joinBtn=!session?`<a class="btn btn-gold" href="#account" data-am-go="signup" data-type="customer" data-after="connect">Join free</a><a class="btn btn-ghost" href="#account" data-am-go="signin" data-after="connect">I already have an account</a>`
+    :st.member?`<span class="pill" style="background:#E7F5EE;color:#1F7A4D">✓ You're a member</span><button class="btn btn-gold" type="button" id="lcNew">Create a post</button>`
+    :`<button class="btn btn-gold" type="button" id="lcJoin">Join Lusaka Connect, free</button>`;
+  const awaiting=mine.filter(p=>p.status==="awaiting");
+  box.innerHTML=head+`<div class="sec" style="padding-top:28px"><div class="wrap">
+    <h2 class="h2" style="font-size:1.6rem">Why join?</h2>
+    <div class="lc-why">
+      <div><b>Find work and staff</b><span>Businesses post job alerts here first. Stylists, cooks, cleaners and more can find their next job.</span></div>
+      <div><b>Offers, sales and promotions</b><span>See the latest deals from Lusaka businesses before anyone else.</span></div>
+      <div><b>Post free as a listed business</b><span>Businesses on ServiceLink post jobs, offers, sales and events at no cost.</span></div>
+      <div><b>Get seen for ${kw(fee)}</b><span>Advertise your services or products to the whole community for ${days} days.</span></div>
+    </div>
+    <div class="lc-join">${joinBtn}<span class="small"><b>${Number(st.members||0).toLocaleString("en-US")}</b> member${st.members===1?"":"s"} · <b>${Number(st.posts||0)}</b> live post${st.posts===1?"":"s"}</span></div>
+    ${awaiting.length?`<div class="dash-card" style="margin-top:18px"><h2 style="font-size:1.1rem">Waiting for payment</h2><p class="hint">Your ad goes live for ${days} days once the ${kw(fee)} is paid.</p>${awaiting.map(p=>`<div class="bk-row" data-lcid="${esc(p.id)}"><b>${esc(p.title)}</b><span class="small">${esc(LC_KINDS[p.kind])} · ${esc(p.ref)}</span><div class="adm-acts"><button class="btn btn-gold" type="button" data-lcpay="${esc(p.id)}">Pay ${kw(p.fee)} and publish</button><button class="lc-link" type="button" data-lcdel="${esc(p.id)}">Delete</button></div></div>`).join("")}</div>`:""}
+    <div id="lcFormBox"></div>
+    <div class="lc-filter" role="group" aria-label="Show">${[["all","All"],["job","Job alerts"],["offer","Offers"],["sale","Sales"],["event","Events"],["ad","Services & products"]].map(([k,l])=>`<button type="button" data-lcf="${k}" aria-pressed="${lcFilter===k}">${l}</button>`).join("")}</div>
+    <div class="lc-feed" id="lcFeed"></div>
+  </div></div>`;
+  const all=posts||[];
+  const draw=()=>{const L=all.filter(p=>lcFilter==="all"||p.kind===lcFilter);const f=$("#lcFeed");
+    f.innerHTML=L.length?L.map(p=>lcCard(p)).join(""):`<div class="dash-card" style="grid-column:1/-1"><p class="hint">No posts here yet.${st.member?" Be the first: tap <b>Create a post</b>.":" Join free and be the first to post."}</p></div>`;};
+  draw();
+  box.onclick=async e=>{
+    const f=e.target.closest("[data-lcf]");if(f){lcFilter=f.dataset.lcf;box.querySelectorAll("[data-lcf]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lcf===lcFilter));draw();return;}
+    if(e.target.closest("#lcJoin")){const b=e.target.closest("#lcJoin");busyBtn(b,true,"Joining…");const {error}=await sb.rpc("lc_join");if(error){busyBtn(b,false);toast(friendlyErr(error));return;}toast("Welcome to Lusaka Connect!");renderConnect();return;}
+    if(e.target.closest("#lcNew")){lcForm(st);return;}
+    const pay=e.target.closest("[data-lcpay]");if(pay){lcPay(pay.dataset.lcpay,pay);return;}
+    const del=e.target.closest("[data-lcdel]");if(del){if(del.dataset.sure!=="1"){del.dataset.sure="1";del.textContent="Tap again to delete";return;}
+      const {error}=await sb.rpc("lc_remove_post",{p_post:del.dataset.lcdel});if(error){toast(friendlyErr(error));return;}toast("Post removed.");renderConnect();return;}
+    const rep=e.target.closest("[data-lcrep]");if(rep){if(!session){toast("Sign in to report a post.");return;}
+      if(rep.dataset.sure!=="1"){rep.dataset.sure="1";rep.textContent="Report this post to ServiceLink?  Tap again";return;}
+      const {error}=await sb.rpc("lc_report",{p_post:rep.dataset.lcrep});if(error){toast(friendlyErr(error));return;}rep.textContent="Reported. Thank you.";rep.disabled=true;return;}
+  };
+}
+function lcCard(p){
+  const w=waNum(p.contact_phone),own=session&&p.author_id===session.user.id;
+  const msg=`Hello ${p.poster_name}, I saw your post "${p.title}" on Lusaka Connect (ServiceLink).`;
+  return `<article class="lc-post"><div class="lc-top"><span class="lc-kind k-${esc(p.kind)}">${esc(LC_KINDS[p.kind]||p.kind)}</span><span class="small">${esc(fmtDay(p.created_at))}${p.area?` · ${esc(p.area)}`:""}</span></div>
+    <h3>${esc(p.title)}</h3><p>${esc(p.body)}</p>${p.price?`<span class="lc-price">${esc(p.price)}</span>`:""}
+    <span class="lc-by">By ${p.business_slug?`<a href="#biz-${esc(p.business_slug)}">${esc(p.poster_name)}</a> · Listed on ServiceLink`:esc(p.poster_name)}</span>
+    <div class="lc-acts">${w?`<a class="mini dark" href="https://wa.me/${w}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp</a><a class="mini dark" href="tel:+${w}">${icon("i-phone")} Call</a>`:""}
+      ${own?`<button class="lc-link" type="button" data-lcdel="${esc(p.id)}">Delete my post</button>`:`<button class="lc-link" type="button" data-lcrep="${esc(p.id)}">Report</button>`}</div></article>`;
+}
+function lcForm(st){
+  const box=$("#lcFormBox");if(!box)return;
+  const free=!!st.can_free,fee=st.ad_fee||50,days=st.ad_days||14;
+  box.innerHTML=`<form class="dash-card" id="lcForm" novalidate style="margin-top:18px;display:grid;gap:12px"><h2 style="font-size:1.2rem">Create a post</h2>
+    <fieldset class="fld" style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:.92rem;margin-bottom:8px">What are you posting? *</legend>
+    <div class="lc-kinds">${["job","offer","sale","event"].map(k=>`<label class="${free?"":"off"}"><input type="radio" name="lc-kind" value="${k}" ${free?"":"disabled"}><span><b>${LC_KINDS[k]}</b><small>${LC_DESC[k]} · ${free?"Free":"Free for listed businesses"}</small></span></label>`).join("")}
+      <label><input type="radio" name="lc-kind" value="ad" ${free?"":"checked"}><span><b>${LC_KINDS.ad}</b><small>${LC_DESC.ad} · ${kw(fee)} for ${days} days</small></span></label></div>
+    ${free?"":`<p class="small" style="margin-top:6px">Job alerts, offers, sales and events are free for businesses listed on ServiceLink. <a href="#join">List your business</a>.</p>`}</fieldset>
+    <div class="fld"><label for="lc-title">Title *</label><input id="lc-title" maxlength="80" placeholder="e.g. Hiring a nail technician · Braids 30% off this week"><span class="err">Add a short title.</span></div>
+    <div class="fld"><label for="lc-body">Details *</label><textarea id="lc-body" maxlength="700" placeholder="What, when and how people can get it. For jobs: the role, days and pay."></textarea><span class="err">Add a few words of detail.</span></div>
+    <div class="f2"><div class="fld"><label for="lc-area">Area <em>(optional)</em></label><input id="lc-area" maxlength="60" placeholder="e.g. Chalala, Lusaka"></div>
+    <div class="fld"><label for="lc-price">Price or pay <em>(optional)</em></label><input id="lc-price" maxlength="40" placeholder="e.g. From K150 · K2,500/month"></div></div>
+    <div class="fld"><label for="lc-phone">WhatsApp number for replies</label><input id="lc-phone" maxlength="20" inputmode="tel" placeholder="e.g. 097 123 4567" value="${esc((me&&me.phone)||"")}"></div>
+    <p class="small" id="lcNote"></p>
+    <div class="adm-acts"><button class="btn btn-navy" type="submit" id="lcSend">Post</button><button class="btn btn-ghost" type="button" id="lcCancel">Cancel</button></div></form>`;
+  const f=$("#lcForm"),note=$("#lcNote"),send=$("#lcSend");
+  const sync=()=>{const k=(f.querySelector('input[name="lc-kind"]:checked')||{}).value;const ad=k==="ad";
+    note.innerHTML=k?(ad?`You pay <b>${kw(fee)}</b> online (Airtel Money or MTN MoMo) and your ad is live for <b>${days} days</b>.`:`Free. Your post stays up for <b>${st.free_days||30} days</b>.`):"";
+    send.textContent=ad?`Continue to pay ${kw(fee)}`:"Post free";};
+  f.querySelectorAll('input[name="lc-kind"]').forEach(r=>r.onchange=sync);sync();
+  $("#lcCancel").onclick=()=>{box.innerHTML="";};
+  f.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});
+  f.onsubmit=async e=>{e.preventDefault();
+    const k=(f.querySelector('input[name="lc-kind"]:checked')||{}).value;if(!k){toast("Choose what you are posting.");return;}
+    const t=$("#lc-title"),b=$("#lc-body");t.closest(".fld").classList.toggle("bad",t.value.trim().length<3);b.closest(".fld").classList.toggle("bad",b.value.trim().length<10);
+    if(t.value.trim().length<3||b.value.trim().length<10)return;
+    busyBtn(send,true,"Posting…");
+    const {data,error}=await sb.rpc("lc_create_post",{p_kind:k,p_title:t.value,p_body:b.value,p_area:val("#lc-area")||null,p_price:val("#lc-price")||null,p_phone:val("#lc-phone")||null});
+    if(error){busyBtn(send,false);toast(friendlyErr(error));return;}
+    if(data&&data.status==="awaiting"){await lcPay(data.id,send);return;}
+    toast("Posted! Your post is now live.");lcFilter="all";renderConnect();};
+}
+async function lcPay(id,btn){
+  await getSettings();
+  if(!onlineOn()){toast("Online payment is not available right now. Please WhatsApp ServiceLink on 076 492 2544.");renderConnect();return;}
+  busyBtn(btn,true,"Opening payment…");
+  const r=await payOnline("lc_ad",{order:id,label:"Lusaka Connect ad"});
+  if(r.status==="paid"){toast("Paid! Your ad is now live.");}else{const m=onlineMsg(r);if(m)toast(m);}
+  renderConnect();
 }
 
 /* ---------- Phase 3: reviews, plans, payments, gallery, backup ---------- */
@@ -4265,8 +4407,8 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-sgdo
   const {error}=await sb.rpc("admin_suggestion_done",{p_id:b.dataset.sgdone,p_done:b.dataset.v==="1"});
   if(error){b.disabled=false;b.textContent="Could not save. Try again";return;}const card=b.parentElement;const done=b.dataset.v==="1";card.style.opacity=done?".6":"";b.dataset.v=done?"0":"1";b.textContent=done?"Mark as new":"Mark as done";b.disabled=false;});
 /* ---------- routing ---------- */
-const VIEWS=["home","find","solutions","shop","invitations","join","about","biz","account","dashboard","admin","privacy","terms","refunds"];
-const WORD={home:"Discover.",find:"Discover.",solutions:"Grow.",shop:"Plan.",join:"Grow.",about:"Connect.",biz:"Connect.",account:"Connect.",dashboard:"Grow.",admin:"Connect.",privacy:"Connect.",terms:"Connect.",refunds:"Connect."};
+const VIEWS=["home","find","solutions","shop","invitations","connect","join","about","biz","account","dashboard","admin","privacy","terms","refunds"];
+const WORD={connect:"Connect.",home:"Discover.",find:"Discover.",solutions:"Grow.",shop:"Plan.",join:"Grow.",about:"Connect.",biz:"Connect.",account:"Connect.",dashboard:"Grow.",admin:"Connect.",privacy:"Connect.",terms:"Connect.",refunds:"Connect."};
 let currentView=null, busy=false;
 function show(v){
   $$(".view").forEach(s=>s.hidden=s.dataset.view!==v);
@@ -4275,7 +4417,7 @@ function show(v){
   if(v==="find")renderCats();
   syncTray();
   window.scrollTo({top:0,left:0,behavior:"instant"});
-  document.title=v==="home"?"ServiceLink Zambia":({find:"Find a business",solutions:"Business solutions",shop:"Shop",invitations:"Digital invitations",join:"List your business",about:"About",biz:"Business",account:"My account",dashboard:"Business dashboard",admin:"Admin",privacy:"Privacy policy",terms:"Terms of use",refunds:"Refund policy"}[v])+" · ServiceLink Zambia";
+  document.title=v==="home"?"ServiceLink Zambia":({find:"Find a business",solutions:"Business solutions",shop:"Shop",invitations:"Digital invitations",connect:"Lusaka Connect",join:"List your business",about:"About",biz:"Business",account:"My account",dashboard:"Business dashboard",admin:"Admin",privacy:"Privacy policy",terms:"Terms of use",refunds:"Refund policy"}[v])+" · ServiceLink Zambia";
   if(v==="biz")renderProfile();
   if(v==="invitations"&&typeof invSync==="function"){invSync();$("#invForm").hidden=false;$("#invDone").hidden=true;}
   if(prerendered===v)prerendered=null;else renderView(v);
