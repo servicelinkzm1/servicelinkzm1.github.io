@@ -1666,6 +1666,12 @@ const SOL=[
 ];
 /* Estate agency work: under the Estate Agents Act s.16(2) Lisa works under a registered principal agency during her 3-year practical training.
    Only fill these in once that agency has agreed in writing to be named on this site. */
+/* Lisa's own ZIEA practising certificate number: once filled in, the section shows it and says buying, selling and letting by ServiceLink are coming soon. */
+const ZIEA_NO="";
+if(ZIEA_NO){const r=SOL.find(x=>x.g==="Real estate");
+ r.d="Property marketing and support from Lisa Seta, Registered Estate Agent with the Zambia Institute of Estate Agents (ZIEA), practising certificate no. "+ZIEA_NO+".";
+ r.items=["Buying, selling and letting with ServiceLink: coming soon"].concat(r.items);
+ r.n="Buying, selling and letting property through ServiceLink is coming soon. Until then, tell us what you need and we'll connect you with a ZIEA-registered estate agency. Owners can list their own houses, land, offices and shops in the Property & real estate section. Estate agents who list property must show their ZIEA practising number.";}
 const ZIEA_FIRM="", ZIEA_FIRM_NO="";
 if(ZIEA_FIRM&&ZIEA_FIRM_NO){const r=SOL.find(x=>x.g==="Real estate");
  r.d="Buying, selling and letting property through "+ZIEA_FIRM+", a ZIEA-registered estate agency (licence no. "+ZIEA_FIRM_NO+"), plus property marketing from ServiceLink.";
