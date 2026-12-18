@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="/img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Poppins:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/events/ev.css?v=1">
+<link rel="stylesheet" href="/events/ev.css?v=2">
 <style>
 .scan{display:grid;gap:14px;max-width:520px;margin:0 auto}
 .cam{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:1/1}
@@ -26,7 +26,7 @@
 <div class="wrap" id="app"><p class="muted">Loading…</p></div>
 <div id="ftr"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script src="/events/ev.js?v=1"></script>
+<script src="/events/ev.js?v=2"></script>
 <script>
 $("#hdr").innerHTML=header();$("#ftr").innerHTML=footer();
 const SL_PAY="Airtel Money 097 965 0844 or MTN MoMo 076 492 2544 (Lisa Mwale)";
@@ -75,6 +75,11 @@ function editor(ev){
    <div class="fld"><label for="f-venue">Venue *</label><input id="f-venue" value="${esc(e.venue||"")}" placeholder="e.g. Mulungushi Conference Centre"></div>
    <div class="f2"><div class="fld"><label for="f-start">Starts *</label><input id="f-start" type="datetime-local" value="${local(e.starts_at)}"></div>
    <div class="fld"><label for="f-end">Ends</label><input id="f-end" type="datetime-local" value="${local(e.ends_at)}"></div></div>
+   <div class="fld"><label for="f-poster">Event poster or graphic</label>
+     <div class="poster-pick"><div class="pv${e.cover_url?" has":""}" id="f-pv" style="${e.cover_url?`background-image:url('${esc(e.cover_url)}')`:""}">No poster yet</div>
+       <div class="acts"><label class="btn ghost sm" for="f-poster" style="cursor:pointer">${e.cover_url?"Change poster":"Upload poster"}</label><input id="f-poster" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+       <button class="btn ghost sm" type="button" id="f-prm" ${e.cover_url?"":"hidden"}>Remove poster</button></div></div>
+     <span class="small muted">Optional. Your flyer or artwork shows on your event page and on every ticket. JPG or PNG; we resize it for you.</span></div>
    <div class="fld"><label for="f-desc">About the event</label><textarea id="f-desc" maxlength="3000" placeholder="Who is performing or speaking, what to expect, dress code, age limit…">${esc(e.description||"")}</textarea></div>
    <div class="fld"><label>Tickets *</label><div class="small muted">Set the price to 0 for free tickets. Up to 8 ticket types.</div>
      <div id="types" style="display:grid;gap:8px">${e.types.map(t=>typeRow(t)).join("")}</div>
@@ -90,6 +95,10 @@ function editor(ev){
    <p class="small muted">ServiceLink checks every new event before it goes live, usually within a day. ServiceLink charges ${"5%"} on every paid ticket you confirm; you pay this to ServiceLink from the "ServiceLink fees" tab.</p></form>`;
   if(e.id){app.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed","false"));$("#cancelEdit").onclick=()=>{TAB="events";render();};}
   $("#addType").onclick=()=>{if($$("#types .typeRow").length>=8)return toast("Up to 8 ticket types");$("#types").insertAdjacentHTML("beforeend",typeRow({name:"",price:"",qty:""}));};
+  let posterBlob=null,posterRemove=false;
+  $("#f-poster").onchange=async()=>{const f=$("#f-poster").files[0];if(!f)return;if(!/^image\//.test(f.type))return toast("Please choose a picture file.");
+    try{posterBlob=await posterJpeg(f);posterRemove=false;const pv=$("#f-pv");pv.style.backgroundImage=`url('${URL.createObjectURL(posterBlob)}')`;pv.classList.add("has");$("#f-prm").hidden=false;}catch(x){toast(x.message);}};
+  $("#f-prm").onclick=()=>{posterBlob=null;posterRemove=true;const pv=$("#f-pv");pv.style.backgroundImage="";pv.classList.remove("has");$("#f-prm").hidden=true;$("#f-poster").value="";};
   $("#types").addEventListener("click",x=>{const r=x.target.closest("[data-rm]");if(r&&$$("#types .typeRow").length>1)r.closest(".typeRow").remove();});
   $("#evForm").onsubmit=async x=>{x.preventDefault();const m=$("#evMsg");m.textContent="";
     const iso=v=>v?new Date(v).toISOString():null;
@@ -105,8 +114,16 @@ function editor(ev){
     if(types.some(t=>t.price>0)&&p.pay_details.length<8)return m.textContent="Add how customers should pay you.";
     if(!p.not_church)return m.textContent="Tick the box to confirm this is not a church or religious event.";
     const b=x.submitter||$("#evForm button[type=submit]");busy(b,true,"Saving…");
-    const {data,error}=await sb.rpc("save_event",{p});busy(b,false);
-    if(error)return m.textContent=errText(error);
+    const {data,error}=await sb.rpc("save_event",{p});
+    if(error){busy(b,false);return m.textContent=errText(error);}
+    if(posterBlob||posterRemove){busy(b,true,posterBlob?"Uploading poster…":"Saving…");
+      try{let url=null;
+        if(posterBlob){const path=USER.id+"/event-"+data.id+"-"+Date.now()+".jpg";
+          const up=await sb.storage.from("logos").upload(path,posterBlob,{contentType:"image/jpeg",cacheControl:"3600"});if(up.error)throw up.error;
+          url=sb.storage.from("logos").getPublicUrl(path).data.publicUrl;}
+        const r=await sb.rpc("set_event_cover",{p_event:data.id,p_url:url});if(r.error)throw r.error;
+      }catch(x){busy(b,false);toast("Event saved, but the poster did not upload: "+errText(x));TAB="events";CUR=data.id;return render();}}
+    busy(b,false);
     toast(e.id?"Event saved":"Event submitted. ServiceLink will review it shortly.");TAB="events";CUR=data.id;render();};
 }
 function typeRow(t){return `<div class="typeRow" data-id="${t.id||""}"><input class="tn" placeholder="Ticket name, e.g. VIP" value="${esc(t.name)}" aria-label="Ticket name"><input class="tp" type="number" min="0" step="1" inputmode="decimal" placeholder="Price K" value="${t.price===""?"":+t.price}" aria-label="Price in kwacha"><input class="tq" type="number" min="1" step="1" inputmode="numeric" placeholder="How many" value="${t.qty===""?"":t.qty}" aria-label="Number available"><button class="btn bad sm" type="button" data-rm aria-label="Remove ticket type">✕</button></div>`;}

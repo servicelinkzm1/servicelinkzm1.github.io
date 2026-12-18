@@ -72,3 +72,11 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(201,162,39,.35);b
 .typeRow{display:grid;grid-template-columns:1fr 110px 90px auto;gap:8px;align-items:center}
 @media(max-width:560px){.typeRow{grid-template-columns:1fr 1fr}.typeRow input:first-child{grid-column:1/-1}}
 .top .row{flex-wrap:nowrap}@media(max-width:420px){.top .btn.ghost{display:none}}
+
+/* event posters */
+.ev .art{margin:-20px -20px 2px;aspect-ratio:16/9;background:#0b1733 center/cover no-repeat;border-radius:17px 17px 0 0}
+.poster{width:100%;border-radius:14px;display:block;background:#0b1733;max-height:560px;object-fit:contain}
+.poster-pick{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.poster-pick .pv{width:150px;aspect-ratio:4/5;border-radius:12px;border:1.5px dashed var(--line);background:#f5f7fb center/cover no-repeat;display:grid;place-items:center;color:#8a94a8;font-size:.8rem;text-align:center;padding:8px}
+.poster-pick .pv.has{border-style:solid;color:transparent}
+.poster-pick .acts{display:grid;gap:8px}

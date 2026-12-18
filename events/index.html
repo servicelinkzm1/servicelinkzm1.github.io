@@ -8,14 +8,14 @@
 <link rel="icon" type="image/png" href="/img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Poppins:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/events/ev.css?v=1">
+<link rel="stylesheet" href="/events/ev.css?v=2">
 </head>
 <body>
 <div id="hdr"></div>
 <div id="app"><div class="wrap"><p class="muted">Loading…</p></div></div>
 <div id="ftr"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script src="/events/ev.js?v=1"></script>
+<script src="/events/ev.js?v=2"></script>
 <script>
 $("#hdr").innerHTML=header();$("#ftr").innerHTML=footer();
 const slug=new URLSearchParams(location.search).get("e");
@@ -34,7 +34,7 @@ async function listView(){
   if(error){$("#list").innerHTML=`<p class="msg">${esc(errText(error))}</p>`;return;}
   const L=data||[];
   $("#list").innerHTML=L.length?L.map(e=>{const left=e.types.reduce((a,t)=>a+t.left,0);
-    return `<a class="card ev" href="/events/?e=${encodeURIComponent(e.slug)}"><div class="date">${calBox(e.starts_at)}<div><span class="tag">${esc(e.category)}</span><h3 style="font-size:1.15rem;margin-top:6px">${esc(e.title)}</h3></div></div>
+    return `<a class="card ev" href="/events/?e=${encodeURIComponent(e.slug)}">${e.cover_url?`<div class="art" style="background-image:url('${esc(e.cover_url)}')" role="img" aria-label="${esc(e.title)} poster"></div>`:""}<div class="date">${calBox(e.starts_at)}<div><span class="tag">${esc(e.category)}</span><h3 style="font-size:1.15rem;margin-top:6px">${esc(e.title)}</h3></div></div>
       <div class="small muted">${esc(fmtWhen(e.starts_at))}<br>${esc(e.venue)}${e.area?", "+esc(e.area):""}</div>
       <div class="row" style="justify-content:space-between"><b>${e.types.every(t=>+t.price===0)?"Free entry":"From "+kw(Math.min(...e.types.filter(t=>+t.price>0).map(t=>+t.price)))}</b>${left?`<span class="pill ok">Tickets available</span>`:`<span class="pill bad">Sold out</span>`}</div></a>`;}).join("")
     :`<div class="card empty" style="grid-column:1/-1"><h3>No upcoming events yet</h3><p class="muted" style="margin-top:6px">Check back soon, or list your own event.</p></div>`;
@@ -50,6 +50,7 @@ async function eventView(){
      <p>${esc(fmtWhen(e.starts_at,e.ends_at))}<br>${esc(e.venue)}${e.area?", "+esc(e.area):""}</p></div></div>
    <div class="wrap two">
     <div class="card" style="display:grid;gap:14px">
+      ${e.cover_url?`<img class="poster" src="${esc(e.cover_url)}" alt="${esc(e.title)} poster">`:""}
       ${cancelled?`<p class="pill bad" style="justify-self:start">This event has been cancelled</p>`:""}
       ${e.description?`<div style="white-space:pre-line">${esc(e.description)}</div>`:""}
       <div class="kv"><span>When</span><b>${esc(fmtWhen(e.starts_at,e.ends_at))}</b><span>Where</span><b>${esc(e.venue)}${e.area?", "+esc(e.area):""}</b><span>Organiser</span><b>${esc(e.organiser_name)}</b></div>

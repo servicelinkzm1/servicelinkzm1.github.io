@@ -8,12 +8,13 @@
 <link rel="icon" type="image/png" href="/img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Poppins:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/events/ev.css?v=1">
+<link rel="stylesheet" href="/events/ev.css?v=2">
 <style>
 .tix{display:grid;gap:18px;max-width:440px;margin:0 auto}
 .tk{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(10,31,68,.5);position:relative}
 .tk .hd{background:radial-gradient(500px 200px at 90% -40%,#2a55a8 0,transparent 60%),var(--navy);color:#fff;padding:20px 22px}
 .tk .hd h2{font-size:1.35rem;margin:6px 0 4px}
+.tk .tk-art{aspect-ratio:16/10;background:#0b1733 center/cover no-repeat}
 .tk .hd p{color:#C9D3E6;font-size:.92rem}
 .tk .cut{height:0;border-top:2px dashed var(--line);margin:0 18px;position:relative}
 .tk .cut:before,.tk .cut:after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--soft)}
@@ -27,7 +28,7 @@
 .stamp.used{color:var(--muted);border-color:var(--muted)}
 .banner{max-width:440px;margin:0 auto 16px;border-radius:14px;padding:14px 16px;font-weight:600}
 .banner.ok{background:#E5F4EC;color:var(--ok)}.banner.warn{background:#FFF4DB;color:#7A5409}.banner.bad{background:#FBE9E9;color:var(--bad)}
-@media print{.top,.foot,.noprint{display:none!important}body{background:#fff}.tk{box-shadow:none;border:1px solid #ccc;break-inside:avoid}}
+@media print{.top,.foot,.noprint{display:none!important}body{background:#fff}.tk{box-shadow:none;border:1px solid #ccc;break-inside:avoid}.tk-art,.tk .hd{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -36,7 +37,7 @@
 <div id="ftr"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script src="/events/lib/qrcode.js"></script>
-<script src="/events/ev.js?v=1"></script>
+<script src="/events/ev.js?v=2"></script>
 <script>
 $("#hdr").innerHTML=header();$("#ftr").innerHTML=footer();
 const P=new URLSearchParams(location.search),T=P.get("t")||"";let timer=null;
@@ -55,7 +56,7 @@ async function load(){
     :`<div class="banner bad">This order was cancelled. Please contact ${esc(e.organiser_name)}.</div>`;
   const link=location.origin+"/ticket/?t="+T;
   app.innerHTML=`${ban}<div class="tix">${o.tickets.map((t,i)=>`<div class="tk">
-     <div class="hd"><span class="eyebrow">${esc(t.type)} · ${i+1} of ${n}</span><h2>${esc(e.title)}</h2><p>${esc(fmtWhen(e.starts_at,e.ends_at))}<br>${esc(e.venue)}${e.area?", "+esc(e.area):""}</p></div>
+     ${e.cover_url?`<div class="tk-art" style="background-image:url('${esc(e.cover_url)}')" role="img" aria-label="${esc(e.title)} poster"></div>`:""}<div class="hd"><span class="eyebrow">${esc(t.type)} · ${i+1} of ${n}</span><h2>${esc(e.title)}</h2><p>${esc(fmtWhen(e.starts_at,e.ends_at))}<br>${esc(e.venue)}${e.area?", "+esc(e.area):""}</p></div>
      <div class="cut"></div>
      <div class="bd">${st==="confirmed"?`<img class="qr" alt="QR code for ticket ${esc(t.code)}" src="${qr("SLT:"+t.code)}">`:`<div class="wait">${st==="pending"?"QR code appears here once the organiser confirms your payment":"No valid QR code"}</div>`}
        <div class="code">${esc(t.code)}</div><div class="type">${esc(t.type)} · ${kw(t.price)}</div><div class="small muted">${esc(o.buyer_name)} · Ref ${esc(o.ref)}</div></div>

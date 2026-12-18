@@ -16,3 +16,12 @@ const waNum=p=>{let d=String(p||"").replace(/\D/g,"");if(d.startsWith("0"))d="26
 const CATS=["Concert","Music show","Comedy","Party","Festival","Conference","Seminar or workshop","Business event","Expo or market","Sports","Fashion show","Graduation","School event","Charity fundraiser","Kids event","Theatre","Other"];
 function header(){return `<div class="top"><div class="in"><a class="brand" href="/"><img src="/img/icon-192.png" alt=""><div><b>Service<span>Link</span></b><small>EVENT TICKETS</small></div></a><div class="row"><a class="btn ghost sm" href="/events/">Events</a><a class="btn gold sm" href="/events/manage/">Sell tickets</a></div></div></div>`;}
 function footer(){return `<div class="foot">Tickets are sold by each event organiser. Payments go directly to the organiser.<br>© 2026 ServiceLink Business Solutions · <a href="/#terms">Terms</a> · <a href="/#privacy">Privacy</a> · WhatsApp 076 492 2544</div>`;}
+
+/* resize a picture to at most 1400px on its longest side, as a JPEG under 2 MB */
+async function posterJpeg(file){
+  const img=await new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error("That picture could not be opened. Try a JPG or PNG."));i.src=u;});
+  let max=1400,blob=null;
+  for(let q=.86;q>=.5;q-=.12){const r=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement("canvas");
+    c.width=Math.round(img.naturalWidth*r);c.height=Math.round(img.naturalHeight*r);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+    blob=await new Promise(ok=>c.toBlob(ok,"image/jpeg",q));if(blob&&blob.size<1900000)return blob;max=Math.round(max*.85);}
+  if(!blob)throw new Error("That picture could not be used.");return blob;}
