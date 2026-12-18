@@ -494,6 +494,9 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
 .leo-fab:hover{transform:translateY(-2px)}
 .leo-fab::after{content:"Chat";position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);background:#C9962B;color:#0B1F3F;font-family:inherit;font-weight:700;font-size:.9rem;line-height:1;padding:8px 14px;border-radius:999px;box-shadow:0 8px 18px -8px rgba(11,31,63,.6);white-space:nowrap}
 .leo-fab[aria-expanded="true"]::after{display:none}.leo-fab:focus-visible{outline:3px solid #0b2a6b;outline-offset:3px}
+.leo-fab{touch-action:none;-webkit-user-select:none;user-select:none}.leo-fab.leo-dragging{animation:none;cursor:grabbing;transform:scale(1.08);box-shadow:0 18px 34px -10px rgba(11,31,63,.7)}
+.leo-fab.leo-left::after{right:auto;left:calc(100% + 8px)}
+body.leo-moved .leo-tip{display:none!important}
 body.tray-on .leo-tip{display:none!important}
 .leo-tip{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:90;background:#0B1F3F;color:#fff;border-radius:14px;padding:8px 12px;font-size:.85rem;box-shadow:0 10px 22px -10px rgba(0,0,0,.5);pointer-events:none;opacity:0;transform:translateX(6px);transition:.3s}
 .leo-tip.on{opacity:1;transform:none}
@@ -4384,7 +4387,25 @@ $("#leoAsk").addEventListener("submit",e=>{e.preventDefault();const inp=$("#leoI
   $$("#leoBody .leo-chips").forEach(c=>c.remove());const m=document.createElement("div");m.className="leo-msg me";m.textContent=q;leoEl.body.appendChild(m);
   const t=document.createElement("div");t.className="leo-think";t.innerHTML="<i aria-hidden=\"true\"></i><span>Leo is thinking</span>";leoEl.body.appendChild(t);leoEl.body.scrollTop=leoEl.body.scrollHeight;
   setTimeout(()=>{t.remove();leoReply(q);leoEl.body.scrollTop=leoEl.body.scrollHeight;},700);});
-leoEl.fab.addEventListener("click",()=>leoEl.panel.hidden?leoOpen():leoClose());
+leoEl.fab.addEventListener("click",e=>{if(leoDrag.moved){leoDrag.moved=false;e.preventDefault();return;}leoEl.panel.hidden?leoOpen():leoClose();});
+/* Leo can be dragged anywhere on the screen (mouse or finger); the spot is remembered on this device */
+const leoDrag={on:false,moved:false,sx:0,sy:0,ox:0,oy:0};
+function leoPlace(x,y,save){const f=leoEl.fab,w=f.offsetWidth||64,h=f.offsetHeight||64,m=8;
+  x=Math.max(m,Math.min(innerWidth-w-m,x));y=Math.max(m,Math.min(innerHeight-h-m,y));
+  f.style.left=x+"px";f.style.top=y+"px";f.style.right="auto";f.style.bottom="auto";
+  f.classList.toggle("leo-left",x+w/2<innerWidth/2);document.body.classList.add("leo-moved");
+  if(save){try{localStorage.setItem("leoPos",JSON.stringify({x:x/innerWidth,y:y/innerHeight}));}catch(e){}}}
+leoEl.fab.addEventListener("pointerdown",e=>{if(e.button)return;const r=leoEl.fab.getBoundingClientRect();
+  Object.assign(leoDrag,{on:true,moved:false,sx:e.clientX,sy:e.clientY,ox:r.left,oy:r.top});try{leoEl.fab.setPointerCapture(e.pointerId);}catch(_){}});
+leoEl.fab.addEventListener("pointermove",e=>{if(!leoDrag.on)return;const dx=e.clientX-leoDrag.sx,dy=e.clientY-leoDrag.sy;
+  if(!leoDrag.moved&&Math.hypot(dx,dy)<8)return;
+  if(!leoDrag.moved){leoDrag.moved=true;leoEl.fab.classList.add("leo-dragging");if(!leoEl.panel.hidden)leoClose();}
+  leoPlace(leoDrag.ox+dx,leoDrag.oy+dy,false);});
+function leoDrop(e){if(!leoDrag.on)return;leoDrag.on=false;leoEl.fab.classList.remove("leo-dragging");
+  if(leoDrag.moved){const r=leoEl.fab.getBoundingClientRect();leoPlace(r.left,r.top,true);}}
+leoEl.fab.addEventListener("pointerup",leoDrop);leoEl.fab.addEventListener("pointercancel",leoDrop);
+try{const p=JSON.parse(localStorage.getItem("leoPos")||"null");if(p&&isFinite(p.x)&&isFinite(p.y))leoPlace(p.x*innerWidth,p.y*innerHeight,false);}catch(e){}
+addEventListener("resize",()=>{if(!document.body.classList.contains("leo-moved"))return;const r=leoEl.fab.getBoundingClientRect();leoPlace(r.left,r.top,false);});
 $("#leoClose").addEventListener("click",()=>{leoClose();leoEl.fab.focus({preventScroll:true});});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!leoEl.panel.hidden){leoClose();leoEl.fab.focus({preventScroll:true});}});
 document.addEventListener("click",e=>{if(e.target.closest("[data-leo-open]")){e.preventDefault();leoOpen();return;}
