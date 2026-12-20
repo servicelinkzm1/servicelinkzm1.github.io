@@ -46,7 +46,7 @@ async function init(){
     <p class="muted">Use your ServiceLink account. If you don't have one, create a free account first. You will come back here after signing in.</p>
     <div class="row"><a class="btn gold" href="/#account" onclick="try{localStorage.setItem('sl_return_url','/events/manage/')}catch(e){}">Sign in or create an account</a></div>
     <p class="small muted">How it works: create your event, ServiceLink checks and approves it, then you share your event link. Customers pay you directly by mobile money, you confirm their payment here, and their tickets with QR codes become valid. ServiceLink takes 5% of paid tickets from your prepaid ServiceLink credit. Free events have no fee. Church and religious events are not included.</p></div>`;return;}
-  sb.rpc("ticket_kinds_live").then(r=>{if(!r.error&&r.data)KLIVE=r.data;});
+  try{const r=await sb.rpc("ticket_kinds_live");if(!r.error&&r.data)KLIVE=r.data;}catch(x){}
   sb.rpc("my_credit").then(r=>{if(!r.error){CRED=r.data;if(CRED.low&&TAB==="events"&&!CUR)render();}});
   render();
 }
@@ -78,7 +78,8 @@ function editor(ev){
   app.innerHTML=tabs()+`<form class="card form" id="evForm" novalidate style="max-width:760px">
    <h2 style="font-size:1.3rem">${e.id?"Edit listing":"Create a listing"}</h2>
    <div class="fld"><label>What are you selling tickets for? *</label>
-     <div class="kindpick">${[["event","An event","One date: concert, show, conference, party, sports"],["trip","Bus & travel","Seats on scheduled trips: bus, shuttle, ferry, tour"],["pass","Pass or entry","Entry for a chosen day: resort, pool, park, gym, attraction"]].map(([v,l,d])=>`<label><input type="radio" name="kind" value="${v}" ${K===v?"checked":""} ${locked&&K!==v?"disabled":""}><b>${l}</b>${d}</label>`).join("")}</div></div>
+     <div class="kindpick">${[["event","An event","One date: concert, show, conference, party, sports"],["trip","Bus & travel","Seats on scheduled trips: bus, shuttle, ferry, tour"],["pass","Pass or entry","Entry for a chosen day: resort, pool, park, gym, attraction"]].map(([v,l,d])=>`<label><input type="radio" name="kind" value="${v}" ${K===v?"checked":""} ${locked&&K!==v?"disabled":""}><b>${l}${v!=="event"&&!KLIVE[v]?` <span class="pill warn" style="font-size:.7rem;vertical-align:middle">Coming soon</span>`:""}</b>${d}</label>`).join("")}</div>
+     <p id="soonNote" class="small" style="background:#FFF4DB;color:#7A5409;padding:10px 12px;border-radius:10px;margin-top:8px" hidden></p></div>
    <div class="fld"><label for="f-title" id="l-title"></label><input id="f-title" value="${esc(e.title||"")}" maxlength="120"></div>
    <div class="f2"><div class="fld"><label for="f-cat" id="l-cat"></label><select id="f-cat"></select></div>
    <div class="fld"><label for="f-area">Town or area</label><input id="f-area" value="${esc(e.area||"")}" placeholder="e.g. Lusaka"></div></div>
@@ -135,6 +136,7 @@ function editor(ev){
     const list=K==="trip"?TRIP_CATS:K==="pass"?PASS_CATS:CATS,cur=$("#f-cat").value||e.category;
     $("#f-cat").innerHTML=list.map(c=>`<option${cur===c?" selected":""}>${c}</option>`).join("");
     $$("[data-k]",app).forEach(el=>el.hidden=!el.dataset.k.split(" ").includes(K));
+    const sn=$("#soonNote");sn.hidden=K==="event"||KLIVE[K];sn.innerHTML=`<b>Coming soon.</b> ${K==="trip"?"Bus & travel":"Pass and entry"} tickets are not open to the public yet. You can set up your listing now and test it. Customers will see it and book once ServiceLink opens ${K==="trip"?"bus & travel tickets":"passes"}.`;
     $$("#types .tq").forEach(q=>q.hidden=K!=="event");opSync();}
   function opSync(){const bus=K==="trip"&&$("#f-cat").value==="Bus";$("#opBox").hidden=!bus;$("#f-op2").hidden=!(bus&&$("#f-op").value==="__other");}
   $("#f-cat").addEventListener("change",opSync);$("#f-op").onchange=()=>{opSync();if($("#f-op").value&&$("#f-op").value!=="__other"&&!$("#f-org").value.trim())$("#f-org").value=$("#f-op").value;};
