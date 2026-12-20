@@ -15,16 +15,16 @@
 <div id="app"><div class="wrap"><p class="muted">Loading…</p></div></div>
 <div id="ftr"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script src="/events/ev.js?v=4"></script>
+<script src="/events/ev.js?v=5"></script>
 <script>
 $("#hdr").innerHTML=header();$("#ftr").innerHTML=footer();
 const slug=new URLSearchParams(location.search).get("e");
 let EV=null,QTY={};
 
 const KQ=new URLSearchParams(location.search).get("k");
-const HERO={"":["ServiceLink Tickets","Events, bus trips <span class=\"g\">& passes.</span>","Get your ticket on your phone. Pay the organiser or operator by mobile money, then show the QR code at the door or when boarding."],
+const HERO={"":["ServiceLink Tickets","Events, bus trips <span class=\"g\">& passes.</span>","Get your ticket on your phone. Pay the organiser or bus company by mobile money, then show your ticket at the door or your boarding pass on the bus."],
   event:["ServiceLink Tickets · Events","Upcoming <span class=\"g\">events.</span>","Concerts, shows, conferences, sports and more. Pay the organiser by mobile money, then show the QR code at the door."],
-  trip:["ServiceLink Tickets · Bus & travel","Book your <span class=\"g\">seat.</span>","Intercity buses, shuttles, ferries and tours. Choose your date and departure, pay the operator by mobile money, then show the QR code when boarding."],
+  trip:["ServiceLink Tickets · Bus & travel","Book your <span class=\"g\">seat.</span>","Buses, shuttles, ferries and tours. Choose your date and departure, pay the bus company by mobile money, then show your boarding pass to the conductor."],
   pass:["ServiceLink Tickets · Passes & entries","Day passes <span class=\"g\">& entry.</span>","Resorts, pools, parks, gyms and attractions. Choose your day, pay by mobile money, then show the QR code at the gate."]};
 function priceFrom(e){const p=e.types.filter(t=>+t.price>0).map(t=>+t.price);return p.length?"From "+kw(Math.min(...p)):"Free entry";}
 function cardHtml(e){
@@ -49,7 +49,11 @@ async function listView(){
   if(!sb){$("#list").innerHTML=`<p class="muted">Tickets are not available right now.</p>`;return;}
   const {data,error}=await sb.rpc("public_events");
   if(error){$("#list").innerHTML=`<p class="msg">${esc(errText(error))}</p>`;return;}
-  let L=(data||[]).map(e=>({...e,kind:e.kind||"event"})).filter(e=>!k||e.kind===k);
+  const ALL=(data||[]).map(e=>({...e,kind:e.kind||"event"})),has=new Set(ALL.map(e=>e.kind));
+  $$(".kinds a").forEach(a=>{const v=(a.getAttribute("href").split("k=")[1]||"");if(v&&!has.has(v)&&v!==k)a.remove();});
+  if($$(".kinds a").length<3)$(".kinds").hidden=true;
+  if(k&&k!=="event"&&!has.has(k)){$("#list").innerHTML=`<div class="card empty" style="grid-column:1/-1"><h3>Coming soon</h3><p class="muted" style="margin:6px 0 14px">${k==="trip"?"Bus and travel tickets are coming soon to ServiceLink. Run a bus, shuttle or tour company? List your trips and sell seats online.":"Day passes and entry tickets are coming soon to ServiceLink. Run a resort, pool, park or attraction? List your passes and sell them online."}</p><a class="btn gold" href="/events/manage/">List with ServiceLink</a></div>`;return;}
+  let L=ALL.filter(e=>!k||e.kind===k);
   if(k==="trip"){const ops=[...new Set(L.map(e=>e.operator).filter(Boolean))].sort(),froms=[...new Set(L.map(e=>e.route_from).filter(Boolean))].sort(),
       tos=[...new Set(L.map(e=>e.route_to).filter(Boolean))].sort(),Q=new URLSearchParams(location.search);
     $("#list").insertAdjacentHTML("beforebegin",`<form class="card form" id="tripFind" style="margin-bottom:16px;display:grid;gap:10px"><div class="f2" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">

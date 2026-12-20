@@ -26,7 +26,7 @@ const lusakaToday=()=>new Date().toLocaleDateString("en-CA",{timeZone:TZ});
 const fmtDay=d=>new Date(d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"long",year:"numeric"});
 const runDaysText=r=>!r||!r.length||r.length===7?"Every day":r.length===5&&r.join()==="1,2,3,4,5"?"Monday to Friday":r.map(n=>DAYS[n-1]).join(", ");
 const CATS=["Concert","Music show","Comedy","Party","Festival","Conference","Seminar or workshop","Business event","Expo or market","Sports","Fashion show","Graduation","School event","Charity fundraiser","Kids event","Theatre","Other"];
-function header(){return `<div class="top"><div class="in"><a class="brand" href="/"><img src="/img/icon-192.png" alt=""><div><b>Service<span>Link</span></b><small>TICKETS</small></div></a><div class="row"><a class="btn ghost sm" href="/events/">Events</a><a class="btn ghost sm" href="/events/?k=trip">Bus & travel</a><a class="btn ghost sm" href="/events/?k=pass">Passes</a><a class="btn gold sm" href="/events/manage/">Sell tickets</a></div></div></div>`;}
+function header(){return `<div class="top"><div class="in"><a class="brand" href="/"><img src="/img/icon-192.png" alt=""><div><b>Service<span>Link</span></b><small>TICKETS</small></div></a><div class="row"><a class="btn ghost sm" href="/events/">Events</a><a class="btn gold sm" href="/events/manage/">Sell tickets</a></div></div></div>`;}
 function footer(){return `<div class="foot">Tickets are sold by each organiser or operator. Payments go directly to them.<br>© 2026 ServiceLink Business Solutions · <a href="/#terms">Terms</a> · <a href="/#privacy">Privacy</a> · WhatsApp 076 492 2544</div>`;}
 
 /* resize a picture to at most 1400px on its longest side, as a JPEG under 2 MB */
