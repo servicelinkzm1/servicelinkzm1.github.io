@@ -106,3 +106,5 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(201,162,39,.35);b
 .hist .p{color:var(--ok);font-weight:700}.hist .m{color:var(--bad);font-weight:700}
 @media(max-width:560px){.kindpick{grid-template-columns:1fr}}
 [hidden]{display:none!important}
+.kinds .soon{font-size:.7rem;font-weight:700;background:#FFF4DB;color:#7A5409;border-radius:999px;padding:2px 7px;margin-left:4px}
+.kinds a[aria-current] .soon{background:#E0A526;color:#0B1F3A}

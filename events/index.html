@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="/img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Poppins:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/events/ev.css?v=5">
+<link rel="stylesheet" href="/events/ev.css?v=6">
 </head>
 <body>
 <div id="hdr"></div>
@@ -50,8 +50,7 @@ async function listView(){
   const {data,error}=await sb.rpc("public_events");
   if(error){$("#list").innerHTML=`<p class="msg">${esc(errText(error))}</p>`;return;}
   const ALL=(data||[]).map(e=>({...e,kind:e.kind||"event"})),has=new Set(ALL.map(e=>e.kind));
-  $$(".kinds a").forEach(a=>{const v=(a.getAttribute("href").split("k=")[1]||"");if(v&&!has.has(v)&&v!==k)a.remove();});
-  if($$(".kinds a").length<3)$(".kinds").hidden=true;
+  $$(".kinds a").forEach(a=>{const v=(a.getAttribute("href").split("k=")[1]||"");if(v&&v!=="event"&&!has.has(v))a.insertAdjacentHTML("beforeend",` <span class="soon">Coming soon</span>`);});
   if(k&&k!=="event"&&!has.has(k)){$("#list").innerHTML=`<div class="card empty" style="grid-column:1/-1"><h3>Coming soon</h3><p class="muted" style="margin:6px 0 14px">${k==="trip"?"Bus and travel tickets are coming soon to ServiceLink. Run a bus, shuttle or tour company? List your trips and sell seats online.":"Day passes and entry tickets are coming soon to ServiceLink. Run a resort, pool, park or attraction? List your passes and sell them online."}</p><a class="btn gold" href="/events/manage/">List with ServiceLink</a></div>`;return;}
   let L=ALL.filter(e=>!k||e.kind===k);
   if(k==="trip"){const ops=[...new Set(L.map(e=>e.operator).filter(Boolean))].sort(),froms=[...new Set(L.map(e=>e.route_from).filter(Boolean))].sort(),
