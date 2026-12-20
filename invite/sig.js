@@ -151,7 +151,7 @@ const ART={
   seal:(d,i)=>d.art==="mauve"?seal(d.custom?mix(d.c.paper,"#000000",.15):"#7B3F3C",i,96):""},
  petal:{
   top:()=>"",
-  corner:(d)=>`<img class="pt pt-tl" src="/invite/art/${d.art}_tl.webp?v=6" alt=""><img class="pt pt-br" src="/invite/art/${d.art}_br.webp?v=6" alt="">`,
+  corner:(d)=>`<img class="pt pt-tl" src="/invite/art/${d.art}_tl.webp?v=${d.art==="lily"?10:6}" alt=""><img class="pt pt-br" src="/invite/art/${d.art}_br.webp?v=${d.art==="lily"?10:6}" alt="">`,
   div:(d)=>{const id=uid();return svg("0 0 160 16",`<defs>${goldG(id,[d.c.accent2,mix(d.c.accent2,"#ffffff",.35)])}</defs><path d="M14 8H70M90 8H146" stroke="url(#${id}g)" stroke-width=".8"/><path d="M80 1.5L82 6 86.5 8 82 10 80 14.5 78 10 73.5 8 78 6Z" fill="url(#${id}g)"/>`,"odiv sig");},
   seal:()=>""},
  heirloom:{
@@ -279,7 +279,7 @@ body.L-regal[data-pt=pearl] .names,body.L-regal[data-pt=jewel] .names{letter-spa
 .L-petal .oc.tl{top:0;left:0;z-index:0}.L-petal .oc.tl .pt-br{display:none}.L-petal .oc.tl .pt-tl{width:265px;max-width:72vw}
 .L-petal .oc.br{bottom:0;right:0;z-index:0}.L-petal .oc.br .pt-tl{display:none}.L-petal .oc.br .pt-br{height:220px;width:auto;max-width:48vw;object-fit:contain;object-position:right bottom}
 body.L-petal[data-pt=magnolia] .oc.tl .pt-tl{width:290px}
-body.L-petal[data-pt=burgundy] .oc.tl .pt-tl{width:205px}body.L-petal[data-pt=burgundy] .card:not(.lockcard){padding-top:180px}body.L-petal[data-pt=lily] .oc.tl .pt-tl{width:230px}body.L-petal[data-pt=blush] .oc.tl .pt-tl{width:250px}
+body.L-petal[data-pt=burgundy] .oc.tl .pt-tl{width:205px}body.L-petal[data-pt=burgundy] .card:not(.lockcard){padding-top:180px}body.L-petal[data-pt=lily] .oc.tl .pt-tl{width:230px}body.L-petal[data-pt=lily] .oc.tl::before,body.L-petal[data-pt=lily] .oc.br::before{content:"";position:absolute;inset:0;background:var(--paper);pointer-events:none}body.L-petal[data-pt=lily] .oc.tl::before{-webkit-mask:url(/invite/art/lily_tl_mask.png?v=2) left top/100% 100% no-repeat;mask:url(/invite/art/lily_tl_mask.png?v=2) left top/100% 100% no-repeat}body.L-petal[data-pt=lily] .oc.br::before{-webkit-mask:url(/invite/art/lily_br_mask.png?v=2) right bottom/contain no-repeat;mask:url(/invite/art/lily_br_mask.png?v=2) right bottom/contain no-repeat}body.L-petal[data-pt=lily] .oc .pt{position:relative}body.L-petal[data-pt=blush] .oc.tl .pt-tl{width:250px}
 .L-petal .hero .otop{display:none}
 .L-petal .names{font-size:60px;line-height:1.04}.L-petal .names .amp{font-size:24px;margin:2px 0}
 body.L-petal[data-pt=terracotta] .names,body.L-petal[data-pt=burgundy] .names{font-size:38px;text-transform:uppercase;letter-spacing:.06em;line-height:1.18}
