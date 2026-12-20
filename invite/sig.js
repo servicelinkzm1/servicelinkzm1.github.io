@@ -246,7 +246,7 @@ body.L-regal[data-pt=marble] .card{background-image:url(/invite/art/r_marble_top
 body.L-regal[data-pt=marble] .hero{padding-left:0%;padding-right:0%}
 body.L-regal[data-pt=emerald] .card{background-image:url(/invite/art/r_emerald_top.svg?v=3),url(/invite/art/r_emerald_bot.svg?v=3),url(/invite/art/r_emerald_mid.svg?v=3);padding:30.0% 12.0% 40.0%;aspect-ratio:1024/1360}
 body.L-regal[data-pt=emerald] .hero{padding-left:8.0%;padding-right:8.0%}
-body.L-regal[data-pt=mauve] .card{background-image:url(/invite/art/r_mauve_top.svg?v=3),url(/invite/art/r_mauve_bot.svg?v=3),url(/invite/art/r_mauve_mid.svg?v=3);padding:22.0% 13.0% 30.0%;aspect-ratio:1024/920}
+body.L-regal[data-pt=mauve] .card{background-image:url(/invite/art/r_mauve_top.svg?v=5),url(/invite/art/r_mauve_bot.svg?v=6),url(/invite/art/r_mauve_mid.svg?v=5);background-repeat:no-repeat;background-size:100% auto,100% auto,100% 100%;padding:22.0% 13.0% 30.0%;aspect-ratio:1024/920}
 body.L-regal[data-pt=mauve] .hero{padding-left:6.0%;padding-right:6.0%}
 body.L-regal[data-pt=romance] .card{background-image:url(/invite/art/r_romance_top.webp?v=3),url(/invite/art/r_romance_bot.webp?v=3),url(/invite/art/r_romance_mid.webp?v=3);padding:34% 13% 26%;aspect-ratio:1024/920}
 body.L-regal[data-pt=romance] .hero{padding-left:0;padding-right:0}
