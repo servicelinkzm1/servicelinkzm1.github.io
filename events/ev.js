@@ -14,7 +14,12 @@ function errText(e){const m=(e&&e.message)||String(e||"");if(/Failed to fetch|Ne
 function busy(b,on,t){if(!b)return;if(on){b.dataset.t=b.innerHTML;b.disabled=true;b.textContent=t||"Please wait…";}else{b.disabled=false;if(b.dataset.t)b.innerHTML=b.dataset.t;}}
 const waNum=p=>{let d=String(p||"").replace(/\D/g,"");if(d.startsWith("0"))d="260"+d.slice(1);if(d.length===9)d="260"+d;return d;};
 const KINDS={event:"Event",trip:"Bus & travel",pass:"Pass or entry"};
-const TRIP_CATS=["Intercity bus","Shuttle","Ferry or boat","Tour or excursion","Airport transfer","Other transport"];
+const BUS_COMPANIES=["Juldan Motors","Power Tools Coach Services","Shalom Bus Services","Likili Bus Services","Euro-Africa Bus Services","Mazhandu Family Bus Services","Kobs Coach Services","Ticklays Coach Services","FM Buses","Intercape","CR Holdings","Jitotwe Bus Services","Lombeson Bus Services","Capital Buses (Flash)","RK Motorways","CEA Fire Comfort Liners","Grand Enterprises"].sort((a,b)=>a.localeCompare(b));
+const PAX_FIELDS=[["id","NRC or passport number"],["nationality","Nationality"],["gender","Gender"],["age","Age"],["next_of_kin","Next of kin (name and phone)"],["luggage","Luggage (number of bags)"]];
+/* colour of the day: the same on every ticket and on the conductor's screen for that date */
+const DAY_COLOURS=[["#1F7A4D","Green"],["#1E5BB8","Blue"],["#B0306A","Pink"],["#C25E00","Orange"],["#6A3DB8","Purple"],["#0E8A8A","Teal"],["#A32D2D","Red"]];
+const dayColour=d=>{const x=new Date(String(d).slice(0,10)+"T12:00:00Z");return DAY_COLOURS[Math.floor(x.getTime()/864e5)%7];};
+const TRIP_CATS=["Bus","Shuttle","Ferry or boat","Tour or excursion","Airport transfer","Other transport"];
 const PASS_CATS=["Resort or lodge day pass","Swimming pool","Park or game reserve","Gym or sports club","Museum or attraction","Kids play area","Other entry"];
 const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 const lusakaToday=()=>new Date().toLocaleDateString("en-CA",{timeZone:TZ});

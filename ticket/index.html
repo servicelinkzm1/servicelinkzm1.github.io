@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="/img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Poppins:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/events/ev.css?v=3">
+<link rel="stylesheet" href="/events/ev.css?v=4">
 <style>
 .tix{display:grid;gap:18px;max-width:440px;margin:0 auto}
 .tk{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(10,31,68,.5);position:relative}
@@ -26,6 +26,15 @@
 .tk .wait{width:220px;height:220px;border:2px dashed var(--line);border-radius:16px;display:grid;place-items:center;padding:18px;color:var(--muted);font-size:.9rem}
 .stamp{position:absolute;top:84px;right:16px;transform:rotate(-10deg);border:3px solid;border-radius:10px;padding:4px 12px;font:800 1rem Poppins,sans-serif;letter-spacing:.08em;background:rgba(255,255,255,.9)}
 .stamp.used{color:var(--muted);border-color:var(--muted)}
+.bp{width:100%;display:grid;gap:12px}
+.bp .big{font:800 1.9rem "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--navy);word-break:break-all}
+.bp .seat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:left}
+.bp .seat div{background:var(--soft);border-radius:12px;padding:8px 10px}.bp .seat span{display:block;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.bp .seat b{font:700 1.05rem Poppins,sans-serif;color:var(--navy)}
+.live{position:relative;overflow:hidden;border-radius:12px;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.live:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);animation:sweep 2.2s linear infinite}
+.live .clk{font:700 1.15rem "IBM Plex Mono",monospace}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.live:after{animation-duration:6s}}
 .banner{max-width:440px;margin:0 auto 16px;border-radius:14px;padding:14px 16px;font-weight:600}
 .banner.ok{background:#E5F4EC;color:var(--ok)}.banner.warn{background:#FFF4DB;color:#7A5409}.banner.bad{background:#FBE9E9;color:var(--bad)}
 @media print{.top,.foot,.noprint{display:none!important}body{background:#fff}.tk{box-shadow:none;border:1px solid #ccc;break-inside:avoid}.tk-art,.tk .hd{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
@@ -37,7 +46,7 @@
 <div id="ftr"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script src="/events/lib/qrcode.js"></script>
-<script src="/events/ev.js?v=3"></script>
+<script src="/events/ev.js?v=4"></script>
 <script>
 $("#hdr").innerHTML=header();$("#ftr").innerHTML=footer();
 const P=new URLSearchParams(location.search),T=P.get("t")||"";let timer=null;
@@ -54,7 +63,7 @@ async function load(){
   const shw=isTrip?"when boarding":K==="pass"?"at the gate":"at the door";
   document.title=e.title+" · Your tickets";
   const ban=e.status==="cancelled"?`<div class="banner bad">This event has been cancelled. Contact the organiser about refunds.</div>`
-    :st==="confirmed"?`<div class="banner ok">${n>1?"Your "+n+" tickets are":"Your ticket is"} confirmed. Show the QR code ${shw}.${K!=="event"?" Valid only on "+esc(fmtDay(o.for_date))+(o.depart_time?" for the "+esc(o.depart_time)+" departure":"")+".":""}</div>`
+    :st==="confirmed"?`<div class="banner ok">${n>1?"Your "+n+" tickets are":"Your ticket is"} confirmed. ${isTrip?"Show your boarding pass to the conductor":"Show the QR code "+shw}.${K!=="event"?" Valid only on "+esc(fmtDay(o.for_date))+(o.depart_time?" for the "+esc(o.depart_time)+" departure":"")+".":""}</div>`
     :st==="pending"?`<div class="banner warn">Waiting for ${esc(e.organiser_name)} to confirm your payment of ${kw(o.total)}. Keep this page: your QR code${n>1?"s":""} will appear here once confirmed. This page updates by itself.</div>`
     :st==="rejected"?`<div class="banner bad">The organiser could not confirm your payment.${o.note?" Note: "+esc(o.note):""} Please contact ${esc(e.organiser_name)}.</div>`
     :`<div class="banner bad">This order was cancelled. Please contact ${esc(e.organiser_name)}.</div>`;
@@ -62,18 +71,28 @@ async function load(){
   app.innerHTML=`${ban}<div class="tix">${o.tickets.map((t,i)=>`<div class="tk">
      ${e.cover_url?`<div class="tk-art" style="background-image:url('${esc(e.cover_url)}')" role="img" aria-label="${esc(e.title)} poster"></div>`:""}<div class="hd"><span class="eyebrow">${esc(t.type)} · ${i+1} of ${n}</span><h2>${esc(e.title)}</h2><p>${headTxt}</p></div>
      <div class="cut"></div>
-     <div class="bd">${st==="confirmed"?`<img class="qr" alt="QR code for ticket ${esc(t.code)}" src="${qr("SLT:"+t.code)}">`:`<div class="wait">${st==="pending"?"QR code appears here once the organiser confirms your payment":"No valid QR code"}</div>`}
-       <div class="code">${esc(t.code)}</div><div class="type">${esc(t.type)} · ${kw(t.price)}</div><div class="small muted">${esc(t.holder||o.buyer_name)} · Ref ${esc(o.ref)}</div></div>
-     ${t.checked_in_at?`<div class="stamp used">USED</div>`:""}</div>`).join("")}
+     <div class="bd">${isTrip?boardingPass(t,o,st,e):st==="confirmed"?`<img class="qr" alt="QR code for ticket ${esc(t.code)}" src="${qr("SLT:"+t.code)}">`:`<div class="wait">${st==="pending"?"QR code appears here once the organiser confirms your payment":"No valid QR code"}</div>`}
+       ${isTrip?"":`<div class="code">${esc(t.code)}</div><div class="type">${esc(t.type)} · ${kw(t.price)}</div><div class="small muted">${esc(t.holder||o.buyer_name)} · Ref ${esc(o.ref)}</div>`}</div>
+     ${t.checked_in_at?`<div class="stamp used">${isTrip?"BOARDED":"USED"}</div>`:""}</div>`).join("")}
    <div class="card noprint" style="display:grid;gap:10px">
      <b>Keep your tickets safe</b>
-     <p class="small muted">Save this link or take a screenshot. Anyone with the QR code can use the ticket once, so don't post it online.</p>
+     <p class="small muted">${isTrip?"Save this link and open it when boarding. Each ticket number can board only once, so don't share it.":"Save this link or take a screenshot. Anyone with the QR code can use the ticket once, so don't post it online."}</p>
      <div class="row"><a class="btn sm" href="https://wa.me/?text=${encodeURIComponent("My tickets for "+e.title+": "+link)}" target="_blank" rel="noopener">Send the link to my WhatsApp</a>
      <button class="btn ghost sm" type="button" onclick="window.print()">Print / save as PDF</button>
      <a class="btn ghost sm" href="https://wa.me/${waNum(e.organiser_phone)}" target="_blank" rel="noopener">Contact ${isTrip?"operator":"organiser"}</a></div>
    </div></div>`;
-  clearTimeout(timer);if(st==="pending")timer=setTimeout(load,30000);
+  clearTimeout(timer);if(st==="pending"||(isTrip&&st==="confirmed"))timer=setTimeout(load,st==="pending"?30000:60000);
 }
+function boardingPass(t,o,st,e){
+  if(st!=="confirmed")return `<div class="wait">${st==="pending"?"Your boarding pass appears here once "+esc(e.operator||e.organiser_name)+" confirms your payment":"No valid ticket"}</div><div class="code">${esc(t.code)}</div>`;
+  const [col,cname]=dayColour(o.for_date),d=o.details||{};
+  return `<div class="bp"><div class="small muted">BOARDING PASS · ${esc(e.operator||e.organiser_name)}</div>
+    <div class="big">${esc(t.code)}</div>
+    <div class="seat"><div><span>Seat</span><b>${t.seat||"–"}</b></div><div><span>Departs</span><b>${esc(o.depart_time||"")}</b></div><div><span>Date</span><b>${esc(new Date(o.for_date+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}))}</b></div></div>
+    <div style="text-align:left"><b>${esc(t.holder||o.buyer_name)}</b><div class="small muted">${esc(t.type)} · ${kw(t.price)} · Ref ${esc(o.ref)}${d.board_at?"<br>Gets on at "+esc(d.board_at)+(d.drop_at?" · off at "+esc(d.drop_at):""):""}</div></div>
+    ${t.checked_in_at?"":`<div class="live" style="background:${col}" aria-label="Live ticket check"><span>${cname} pass · LIVE</span><span class="clk" data-clock></span></div>`}
+    <p class="small muted" style="text-align:left">Show this screen to the conductor. They type your ticket number and may check your name against your NRC or passport. The moving bar and clock show it is a live ticket, not a screenshot.</p></div>`;}
+setInterval(()=>{const n=new Date().toLocaleTimeString("en-GB",{timeZone:TZ});document.querySelectorAll("[data-clock]").forEach(c=>c.textContent=n);},1000);
 load();
 </script>
 </body>

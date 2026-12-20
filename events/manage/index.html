@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="/img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Poppins:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/events/ev.css?v=3">
+<link rel="stylesheet" href="/events/ev.css?v=4">
 <style>
 .scan{display:grid;gap:14px;max-width:520px;margin:0 auto}
 .cam{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:1/1}
@@ -26,7 +26,7 @@
 <div class="wrap" id="app"><p class="muted">Loading…</p></div>
 <div id="ftr"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script src="/events/ev.js?v=3"></script>
+<script src="/events/ev.js?v=4"></script>
 <script>
 $("#hdr").innerHTML=header();$("#ftr").innerHTML=footer();
 const SL_PAY="Airtel Money 097 965 0844 or MTN MoMo 076 492 2544 (Lisa Mwale)";
@@ -77,10 +77,14 @@ function editor(ev){
   app.innerHTML=tabs()+`<form class="card form" id="evForm" novalidate style="max-width:760px">
    <h2 style="font-size:1.3rem">${e.id?"Edit listing":"Create a listing"}</h2>
    <div class="fld"><label>What are you selling tickets for? *</label>
-     <div class="kindpick">${[["event","An event","One date: concert, show, conference, party, sports"],["trip","Bus & travel","Seats on scheduled trips: intercity bus, shuttle, ferry, tour"],["pass","Pass or entry","Entry for a chosen day: resort, pool, park, gym, attraction"]].map(([v,l,d])=>`<label><input type="radio" name="kind" value="${v}" ${K===v?"checked":""} ${locked&&K!==v?"disabled":""}><b>${l}</b>${d}</label>`).join("")}</div></div>
+     <div class="kindpick">${[["event","An event","One date: concert, show, conference, party, sports"],["trip","Bus & travel","Seats on scheduled trips: bus, shuttle, ferry, tour"],["pass","Pass or entry","Entry for a chosen day: resort, pool, park, gym, attraction"]].map(([v,l,d])=>`<label><input type="radio" name="kind" value="${v}" ${K===v?"checked":""} ${locked&&K!==v?"disabled":""}><b>${l}</b>${d}</label>`).join("")}</div></div>
    <div class="fld"><label for="f-title" id="l-title"></label><input id="f-title" value="${esc(e.title||"")}" maxlength="120"></div>
    <div class="f2"><div class="fld"><label for="f-cat" id="l-cat"></label><select id="f-cat"></select></div>
    <div class="fld"><label for="f-area">Town or area</label><input id="f-area" value="${esc(e.area||"")}" placeholder="e.g. Lusaka"></div></div>
+   <div data-k="trip" class="fld" id="opBox"><label for="f-op">Bus company *</label>
+     <select id="f-op"><option value="">Choose your bus company…</option>${BUS_COMPANIES.map(c=>`<option${e.operator===c?" selected":""}>${esc(c)}</option>`).join("")}<option value="__other"${e.operator&&!BUS_COMPANIES.includes(e.operator)?" selected":""}>Other bus company</option></select>
+     <input id="f-op2" maxlength="80" placeholder="Name of your bus company" value="${esc(e.operator&&!BUS_COMPANIES.includes(e.operator)?e.operator:"")}" hidden style="margin-top:8px">
+     <span class="small muted">Only list a bus company you own or are authorised to sell tickets for. ServiceLink checks this before your listing goes live.</span></div>
    <div data-k="trip" class="f2"><div class="fld"><label for="f-from">From *</label><input id="f-from" value="${esc(e.route_from||"")}" maxlength="80" placeholder="e.g. Lusaka"></div>
      <div class="fld"><label for="f-to">To *</label><input id="f-to" value="${esc(e.route_to||"")}" maxlength="80" placeholder="e.g. Livingstone"></div></div>
    <div class="fld"><label for="f-venue" id="l-venue"></label><input id="f-venue" value="${esc(e.venue||"")}"></div>
@@ -92,7 +96,11 @@ function editor(ev){
    <div data-k="trip pass" class="f2"><div class="fld"><label for="f-from-d">Selling from *</label><input id="f-from-d" type="date" value="${K!=="event"?dOnly(e.starts_at):lusakaToday()}"></div>
      <div class="fld"><label for="f-to-d">Until (optional)</label><input id="f-to-d" type="date" value="${K!=="event"?dOnly(e.ends_at):""}"></div></div>
    <div data-k="trip pass" class="f2"><div class="fld"><label for="f-seats" id="l-seats"></label><input id="f-seats" type="number" min="1" step="1" inputmode="numeric" value="${e.seats||""}"></div>
-     <div class="fld" style="align-self:end"><label class="row small" style="font-weight:600"><input type="checkbox" id="f-rid" style="width:auto" ${e.require_id?"checked":""}> Ask for NRC or passport number</label></div></div>
+     <div class="fld" style="align-self:end" data-k="pass"><label class="row small" style="font-weight:600"><input type="checkbox" id="f-rid" style="width:auto" ${e.require_id?"checked":""}> Ask for NRC or passport number</label></div></div>
+   <div data-k="trip" class="fld"><label>What do you need from each passenger?</label><div class="small muted">Full name and phone number are always included.</div>
+     <div class="daypick">${PAX_FIELDS.map(([v,l])=>`<label><input type="checkbox" class="pf" value="${v}" ${(e.pax_fields||(e.id?[]:["id","next_of_kin"])).includes(v)?"checked":""}> ${l}</label>`).join("")}</div></div>
+   <div data-k="trip" class="fld"><label for="f-stops">Stops along the route (optional)</label><textarea id="f-stops" style="min-height:70px" placeholder="One per line, in order, e.g.&#10;Lusaka&#10;Kabwe&#10;Kapiri Mposhi&#10;Ndola&#10;Kitwe">${esc((e.stops||[]).join("\n"))}</textarea>
+     <span class="small muted">If you add stops, passengers choose where they get on and off, and the conductor sees it on the passenger list.</span></div>
    <div class="fld"><label for="f-poster">Poster, photo or graphic</label>
      <div class="poster-pick"><div class="pv${e.cover_url?" has":""}" id="f-pv" style="${e.cover_url?`background-image:url('${esc(e.cover_url)}')`:""}">No picture yet</div>
        <div class="acts"><label class="btn ghost sm" for="f-poster" style="cursor:pointer">${e.cover_url?"Change picture":"Upload picture"}</label><input id="f-poster" type="file" accept="image/jpeg,image/png,image/webp" hidden>
@@ -121,7 +129,9 @@ function editor(ev){
     const list=K==="trip"?TRIP_CATS:K==="pass"?PASS_CATS:CATS,cur=$("#f-cat").value||e.category;
     $("#f-cat").innerHTML=list.map(c=>`<option${cur===c?" selected":""}>${c}</option>`).join("");
     $$("[data-k]",app).forEach(el=>el.hidden=!el.dataset.k.split(" ").includes(K));
-    $$("#types .tq").forEach(q=>q.hidden=K!=="event");}
+    $$("#types .tq").forEach(q=>q.hidden=K!=="event");opSync();}
+  function opSync(){const bus=K==="trip"&&$("#f-cat").value==="Bus";$("#opBox").hidden=!bus;$("#f-op2").hidden=!(bus&&$("#f-op").value==="__other");}
+  $("#f-cat").addEventListener("change",opSync);$("#f-op").onchange=()=>{opSync();if($("#f-op").value&&$("#f-op").value!=="__other"&&!$("#f-org").value.trim())$("#f-org").value=$("#f-op").value;};
   app.querySelectorAll("input[name=kind]").forEach(r=>r.onchange=applyKind);applyKind();
   if(e.id){app.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed","false"));$("#cancelEdit").onclick=()=>{TAB="events";render();};}
   $("#addType").onclick=()=>{if($$("#types .typeRow").length>=8)return toast("Up to 8 ticket types");$("#types").insertAdjacentHTML("beforeend",typeRow({name:"",price:"",qty:""}));applyKind();};
@@ -138,7 +148,10 @@ function editor(ev){
       starts_at:K==="event"?iso($("#f-start").value):dayIso($("#f-from-d").value),ends_at:K==="event"?iso($("#f-end").value):dayIso($("#f-to-d").value,true),
       description:$("#f-desc").value.trim(),organiser_name:$("#f-org").value.trim(),organiser_phone:$("#f-ph").value.trim(),pay_details:$("#f-pay").value.trim(),
       refund_policy:$("#f-ref").value.trim(),not_church:$("#f-nc").checked,types,
-      route_from:$("#f-from").value.trim(),route_to:$("#f-to").value.trim(),departures:deps,run_days:$$(".rd:checked").map(c=>c.value),seats:$("#f-seats").value||null,require_id:$("#f-rid").checked};
+      route_from:$("#f-from").value.trim(),route_to:$("#f-to").value.trim(),departures:deps,run_days:$$(".rd:checked").map(c=>c.value),seats:$("#f-seats").value||null,require_id:K==="pass"&&$("#f-rid").checked,
+      operator:K==="trip"&&$("#f-cat").value==="Bus"?($("#f-op").value==="__other"?$("#f-op2").value.trim():$("#f-op").value):null,
+      pax_fields:K==="trip"?$$(".pf:checked").map(c=>c.value):[],stops:K==="trip"?$("#f-stops").value.split(/\n+/).map(x=>x.trim()).filter(Boolean):[]};
+    if(p.operator===""||(K==="trip"&&$("#f-cat").value==="Bus"&&!p.operator))return m.textContent="Choose your bus company.";
     if(p.title.length<3)return m.textContent="Add the name.";if(p.venue.length<2)return m.textContent=K==="trip"?"Add the boarding point.":"Add the venue or place.";
     if(K==="event"){if(!p.starts_at)return m.textContent="Add the date and start time.";if(new Date(p.starts_at)<new Date()&&!e.id)return m.textContent="The start time is in the past.";
       if(p.ends_at&&new Date(p.ends_at)<new Date(p.starts_at))return m.textContent="The end time is before the start time.";}
@@ -179,7 +192,7 @@ async function eventDetail(id){
      ${e.status==="pending"?`<p class="small muted">ServiceLink is checking your event. You can share the link once it is live.</p>`:""}
      <div class="stats"><div class="stat"><b>${(e.kind||"event")==="event"?e.stats.sold+"/"+e.stats.capacity:e.stats.sold}</b><span>tickets confirmed</span></div><div class="stat"><b>${e.stats.checked_in}</b><span>checked in</span></div>
        <div class="stat"><b>${kw(e.stats.sales).replace("Free","K0")}</b><span>ticket sales</span></div><div class="stat"><b>${kw(e.stats.fees).replace("Free","K0")}</b><span>ServiceLink fee (5%, from credit)</span></div></div>
-     <div class="row">${e.status==="approved"?`<button class="btn gold sm" id="shareEv">${(e.kind||"event")==="event"?"Share event link":"Share link"}</button><a class="btn ghost sm" href="${evLink(e)}" target="_blank" rel="noopener">View public page</a><button class="btn sm" id="openScan">${e.kind==="trip"?"Scan tickets when boarding":"Scan tickets at the door"}</button>`:""}
+     <div class="row">${e.status==="approved"?`<button class="btn gold sm" id="shareEv">${(e.kind||"event")==="event"?"Share event link":"Share link"}</button><a class="btn ghost sm" href="${evLink(e)}" target="_blank" rel="noopener">View public page</a>${e.kind==="trip"?`<button class="btn sm" id="openBoard">Conductor check</button>`:`<button class="btn sm" id="openScan">Scan tickets at the door</button>`}`:""}
        <button class="btn ghost sm" id="editEv">Edit</button>${["approved","pending"].includes(e.status)?`<button class="btn bad sm" id="cancelEv">${(e.kind||"event")==="event"?"Cancel event":"Stop selling"}</button>`:""}</div>
    </div>
    <div id="scanBox"></div>
@@ -190,6 +203,7 @@ async function eventDetail(id){
   const c=$("#cancelEv");if(c)c.onclick=async()=>{if(!confirm("Cancel this event? Ticket holders will see that it is cancelled. You are responsible for any refunds."))return;
     const {error}=await sb.rpc("set_event_status",{p_event:e.id,p_status:"cancelled"});if(error)return toast(errText(error));toast("Event cancelled");EVS=[];render();};
   const sc=$("#openScan");if(sc)sc.onclick=()=>scanner(e);
+  const ob=$("#openBoard");if(ob)ob.onclick=()=>conductor(e);
   loadOrders(e);
 }
 async function loadOrders(e){
@@ -202,7 +216,8 @@ async function loadOrders(e){
     return `<div class="ord"><div class="row" style="justify-content:space-between"><b>${esc(o.buyer_name)}</b>${P[o.status]||o.status}</div>
      ${o.for_date?`<div class="small"><b>${esc(fmtDay(o.for_date))}${o.depart_time?" · "+esc(o.depart_time):""}</b></div>`:""}
      <div class="small">${Object.entries(counts).map(([k,v])=>v+" × "+esc(k)).join(", ")} · <b>${kw(o.total)}</b> · ${esc(o.buyer_phone)}${o.buyer_id_no?" · ID "+esc(o.buyer_id_no):""}</div>
-     ${o.tickets.some(t=>t.holder)?`<div class="small muted">Passengers: ${o.tickets.map(t=>esc(t.holder||o.buyer_name)).join(", ")}</div>`:""}
+     ${o.tickets.some(t=>t.holder||t.seat)?`<div class="small muted">Passengers: ${o.tickets.map(t=>esc((t.seat?"Seat "+t.seat+" · ":"")+(t.holder||o.buyer_name)+(t.details?[t.details.id_no,t.details.gender,t.details.nationality,t.details.age?t.details.age+" yrs":""].filter(Boolean).map(x=>" · "+x).join(""):""))).join("; ")}</div>`:""}
+     ${o.details?`<div class="small muted">${[o.details.board_at?"Gets on at "+o.details.board_at:"",o.details.drop_at?"gets off at "+o.details.drop_at:"",o.details.kin_name?"Next of kin "+o.details.kin_name+" "+(o.details.kin_phone||""):"",o.details.luggage?"Luggage: "+o.details.luggage:""].filter(Boolean).map(esc).join(" · ")}</div>`:""}
      ${o.txn_id?`<div class="small">Paid from <b>${esc(o.payer_phone||"-")}</b> · Transaction ID <b>${esc(o.txn_id)}</b></div>`:""}
      <div class="small muted">${esc(o.ref)} · ${new Date(o.created_at).toLocaleString("en-GB",{timeZone:TZ,dateStyle:"medium",timeStyle:"short"})}</div>
      <div class="row">${o.status==="pending"?`<button class="btn ok sm" data-acc="${o.id}">Payment received · confirm</button><button class="btn bad sm" data-rej="${o.id}">Not received</button>`:""}
@@ -216,6 +231,28 @@ async function loadOrders(e){
       if(error){if(/credit/i.test(error.message||"")){if(confirm(errText(error)+"\n\nOpen ServiceLink credit to top up now?")){TAB="credit";CUR=null;render();}return;}return toast(errText(error));}
       toast(acc?"Confirmed. Send the buyer their ticket link on WhatsApp.":"Order marked as not received");CRED=null;}
     const {data}=await sb.rpc("my_events");EVS=data||[];eventDetail(e.id);};
+}
+
+/* ---------- conductor check (buses: no scanning) ---------- */
+async function conductor(e){
+  const box=$("#scanBox");box.innerHTML=`<div class="card"><p class="muted">Loading…</p></div>`;box.scrollIntoView({behavior:"smooth"});
+  const {data:L,error}=await sb.rpc("my_board_link",{p_event:e.id});
+  if(error){box.innerHTML=`<div class="card"><p class="msg">${esc(errText(error))}</p></div>`;return;}
+  const link=location.origin+"/board/?k="+L.key;
+  box.innerHTML=`<div class="card" style="display:grid;gap:12px"><h3>Conductor check · ${esc(e.title)}</h3>
+    <p class="small muted">Your conductors don't need to scan anything. They open the conductor link on their phone, enter the PIN, and see the passenger list for each departure with seat numbers${(e.pax_fields||[]).includes("id")?" and NRC numbers":""}. They type the ticket number (or the passenger's phone number), check the name against the passenger's ID, and tap <b>Board</b>. Each ticket can only board once, so a copied screenshot won't work twice.</p>
+    <form class="row" id="pinForm" style="flex-wrap:nowrap"><input id="pinIn" inputmode="numeric" maxlength="6" placeholder="${L.has_pin?"New PIN (4–6 numbers)":"Choose a PIN (4–6 numbers)"}" autocomplete="off"><button class="btn gold sm" type="submit">${L.has_pin?"Change PIN":"Set PIN"}</button></form>
+    ${L.has_pin?`<div class="pay" style="word-break:break-all"><b>Conductor link</b>\n${esc(link)}</div>
+    <div class="row"><button class="btn sm" type="button" id="shareBoard">Send to conductor on WhatsApp</button><a class="btn ghost sm" href="${esc(link)}" target="_blank" rel="noopener">Open it here</a><button class="btn ghost sm" type="button" id="newLink">Make a new link</button></div>
+    <p class="small muted">Send the PIN separately (for example tell the conductor in person). If a phone is lost or a conductor leaves, tap <b>Make a new link</b> and the old one stops working.</p>`:`<p class="small muted">Set a PIN first. Then you can send the link to your conductors.</p>`}
+    <div class="row"><button class="btn ghost sm" type="button" id="closeBoard">Close</button></div></div>`;
+  async function setPin(newLink){const pin=$("#pinIn").value.trim();if(!/^\d{4,6}$/.test(pin))return toast("Choose a PIN of 4 to 6 numbers");
+    const {error}=await sb.rpc("set_board_pin",{p_event:e.id,p_pin:pin,p_new_link:!!newLink});if(error)return toast(errText(error));
+    toast(newLink?"New link made. The old link no longer works.":"PIN saved");conductor(e);}
+  $("#pinForm").onsubmit=x=>{x.preventDefault();setPin(false);};
+  const nl=$("#newLink");if(nl)nl.onclick=()=>{if(!$("#pinIn").value.trim())return toast("Type a PIN for the new link first");if(confirm("Make a new conductor link? The old link will stop working."))setPin(true);};
+  const sh=$("#shareBoard");if(sh)sh.onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(`ServiceLink conductor check for ${e.title}\nOpen this link on your phone and enter the PIN I gave you:\n${link}`),"_blank");
+  $("#closeBoard").onclick=()=>{box.innerHTML="";};
 }
 
 /* ---------- door scanner ---------- */

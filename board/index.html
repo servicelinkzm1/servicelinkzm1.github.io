@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Conductor check · ServiceLink</title>
+<link rel="icon" type="image/png" href="/img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Poppins:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/events/ev.css?v=4">
+<style>
+.cw{max-width:620px;margin:0 auto;padding:18px;display:grid;gap:14px}
+.bar{border-radius:14px;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.find{display:flex;gap:8px}.find input{font:600 1.1rem "IBM Plex Mono",monospace;text-transform:uppercase}
+.res{border-radius:14px;padding:14px;display:grid;gap:4px;font-weight:600}
+.res b{font:800 1.4rem Poppins,sans-serif}
+.res.ok{background:#E5F4EC;color:var(--ok)}.res.bad{background:#FBE9E9;color:var(--bad)}.res.used{background:#EEF0F4;color:var(--muted)}
+.px{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.px .st{font:800 1.2rem Poppins,sans-serif;color:var(--navy);text-align:center;background:var(--soft);border-radius:10px;padding:6px 0}
+.px.on .st{background:#E5F4EC;color:var(--ok)}
+.px .nm{font-weight:700}.px .ps{font-size:.82rem;color:var(--muted)}
+.cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cnt div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.cnt b{display:block;font:800 1.4rem Poppins,sans-serif;color:var(--navy)}.cnt span{font-size:.78rem;color:var(--muted)}
+@media print{.noprint{display:none!important}.px{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="app" class="cw"><p class="muted">Loading…</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="/events/ev.js?v=4"></script>
+<script>
+const KEY=new URLSearchParams(location.search).get("k")||"",app=$("#app");
+let PIN="",DATE=lusakaToday(),TIME=null,M=null;
+try{PIN=sessionStorage.getItem("sl_pin_"+KEY)||"";}catch(e){}
+const bad=m=>`<div class="res bad"><b>${m[0]}</b><span>${m[1]||""}</span></div>`;
+function pinScreen(msg){
+  app.innerHTML=`<div class="brand" style="display:flex;gap:10px;align-items:center"><img src="/img/icon-192.png" alt="" width="40" height="40"><div><b style="font:800 20px Poppins,sans-serif;color:var(--navy)">Service<span style="color:var(--gold-ink)">Link</span></b><div class="small muted">CONDUCTOR CHECK</div></div></div>
+   <form class="card form" id="pf" style="display:grid;gap:12px"><h2 style="font-size:1.3rem">Enter your PIN</h2>
+   <p class="small muted">The bus company gave you this PIN. Don't share it with passengers.</p>
+   <input id="pin" inputmode="numeric" type="password" maxlength="6" autocomplete="off" style="font:700 1.6rem 'IBM Plex Mono',monospace;letter-spacing:.3em;text-align:center">
+   <p class="msg" id="pm">${esc(msg||"")}</p><button class="btn gold" type="submit">Open passenger list</button></form>`;
+  $("#pin").focus();
+  $("#pf").onsubmit=async x=>{x.preventDefault();PIN=$("#pin").value.trim();const ok=await loadList(true);if(ok){try{sessionStorage.setItem("sl_pin_"+KEY,PIN);}catch(e){}}};
+}
+async function loadList(first){
+  const {data,error}=await sb.rpc("board_manifest",{p_key:KEY,p_pin:PIN,p_date:DATE,p_time:TIME});
+  if(error){pinScreen(errText(error));return false;}
+  if(data.error){PIN="";try{sessionStorage.removeItem("sl_pin_"+KEY);}catch(e){}pinScreen(data.error);return false;}
+  M=data;
+  if(!TIME&&M.departures&&M.departures.length){const now=new Date().toLocaleTimeString("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit"});
+    TIME=DATE===lusakaToday()?(M.departures.find(t=>t>=new Date(Date.now()-3*36e5).toLocaleTimeString("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit"}))||M.departures[M.departures.length-1]):M.departures[0];
+    return loadList();}
+  draw();return true;
+}
+function draw(){
+  const P=M.passengers||[],paid=P.filter(p=>p.paid),on=paid.filter(p=>p.boarded_at),[col,cname]=dayColour(DATE);
+  app.innerHTML=`<div class="noprint" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b style="font:800 1.15rem Poppins,sans-serif;color:var(--navy)">${esc(M.route_from||"")} → ${esc(M.route_to||"")}</b><div class="small muted">${esc(M.operator)} · ${esc(M.title)}</div></div><button class="btn ghost sm" id="lock">Lock</button></div>
+   <div class="f2 noprint" style="grid-template-columns:1fr 1fr"><div class="fld"><label for="d">Date</label><input id="d" type="date" value="${DATE}"></div>
+   <div class="fld"><label for="t">Departure</label><select id="t">${(M.departures||[]).map(t=>`<option${t===TIME?" selected":""}>${esc(t)}</option>`).join("")}</select></div></div>
+   <div class="bar" style="background:${col}"><span>Today's pass colour: ${cname}</span><span class="small">${esc(fmtDay(DATE))}</span></div>
+   <p class="small muted noprint" style="margin-top:-6px">Real tickets for this date show a moving ${cname.toLowerCase()} bar with a live clock.</p>
+   <form class="find noprint" id="ff"><input id="q" placeholder="Ticket number" autocomplete="off" autocapitalize="characters"><button class="btn gold" type="submit">Check</button></form>
+   <div id="res" class="noprint"></div>
+   <div class="cnt"><div><b>${on.length}</b><span>boarded</span></div><div><b>${paid.length-on.length}</b><span>still to board</span></div><div><b>${M.seats?Math.max(M.seats-P.length,0):"–"}</b><span>seats free</span></div></div>
+   <div class="card" style="padding:12px 16px"><div class="row noprint" style="justify-content:space-between"><b>Passenger list</b><input id="filt" placeholder="Search name or phone" style="max-width:200px;padding:8px 10px"></div>
+   <div id="pl">${P.length?P.map(row).join(""):`<p class="muted" style="padding:12px 0">No passengers booked on this departure.</p>`}</div></div>
+   <div class="row noprint"><button class="btn ghost sm" id="refresh">Refresh list</button><button class="btn ghost sm" onclick="window.print()">Print passenger list</button></div>`;
+  $("#lock").onclick=()=>{PIN="";try{sessionStorage.removeItem("sl_pin_"+KEY);}catch(e){}pinScreen();};
+  $("#d").onchange=()=>{DATE=$("#d").value||lusakaToday();TIME=null;loadList();};
+  $("#t").onchange=()=>{TIME=$("#t").value;loadList();};
+  $("#refresh").onclick=()=>loadList();
+  $("#filt").oninput=()=>{const f=$("#filt").value.toLowerCase().replace(/\s/g,"");$$("#pl .px").forEach(r=>r.hidden=f&&!r.dataset.s.includes(f));};
+  $("#ff").onsubmit=x=>{x.preventDefault();const v=$("#q").value.trim();if(v)board(v);};
+  $("#pl").onclick=x=>{const b=x.target.closest("[data-b]");if(b)board(b.dataset.b,b.dataset.undo==="1");};
+}
+function row(p){
+  const extra=[p.id_no?"ID "+p.id_no:"",p.gender,p.age?p.age+" yrs":"",p.nationality,p.board_at?"On: "+p.board_at+(p.drop_at?" → "+p.drop_at:""):"",p.luggage?"Bags: "+p.luggage:""].filter(Boolean).map(esc).join(" · ");
+  return `<div class="px${p.boarded_at?" on":""}" data-s="${esc((p.name+p.phone+p.code).toLowerCase().replace(/[\s-]/g,""))}"><div class="st">${p.seat||"–"}</div>
+    <div><div class="nm">${esc(p.name)}</div><div class="ps">${esc(p.code)} · ${esc(p.type)} · ${esc(p.phone)}</div>${extra?`<div class="ps">${extra}</div>`:""}${p.kin?`<div class="ps">Next of kin: ${esc(p.kin)}</div>`:""}</div>
+    <div class="noprint">${!p.paid?`<span class="pill warn">Not paid</span>`:p.boarded_at?`<button class="btn ghost sm" data-b="${esc(p.code)}" data-undo="1">Undo</button>`:`<button class="btn ok sm" data-b="${esc(p.code)}">Board</button>`}</div></div>`;
+}
+async function board(code,undo){
+  if(undo&&!confirm("Mark this passenger as not boarded?"))return;
+  const {data,error}=await sb.rpc("board_passenger",{p_key:KEY,p_pin:PIN,p_code:code,p_date:DATE,p_time:TIME,p_undo:!!undo,p_by:null});
+  const r=$("#res");
+  if(error){r.innerHTML=bad(["Error",errText(error)]);return;}
+  if(data.error){pinScreen(data.error);return;}
+  const R=data.result;
+  r.innerHTML=R==="ok"?`<div class="res ok"><b>✓ BOARD · Seat ${data.seat||"–"}</b><span>${esc(data.name)}${data.id_no?" · ID "+esc(data.id_no):""}</span><span class="small">Check the name against their NRC or passport.</span></div>`
+    :R==="used"?`<div class="res used"><b>ALREADY BOARDED</b><span>${esc(data.name)} · seat ${data.seat||"–"} · at ${new Date(data.at).toLocaleTimeString("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit"})}</span><span class="small">The same ticket can't board twice. This may be a copied screenshot.</span></div>`
+    :R==="not_paid"?bad(["NOT PAID",esc(data.name||"")+" · payment not confirmed by the bus company"])
+    :R==="wrong_bus"?bad(["WRONG BUS",esc(data.name||"")+" has a ticket for "+(data.for_date?esc(fmtDay(data.for_date)):"another day")+(data.depart_time?" at "+esc(data.depart_time):"")])
+    :R==="undone"?`<div class="res used"><b>Marked not boarded</b><span>${esc(data.code)}</span></div>`
+    :bad(["NOT FOUND","No ticket with that number on this route. Check the number again."]);
+  try{navigator.vibrate&&navigator.vibrate(R==="ok"?80:[60,60,60]);}catch(e){}
+  $("#q").value="";await loadList();$("#res").innerHTML=r.innerHTML;
+}
+if(!sb||!/^[0-9a-f-]{36}$/i.test(KEY))app.innerHTML=`<div class="card empty"><h2>Link not found</h2><p class="muted">Ask the bus company for the conductor link.</p></div>`;
+else if(PIN)loadList(true);else pinScreen();
+</script>
+</body>
+</html>

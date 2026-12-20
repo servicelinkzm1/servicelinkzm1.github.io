@@ -8,14 +8,14 @@
 <link rel="icon" type="image/png" href="/img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Poppins:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/events/ev.css?v=3">
+<link rel="stylesheet" href="/events/ev.css?v=4">
 </head>
 <body>
 <div id="hdr"></div>
 <div id="app"><div class="wrap"><p class="muted">Loading…</p></div></div>
 <div id="ftr"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script src="/events/ev.js?v=3"></script>
+<script src="/events/ev.js?v=4"></script>
 <script>
 $("#hdr").innerHTML=header();$("#ftr").innerHTML=footer();
 const slug=new URLSearchParams(location.search).get("e");
@@ -28,7 +28,7 @@ const HERO={"":["ServiceLink Tickets","Events, bus trips <span class=\"g\">& pas
   pass:["ServiceLink Tickets · Passes & entries","Day passes <span class=\"g\">& entry.</span>","Resorts, pools, parks, gyms and attractions. Choose your day, pay by mobile money, then show the QR code at the gate."]};
 function priceFrom(e){const p=e.types.filter(t=>+t.price>0).map(t=>+t.price);return p.length?"From "+kw(Math.min(...p)):"Free entry";}
 function cardHtml(e){
-  const head=e.kind==="trip"?`<div><span class="tag">${esc(e.category)}</span><div class="route" style="margin-top:8px;font-size:1.15rem">${esc(e.route_from)} <i>→</i> ${esc(e.route_to)}</div><div class="small muted">${esc(e.title)}</div></div>`
+  const head=e.kind==="trip"?`<div><span class="tag">${esc(e.category)}</span><div class="route" style="margin-top:8px;font-size:1.15rem">${esc(e.route_from)} <i>→</i> ${esc(e.route_to)}</div><div class="small muted">${esc(e.operator||e.title)}</div></div>`
     :e.kind==="pass"?`<div><span class="tag">${esc(e.category)}</span><h3 style="font-size:1.15rem;margin-top:6px">${esc(e.title)}</h3></div>`
     :`<div class="date">${calBox(e.starts_at)}<div><span class="tag">${esc(e.category)}</span><h3 style="font-size:1.15rem;margin-top:6px">${esc(e.title)}</h3></div></div>`;
   const when=e.kind==="trip"?`Departs ${esc((e.departures||[]).join(", "))} · ${esc(runDaysText(e.run_days))}<br>From ${esc(e.venue)}`
@@ -49,7 +49,18 @@ async function listView(){
   if(!sb){$("#list").innerHTML=`<p class="muted">Tickets are not available right now.</p>`;return;}
   const {data,error}=await sb.rpc("public_events");
   if(error){$("#list").innerHTML=`<p class="msg">${esc(errText(error))}</p>`;return;}
-  const L=(data||[]).map(e=>({...e,kind:e.kind||"event"})).filter(e=>!k||e.kind===k);
+  let L=(data||[]).map(e=>({...e,kind:e.kind||"event"})).filter(e=>!k||e.kind===k);
+  if(k==="trip"){const ops=[...new Set(L.map(e=>e.operator).filter(Boolean))].sort(),froms=[...new Set(L.map(e=>e.route_from).filter(Boolean))].sort(),
+      tos=[...new Set(L.map(e=>e.route_to).filter(Boolean))].sort(),Q=new URLSearchParams(location.search);
+    $("#list").insertAdjacentHTML("beforebegin",`<form class="card form" id="tripFind" style="margin-bottom:16px;display:grid;gap:10px"><div class="f2" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+      <div class="fld"><label for="q-from">From</label><select id="q-from"><option value="">Anywhere</option>${froms.map(x=>`<option${Q.get("from")===x?" selected":""}>${esc(x)}</option>`).join("")}</select></div>
+      <div class="fld"><label for="q-to">To</label><select id="q-to"><option value="">Anywhere</option>${tos.map(x=>`<option${Q.get("to")===x?" selected":""}>${esc(x)}</option>`).join("")}</select></div>
+      <div class="fld"><label for="q-op">Bus company</label><select id="q-op"><option value="">All bus companies</option>${ops.map(x=>`<option${Q.get("op")===x?" selected":""}>${esc(x)}</option>`).join("")}</select></div></div></form>`);
+    const draw=()=>{const f=$("#q-from").value,t=$("#q-to").value,o=$("#q-op").value;
+      const M=L.filter(e=>(!f||e.route_from===f||(e.stops||[]).includes(f))&&(!t||e.route_to===t||(e.stops||[]).includes(t))&&(!o||e.operator===o));
+      $("#list").innerHTML=M.length?M.map(cardHtml).join(""):`<div class="card empty" style="grid-column:1/-1"><h3>No trips found</h3><p class="muted" style="margin-top:6px">Try another route or bus company. Is your bus company not here yet? Ask them to list their trips on ServiceLink.</p></div>`;
+      const u=new URLSearchParams({k:"trip"});if(f)u.set("from",f);if(t)u.set("to",t);if(o)u.set("op",o);history.replaceState(null,"","/events/?"+u);};
+    $("#tripFind").onchange=draw;draw();return;}
   $("#list").innerHTML=L.length?L.map(cardHtml).join("")
     :`<div class="card empty" style="grid-column:1/-1"><h3>Nothing listed here yet</h3><p class="muted" style="margin-top:6px">Check back soon, or list your own.</p></div>`;
 }
@@ -58,21 +69,21 @@ async function eventView(){
   if(!sb){$("#app").innerHTML=`<div class="wrap"><p>Tickets are not available right now.</p></div>`;return;}
   const {data:e,error}=await sb.rpc("public_event",{p_slug:slug});
   if(error||!e){$("#app").innerHTML=`<div class="wrap"><div class="card empty"><h2>Not found</h2><p class="muted" style="margin:8px 0 16px">The link may be wrong, or this is no longer listed.</p><a class="btn" href="/events/">See all tickets</a></div></div>`;return;}
-  e.kind=e.kind||"event";EV=e;QTY={};let DATE=null,TIME=null,SLOTS=[];
+  e.kind=e.kind||"event";EV=e;QTY={};let DATE=null,TIME=null,SLOTS=[];const PF=e.kind==="trip"?(e.pax_fields||[]):[],STOPS=e.kind==="trip"?(e.stops||[]):[],askId=e.require_id&&!PF.includes("id");
   const K=e.kind,isEv=K==="event",isTrip=K==="trip",org=isTrip?"operator":"organiser";
   document.title=e.title+" · Tickets · ServiceLink";
   const over=isEv?new Date(e.ends_at||e.starts_at)<new Date():(e.ends_at&&new Date(e.ends_at)<new Date()),cancelled=e.status==="cancelled";
   const place=`${esc(e.venue)}${e.area?", "+esc(e.area):""}`;
   const heroP=isTrip?`<span class="route" style="color:#fff;font-size:1.2rem">${esc(e.route_from)} <i>→</i> ${esc(e.route_to)}</span>Departs ${esc((e.departures||[]).join(", "))} · ${esc(runDaysText(e.run_days))}`
     :K==="pass"?`${esc(runDaysText(e.run_days))}<br>${place}`:`${esc(fmtWhen(e.starts_at,e.ends_at))}<br>${place}`;
-  const kv=isTrip?`<span>Route</span><b>${esc(e.route_from)} → ${esc(e.route_to)}</b><span>Departs from</span><b>${place}</b><span>Departure times</span><b>${esc((e.departures||[]).join(", "))}</b><span>Runs</span><b>${esc(runDaysText(e.run_days))}</b><span>Operator</span><b>${esc(e.organiser_name)}</b>`
+  const kv=isTrip?`<span>Route</span><b>${esc(e.route_from)} → ${esc(e.route_to)}</b><span>Departs from</span><b>${place}</b><span>Departure times</span><b>${esc((e.departures||[]).join(", "))}</b><span>Runs</span><b>${esc(runDaysText(e.run_days))}</b>${STOPS.length?`<span>Stops</span><b>${STOPS.map(esc).join(" → ")}</b>`:""}<span>Bus company</span><b>${esc(e.operator||e.organiser_name)}</b>`
     :K==="pass"?`<span>Where</span><b>${place}</b><span>Open</span><b>${esc(runDaysText(e.run_days))}</b>${e.ends_at?`<span>Until</span><b>${esc(fmtDate(e.ends_at))}</b>`:""}<span>Run by</span><b>${esc(e.organiser_name)}</b>`
     :`<span>When</span><b>${esc(fmtWhen(e.starts_at,e.ends_at))}</b><span>Where</span><b>${place}</b><span>Organiser</span><b>${esc(e.organiser_name)}</b>`;
   const minD=[lusakaToday(),new Date(e.starts_at).toLocaleDateString("en-CA",{timeZone:TZ})].sort()[1];
   const maxD=(()=>{const m=new Date();m.setDate(m.getDate()+180);let x=m.toLocaleDateString("en-CA",{timeZone:TZ});if(e.ends_at){const y=new Date(e.ends_at).toLocaleDateString("en-CA",{timeZone:TZ});if(y<x)x=y;}return x;})();
   const tRow=t=>`<div class="tt"><div><b>${esc(t.name)}</b><div class="small muted">${isEv?(t.left?t.left<=20?t.left+" left":"Available":"Sold out"):(isTrip?"Per seat":"Per person")}</div></div><b>${kw(t.price)}</b>
         ${!isEv||t.left?`<div class="qty"><button type="button" data-d="-1" data-t="${t.id}" aria-label="One less ${esc(t.name)}">−</button><span id="q-${t.id}">0</span><button type="button" data-d="1" data-t="${t.id}" aria-label="One more ${esc(t.name)}">+</button></div>`:`<span class="pill bad">Sold out</span>`}</div>`;
-  $("#app").innerHTML=`<div class="hero"><div class="in"><span class="eyebrow">${esc(e.category)}</span><h1>${esc(e.title)}</h1><p>${heroP}</p></div></div>
+  $("#app").innerHTML=`<div class="hero"><div class="in"><span class="eyebrow">${esc(e.operator||e.category)}</span><h1>${esc(e.title)}</h1><p>${heroP}</p></div></div>
    <div class="wrap two">
     <div class="card" style="display:grid;gap:14px">
       ${e.cover_url?`<img class="poster" src="${esc(e.cover_url)}" alt="${esc(e.title)} picture">`:""}
@@ -92,8 +103,12 @@ async function eventView(){
       <div class="total"><span>Total</span><b id="tot">K0</b></div>
       <div class="f2"><div class="fld"><label for="b-name">Your full name *</label><input id="b-name" autocomplete="name"></div>
       <div class="fld"><label for="b-phone">Phone (WhatsApp) *</label><input id="b-phone" type="tel" autocomplete="tel" placeholder="097 000 0000"></div></div>
-      ${e.require_id?`<div class="fld"><label for="b-id">NRC or passport number *</label><input id="b-id" autocomplete="off" maxlength="30"><span class="small muted">The ${org} needs this for the passenger list.</span></div>`:""}
-      ${isTrip?`<div id="paxBox" style="display:grid;gap:8px" hidden></div>`:""}
+      ${STOPS.length?`<div class="f2"><div class="fld"><label for="b-on">Getting on at *</label><select id="b-on">${STOPS.slice(0,-1).map(x=>`<option>${esc(x)}</option>`).join("")}</select></div>
+        <div class="fld"><label for="b-off">Getting off at *</label><select id="b-off">${STOPS.slice(1).map((x,i,a)=>`<option${i===a.length-1?" selected":""}>${esc(x)}</option>`).join("")}</select></div></div>`:""}
+      ${PF.includes("next_of_kin")?`<div class="f2"><div class="fld"><label for="b-kn">Next of kin name *</label><input id="b-kn" autocomplete="off"></div><div class="fld"><label for="b-kp">Next of kin phone *</label><input id="b-kp" type="tel" autocomplete="off"></div></div>`:""}
+      ${PF.includes("luggage")?`<div class="fld"><label for="b-lug">Luggage</label><input id="b-lug" maxlength="120" placeholder="e.g. 1 suitcase and 1 bag"></div>`:""}
+      ${askId?`<div class="fld"><label for="b-id">NRC or passport number *</label><input id="b-id" autocomplete="off" maxlength="30"><span class="small muted">The ${org} needs this for the passenger list.</span></div>`:""}
+      ${isTrip?`<div id="paxBox" style="display:grid;gap:10px" hidden></div>`:""}
       <div id="paySec" hidden style="display:grid;gap:12px">
         <div class="pay"><b>How to pay ${esc(e.organiser_name)}:</b>\n${esc(e.pay_details||"Contact the "+org+" for payment details.")}</div>
         <p class="small muted">Pay the total above first, then enter the details from your payment SMS. The ${org} checks your payment and your tickets become valid.</p>
@@ -113,9 +128,17 @@ async function eventView(){
     let n=(QTY[t.id]||0)+(+b.dataset.d);const room=isEv?t.left:seatsLeft()-count()+(QTY[t.id]||0);n=Math.max(0,Math.min(n,10,room));
     if(+b.dataset.d>0&&n===(QTY[t.id]||0)&&!isEv)toast(isTrip?"No more seats on this departure":"No more places on this day");
     QTY[t.id]=n;$("#q-"+t.id).textContent=n;sync();});
-  function pax(){const box=$("#paxBox");if(!box)return;const n=count();if(n<2){box.hidden=true;box.innerHTML="";return;}
-    const old=$$("#paxBox input").map(i=>i.value);box.hidden=false;
-    box.innerHTML=`<b class="small">Passenger names</b>`+Array.from({length:n},(_,i)=>`<input class="pax" placeholder="Passenger ${i+1}${i===0?" (you)":""}" value="${esc(old[i]||(i===0?$("#b-name").value:""))}" aria-label="Passenger ${i+1} name">`).join("");}
+  function pax(){const box=$("#paxBox");if(!box)return;const n=count(),full=PF.some(f=>["id","nationality","gender","age"].includes(f));
+    if(n<1||(!full&&n<2)){box.hidden=true;box.innerHTML="";return;}
+    const old=$$("#paxBox .pp").map(r=>Object.fromEntries($$("[data-f]",r).map(i=>[i.dataset.f,i.value])));box.hidden=false;
+    const v=(i,f)=>esc((old[i]||{})[f]||(i===0&&f==="name"?$("#b-name").value:""));
+    box.innerHTML=`<b class="small">Passenger details</b>`+Array.from({length:n},(_,i)=>`<div class="pp" style="display:grid;gap:8px;${full?"border:1px solid var(--line);border-radius:12px;padding:10px":""}">
+      ${full?`<b class="small">Passenger ${i+1}${i===0?" (you)":""}</b>`:""}<input data-f="name" placeholder="Passenger ${i+1} full name${!full&&i===0?" (you)":""}" value="${v(i,"name")}" aria-label="Passenger ${i+1} full name">
+      ${PF.includes("id")?`<input data-f="id_no" placeholder="NRC or passport number" value="${v(i,"id_no")}" aria-label="Passenger ${i+1} NRC or passport number">`:""}
+      ${PF.includes("nationality")||PF.includes("gender")||PF.includes("age")?`<div class="f2" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr))">
+        ${PF.includes("nationality")?`<input data-f="nationality" placeholder="Nationality" value="${v(i,"nationality")||(old[i]?"":"Zambian")}" aria-label="Passenger ${i+1} nationality">`:""}
+        ${PF.includes("gender")?`<select data-f="gender" aria-label="Passenger ${i+1} gender"><option value="">Gender</option>${["Female","Male"].map(g=>`<option${(old[i]||{}).gender===g?" selected":""}>${g}</option>`).join("")}</select>`:""}
+        ${PF.includes("age")?`<input data-f="age" type="number" min="0" max="120" inputmode="numeric" placeholder="Age" value="${v(i,"age")}" aria-label="Passenger ${i+1} age">`:""}</div>`:""}</div>`).join("");}
   function sync(){const tot=e.types.reduce((a,t)=>a+(QTY[t.id]||0)*t.price,0);$("#tot").textContent=count()?kw(tot):"K0";$("#paySec").hidden=!(tot>0);
     $("#buyBtn").textContent=tot>0?"I have paid · "+(isTrip?"book my seat"+(count()>1?"s":""):"get my tickets"):(isTrip?"Book my seat":"Get my tickets");pax();}
   function resetQty(){QTY={};e.types.forEach(t=>{const q=$("#q-"+t.id);if(q)q.textContent=0;});sync();}
@@ -129,6 +152,7 @@ async function eventView(){
       box.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{TIME=b.dataset.slot;box.querySelectorAll("[data-slot]").forEach(x=>x.setAttribute("aria-pressed",x===b));resetQty();$("#typesBox").hidden=false;});}
     else{const l=SLOTS[0]?SLOTS[0].left:0;box.innerHTML=l?`<span class="pill ok">${l>=999?"Available":l+" place"+(l>1?"s":"")+" left"} on ${esc(fmtDay(DATE))}</span>`:`<p class="msg">Fully booked on this day. Choose another day.</p>`;$("#typesBox").hidden=!l;}}
   if($("#b-date"))$("#b-date").onchange=loadSlots;
+  $("#b-name").addEventListener("change",()=>{const f=$("#paxBox [data-f=name]");if(f&&!f.value.trim())f.value=$("#b-name").value.trim();});
   f.onsubmit=async ev=>{ev.preventDefault();const m=$("#buyMsg");m.textContent="";
     if(!isEv&&!DATE){m.textContent=isTrip?"Choose your travel date.":"Choose the day of your visit.";return;}
     if(isTrip&&!TIME){m.textContent="Choose a departure time.";return;}
@@ -136,15 +160,27 @@ async function eventView(){
     if(!items.length){m.textContent=isTrip?"Choose at least one seat.":"Choose at least one ticket.";return;}
     const name=$("#b-name").value.trim(),phone=$("#b-phone").value.trim();
     if(name.length<2){m.textContent="Add your full name.";return;}if(phone.replace(/\D/g,"").length<9){m.textContent="Add a valid phone number.";return;}
-    if(e.require_id&&$("#b-id").value.trim().length<5){m.textContent="Add your NRC or passport number.";return;}
-    const holders=$$("#paxBox .pax").map(i=>i.value.trim());
-    if(isTrip&&holders.length&&holders.some(h=>h.length<2)){m.textContent="Add the name of every passenger.";return;}
+    if(askId&&$("#b-id").value.trim().length<5){m.textContent="Add your NRC or passport number.";return;}
+    const PX=$$("#paxBox .pp").map(r=>Object.fromEntries($$("[data-f]",r).map(i=>[i.dataset.f,i.value.trim()])));
+    const holders=PX.map(x=>x.name);
+    for(const [i,x] of PX.entries()){const who="passenger "+(i+1);
+      if(x.name.length<2){m.textContent="Add the full name of "+who+".";return;}
+      if(PF.includes("id")&&(x.id_no||"").length<5){m.textContent="Add the NRC or passport number of "+who+".";return;}
+      if(PF.includes("nationality")&&(x.nationality||"").length<3){m.textContent="Add the nationality of "+who+".";return;}
+      if(PF.includes("gender")&&!x.gender){m.textContent="Choose the gender of "+who+".";return;}
+      if(PF.includes("age")&&!/^\d{1,3}$/.test(x.age||"")){m.textContent="Add the age of "+who+".";return;}}
+    if(PF.includes("next_of_kin")&&($("#b-kn").value.trim().length<2||$("#b-kp").value.replace(/\D/g,"").length<9)){m.textContent="Add a next of kin name and phone number.";return;}
+    if(STOPS.length&&STOPS.indexOf($("#b-on").value)>=STOPS.indexOf($("#b-off").value)){m.textContent="Choose where you get off after where you get on.";return;}
     const tot=e.types.reduce((a,t)=>a+(QTY[t.id]||0)*t.price,0);
     if(tot>0&&$("#b-txn").value.trim().length<4){m.textContent="Add the transaction ID from your payment SMS.";return;}
     const b=$("#buyBtn");busy(b,true,"Getting your tickets…");
     const args={p_slug:e.slug,p_items:items,p_name:name,p_phone:phone,p_payer:tot>0?($("#b-payer").value.trim()||phone):null,p_txn:tot>0?$("#b-txn").value.trim():null};
     if(!isEv){args.p_date=DATE;args.p_time=TIME;args.p_holders=holders.length?holders:null;}
-    if(e.require_id)args.p_id_no=$("#b-id").value.trim();
+    if(askId)args.p_id_no=$("#b-id").value.trim();
+    if(isTrip&&(PF.length||STOPS.length)){if(PX.length)args.p_pax=PX;const ex={};
+      if(PF.includes("next_of_kin")){ex.kin_name=$("#b-kn").value.trim();ex.kin_phone=$("#b-kp").value.trim();}
+      if(STOPS.length){ex.board_at=$("#b-on").value;ex.drop_at=$("#b-off").value;}
+      if(PF.includes("luggage"))ex.luggage=$("#b-lug").value.trim();args.p_extra=ex;}
     const {data,error}=await sb.rpc("buy_tickets",args);
     busy(b,false);if(error){m.textContent=errText(error);if(!isEv)loadSlots();return;}
     location.href="/ticket/?t="+data.token+"&new=1";};
