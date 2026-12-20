@@ -2289,6 +2289,7 @@ async function renderDashboard(){
 
   <div class="dash-card"><h2>Your products</h2><p class="hint">Sell your products in the ServiceLink shop. Customers send you an order and pay you directly.</p><div id="prodBox" style="display:grid;gap:12px"><p class="hint">Loading…</p></div></div>
 
+  <div class="dash-card" id="creditCard"><h2>ServiceLink credit</h2><div id="creditBox" style="display:grid;gap:12px"><p class="hint">Loading…</p></div></div>
   <div class="dash-card"><h2>Commission</h2><div id="commBox" style="display:grid;gap:12px"><p class="hint">Loading…</p></div></div>
 
   <div class="dash-card"><h2>Your reviews</h2><div id="bizRv"><p class="hint">Loading…</p></div></div>
@@ -2347,7 +2348,7 @@ async function renderDashboard(){
       <button class="btn btn-ghost" type="submit" style="justify-self:start">Add closed day</button>
     </form>
   </div>`;
-  loadBizBookings(b);loadClosures(b);loadPromote(b);if(b.status==="approved")loadPartners(b);wireDeposit(b);wireCancel(b);loadGallery(b);loadBizReviews(b);loadBizOrders(b);loadBizProducts(b);loadCommission(b);loadValue(b);
+  loadBizBookings(b);loadClosures(b);loadPromote(b);if(b.status==="approved")loadPartners(b);wireDeposit(b);wireCancel(b);loadGallery(b);loadBizReviews(b);loadBizOrders(b);loadBizProducts(b);loadCommission(b);loadCredit(b);loadValue(b);
   {const pf=$("#payDetForm");if(pf)pf.onsubmit=async e=>{e.preventDefault();const t=$("#pd-text").value.trim();const btn=pf.querySelector("button");busyBtn(btn,true,"Saving…");
     const {error}=await sb.from("businesses").update({pay_details:t||null}).eq("id",b.id);busyBtn(btn,false);if(error){toast(friendlyErr(error));return;}myBiz.pay_details=t||null;toast("Payment details saved");};}
   recheckPending().then(p=>{if(p)sb.from("businesses").select("*").eq("id",b.id).maybeSingle().then(({data})=>{if(data){myBiz=data;renderDashboard();}});});
@@ -2407,7 +2408,7 @@ async function renderAdmin(){
   $("#admTiles").onclick=e=>{const t=e.target.closest("[data-go]");if(!t)return;const [tab,f]=t.dataset.go.split(":");adminTab=tab;admBkPreset=f||"all";renderAdmin();
     setTimeout(()=>{const a=$("#admTabs");if(a)a.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});},300);};
   const groups={pending:list.filter(x=>x.status==="pending"),approved:list.filter(x=>x.status==="approved"),other:list.filter(x=>x.status==="rejected"||x.status==="suspended")};
-  $("#admTabs").innerHTML=[["pending","Awaiting approval"],["approved","Live"],["other","Not approved / suspended"],["payments","Payments"],["shop","Shop"],["invitations","Invitations"],["events","Events & tickets"],["commission","Commission"],["bookings","Bookings"],["customers","Customers"],["connect","Lusaka Connect"],["reviews","Reviews"],["docs","Quotes & invoices"],["activity","Reports"],["settings","Prices & backup"]].map(([k,l])=>`<button type="button" data-at="${k}" aria-pressed="${adminTab===k}">${l}${groups[k]?" ("+groups[k].length+")":""}</button>`).join("");
+  $("#admTabs").innerHTML=[["pending","Awaiting approval"],["approved","Live"],["other","Not approved / suspended"],["payments","Payments"],["shop","Shop"],["invitations","Invitations"],["events","Events & tickets"],["credit","Credit"],["commission","Commission"],["bookings","Bookings"],["customers","Customers"],["connect","Lusaka Connect"],["reviews","Reviews"],["docs","Quotes & invoices"],["activity","Reports"],["settings","Prices & backup"]].map(([k,l])=>`<button type="button" data-at="${k}" aria-pressed="${adminTab===k}">${l}${groups[k]?" ("+groups[k].length+")":""}</button>`).join("");
   $("#admTabs").onclick=e=>{const t=e.target.closest("[data-at]");if(!t)return;adminTab=t.dataset.at;renderAdmin();};
   if(adminTab==="bookings"){renderAdminBookings();return;}
   if(adminTab==="customers"){renderAdminCustomers();return;}
@@ -2416,6 +2417,7 @@ async function renderAdmin(){
   if(adminTab==="payments"){renderAdminPayments();return;}
   if(adminTab==="shop"){renderAdminShop();return;}
   if(adminTab==="invitations"){renderAdminInvitations();return;}
+  if(adminTab==="credit"){renderAdminCredit();return;}
   if(adminTab==="commission"){renderAdminCommission();return;}
   if(adminTab==="reviews"){renderAdminReviews();return;}
   if(adminTab==="docs"){renderAdminDocs();return;}
@@ -2746,7 +2748,7 @@ async function loadBizBookings(b){
     if(r.error){busyBtn(a,false);toast(friendlyErr(r.error));return;}
     toast({accept:"Booking confirmed. Let the customer know on WhatsApp.",decline:"Request declined",completed:"Marked as completed. The customer can now leave a review.",no_show:"Marked as no-show",cancelled:"Booking cancelled"}[act]);
     if(act==="accept")bizBkTab="upcoming";
-    if(act==="completed"&&typeof loadCommission==="function")loadCommission(b);
+    if(act==="completed"&&typeof loadCommission==="function"){loadCommission(b);loadCredit(b);}
     loadBizBookings(b);};
 }
 async function loadClosures(b){
@@ -3017,6 +3019,10 @@ async function loadPublicExtras(b){
   if(!sb)return;
   try{const k="sl_v_"+b.id;let seen=false;try{seen=sessionStorage.getItem(k)==="1";sessionStorage.setItem(k,"1");}catch(e){}
     if(!seen)sb.rpc("log_view",{p_business:b.id,p_source:srcFor(b.slug)}).then(()=>{},()=>{});}catch(e){}
+  sb.rpc("biz_bookings_open",{p_business:b.id}).then(({data,error})=>{if(error||data!==false)return;
+    const c=$("#bookCard");if(c)c.innerHTML=`<h2>Book online</h2><p class="hint">${esc(b.name)} is not taking online bookings right now. Please contact them on WhatsApp or by phone to book.</p>`;
+    $$("[data-scrollbook]").forEach(x=>{const n=x.nextElementSibling;x.remove();if(n&&n.tagName==="P")n.textContent="Contact them directly to book:";});
+    $$(".biz-book[data-gobook]").forEach(x=>x.remove());},()=>{});
   sb.from("businesses").select("deposit_type,deposit_value").eq("id",b.id).maybeSingle().then(({data})=>{const d=$("#bkDep");if(!d||!data)return;const t=depText(data.deposit_type,data.deposit_value,esc(b.name));d.hidden=!t;d.innerHTML=t;},()=>{});
   sb.from("businesses").select("cancellation_policy").eq("id",b.id).maybeSingle().then(({data,error})=>{const d=$("#bkCan");if(!d||error||!data)return;const t=(data.cancellation_policy||"").trim();
     d.innerHTML=t?`<b>${esc(b.name)}'s cancellation policy</b><br>${esc(t).replace(/\n/g,"<br>")}`:`<b>Cancellation policy</b><br>${esc(b.name)} has not set its own policy, so the ServiceLink standard applies: change or cancel free up to 24 hours before your booking, and any deposit is refunded in full. <a href="#terms" style="text-decoration:underline">See terms</a>.`;d.hidden=false;},()=>{});
@@ -3728,8 +3734,8 @@ async function loadCommission(b){
   const [{data:c,error},{data:pays}]=await Promise.all([sb.rpc("my_commission"),sb.from("commission_payments").select("*").eq("business_id",b.id).order("created_at",{ascending:false})]);
   if(error){el.innerHTML=`<p class="form-msg">${esc(friendlyErr(error))}</p>`;return;}
   const s=c||{},rate=Number(s.rate||0),bal=Math.max(Math.round((Number(s.balance||0)-Number(s.waiting||0))*100)/100,0),st=await getSettings(),fu=st.commission_free_until,free=rate===0&&fu&&isoDate(lusakaNow())<=String(fu);
-  el.innerHTML=`${free?`<div class="free-note"><b>Launch offer:</b> no commission until <b>${esc(fmtDay(fu))}</b>. After that, ServiceLink charges <b>${Number(st.commission_rate||0)}%</b> on completed bookings and product sales made through ServiceLink. Customers you find yourself, including people who book from your own shared link, are never charged.</div>`
-      :`<p class="hint">ServiceLink charges <b>${rate}%</b> commission on product sales and completed bookings made through ServiceLink. Customers you find yourself, including people who book from your own shared link, are never charged. Your customers pay you directly; you pay ServiceLink the commission once a month.</p>`}
+  el.innerHTML=`${free?`<div class="free-note"><b>Launch offer:</b> no commission until <b>${esc(fmtDay(fu))}</b>. After that, ServiceLink takes <b>${Number(st.commission_rate||0)}%</b> on completed bookings and product sales made through ServiceLink, straight from your ServiceLink credit (above). Customers you find yourself, including people who book from your own shared link, are never charged.</div>`
+      :`<p class="hint">ServiceLink charges <b>${rate}%</b> commission on product sales and completed bookings made through ServiceLink. Customers you find yourself, including people who book from your own shared link, are never charged. Your customers pay you directly, and the commission comes off your ServiceLink credit automatically. Any balance below is from before credit started.</p>`}
     <div class="kv"><div><span>Bookings completed</span><br><b>${s.bookings_count||0}</b> · ${kw(s.bookings_sales||0)} → ${kw(s.bookings_commission||0)}</div><div><span>Orders completed</span><br><b>${s.orders_count||0}</b> · ${kw(s.orders_sales||0)} → ${kw(s.orders_commission||0)}</div>
     <div><span>Paid to ServiceLink</span><br><b>${kw(s.paid||0)}</b>${Number(s.waiting)>0?` · ${kw(s.waiting)} being checked`:""}</div><div><span>Balance to pay</span><br><b style="font-size:1.2rem;color:${bal>0?"#9B1C1C":"#1F6B40"}">${kw(bal)}</b></div></div>
     ${bal>0?payBlockHTML(bal,"cp").replace("Fill in the details below and tap <b>Place order</b>. ServiceLink checks the payment and confirms your order.","Fill in the details below and tap <b>Submit payment</b>.")+`<div class="fld"><label for="cp-amt">Amount paid (K) *</label><input id="cp-amt" required inputmode="decimal" value="${bal}"><span class="err">Add the amount.</span></div><p class="form-msg" id="cpMsg" hidden></p><button class="btn btn-gold" type="button" id="cpGo" style="justify-self:start">Submit payment</button>${onlineOn()?`<button class="btn btn-gold" type="button" id="cpOnline" style="justify-self:start" hidden>Pay ${kw(bal)} now</button><p class="form-msg" id="cpoMsg" hidden></p>`:""}`:`<p class="small">Nothing to pay right now.</p>`}
@@ -3743,6 +3749,52 @@ async function loadCommission(b){
     if(!(amt>0)||!val("#cp-payer")||!val("#cp-txn")){setMsg($("#cpMsg"),"Fill in the amount, the number you paid from and the transaction ID.");return;}
     busyBtn(go,true,"Submitting…");const {error}=await sb.rpc("submit_commission_payment",{p_amount:amt,p_method:$("#cp-method").value,p_phone:val("#cp-payer"),p_txn:val("#cp-txn")});
     busyBtn(go,false);if(error){setMsg($("#cpMsg"),friendlyErr(error));return;}toast("Payment submitted. ServiceLink will confirm it.");loadCommission(b);};
+}
+
+/* admin: prepaid credit */
+async function renderAdminCredit(){
+  const el=$("#admList");el.innerHTML=`<p class="hint">Loading credit…</p>`;
+  const {data:c,error}=await sb.rpc("admin_credit");
+  if(error){el.innerHTML=`<p class="form-msg">${esc(/admin_credit|schema cache/i.test(error.message||"")?"Run servicelink_credit_and_ticketing.sql in Supabase to switch on ServiceLink credit.":friendlyErr(error))}</p>`;return;}
+  const T=c.totals||{},A=c.accounts||[],K=n=>(Number(n)<0?"−":"")+"K"+Math.abs(Number(n||0)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const lowList=A.filter(a=>a.low||Number(a.balance)<=0);
+  el.innerHTML=`<div class="dash-card"><h2>ServiceLink credit</h2>
+    <div class="kv"><div><span>Credit sold (all time)</span><br><b>${K(T.topups)}</b></div><div><span>Sold this month</span><br><b>${K(T.month_topups)}</b></div>
+    <div><span>Bonus credit given</span><br><b>${K(T.bonus)}</b></div><div><span>Ticket fees earned</span><br><b>${K(T.ticket_fees)}</b></div><div><span>Commission earned</span><br><b>${K(T.commission)}</b></div>
+    <div><span>Credit still unused</span><br><b>${K(A.reduce((s,a)=>s+Math.max(Number(a.balance),0),0))}</b></div></div>
+    <p class="hint">Top-ups paid through Lenco land in your Lenco account straight away. Fees and commission are taken from each account's credit when orders are confirmed or bookings completed.</p></div>
+   <div class="dash-card"><h2>Low or empty (${lowList.length})</h2>${lowList.length?lowList.map(row).join(""):`<p class="hint">Nobody is low on credit.</p>`}</div>
+   <div class="dash-card"><h2>All accounts (${A.length})</h2>${A.length?A.map(row).join(""):`<p class="hint">No one has topped up yet.</p>`}</div>`;
+  function row(a){const w=String(a.phone||"").replace(/\D/g,"").replace(/^0/,"260");
+    return `<div class="bk-row"><div class="bk-top"><div><b>${esc(a.name||"Account")}</b><span class="small">${a.phone?esc(a.phone)+" · ":""}topped up ${K(a.topped_up)} · used ${K(a.used)}</span></div>
+      <b style="color:${Number(a.balance)<=0?"#9B1C1C":a.low?"#B07A12":"#1F6B40"}">${K(a.balance)}</b></div>
+      <div class="adm-acts">${w?`<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent("Hello "+(a.name||"")+", this is ServiceLink. Your ServiceLink credit is "+K(a.balance)+". Top up from your ServiceLink account to keep "+(a.name?"your page's":"your")+" online bookings and ticket confirmations running.")}">WhatsApp reminder</a>`:""}
+      <button class="btn btn-ghost" type="button" data-cadj="${esc(a.owner_id)}">Adjust credit</button></div></div>`;}
+  el.onclick=async e=>{const b=e.target.closest("[data-cadj]");if(!b)return;
+    const amt=prompt("Amount to add (use a minus sign to take credit away), e.g. 100 or -50");if(!amt)return;
+    const note=prompt("Short note (e.g. Cash top-up received, receipt 123)");if(!note)return;
+    const {error}=await sb.rpc("admin_credit_adjust",{p_owner:b.dataset.cadj,p_amount:Number(amt),p_note:note});
+    if(error){toast(friendlyErr(error));return;}toast("Credit updated");renderAdminCredit();};
+}
+
+/* business: prepaid ServiceLink credit */
+const CREDIT_KIND={topup:"Top-up",bonus:"Top-up bonus",ticket_fee:"Ticket fee",booking:"Booking commission",order:"Order commission",adjust:"Adjustment by ServiceLink"};
+async function loadCredit(b){
+  const el=$("#creditBox");if(!el)return;
+  const {data:c,error}=await sb.rpc("my_credit");
+  if(error){if(/my_credit|schema cache|does not exist/i.test(error.message||"")){const k=$("#creditCard");if(k)k.hidden=true;return;}el.innerHTML=`<p class="form-msg">${esc(friendlyErr(error))}</p>`;return;}
+  const bal=Number(c.balance||0),rate=Number(c.commission_rate||0),started=Number(c.commission_now||0)>0,fu=c.commission_free_until;
+  el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><span class="small">Credit balance</span><br><b style="font:800 1.9rem Poppins,sans-serif;color:${bal<0?"#9B1C1C":"var(--navy)"}">${bal<0?"−":""}K${Math.abs(bal).toLocaleString("en-US",{minimumFractionDigits:2})}</b></div>
+      ${c.low||bal<=0?`<span class="pill" style="background:#FBE9E9;color:#9B1C1C">${bal<=0?(started?"Online bookings paused":"No credit yet"):"Credit is low"}</span>`:`<span class="pill" style="background:#E5F4EC;color:#1F6B40">Active</span>`}</div>
+    <p class="hint">${started?`When you mark a ServiceLink booking or order <b>Completed</b>, the ${rate}% commission comes off your credit automatically, so there is no monthly bill to pay. If your credit runs out, the <b>Book online</b> button on your page pauses until you top up. Your page, WhatsApp and Call buttons stay on.`
+      :`From <b>${fu?esc(fmtDay(new Date(new Date(fu+"T12:00:00").getTime()+864e5))):"1 March 2027"}</b>, the ${rate}% commission on completed ServiceLink bookings and orders will come off your prepaid credit automatically, with no monthly bill. Top up before then to keep the <b>Book online</b> button on your page. Credit is also used for ticket fees if you sell tickets.`} Customers who come from your own shared link are never charged.</p>
+    ${onlineOn()?`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px">${(c.packs||[]).map(p=>`<button class="btn btn-ghost" type="button" data-cpack="${p.pay}" style="display:grid;gap:2px;padding:12px 8px;height:auto;border-radius:16px"><span class="small">Pay</span><b style="font-size:1.15rem">K${Number(p.pay).toLocaleString()}</b><span class="small" style="${Number(p.credit)>Number(p.pay)?"color:#1F6B40;font-weight:700":""}">K${Number(p.credit).toLocaleString()} credit</span></button>`).join("")}</div>
+      <p class="small">Pay with Airtel Money or MTN MoMo. Approve the payment on your phone and your credit is added automatically.</p><p class="form-msg" id="crMsg" hidden></p>`
+      :`<p class="small">To top up, WhatsApp ServiceLink on <a href="https://wa.me/260764922544?text=${encodeURIComponent("Hello ServiceLink, I would like to top up my credit for "+b.name+".")}" target="_blank" rel="noopener">076 492 2544</a>.</p>`}
+    ${(c.history||[]).length?`<details><summary class="small" style="cursor:pointer;font-weight:600">Credit history</summary><div style="display:grid;gap:6px;margin-top:8px">${c.history.map(h=>`<div class="bk-row" style="display:flex;justify-content:space-between;gap:10px"><span class="small"><b>${esc(CREDIT_KIND[h.kind]||h.kind)}</b>${h.note&&!["topup","bonus"].includes(h.kind)?" · "+esc(h.note):""}<br>${esc(fmtDay(h.created_at))}</span><b style="color:${Number(h.amount)>0?"#1F6B40":"#9B1C1C"}">${Number(h.amount)>0?"+":"−"}K${Math.abs(Number(h.amount)).toLocaleString("en-US",{minimumFractionDigits:2})}</b></div>`).join("")}</div></details>`:""}`;
+  el.querySelectorAll("[data-cpack]").forEach(btn=>btn.onclick=async()=>{const m=$("#crMsg");m.hidden=true;busyBtn(btn,true,"Opening…");
+    const r=await payOnline("credit",{plan:btn.dataset.cpack,label:"ServiceLink credit top-up"});busyBtn(btn,false);
+    if(r.status==="paid"){toast("Top-up received. Thank you!");loadCredit(b);return;}setMsg(m,onlineMsg(r));});
 }
 
 /* admin: shop */

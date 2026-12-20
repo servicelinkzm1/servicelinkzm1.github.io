@@ -71,7 +71,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(201,162,39,.35);b
 .ord{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:6px;background:#fff}
 .typeRow{display:grid;grid-template-columns:1fr 110px 90px auto;gap:8px;align-items:center}
 @media(max-width:560px){.typeRow{grid-template-columns:1fr 1fr}.typeRow input:first-child{grid-column:1/-1}}
-.top .row{flex-wrap:nowrap}@media(max-width:420px){.top .btn.ghost{display:none}}
+.top .row{flex-wrap:nowrap}@media(max-width:700px){.top .btn.ghost{display:none}}
 
 /* event posters */
 .ev .art{margin:-20px -20px 2px;aspect-ratio:16/9;background:#0b1733 center/cover no-repeat;border-radius:17px 17px 0 0}
@@ -80,3 +80,29 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(201,162,39,.35);b
 .poster-pick .pv{width:150px;aspect-ratio:4/5;border-radius:12px;border:1.5px dashed var(--line);background:#f5f7fb center/cover no-repeat;display:grid;place-items:center;color:#8a94a8;font-size:.8rem;text-align:center;padding:8px}
 .poster-pick .pv.has{border-style:solid;color:transparent}
 .poster-pick .acts{display:grid;gap:8px}
+/* ticket kinds */
+.kinds{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.kinds a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;color:var(--navy);text-decoration:none;font-size:.92rem}
+.kinds a[aria-current]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.route{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--navy)}.route i{font-style:normal;color:var(--gold,#E0A526)}
+.slots{display:flex;gap:8px;flex-wrap:wrap}
+.slots button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font:600 .95rem Figtree,sans-serif;cursor:pointer;display:grid;gap:2px;text-align:left;color:var(--navy)}
+.slots button small{font-weight:500;color:var(--muted);font-size:.78rem}
+.slots button[aria-pressed=true]{border-color:var(--navy);background:#EEF3FB;box-shadow:inset 0 0 0 1px var(--navy)}
+.slots button:disabled{opacity:.45;cursor:not-allowed}
+.kindpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kindpick label{border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;display:grid;gap:4px;font-size:.85rem;color:var(--muted)}
+.kindpick label b{color:var(--navy);font-size:.98rem}
+.kindpick input{position:absolute;opacity:0;pointer-events:none}
+.kindpick label:has(input:checked){border-color:var(--navy);background:#EEF3FB}
+.daypick{display:flex;gap:6px;flex-wrap:wrap}.daypick label{display:flex;gap:4px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-weight:600;font-size:.88rem}
+.daypick input{width:auto}
+.credit-big{font:800 2.2rem Poppins,sans-serif;color:var(--navy)}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.packs button{border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:14px 10px;cursor:pointer;display:grid;gap:4px;font:600 .9rem Figtree,sans-serif;color:var(--navy)}
+.packs button b{font:800 1.25rem Poppins,sans-serif}.packs button small{color:var(--ok);font-weight:700}
+.packs button:hover{border-color:var(--navy)}
+.hist{display:grid;gap:6px;font-size:.88rem}.hist div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.hist .p{color:var(--ok);font-weight:700}.hist .m{color:var(--bad);font-weight:700}
+@media(max-width:560px){.kindpick{grid-template-columns:1fr}}
+[hidden]{display:none!important}

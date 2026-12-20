@@ -13,9 +13,16 @@ function toast(t){const e=document.createElement("div");e.className="toast";e.te
 function errText(e){const m=(e&&e.message)||String(e||"");if(/Failed to fetch|NetworkError|network/i.test(m))return"No internet connection. Please try again.";if(/function .* does not exist|schema cache/i.test(m))return"Event tickets are being switched on. Please try again later.";return m.replace(/^.*?ERROR:\s*/,"");}
 function busy(b,on,t){if(!b)return;if(on){b.dataset.t=b.innerHTML;b.disabled=true;b.textContent=t||"Please wait…";}else{b.disabled=false;if(b.dataset.t)b.innerHTML=b.dataset.t;}}
 const waNum=p=>{let d=String(p||"").replace(/\D/g,"");if(d.startsWith("0"))d="260"+d.slice(1);if(d.length===9)d="260"+d;return d;};
+const KINDS={event:"Event",trip:"Bus & travel",pass:"Pass or entry"};
+const TRIP_CATS=["Intercity bus","Shuttle","Ferry or boat","Tour or excursion","Airport transfer","Other transport"];
+const PASS_CATS=["Resort or lodge day pass","Swimming pool","Park or game reserve","Gym or sports club","Museum or attraction","Kids play area","Other entry"];
+const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const lusakaToday=()=>new Date().toLocaleDateString("en-CA",{timeZone:TZ});
+const fmtDay=d=>new Date(d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"long",year:"numeric"});
+const runDaysText=r=>!r||!r.length||r.length===7?"Every day":r.length===5&&r.join()==="1,2,3,4,5"?"Monday to Friday":r.map(n=>DAYS[n-1]).join(", ");
 const CATS=["Concert","Music show","Comedy","Party","Festival","Conference","Seminar or workshop","Business event","Expo or market","Sports","Fashion show","Graduation","School event","Charity fundraiser","Kids event","Theatre","Other"];
-function header(){return `<div class="top"><div class="in"><a class="brand" href="/"><img src="/img/icon-192.png" alt=""><div><b>Service<span>Link</span></b><small>EVENT TICKETS</small></div></a><div class="row"><a class="btn ghost sm" href="/events/">Events</a><a class="btn gold sm" href="/events/manage/">Sell tickets</a></div></div></div>`;}
-function footer(){return `<div class="foot">Tickets are sold by each event organiser. Payments go directly to the organiser.<br>© 2026 ServiceLink Business Solutions · <a href="/#terms">Terms</a> · <a href="/#privacy">Privacy</a> · WhatsApp 076 492 2544</div>`;}
+function header(){return `<div class="top"><div class="in"><a class="brand" href="/"><img src="/img/icon-192.png" alt=""><div><b>Service<span>Link</span></b><small>TICKETS</small></div></a><div class="row"><a class="btn ghost sm" href="/events/">Events</a><a class="btn ghost sm" href="/events/?k=trip">Bus & travel</a><a class="btn ghost sm" href="/events/?k=pass">Passes</a><a class="btn gold sm" href="/events/manage/">Sell tickets</a></div></div></div>`;}
+function footer(){return `<div class="foot">Tickets are sold by each organiser or operator. Payments go directly to them.<br>© 2026 ServiceLink Business Solutions · <a href="/#terms">Terms</a> · <a href="/#privacy">Privacy</a> · WhatsApp 076 492 2544</div>`;}
 
 /* resize a picture to at most 1400px on its longest side, as a JPEG under 2 MB */
 async function posterJpeg(file){

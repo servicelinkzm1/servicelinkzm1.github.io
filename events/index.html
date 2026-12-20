@@ -3,96 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Event tickets · ServiceLink Zambia</title>
-<meta name="description" content="Get digital tickets for events in Zambia on ServiceLink. Pay the organiser by mobile money and get a ticket with a QR code on your phone.">
+<title>Tickets · ServiceLink Zambia</title>
+<meta name="description" content="Digital tickets in Zambia on ServiceLink: events, intercity bus seats and day passes. Pay by mobile money and get a ticket with a QR code on your phone.">
 <link rel="icon" type="image/png" href="/img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Poppins:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/events/ev.css?v=2">
+<link rel="stylesheet" href="/events/ev.css?v=3">
 </head>
 <body>
 <div id="hdr"></div>
 <div id="app"><div class="wrap"><p class="muted">Loading…</p></div></div>
 <div id="ftr"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script src="/events/ev.js?v=2"></script>
+<script src="/events/ev.js?v=3"></script>
 <script>
 $("#hdr").innerHTML=header();$("#ftr").innerHTML=footer();
 const slug=new URLSearchParams(location.search).get("e");
 let EV=null,QTY={};
 
+const KQ=new URLSearchParams(location.search).get("k");
+const HERO={"":["ServiceLink Tickets","Events, bus trips <span class=\"g\">& passes.</span>","Get your ticket on your phone. Pay the organiser or operator by mobile money, then show the QR code at the door or when boarding."],
+  event:["ServiceLink Tickets · Events","Upcoming <span class=\"g\">events.</span>","Concerts, shows, conferences, sports and more. Pay the organiser by mobile money, then show the QR code at the door."],
+  trip:["ServiceLink Tickets · Bus & travel","Book your <span class=\"g\">seat.</span>","Intercity buses, shuttles, ferries and tours. Choose your date and departure, pay the operator by mobile money, then show the QR code when boarding."],
+  pass:["ServiceLink Tickets · Passes & entries","Day passes <span class=\"g\">& entry.</span>","Resorts, pools, parks, gyms and attractions. Choose your day, pay by mobile money, then show the QR code at the gate."]};
+function priceFrom(e){const p=e.types.filter(t=>+t.price>0).map(t=>+t.price);return p.length?"From "+kw(Math.min(...p)):"Free entry";}
+function cardHtml(e){
+  const head=e.kind==="trip"?`<div><span class="tag">${esc(e.category)}</span><div class="route" style="margin-top:8px;font-size:1.15rem">${esc(e.route_from)} <i>→</i> ${esc(e.route_to)}</div><div class="small muted">${esc(e.title)}</div></div>`
+    :e.kind==="pass"?`<div><span class="tag">${esc(e.category)}</span><h3 style="font-size:1.15rem;margin-top:6px">${esc(e.title)}</h3></div>`
+    :`<div class="date">${calBox(e.starts_at)}<div><span class="tag">${esc(e.category)}</span><h3 style="font-size:1.15rem;margin-top:6px">${esc(e.title)}</h3></div></div>`;
+  const when=e.kind==="trip"?`Departs ${esc((e.departures||[]).join(", "))} · ${esc(runDaysText(e.run_days))}<br>From ${esc(e.venue)}`
+    :e.kind==="pass"?`${esc(runDaysText(e.run_days))}<br>${esc(e.venue)}${e.area?", "+esc(e.area):""}`
+    :`${esc(fmtWhen(e.starts_at))}<br>${esc(e.venue)}${e.area?", "+esc(e.area):""}`;
+  const avail=e.kind==="event"?(e.types.reduce((a,t)=>a+t.left,0)?`<span class="pill ok">Tickets available</span>`:`<span class="pill bad">Sold out</span>`):`<span class="pill ok">${e.kind==="trip"?"Book a seat":"Choose a day"}</span>`;
+  return `<a class="card ev" href="/events/?e=${encodeURIComponent(e.slug)}">${e.cover_url?`<div class="art" style="background-image:url('${esc(e.cover_url)}')" role="img" aria-label="${esc(e.title)} picture"></div>`:""}${head}
+    <div class="small muted">${when}</div><div class="row" style="justify-content:space-between"><b>${priceFrom(e)}</b>${avail}</div></a>`;}
 async function listView(){
-  document.title="Event tickets · ServiceLink Zambia";
-  $("#app").innerHTML=`<div class="hero"><div class="in"><span class="eyebrow">ServiceLink Digital Invitations · Event tickets</span>
-    <h1>Upcoming <span class="g">events.</span></h1><p>Get your ticket on your phone. Pay the organiser by mobile money, then show the QR code at the door.</p></div></div>
-    <div class="wrap"><div id="list" class="grid"><p class="muted">Loading events…</p></div>
-    <div class="card" style="margin-top:28px;display:grid;gap:10px"><h2 style="font-size:1.3rem">Organising an event?</h2>
-      <p class="muted">Sell tickets for concerts, shows, conferences, parties, sports and more. Customers pay you directly, and you scan tickets at the door with your phone. ServiceLink charges a small fee of 5% on paid tickets. Free events have no fee. Church and religious events are not included.</p>
-      <div><a class="btn gold" href="/events/manage/">Sell tickets for your event</a></div></div></div>`;
-  if(!sb){$("#list").innerHTML=`<p class="muted">Events are not available right now.</p>`;return;}
+  const k=KINDS[KQ]?KQ:"",H=HERO[k];
+  document.title=(k?KINDS[k]+" tickets":"Tickets")+" · ServiceLink Zambia";
+  $("#app").innerHTML=`<div class="hero"><div class="in"><span class="eyebrow">${H[0]}</span><h1>${H[1]}</h1><p>${H[2]}</p></div></div>
+    <div class="wrap"><nav class="kinds" aria-label="Ticket types">${[["","All"],["event","Events"],["trip","Bus & travel"],["pass","Passes & entries"]].map(([v,l])=>`<a href="/events/${v?"?k="+v:""}"${v===k?' aria-current="page"':""}>${l}</a>`).join("")}</nav>
+    <div id="list" class="grid"><p class="muted">Loading…</p></div>
+    <div class="card" style="margin-top:28px;display:grid;gap:10px"><h2 style="font-size:1.3rem">Selling tickets?</h2>
+      <p class="muted">Sell tickets for events, bus and travel seats, or day passes and entries. Customers pay you directly by mobile money, and you scan tickets at the door or when boarding with your phone. ServiceLink takes a 5% fee from your prepaid ServiceLink credit when you confirm a paid order. Free tickets have no fee. Church and religious events are not included.</p>
+      <div><a class="btn gold" href="/events/manage/">Start selling tickets</a></div></div></div>`;
+  if(!sb){$("#list").innerHTML=`<p class="muted">Tickets are not available right now.</p>`;return;}
   const {data,error}=await sb.rpc("public_events");
   if(error){$("#list").innerHTML=`<p class="msg">${esc(errText(error))}</p>`;return;}
-  const L=data||[];
-  $("#list").innerHTML=L.length?L.map(e=>{const left=e.types.reduce((a,t)=>a+t.left,0);
-    return `<a class="card ev" href="/events/?e=${encodeURIComponent(e.slug)}">${e.cover_url?`<div class="art" style="background-image:url('${esc(e.cover_url)}')" role="img" aria-label="${esc(e.title)} poster"></div>`:""}<div class="date">${calBox(e.starts_at)}<div><span class="tag">${esc(e.category)}</span><h3 style="font-size:1.15rem;margin-top:6px">${esc(e.title)}</h3></div></div>
-      <div class="small muted">${esc(fmtWhen(e.starts_at))}<br>${esc(e.venue)}${e.area?", "+esc(e.area):""}</div>
-      <div class="row" style="justify-content:space-between"><b>${e.types.every(t=>+t.price===0)?"Free entry":"From "+kw(Math.min(...e.types.filter(t=>+t.price>0).map(t=>+t.price)))}</b>${left?`<span class="pill ok">Tickets available</span>`:`<span class="pill bad">Sold out</span>`}</div></a>`;}).join("")
-    :`<div class="card empty" style="grid-column:1/-1"><h3>No upcoming events yet</h3><p class="muted" style="margin-top:6px">Check back soon, or list your own event.</p></div>`;
+  const L=(data||[]).map(e=>({...e,kind:e.kind||"event"})).filter(e=>!k||e.kind===k);
+  $("#list").innerHTML=L.length?L.map(cardHtml).join("")
+    :`<div class="card empty" style="grid-column:1/-1"><h3>Nothing listed here yet</h3><p class="muted" style="margin-top:6px">Check back soon, or list your own.</p></div>`;
 }
 
 async function eventView(){
-  if(!sb){$("#app").innerHTML=`<div class="wrap"><p>Events are not available right now.</p></div>`;return;}
+  if(!sb){$("#app").innerHTML=`<div class="wrap"><p>Tickets are not available right now.</p></div>`;return;}
   const {data:e,error}=await sb.rpc("public_event",{p_slug:slug});
-  if(error||!e){$("#app").innerHTML=`<div class="wrap"><div class="card empty"><h2>Event not found</h2><p class="muted" style="margin:8px 0 16px">The link may be wrong, or the event is no longer listed.</p><a class="btn" href="/events/">See all events</a></div></div>`;return;}
-  EV=e;QTY={};document.title=e.title+" · Tickets · ServiceLink";
-  const over=new Date(e.ends_at||e.starts_at)<new Date(),cancelled=e.status==="cancelled";
-  $("#app").innerHTML=`<div class="hero"><div class="in"><span class="eyebrow">${esc(e.category)}</span><h1>${esc(e.title)}</h1>
-     <p>${esc(fmtWhen(e.starts_at,e.ends_at))}<br>${esc(e.venue)}${e.area?", "+esc(e.area):""}</p></div></div>
+  if(error||!e){$("#app").innerHTML=`<div class="wrap"><div class="card empty"><h2>Not found</h2><p class="muted" style="margin:8px 0 16px">The link may be wrong, or this is no longer listed.</p><a class="btn" href="/events/">See all tickets</a></div></div>`;return;}
+  e.kind=e.kind||"event";EV=e;QTY={};let DATE=null,TIME=null,SLOTS=[];
+  const K=e.kind,isEv=K==="event",isTrip=K==="trip",org=isTrip?"operator":"organiser";
+  document.title=e.title+" · Tickets · ServiceLink";
+  const over=isEv?new Date(e.ends_at||e.starts_at)<new Date():(e.ends_at&&new Date(e.ends_at)<new Date()),cancelled=e.status==="cancelled";
+  const place=`${esc(e.venue)}${e.area?", "+esc(e.area):""}`;
+  const heroP=isTrip?`<span class="route" style="color:#fff;font-size:1.2rem">${esc(e.route_from)} <i>→</i> ${esc(e.route_to)}</span>Departs ${esc((e.departures||[]).join(", "))} · ${esc(runDaysText(e.run_days))}`
+    :K==="pass"?`${esc(runDaysText(e.run_days))}<br>${place}`:`${esc(fmtWhen(e.starts_at,e.ends_at))}<br>${place}`;
+  const kv=isTrip?`<span>Route</span><b>${esc(e.route_from)} → ${esc(e.route_to)}</b><span>Departs from</span><b>${place}</b><span>Departure times</span><b>${esc((e.departures||[]).join(", "))}</b><span>Runs</span><b>${esc(runDaysText(e.run_days))}</b><span>Operator</span><b>${esc(e.organiser_name)}</b>`
+    :K==="pass"?`<span>Where</span><b>${place}</b><span>Open</span><b>${esc(runDaysText(e.run_days))}</b>${e.ends_at?`<span>Until</span><b>${esc(fmtDate(e.ends_at))}</b>`:""}<span>Run by</span><b>${esc(e.organiser_name)}</b>`
+    :`<span>When</span><b>${esc(fmtWhen(e.starts_at,e.ends_at))}</b><span>Where</span><b>${place}</b><span>Organiser</span><b>${esc(e.organiser_name)}</b>`;
+  const minD=[lusakaToday(),new Date(e.starts_at).toLocaleDateString("en-CA",{timeZone:TZ})].sort()[1];
+  const maxD=(()=>{const m=new Date();m.setDate(m.getDate()+180);let x=m.toLocaleDateString("en-CA",{timeZone:TZ});if(e.ends_at){const y=new Date(e.ends_at).toLocaleDateString("en-CA",{timeZone:TZ});if(y<x)x=y;}return x;})();
+  const tRow=t=>`<div class="tt"><div><b>${esc(t.name)}</b><div class="small muted">${isEv?(t.left?t.left<=20?t.left+" left":"Available":"Sold out"):(isTrip?"Per seat":"Per person")}</div></div><b>${kw(t.price)}</b>
+        ${!isEv||t.left?`<div class="qty"><button type="button" data-d="-1" data-t="${t.id}" aria-label="One less ${esc(t.name)}">−</button><span id="q-${t.id}">0</span><button type="button" data-d="1" data-t="${t.id}" aria-label="One more ${esc(t.name)}">+</button></div>`:`<span class="pill bad">Sold out</span>`}</div>`;
+  $("#app").innerHTML=`<div class="hero"><div class="in"><span class="eyebrow">${esc(e.category)}</span><h1>${esc(e.title)}</h1><p>${heroP}</p></div></div>
    <div class="wrap two">
     <div class="card" style="display:grid;gap:14px">
-      ${e.cover_url?`<img class="poster" src="${esc(e.cover_url)}" alt="${esc(e.title)} poster">`:""}
-      ${cancelled?`<p class="pill bad" style="justify-self:start">This event has been cancelled</p>`:""}
+      ${e.cover_url?`<img class="poster" src="${esc(e.cover_url)}" alt="${esc(e.title)} picture">`:""}
+      ${cancelled?`<p class="pill bad" style="justify-self:start">${isEv?"This event has been cancelled":"No longer available"}</p>`:""}
       ${e.description?`<div style="white-space:pre-line">${esc(e.description)}</div>`:""}
-      <div class="kv"><span>When</span><b>${esc(fmtWhen(e.starts_at,e.ends_at))}</b><span>Where</span><b>${esc(e.venue)}${e.area?", "+esc(e.area):""}</b><span>Organiser</span><b>${esc(e.organiser_name)}</b></div>
+      <div class="kv">${kv}</div>
       ${e.refund_policy?`<div class="small"><b>Refunds:</b> ${esc(e.refund_policy)}</div>`:""}
-      <div class="row"><a class="btn ghost sm" href="https://wa.me/${waNum(e.organiser_phone)}?text=${encodeURIComponent("Hello, I have a question about "+e.title+" (ServiceLink tickets).")}" target="_blank" rel="noopener">WhatsApp the organiser</a>
-      <button class="btn ghost sm" type="button" id="shareBtn">Share this event</button></div>
+      <div class="row"><a class="btn ghost sm" href="https://wa.me/${waNum(e.organiser_phone)}?text=${encodeURIComponent("Hello, I have a question about "+e.title+" (ServiceLink tickets).")}" target="_blank" rel="noopener">WhatsApp the ${org}</a>
+      <button class="btn ghost sm" type="button" id="shareBtn">Share</button></div>
     </div>
     <form class="card form" id="buyForm" novalidate>
-      <h2 style="font-size:1.3rem">Get tickets</h2>
-      ${over||cancelled?`<p class="muted">${cancelled?"Tickets are no longer available.":"This event has already taken place."}</p>`:`
-      <div>${e.types.map(t=>`<div class="tt"><div><b>${esc(t.name)}</b><div class="small muted">${t.left?t.left<=20?t.left+" left":"Available":"Sold out"}</div></div><b>${kw(t.price)}</b>
-        ${t.left?`<div class="qty"><button type="button" data-d="-1" data-t="${t.id}" aria-label="One less ${esc(t.name)}">−</button><span id="q-${t.id}">0</span><button type="button" data-d="1" data-t="${t.id}" aria-label="One more ${esc(t.name)}">+</button></div>`:`<span class="pill bad">Sold out</span>`}</div>`).join("")}</div>
+      <h2 style="font-size:1.3rem">${isTrip?"Book your seat":isEv?"Get tickets":"Get your pass"}</h2>
+      ${over||cancelled?`<p class="muted">${cancelled?"Tickets are no longer available.":isEv?"This event has already taken place.":"Tickets are no longer on sale."}</p>`:`
+      ${isEv?"":`<div class="fld"><label for="b-date">${isTrip?"Travel date":"Day of visit"} *</label><input id="b-date" type="date" min="${minD}" max="${maxD}"></div>
+        <div id="slotBox" class="small muted">${isTrip?"Choose a date to see departures and seats left.":"Choose a day to see availability."}</div>`}
+      <div id="typesBox"${isEv?"":" hidden"}>${e.types.map(tRow).join("")}</div>
       <div class="total"><span>Total</span><b id="tot">K0</b></div>
       <div class="f2"><div class="fld"><label for="b-name">Your full name *</label><input id="b-name" autocomplete="name"></div>
       <div class="fld"><label for="b-phone">Phone (WhatsApp) *</label><input id="b-phone" type="tel" autocomplete="tel" placeholder="097 000 0000"></div></div>
+      ${e.require_id?`<div class="fld"><label for="b-id">NRC or passport number *</label><input id="b-id" autocomplete="off" maxlength="30"><span class="small muted">The ${org} needs this for the passenger list.</span></div>`:""}
+      ${isTrip?`<div id="paxBox" style="display:grid;gap:8px" hidden></div>`:""}
       <div id="paySec" hidden style="display:grid;gap:12px">
-        <div class="pay"><b>How to pay ${esc(e.organiser_name)}:</b>\n${esc(e.pay_details||"Contact the organiser for payment details.")}</div>
-        <p class="small muted">Pay the total above first, then enter the details from your payment SMS. The organiser checks your payment and your tickets become valid.</p>
+        <div class="pay"><b>How to pay ${esc(e.organiser_name)}:</b>\n${esc(e.pay_details||"Contact the "+org+" for payment details.")}</div>
+        <p class="small muted">Pay the total above first, then enter the details from your payment SMS. The ${org} checks your payment and your tickets become valid.</p>
         <div class="f2"><div class="fld"><label for="b-txn">Transaction ID *</label><input id="b-txn" autocomplete="off" placeholder="From your payment SMS"></div>
         <div class="fld"><label for="b-payer">Number you paid from</label><input id="b-payer" type="tel"></div></div>
       </div>
       <p class="msg" id="buyMsg"></p>
-      <button class="btn gold" type="submit" id="buyBtn">Get my tickets</button>
-      <p class="small muted">By getting tickets you agree to ServiceLink's <a href="/#terms">Terms</a>. ServiceLink does not collect ticket payments; the organiser is responsible for the event and any refunds.</p>`}
+      <button class="btn gold" type="submit" id="buyBtn">${isTrip?"Book my seat":"Get my tickets"}</button>
+      <p class="small muted">By getting tickets you agree to ServiceLink's <a href="/#terms">Terms</a>. ServiceLink does not collect ticket payments; the ${org} is responsible for the ${isTrip?"trip":isEv?"event":"venue"} and any refunds.</p>`}
     </form></div>`;
   $("#shareBtn").onclick=async()=>{const u=location.href;try{if(navigator.share){await navigator.share({title:e.title,text:e.title+" · tickets on ServiceLink",url:u});return;}}catch(x){return;}
     try{await navigator.clipboard.writeText(u);toast("Link copied");}catch(x){prompt("Copy this link",u);}};
   const f=$("#buyForm");if(!$("#buyBtn"))return;
+  const seatsLeft=()=>{if(isEv)return 99;const s=SLOTS.find(x=>(x.time||null)===(TIME||null));return s?s.left:0;};
+  const count=()=>Object.values(QTY).reduce((a,n)=>a+n,0);
   f.addEventListener("click",ev=>{const b=ev.target.closest("[data-d]");if(!b)return;const t=e.types.find(x=>x.id===b.dataset.t);
-    let n=(QTY[t.id]||0)+(+b.dataset.d);n=Math.max(0,Math.min(n,Math.min(10,t.left)));QTY[t.id]=n;$("#q-"+t.id).textContent=n;sync();});
-  function sync(){const tot=e.types.reduce((a,t)=>a+(QTY[t.id]||0)*t.price,0);$("#tot").textContent=Object.values(QTY).some(Boolean)?kw(tot):"K0";$("#paySec").hidden=!(tot>0);
-    $("#buyBtn").textContent=tot>0?"I have paid · get my tickets":"Get my tickets";}
+    let n=(QTY[t.id]||0)+(+b.dataset.d);const room=isEv?t.left:seatsLeft()-count()+(QTY[t.id]||0);n=Math.max(0,Math.min(n,10,room));
+    if(+b.dataset.d>0&&n===(QTY[t.id]||0)&&!isEv)toast(isTrip?"No more seats on this departure":"No more places on this day");
+    QTY[t.id]=n;$("#q-"+t.id).textContent=n;sync();});
+  function pax(){const box=$("#paxBox");if(!box)return;const n=count();if(n<2){box.hidden=true;box.innerHTML="";return;}
+    const old=$$("#paxBox input").map(i=>i.value);box.hidden=false;
+    box.innerHTML=`<b class="small">Passenger names</b>`+Array.from({length:n},(_,i)=>`<input class="pax" placeholder="Passenger ${i+1}${i===0?" (you)":""}" value="${esc(old[i]||(i===0?$("#b-name").value:""))}" aria-label="Passenger ${i+1} name">`).join("");}
+  function sync(){const tot=e.types.reduce((a,t)=>a+(QTY[t.id]||0)*t.price,0);$("#tot").textContent=count()?kw(tot):"K0";$("#paySec").hidden=!(tot>0);
+    $("#buyBtn").textContent=tot>0?"I have paid · "+(isTrip?"book my seat"+(count()>1?"s":""):"get my tickets"):(isTrip?"Book my seat":"Get my tickets");pax();}
+  function resetQty(){QTY={};e.types.forEach(t=>{const q=$("#q-"+t.id);if(q)q.textContent=0;});sync();}
+  async function loadSlots(){const box=$("#slotBox");DATE=$("#b-date").value||null;TIME=null;SLOTS=[];resetQty();$("#typesBox").hidden=true;
+    if(!DATE){box.innerHTML="";return;}box.innerHTML=`<span class="muted">Checking…</span>`;
+    const {data:a,error:er}=await sb.rpc("ticket_availability",{p_slug:e.slug,p_date:DATE});
+    if(er){box.innerHTML=`<p class="msg">${esc(errText(er))}</p>`;return;}
+    if(!a.open){box.innerHTML=`<p class="msg">${esc(a.reason)}</p>`;return;}
+    SLOTS=a.slots||[];
+    if(isTrip){box.innerHTML=`<div class="fld"><label>Departure *</label><div class="slots">${SLOTS.map(x=>`<button type="button" data-slot="${esc(x.time)}" aria-pressed="false" ${x.gone||!x.left?"disabled":""}>${esc(x.time)}<small>${x.gone?"Departed":x.left?x.left+" seat"+(x.left>1?"s":"")+" left":"Full"}</small></button>`).join("")}</div></div>`;
+      box.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{TIME=b.dataset.slot;box.querySelectorAll("[data-slot]").forEach(x=>x.setAttribute("aria-pressed",x===b));resetQty();$("#typesBox").hidden=false;});}
+    else{const l=SLOTS[0]?SLOTS[0].left:0;box.innerHTML=l?`<span class="pill ok">${l>=999?"Available":l+" place"+(l>1?"s":"")+" left"} on ${esc(fmtDay(DATE))}</span>`:`<p class="msg">Fully booked on this day. Choose another day.</p>`;$("#typesBox").hidden=!l;}}
+  if($("#b-date"))$("#b-date").onchange=loadSlots;
   f.onsubmit=async ev=>{ev.preventDefault();const m=$("#buyMsg");m.textContent="";
+    if(!isEv&&!DATE){m.textContent=isTrip?"Choose your travel date.":"Choose the day of your visit.";return;}
+    if(isTrip&&!TIME){m.textContent="Choose a departure time.";return;}
     const items=Object.entries(QTY).filter(([,n])=>n>0).map(([type,qty])=>({type,qty}));
-    if(!items.length){m.textContent="Choose at least one ticket.";return;}
+    if(!items.length){m.textContent=isTrip?"Choose at least one seat.":"Choose at least one ticket.";return;}
     const name=$("#b-name").value.trim(),phone=$("#b-phone").value.trim();
     if(name.length<2){m.textContent="Add your full name.";return;}if(phone.replace(/\D/g,"").length<9){m.textContent="Add a valid phone number.";return;}
+    if(e.require_id&&$("#b-id").value.trim().length<5){m.textContent="Add your NRC or passport number.";return;}
+    const holders=$$("#paxBox .pax").map(i=>i.value.trim());
+    if(isTrip&&holders.length&&holders.some(h=>h.length<2)){m.textContent="Add the name of every passenger.";return;}
     const tot=e.types.reduce((a,t)=>a+(QTY[t.id]||0)*t.price,0);
     if(tot>0&&$("#b-txn").value.trim().length<4){m.textContent="Add the transaction ID from your payment SMS.";return;}
     const b=$("#buyBtn");busy(b,true,"Getting your tickets…");
-    const {data,error}=await sb.rpc("buy_tickets",{p_slug:e.slug,p_items:items,p_name:name,p_phone:phone,p_payer:tot>0?($("#b-payer").value.trim()||phone):null,p_txn:tot>0?$("#b-txn").value.trim():null});
-    busy(b,false);if(error){m.textContent=errText(error);return;}
+    const args={p_slug:e.slug,p_items:items,p_name:name,p_phone:phone,p_payer:tot>0?($("#b-payer").value.trim()||phone):null,p_txn:tot>0?$("#b-txn").value.trim():null};
+    if(!isEv){args.p_date=DATE;args.p_time=TIME;args.p_holders=holders.length?holders:null;}
+    if(e.require_id)args.p_id_no=$("#b-id").value.trim();
+    const {data,error}=await sb.rpc("buy_tickets",args);
+    busy(b,false);if(error){m.textContent=errText(error);if(!isEv)loadSlots();return;}
     location.href="/ticket/?t="+data.token+"&new=1";};
 }
 slug?eventView():listView();
