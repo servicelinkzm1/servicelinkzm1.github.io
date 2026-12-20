@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="/img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Poppins:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/events/ev.css?v=4">
+<link rel="stylesheet" href="/events/ev.css?v=5">
 <style>
 .cw{max-width:620px;margin:0 auto;padding:18px;display:grid;gap:14px}
 .bar{border-radius:14px;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
@@ -58,6 +58,8 @@ function draw(){
   app.innerHTML=`<div class="noprint" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b style="font:800 1.15rem Poppins,sans-serif;color:var(--navy)">${esc(M.route_from||"")} → ${esc(M.route_to||"")}</b><div class="small muted">${esc(M.operator)} · ${esc(M.title)}</div></div><button class="btn ghost sm" id="lock">Lock</button></div>
    <div class="f2 noprint" style="grid-template-columns:1fr 1fr"><div class="fld"><label for="d">Date</label><input id="d" type="date" value="${DATE}"></div>
    <div class="fld"><label for="t">Departure</label><select id="t">${(M.departures||[]).map(t=>`<option${t===TIME?" selected":""}>${esc(t)}</option>`).join("")}</select></div></div>
+   ${M.slot&&(M.slot.bus||M.slot.bay)?`<div class="small" style="font-weight:600">${[M.slot.bus?"Bus: "+esc(M.slot.bus):"",M.slot.bay?"Boarding at "+esc(M.slot.bay):"",M.slot.arrive?"Arrives "+esc(M.slot.arrive):""].filter(Boolean).join(" · ")}</div>`:""}
+   ${!(M.departures||[]).length?`<p class="msg">No departures on this date.</p>`:""}
    <div class="bar" style="background:${col}"><span>Today's pass colour: ${cname}</span><span class="small">${esc(fmtDay(DATE))}</span></div>
    <p class="small muted noprint" style="margin-top:-6px">Real tickets for this date show a moving ${cname.toLowerCase()} bar with a live clock.</p>
    <form class="find noprint" id="ff"><input id="q" placeholder="Ticket number" autocomplete="off" autocapitalize="characters"><button class="btn gold" type="submit">Check</button></form>

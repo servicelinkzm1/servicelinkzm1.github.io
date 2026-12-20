@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="/img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Poppins:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/events/ev.css?v=4">
+<link rel="stylesheet" href="/events/ev.css?v=5">
 <style>
 .scan{display:grid;gap:14px;max-width:520px;margin:0 auto}
 .cam{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:1/1}
@@ -30,7 +30,7 @@
 <script>
 $("#hdr").innerHTML=header();$("#ftr").innerHTML=footer();
 const SL_PAY="Airtel Money 097 965 0844 or MTN MoMo 076 492 2544 (Lisa Mwale)";
-let USER=null,EVS=[],TAB="events",CUR=null,stream=null,scanLoop=null,CRED=null;
+let USER=null,EVS=[],TAB="events",CUR=null,stream=null,scanLoop=null,CRED=null,KLIVE={trip:true,pass:true};
 const subLine=e=>(e.kind||"event")==="trip"?`${e.route_from||""} → ${e.route_to||""} · ${(e.departures||[]).join(", ")}`:(e.kind||"event")==="pass"?runDaysText(e.run_days):fmtWhen(e.starts_at);
 const low=()=>CRED&&CRED.low;
 const lowBanner=()=>CRED&&(CRED.low||+CRED.balance<=0)?`<div class="card" style="border:2px solid var(--warn);margin-bottom:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b>${+CRED.balance<=0?"You have no ServiceLink credit":"Your ServiceLink credit is low"}</b><div class="small muted">Credit balance ${kw(CRED.balance).replace("Free","K0")}. You need credit to confirm paid orders (5% per paid ticket).</div></div><button class="btn gold sm" data-tab="credit">Top up</button></div>`:"";
@@ -46,6 +46,7 @@ async function init(){
     <p class="muted">Use your ServiceLink account. If you don't have one, create a free account first. You will come back here after signing in.</p>
     <div class="row"><a class="btn gold" href="/#account" onclick="try{localStorage.setItem('sl_return_url','/events/manage/')}catch(e){}">Sign in or create an account</a></div>
     <p class="small muted">How it works: create your event, ServiceLink checks and approves it, then you share your event link. Customers pay you directly by mobile money, you confirm their payment here, and their tickets with QR codes become valid. ServiceLink takes 5% of paid tickets from your prepaid ServiceLink credit. Free events have no fee. Church and religious events are not included.</p></div>`;return;}
+  sb.rpc("ticket_kinds_live").then(r=>{if(!r.error&&r.data)KLIVE=r.data;});
   sb.rpc("my_credit").then(r=>{if(!r.error){CRED=r.data;if(CRED.low&&TAB==="events"&&!CUR)render();}});
   render();
 }
@@ -90,12 +91,17 @@ function editor(ev){
    <div class="fld"><label for="f-venue" id="l-venue"></label><input id="f-venue" value="${esc(e.venue||"")}"></div>
    <div data-k="event" class="f2"><div class="fld"><label for="f-start">Starts *</label><input id="f-start" type="datetime-local" value="${K==="event"?local(e.starts_at):""}"></div>
    <div class="fld"><label for="f-end">Ends</label><input id="f-end" type="datetime-local" value="${K==="event"?local(e.ends_at):""}"></div></div>
-   <div data-k="trip" class="fld"><label for="f-deps">Departure times *</label><input id="f-deps" value="${esc((e.departures||[]).join(", "))}" placeholder="e.g. 06:00, 09:30, 14:00">
-     <span class="small muted">24-hour times, separated by commas. The same times run on every operating day.</span></div>
-   <div data-k="trip pass" class="fld"><label>${"Operating days"}</label><div class="daypick">${DAYS.map((d,i)=>`<label><input type="checkbox" class="rd" value="${i+1}" ${!e.run_days||!e.run_days.length||e.run_days.includes(i+1)?"checked":""}> ${d}</label>`).join("")}</div></div>
+   <div data-k="trip" class="fld"><label>Departures (timetable) *</label>
+     <div class="small muted">Add each departure on this route: the time it leaves, the days it runs, the bus, how many seats, where passengers board, and when it arrives.</div>
+     <div id="sched" style="display:grid;gap:10px"></div>
+     <button class="btn ghost sm" type="button" id="addDep" style="justify-self:start">+ Add departure</button></div>
+   <div data-k="pass" class="fld"><label>${"Operating days"}</label><div class="daypick">${DAYS.map((d,i)=>`<label><input type="checkbox" class="rd" value="${i+1}" ${!e.run_days||!e.run_days.length||e.run_days.includes(i+1)?"checked":""}> ${d}</label>`).join("")}</div></div>
    <div data-k="trip pass" class="f2"><div class="fld"><label for="f-from-d">Selling from *</label><input id="f-from-d" type="date" value="${K!=="event"?dOnly(e.starts_at):lusakaToday()}"></div>
      <div class="fld"><label for="f-to-d">Until (optional)</label><input id="f-to-d" type="date" value="${K!=="event"?dOnly(e.ends_at):""}"></div></div>
-   <div data-k="trip pass" class="f2"><div class="fld"><label for="f-seats" id="l-seats"></label><input id="f-seats" type="number" min="1" step="1" inputmode="numeric" value="${e.seats||""}"></div>
+   <div data-k="trip pass" class="fld"><label>Days with no ${"trips or entry"} (optional)</label>
+     <div class="row"><input id="f-cdate" type="date" style="max-width:200px"><button class="btn ghost sm" type="button" id="addCd">Add day</button></div>
+     <div class="daypick" id="cdList"></div><span class="small muted">For example public holidays or days the bus or venue is not running. Tickets can't be bought for these days.</span></div>
+   <div data-k="pass" class="f2"><div class="fld"><label for="f-seats" id="l-seats"></label><input id="f-seats" type="number" min="1" step="1" inputmode="numeric" value="${e.seats||""}"></div>
      <div class="fld" style="align-self:end" data-k="pass"><label class="row small" style="font-weight:600"><input type="checkbox" id="f-rid" style="width:auto" ${e.require_id?"checked":""}> Ask for NRC or passport number</label></div></div>
    <div data-k="trip" class="fld"><label>What do you need from each passenger?</label><div class="small muted">Full name and phone number are always included.</div>
      <div class="daypick">${PAX_FIELDS.map(([v,l])=>`<label><input type="checkbox" class="pf" value="${v}" ${(e.pax_fields||(e.id?[]:["id","next_of_kin"])).includes(v)?"checked":""}> ${l}</label>`).join("")}</div></div>
@@ -132,6 +138,25 @@ function editor(ev){
     $$("#types .tq").forEach(q=>q.hidden=K!=="event");opSync();}
   function opSync(){const bus=K==="trip"&&$("#f-cat").value==="Bus";$("#opBox").hidden=!bus;$("#f-op2").hidden=!(bus&&$("#f-op").value==="__other");}
   $("#f-cat").addEventListener("change",opSync);$("#f-op").onchange=()=>{opSync();if($("#f-op").value&&$("#f-op").value!=="__other"&&!$("#f-org").value.trim())$("#f-org").value=$("#f-op").value;};
+  const depRow=d=>`<div class="dep card" style="padding:12px;display:grid;gap:8px;box-shadow:none;border:1px solid var(--line)">
+      <div class="f2" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))"><div class="fld"><label>Leaves at *</label><input type="time" class="d-t" value="${esc(d.time||"")}"></div>
+      <div class="fld"><label>Arrives at</label><input type="time" class="d-a" value="${esc(d.arrive||"")}"></div>
+      <div class="fld"><label>Seats *</label><input type="number" class="d-s" min="1" max="200" inputmode="numeric" value="${esc(d.seats||"")}" placeholder="e.g. 60"></div></div>
+      <div class="f2"><div class="fld"><label>Bus</label><input class="d-b" maxlength="60" value="${esc(d.bus||"")}" placeholder="e.g. Coach 12 · BAH 1234"></div>
+      <div class="fld"><label>Boarding bay or gate</label><input class="d-y" maxlength="60" value="${esc(d.bay||"")}" placeholder="e.g. Bay 4"></div></div>
+      <div class="daypick">${DAYS.map((n,i)=>`<label><input type="checkbox" class="d-d" value="${i+1}" ${(d.days||[1,2,3,4,5,6,7]).map(Number).includes(i+1)?"checked":""}> ${n}</label>`).join("")}</div>
+      <div class="row"><button class="btn ghost sm" type="button" data-dcopy>Copy this departure</button><button class="btn bad sm" type="button" data-drm>Remove</button></div></div>`;
+  const S0=e.schedule&&e.schedule.length?e.schedule:(e.departures||[]).map(t=>({time:t,days:e.run_days&&e.run_days.length?e.run_days:[1,2,3,4,5,6,7],seats:e.seats}));
+  $("#sched").innerHTML=(S0.length?S0:[{}]).map(depRow).join("");
+  const readDep=r=>({time:r.querySelector(".d-t").value,arrive:r.querySelector(".d-a").value,seats:+r.querySelector(".d-s").value||0,bus:r.querySelector(".d-b").value.trim(),bay:r.querySelector(".d-y").value.trim(),days:$$(".d-d:checked",r).map(c=>+c.value)});
+  $("#addDep").onclick=()=>{const L=$$("#sched .dep");const last=L.length?readDep(L[L.length-1]):{};$("#sched").insertAdjacentHTML("beforeend",depRow({seats:last.seats,bay:last.bay,days:last.days}));};
+  $("#sched").addEventListener("click",x=>{const r=x.target.closest(".dep");if(!r)return;
+    if(x.target.closest("[data-drm]")){if($$("#sched .dep").length>1)r.remove();else toast("A route needs at least one departure");}
+    if(x.target.closest("[data-dcopy]")){r.insertAdjacentHTML("afterend",depRow({...readDep(r),time:""}));}});
+  let CD=[...(e.closed_dates||[])];
+  const drawCd=()=>{$("#cdList").innerHTML=CD.sort().map(d=>`<label>${esc(fmtDay(d))} <button type="button" data-cd="${d}" aria-label="Remove ${esc(fmtDay(d))}" style="border:0;background:none;cursor:pointer;font-weight:700">✕</button></label>`).join("");};drawCd();
+  $("#addCd").onclick=()=>{const v=$("#f-cdate").value;if(v&&!CD.includes(v)){CD.push(v);drawCd();}$("#f-cdate").value="";};
+  $("#cdList").onclick=x=>{const b=x.target.closest("[data-cd]");if(b){CD=CD.filter(d=>d!==b.dataset.cd);drawCd();}};
   app.querySelectorAll("input[name=kind]").forEach(r=>r.onchange=applyKind);applyKind();
   if(e.id){app.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed","false"));$("#cancelEdit").onclick=()=>{TAB="events";render();};}
   $("#addType").onclick=()=>{if($$("#types .typeRow").length>=8)return toast("Up to 8 ticket types");$("#types").insertAdjacentHTML("beforeend",typeRow({name:"",price:"",qty:""}));applyKind();};
@@ -143,12 +168,13 @@ function editor(ev){
   $("#evForm").onsubmit=async x=>{x.preventDefault();const m=$("#evMsg");m.textContent="";
     const iso=v=>v?new Date(v).toISOString():null,dayIso=(v,end)=>v?new Date(v+(end?"T23:59:00+02:00":"T00:00:00+02:00")).toISOString():null;
     const types=$$("#types .typeRow").map(r=>({id:r.dataset.id||null,name:r.querySelector(".tn").value.trim(),price:+r.querySelector(".tp").value||0,qty:K==="event"?(+r.querySelector(".tq").value||0):20000}));
-    const deps=K==="trip"?$("#f-deps").value.split(/[,;\s]+/).map(t=>t.trim().replace(".",":")).filter(Boolean).map(t=>/^\d:\d\d$/.test(t)?"0"+t:t):[];
+    const sched=K==="trip"?$$("#sched .dep").map(readDep):[],deps=sched.map(d=>d.time);
     const p={id:e.id||null,kind:K,title:$("#f-title").value.trim(),category:$("#f-cat").value,area:$("#f-area").value.trim(),venue:$("#f-venue").value.trim(),
       starts_at:K==="event"?iso($("#f-start").value):dayIso($("#f-from-d").value),ends_at:K==="event"?iso($("#f-end").value):dayIso($("#f-to-d").value,true),
       description:$("#f-desc").value.trim(),organiser_name:$("#f-org").value.trim(),organiser_phone:$("#f-ph").value.trim(),pay_details:$("#f-pay").value.trim(),
       refund_policy:$("#f-ref").value.trim(),not_church:$("#f-nc").checked,types,
-      route_from:$("#f-from").value.trim(),route_to:$("#f-to").value.trim(),departures:deps,run_days:$$(".rd:checked").map(c=>c.value),seats:$("#f-seats").value||null,require_id:K==="pass"&&$("#f-rid").checked,
+      route_from:$("#f-from").value.trim(),route_to:$("#f-to").value.trim(),departures:deps,schedule:K==="trip"?sched:null,closed_dates:K==="event"?[]:CD,
+      run_days:K==="trip"?[...new Set(sched.flatMap(d=>d.days))]:$$(".rd:checked").map(c=>c.value),seats:K==="trip"?Math.max(0,...sched.map(d=>d.seats)):($("#f-seats").value||null),require_id:K==="pass"&&$("#f-rid").checked,
       operator:K==="trip"&&$("#f-cat").value==="Bus"?($("#f-op").value==="__other"?$("#f-op2").value.trim():$("#f-op").value):null,
       pax_fields:K==="trip"?$$(".pf:checked").map(c=>c.value):[],stops:K==="trip"?$("#f-stops").value.split(/\n+/).map(x=>x.trim()).filter(Boolean):[]};
     if(p.operator===""||(K==="trip"&&$("#f-cat").value==="Bus"&&!p.operator))return m.textContent="Choose your bus company.";
@@ -158,8 +184,10 @@ function editor(ev){
     else{if(!p.starts_at)return m.textContent="Add the date you start selling from.";if(p.ends_at&&p.ends_at<p.starts_at)return m.textContent="The end date is before the start date.";
       if(!p.run_days.length)return m.textContent="Tick at least one operating day.";}
     if(K==="trip"){if(p.route_from.length<2||p.route_to.length<2)return m.textContent="Add where the trip starts and ends.";
-      if(!deps.length||deps.some(t=>!/^([01]\d|2[0-3]):[0-5]\d$/.test(t)))return m.textContent="Add departure times like 06:00, 14:30.";
-      if(!(+p.seats>=1))return m.textContent="Add how many seats each departure has.";}
+      for(const [i,d] of sched.entries()){const n="departure "+(i+1);
+        if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(d.time))return m.textContent="Add the time "+n+" leaves.";
+        if(!(d.seats>=1&&d.seats<=200))return m.textContent="Add the number of seats for "+n+" ("+d.time+").";
+        if(!d.days.length)return m.textContent="Tick the days "+n+" ("+d.time+") runs.";}}
     if(types.some(t=>!t.name||(K==="event"&&t.qty<1)))return m.textContent=K==="event"?"Give every ticket type a name and a number available.":"Give every ticket type a name.";
     if(p.organiser_name.length<2||p.organiser_phone.replace(/\D/g,"").length<9)return m.textContent="Add your name and phone.";
     if(types.some(t=>t.price>0)&&p.pay_details.length<8)return m.textContent="Add how customers should pay you.";
@@ -189,17 +217,25 @@ async function eventDetail(id){
      <div class="row" style="justify-content:space-between"><div><h2 style="font-size:1.35rem">${esc(e.title)}</h2><div class="small muted">${esc(subLine(e))} · ${esc(e.venue)}</div></div>${stPill(e.status)}</div>
      ${low()?`<p class="small" style="color:var(--bad);font-weight:600">Your ServiceLink credit is low. Top up so you can keep confirming paid orders.</p>`:""}
      ${e.status==="rejected"&&e.admin_note?`<p class="small"><b>ServiceLink's note:</b> ${esc(e.admin_note)}. Edit the event and save to send it again.</p>`:""}
-     ${e.status==="pending"?`<p class="small muted">ServiceLink is checking your event. You can share the link once it is live.</p>`:""}
+     ${e.status==="pending"?`<p class="small muted">ServiceLink is checking your listing. You can share the link once it is live.</p>`:""}
+     ${e.status==="approved"&&e.kind!=="event"&&!KLIVE[e.kind]?`<p class="small" style="background:#FFF4DB;color:#7A5409;padding:10px 12px;border-radius:10px"><b>Coming soon:</b> ${e.kind==="trip"?"Bus & travel":"Passes"} tickets are not open to the public yet. You can open your page and test a booking, but customers can't see it until ServiceLink switches ${e.kind==="trip"?"bus tickets":"passes"} on.</p>`:""}
      <div class="stats"><div class="stat"><b>${(e.kind||"event")==="event"?e.stats.sold+"/"+e.stats.capacity:e.stats.sold}</b><span>tickets confirmed</span></div><div class="stat"><b>${e.stats.checked_in}</b><span>checked in</span></div>
        <div class="stat"><b>${kw(e.stats.sales).replace("Free","K0")}</b><span>ticket sales</span></div><div class="stat"><b>${kw(e.stats.fees).replace("Free","K0")}</b><span>ServiceLink fee (5%, from credit)</span></div></div>
      <div class="row">${e.status==="approved"?`<button class="btn gold sm" id="shareEv">${(e.kind||"event")==="event"?"Share event link":"Share link"}</button><a class="btn ghost sm" href="${evLink(e)}" target="_blank" rel="noopener">View public page</a>${e.kind==="trip"?`<button class="btn sm" id="openBoard">Conductor check</button>`:`<button class="btn sm" id="openScan">Scan tickets at the door</button>`}`:""}
-       <button class="btn ghost sm" id="editEv">Edit</button>${["approved","pending"].includes(e.status)?`<button class="btn bad sm" id="cancelEv">${(e.kind||"event")==="event"?"Cancel event":"Stop selling"}</button>`:""}</div>
+       <button class="btn ghost sm" id="editEv">Edit</button>${e.kind==="trip"?`<button class="btn ghost sm" id="retEv">Make the return trip</button>`:""}<button class="btn ghost sm" id="copyEv">Copy as new listing</button>${["approved","pending"].includes(e.status)?`<button class="btn bad sm" id="cancelEv">${(e.kind||"event")==="event"?"Cancel event":"Stop selling"}</button>`:""}</div>
    </div>
    <div id="scanBox"></div>
    <div class="card" style="display:grid;gap:10px"><h3>Orders</h3><div id="orders"><p class="muted">Loading…</p></div></div></div>`;
   const s=$("#shareEv");if(s)s.onclick=async()=>{const u=evLink(e),t=`🎟️ ${e.title}\n${subLine(e)}\n${e.venue}\n\nGet your tickets here: ${u}`;
     try{if(navigator.share){await navigator.share({title:e.title,text:t});return;}}catch(x){return;}window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");};
   $("#editEv").onclick=()=>editor(e);
+  const dup=ret=>{const c=JSON.parse(JSON.stringify(e));delete c.id;delete c.stats;delete c.slug;delete c.status;delete c.admin_note;c.cover_url=null;
+    c.types=(c.types||[]).map(t=>({name:t.name,price:t.price,qty:t.qty||""}));
+    if(ret){c.route_from=e.route_to;c.route_to=e.route_from;c.stops=(e.stops||[]).slice().reverse();c.title=`${e.route_to} – ${e.route_from}`+(e.operator?"":"");c.venue="";
+      c.schedule=(e.schedule||[]).map(d=>({...d,time:"",arrive:"",bay:""}));}
+    else c.title=e.title+" (copy)";
+    TAB="new";editor(c);toast(ret?"Return trip ready. Add the boarding point and departure times, then submit.":"Copy ready. Make your changes, then submit.");};
+  const rt=$("#retEv");if(rt)rt.onclick=()=>dup(true);$("#copyEv").onclick=()=>dup(false);
   const c=$("#cancelEv");if(c)c.onclick=async()=>{if(!confirm("Cancel this event? Ticket holders will see that it is cancelled. You are responsible for any refunds."))return;
     const {error}=await sb.rpc("set_event_status",{p_event:e.id,p_status:"cancelled"});if(error)return toast(errText(error));toast("Event cancelled");EVS=[];render();};
   const sc=$("#openScan");if(sc)sc.onclick=()=>scanner(e);

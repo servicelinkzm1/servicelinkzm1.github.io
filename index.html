@@ -3165,6 +3165,14 @@ async function renderAdminEvents(){
   const {data,error}=await sb.rpc("admin_events");
   if(error){L.innerHTML=`<div class="dash-card"><p class="form-msg">${/function|does not exist|schema cache/i.test(error.message||"")?"Event tickets are being switched on. Run servicelink_event_tickets.sql in Supabase first.":esc(friendlyErr(error))}</p></div>`;return;}
   const E=data.events||[],F=data.fees||[],P=data.payments||[];
+  sb.rpc("ticket_kinds_live").then(({data:kl,error:ke})=>{if(ke||!kl)return;const box=document.createElement("div");box.className="dash-card";
+    box.innerHTML=`<h2>Bus & travel and Passes</h2><p class="hint">While switched off, the public sees <b>Coming soon</b>. Bus companies and venues can still set up their listings, and they and you can open and test them.</p>
+      <div style="display:grid;gap:10px">${[["trip","Bus & travel tickets"],["pass","Passes & entry tickets"]].map(([k,l])=>`<label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" data-klive="${k}" ${kl[k]?"checked":""} style="width:auto"> ${l}: <span>${kl[k]?"Open to the public":"Coming soon"}</span></label>`).join("")}</div>`;
+    L.prepend(box);
+    box.onchange=async x=>{const c=x.target.closest("[data-klive]");if(!c)return;
+      if(c.checked&&!confirm("Open "+(c.dataset.klive==="trip"?"Bus & travel":"Passes")+" tickets to the public? Only do this once a company is signed up and its listing is approved."))return c.checked=false;
+      const {error}=await sb.rpc("admin_set_ticket_live",{p_kind:c.dataset.klive,p_on:c.checked});if(error){toast(friendlyErr(error));c.checked=!c.checked;return;}
+      c.nextElementSibling.textContent=c.checked?"Open to the public":"Coming soon";toast("Saved");};},()=>{});
   const SP={pending:`<span class="pill b-bad">Needs approval</span>`,approved:`<span class="pill">Live</span>`,rejected:`<span class="pill">Rejected</span>`,cancelled:`<span class="pill">Cancelled</span>`};
   const when=d=>new Date(d).toLocaleString("en-GB",{timeZone:"Africa/Lusaka",dateStyle:"medium",timeStyle:"short"});
   L.innerHTML=`<div class="dash-card"><h2>Events (${E.length})</h2><p class="hint">Check each new event before it goes live. Church and religious events are not allowed. <a href="/events/" target="_blank" rel="noopener">Open the public events page</a></p>
