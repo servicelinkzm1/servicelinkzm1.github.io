@@ -340,6 +340,37 @@ p{margin:0}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.gal img,.gal-item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
 .gal-item{display:grid;gap:6px}.gal a{display:block}
 .biz.prem{border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(217,169,46,.12)}
+.crown{width:1em;height:1em;flex:none;vertical-align:-.12em}
+.ebadge{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:linear-gradient(135deg,#1a1408,#000);color:#F3D98F;border:1px solid #C9A227}
+.ebadge.big{font-size:.78rem;padding:7px 14px;justify-self:start}
+.biz.elite{background:linear-gradient(160deg,#16120a 0%,#0a0a0a 60%);color:#f4ecd8;border:1.5px solid #C9A227;box-shadow:0 18px 40px rgba(0,0,0,.28),inset 0 0 0 1px rgba(243,217,143,.15);overflow:hidden}
+.biz.elite h3{color:#F3D98F;font-family:var(--f-accent),Georgia,serif}
+.biz.elite p,.biz.elite .where,.biz.elite .small{color:#d8ccb0}
+.biz.elite .biz-more{color:#F3D98F}
+.biz.elite .catbadge{background:rgba(255,255,255,.08);color:#efe3c4;border-color:rgba(243,217,143,.25)}
+.biz-cover{height:120px;margin:-18px -18px 2px;background:#111 center/cover no-repeat;border-bottom:1px solid #C9A227}
+.elite-sec{background:radial-gradient(ellipse at 20% 0%,#1d1708 0%,#0a0a0a 55%,#000 100%);color:#efe3c4}
+.elite-sec .h2{color:#fff}.elite-sec .h2 .serif{color:#F3D98F}.elite-sec .sub{color:#cfc3a6}
+.elite-eye{color:#F3D98F!important}
+.ehero{position:relative;background:#0a0a0a var(--cov,linear-gradient(135deg,#1d1708,#000)) center/cover no-repeat;color:#fff;overflow:hidden;border-bottom:3px solid #C9A227}
+.ehero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.72) 55%,rgba(0,0,0,.92) 100%)}
+.ehero .wrap{position:relative;padding-block:56px 52px;display:grid;gap:22px}
+.ehero .back{color:#F3D98F}
+.ehero-in{display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap}
+.ehero .ph-av{border:3px solid #C9A227;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.ehero h1{font-family:var(--f-accent),Georgia,serif;font-size:clamp(2.4rem,7vw,4.8rem);line-height:.98;color:#F3D98F;letter-spacing:-.01em;overflow-wrap:anywhere;font-weight:700}
+.ehero-sub{color:#efe3c4;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase}
+.ehero-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.btn-ghost-w{border:1.5px solid rgba(243,217,143,.6);color:#F3D98F;background:rgba(0,0,0,.25)}
+.btn-ghost-w:hover{background:rgba(243,217,143,.12)}
+.elite-page .sec{background:linear-gradient(180deg,#f8f3e6,#fbf9f3)}
+.elite-page .prof-card{border:1px solid #e3cf95;box-shadow:0 10px 30px rgba(120,90,20,.08)}
+.elite-page .prof-card h2{font-family:var(--f-accent),Georgia,serif;color:#3a2c08}
+.estory{background:linear-gradient(160deg,#16120a,#0a0a0a)!important;color:#efe3c4;border-color:#C9A227!important}
+.estory .ebadge{justify-self:start}.estory p{font-size:1.06rem;line-height:1.75;color:#efe3c4!important}
+.elite-gal .gal{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.elite-dash{border:1.5px solid #C9A227;background:linear-gradient(160deg,#fffaf0,#f8efd8)}
+.ecov-prev{height:150px;border-radius:14px;background:#111 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#cfc3a6;border:1px solid #C9A227}
 .pbadge{display:inline-flex;align-items:center;font-size:.7rem;font-weight:700;border-radius:999px;padding:3px 9px;background:linear-gradient(135deg,#F3D98F,#D9A92E);color:var(--navy-900)}
 .legal{max-width:760px;display:grid;gap:14px}.legal h2{font-size:1.35rem;margin-top:14px}.legal p,.legal li{line-height:1.65}.legal ul{padding-left:20px;display:grid;gap:6px;margin:0}
 .pkg-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.pkg{border:1px solid #F0DCA0;background:linear-gradient(180deg,#FFFBF0,#fff);border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start}.pkg b{font-size:1.05rem}.pkg-price{font-weight:800;color:#94690C}.pkg ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:.92rem}.pkg .btn{justify-self:start;margin-top:4px}
@@ -831,6 +862,13 @@ body.tray-on .leo-tip{display:none!important}
         <p class="sub">Services, shops, food and products from across Zambia. Tap a category to browse. More categories are added as businesses join.</p>
       </div>
       <div class="sectors" id="sectorCards"></div>
+    </div>
+  </section>
+
+  <section class="sec elite-sec" id="eliteSec" hidden>
+    <div class="wrap">
+      <div class="list-head"><div class="sec-head" style="margin:0"><span class="eyebrow elite-eye">ServiceLink Elite</span><h2 class="h2">Zambia's most celebrated names, <span class="serif">one tap away.</span></h2><p class="sub">An invitation-only collection of the country's best-known businesses and artists. Book them online, just like anyone else.</p></div></div>
+      <div class="biz-grid" id="eliteList"></div>
     </div>
   </section>
 
@@ -1822,14 +1860,15 @@ let pendingBook=false;
 document.addEventListener("click",e=>{if(e.target.closest("[data-gobook]"))pendingBook=true;
   const pk=e.target.closest("[data-pkgbook]");if(pk){const sel=$("#bk-svc");if(sel){sel.value=pk.dataset.pkgbook;}const c=$("#bookCard");if(c)c.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});}
   if(e.target.closest("[data-scrollbook]")){const c=$("#bookCard");if(c)c.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});}});
+const CROWN=`<svg class="crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z" fill="currentColor"/></svg>`;
 function bizCard(b){
   const w=waNum(b.wa), t=waNum(b.phone||b.wa);
-  return `<article class="biz spot${b.premium?" prem":""}" data-tilt>
+  return `<article class="biz spot${b.elite?" elite":b.premium?" prem":""}" data-tilt>${b.elite&&b.cover?`<div class="biz-cover" style="background-image:url('${esc(b.cover)}')"></div>`:""}
    <div class="biz-top">${avatar(b,"biz-av")}<div><h3>${esc(b.name)}</h3><span class="where">${icon("i-pin")} ${esc(b.area||"Zambia")}${NEAR&&b._km!=null?`<span class="dist">about ${b._km<1?"1":Math.round(b._km)} km</span>`:""}</span></div></div>
-   <div class="badges">${b.premium?`<span class="pbadge">Premium</span>`:b.featured?`<span class="fbadge">Featured</span>`:""}${FOUND.has(b.id)?`<span class="fdbadge">Founding Partner</span>`:""}${b.verified?`<span class="vbadge"><img class="seal" src="${BADGE_SM}" alt="">ServiceLink Verified</span>`:""}${catBadges(b)}</div>
+   <div class="badges">${b.elite?`<span class="ebadge">${CROWN} ServiceLink Elite</span>`:b.premium?`<span class="pbadge">Premium</span>`:b.featured?`<span class="fbadge">Featured</span>`:""}${FOUND.has(b.id)?`<span class="fdbadge">Founding Partner</span>`:""}${b.verified?`<span class="vbadge"><img class="seal" src="${BADGE_SM}" alt="">ServiceLink Verified</span>`:""}${catBadges(b)}</div>
    ${ratingLine(b)}
    ${b.about||b.services?`<p>${esc(b.about||b.services)}</p>`:""}
-   <div class="biz-acts">${(b.svcList||[]).length?`<a class="btn btn-gold biz-book" href="#biz-${b.slug}" data-gobook>${icon("i-check")} Book online</a>`:""}${w?`<a class="btn btn-wa" href="https://wa.me/${w}?text=${encodeURIComponent(bizMsg(b))}" target="_blank" rel="noopener" data-tap="whatsapp" data-bid="${esc(b.id)}">${icon("i-wa")} WhatsApp</a>`:""}${t?`<a class="btn btn-navy" href="tel:+${t}" data-tap="call" data-bid="${esc(b.id)}">${icon("i-phone")} Call</a>`:""}</div>
+   <div class="biz-acts">${(b.svcList||[]).length?`<a class="btn btn-gold biz-book" href="#biz-${b.slug}" data-gobook>${icon("i-check")} ${b.elite?"VIP booking":"Book online"}</a>`:""}${w?`<a class="btn btn-wa" href="https://wa.me/${w}?text=${encodeURIComponent(bizMsg(b))}" target="_blank" rel="noopener" data-tap="whatsapp" data-bid="${esc(b.id)}">${icon("i-wa")} WhatsApp</a>`:""}${t?`<a class="btn btn-navy" href="tel:+${t}" data-tap="call" data-bid="${esc(b.id)}">${icon("i-phone")} Call</a>`:""}</div>
    <a class="biz-more" href="#biz-${b.slug}">View business page ${icon("i-arrow")}</a></article>`;
 }
 /* approximate centre of each area, for "Near me" (km distances are rough) */
@@ -1859,6 +1898,7 @@ function renderBiz(){
   let list=all.filter(b=>(curSector==="all"||(b.sectors||[b.sector]).includes(curSector))&&(!curCat||(b.cats||[b.cat]).some(c=>c.toLowerCase()===curCat.toLowerCase()))&&bizMatches(b,q)&&areaOk(b));
   all.forEach(b=>{const g=NEAR&&areaGeo(b.area);b._km=g?kmTo(NEAR,g):null;});
   if(NEAR)list=list.slice().sort((x,y)=>(x._km==null?1e9:x._km)-(y._km==null?1e9:y._km));
+  list=list.slice().sort((x,y)=>(!!y.elite-!!x.elite));
   $("#bizCount").textContent=list.length?(list.length+(list.length===1?" business":" businesses")+(curCat?" · "+curCat:"")+($("#areaFilter").value?" in "+$("#areaFilter").value:"")+(NEAR?" · closest first":"")):"Listed businesses";
   if(list.length){el.innerHTML=list.map(bizCard).join("");if(HAS_G&&!RM)gsap.from("#bizList .biz",{y:18,opacity:0,duration:.5,stagger:.04,ease:"power2.out",clearProps:"opacity,transform"});return;}
   const what=[curCat||(q?"“"+$("#catFilter").value.trim()+"”":""),$("#areaFilter").value?"in "+$("#areaFilter").value:""].filter(Boolean).join(" ");
@@ -1891,27 +1931,39 @@ function renderProfile(){
   }
   const w=waNum(b.wa), t=waNum(b.phone||b.wa), link=SITE_URL+"/#biz-"+b.slug;
   const social=b.social?(/^https?:\/\//i.test(b.social)?`<a class="link" href="${esc(b.social)}" target="_blank" rel="noopener">${esc(b.social.replace(/^https?:\/\/(www\.)?/i,"").slice(0,48))}</a>`:esc(b.social)):"";
-  box.innerHTML=`<div class="phead"><div class="phead-orb"></div><div class="wrap">
+  const ig=b.elite?socialUrl(b.ig,"ig"):"",tt=b.elite?socialUrl(b.tt,"tt"):"";
+  box.classList.toggle("elite-page",!!b.elite);
+  const hero=b.elite?`<div class="ehero"${b.cover?` style="--cov:url('${esc(b.cover)}')"`:""}><div class="ehero-shade"></div><div class="wrap">
+    <a class="back" href="#find">${icon("i-arrow")} All businesses</a>
+    <div class="ehero-in">${avatar(b,"ph-av")}<div style="display:grid;gap:12px;min-width:0">
+      <span class="ebadge big">${CROWN} ServiceLink Elite</span>
+      <h1>${esc(b.name)}</h1>
+      <p class="ehero-sub">${esc(b.cat)}${b.area?" · "+esc(b.area):""}</p>
+      <div class="badges">${FOUND.has(b.id)?`<span class="fdbadge">Founding Partner</span>`:""}${b.verified?`<span class="vbadge"><img class="seal" src="${BADGE_SM}" alt="">ServiceLink Verified</span>`:""}</div>${ratingLine(b)}
+      <div class="ehero-acts">${(b.svcList||[]).length&&sb?`<button class="btn btn-gold" type="button" data-scrollbook>${CROWN} Request a VIP appointment</button>`:""}${w?`<a class="btn btn-ghost-w" href="https://wa.me/${w}?text=${encodeURIComponent(bizMsg(b))}" target="_blank" rel="noopener" data-tap="whatsapp" data-bid="${esc(b.id)}">${icon("i-wa")} WhatsApp</a>`:""}${ig?`<a class="btn btn-ghost-w" href="${esc(ig)}" target="_blank" rel="noopener">Instagram</a>`:""}${tt?`<a class="btn btn-ghost-w" href="${esc(tt)}" target="_blank" rel="noopener">TikTok</a>`:""}</div>
+    </div></div></div></div>`:"";
+  box.innerHTML=hero+(b.elite?"":`<div class="phead"><div class="phead-orb"></div><div class="wrap">
     <a class="back" href="#find">${icon("i-arrow")} All businesses</a>
     <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${avatar(b,"ph-av")}${b.verified?`<img src="${BADGE_SM}" alt="ServiceLink approved service provider badge" style="width:84px;height:84px">`:""}
     <div style="display:grid;gap:10px;min-width:0"><h1 style="font-size:clamp(2.2rem,6vw,4.2rem);overflow-wrap:anywhere">${esc(b.name)}</h1>
     <div class="badges">${b.premium?`<span class="pbadge">Premium</span>`:""}${FOUND.has(b.id)?`<span class="fdbadge">Founding Partner</span>`:""}${b.verified?`<span class="vbadge"><img class="seal" src="${BADGE_SM}" alt="">ServiceLink Verified</span>`:""}${catBadges(b)}<span class="catbadge">${icon("i-pin")} ${esc(b.area||"Zambia")}</span></div>${ratingLine(b)}</div></div>
-  </div></div>
+  </div></div>`)+`
   <div class="sec" style="padding-top:36px"><div class="wrap prof">
     <div style="display:grid;gap:16px">
+      ${b.elite&&(b.story||b.about)?`<div class="prof-card estory"><span class="ebadge">${CROWN} Our story</span><p class="pre">${esc(b.story||b.about)}</p></div>`:""}
       ${bookingCardHTML(b)}
-      ${b.about?`<div class="prof-card"><h2>About</h2><p class="pre">${esc(b.about)}</p></div>`:""}
+      ${b.about&&!(b.elite&&!b.story)?`<div class="prof-card"><h2>About</h2><p class="pre">${esc(b.about)}</p></div>`:""}
       ${(b.svcList||[]).some(s=>s.is_package)?`<div class="prof-card"><h2>Packages</h2><div class="pkg-grid">${b.svcList.filter(s=>s.is_package).map(s=>`<div class="pkg"><b>${esc(s.name)}</b><span class="pkg-price">${s.price_from!=null?"From "+kw(s.price_from):"Ask for price"}</span>${s.description?`<span class="small">${esc(s.description)}</span>`:""}${s.includes?`<ul>${String(s.includes).split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${sb?`<button class="btn btn-gold" type="button" data-pkgbook="${esc(s.id)}">${icon("i-check")} Book this package</button>`:""}</div>`).join("")}</div></div>`:""}
       ${(b.svcList||[]).some(s=>!s.is_package)?`<div class="prof-card"><h2>Services and prices</h2><div class="svc-list-pub">${b.svcList.filter(s=>!s.is_package).map(s=>`<div><span><b>${esc(s.name)}</b>${s.description?`<small>${esc(s.description)}</small>`:""}</span><b style="white-space:nowrap">${s.price_from!=null?"From "+kw(s.price_from):"Ask for price"}</b></div>`).join("")}</div></div>`:""}
       ${(b.hoursList||[]).length?`<div class="prof-card"><h2>Working hours</h2><div class="svc-list-pub">${b.hoursList.map(h=>`<div><span>${DAYS[h.weekday]}</span><b>${h.closed?"Closed":String(h.opens).slice(0,5)+" – "+String(h.closes).slice(0,5)}</b></div>`).join("")}</div></div>`:""}
-      ${(b.premium||b.featured)?`<div class="prof-card" hidden><h2>Photos</h2><div class="gal" id="pubGallery"></div></div>`:""}
+      ${(b.premium||b.featured||b.elite)?`<div class="prof-card${b.elite?" elite-gal":""}" hidden><h2>${b.elite?"Portfolio":"Photos"}</h2><div class="gal" id="pubGallery"></div></div>`:""}
       <div class="prof-card" id="pubPartners" hidden><h2>Recommended by ${esc(b.name)}</h2><p class="small">Businesses ${esc(b.name)} works with and trusts.</p><div class="partner-grid"></div></div>
       <div class="prof-card"><h2>Reviews</h2>${b.ratingCount?`<p>${ratingLine(b)}</p>`:""}<div id="pubReviews"><p class="hint">Loading reviews…</p></div></div>
-      ${social?`<div class="prof-card"><h2>Find them online</h2><div class="numrow" style="border:0;padding:0"><span>Social page</span>${social}</div></div>`:""}
+      ${social||ig||tt?`<div class="prof-card"><h2>Find them online</h2>${ig?`<div class="numrow" style="border:0;padding:0"><span>Instagram</span><a class="link" href="${esc(ig)}" target="_blank" rel="noopener">${esc(socialHandle(b.ig))}</a></div>`:""}${tt?`<div class="numrow" style="border:0;padding:0"><span>TikTok</span><a class="link" href="${esc(tt)}" target="_blank" rel="noopener">${esc(socialHandle(b.tt))}</a></div>`:""}${social?`<div class="numrow" style="border:0;padding:0"><span>Social page</span>${social}</div>`:""}</div>`:""}
     </div>
     <aside class="prof-card contact-card">
       <h2>Contact ${esc(b.name)}</h2>
-      ${(b.svcList||[]).length&&sb?`<button class="btn btn-gold" type="button" data-scrollbook>${icon("i-check")} Book online</button><p class="small">Booking online gives you a booking reference, an email confirmation, and lets you leave a review after the job. Or contact them directly:</p>`:`<p class="small">You are contacting the business directly. Agree the price and details with them.</p>`}
+      ${(b.svcList||[]).length&&sb?`<button class="btn btn-gold" type="button" data-scrollbook>${b.elite?CROWN+" Request a VIP appointment":icon("i-check")+" Book online"}</button><p class="small">Booking online gives you a booking reference, an email confirmation, and lets you leave a review after the job. Or contact them directly:</p>`:`<p class="small">You are contacting the business directly. Agree the price and details with them.</p>`}
       ${w?`<a class="btn btn-wa" href="https://wa.me/${w}?text=${encodeURIComponent(bizMsg(b))}" target="_blank" rel="noopener" data-tap="whatsapp" data-bid="${esc(b.id)}">${icon("i-wa")} WhatsApp ${esc(b.name)}</a>`:""}
       ${t?`<a class="btn btn-navy" href="tel:+${t}" data-tap="call" data-bid="${esc(b.id)}">${icon("i-phone")} Call ${esc(prettyNum(b.phone||b.wa))}</a>`:""}
       ${b.email?`<a class="btn btn-ghost" href="mailto:${esc(b.email)}">${icon("i-mail")} Email</a>`:""}
@@ -2295,7 +2347,8 @@ async function renderDashboard(){
 
   <div class="dash-card"><h2>Your reviews</h2><div id="bizRv"><p class="hint">Loading…</p></div></div>
 
-  <div class="dash-card"><h2>Photo gallery <span class="pill" style="vertical-align:middle">Standard &amp; Premium</span></h2><div id="galBox" style="display:grid;gap:12px"><p class="hint">Loading…</p></div></div>
+  ${b.elite?`<div class="dash-card elite-dash"><h2>${CROWN} Your Elite page</h2><p class="hint">You are part of <b>ServiceLink Elite</b>, our invitation-only collection of Zambia's best-known names. Your page has a luxury design, a cover photo, your story, a portfolio of up to 20 photos, and the top spot in search.</p><div id="eliteBox" style="display:grid;gap:12px"></div></div>`:""}
+  <div class="dash-card"><h2>${b.elite?"Portfolio gallery":"Photo gallery"} <span class="pill" style="vertical-align:middle">${b.elite?"Elite · 20 photos":"Standard &amp; Premium"}</span></h2><div id="galBox" style="display:grid;gap:12px"><p class="hint">Loading…</p></div></div>
 
   <div class="dash-card"><h2>Business details</h2>
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${avatar(b,"ph-av")}<div style="display:grid;gap:8px;flex:1;min-width:200px">
@@ -2349,7 +2402,7 @@ async function renderDashboard(){
       <button class="btn btn-ghost" type="submit" style="justify-self:start">Add closed day</button>
     </form>
   </div>`;
-  loadBizBookings(b);loadClosures(b);loadPromote(b);if(b.status==="approved")loadPartners(b);wireDeposit(b);wireCancel(b);loadGallery(b);loadBizReviews(b);loadBizOrders(b);loadBizProducts(b);loadCommission(b);loadCredit(b);loadValue(b);
+  loadBizBookings(b);loadClosures(b);loadPromote(b);if(b.status==="approved")loadPartners(b);wireDeposit(b);wireCancel(b);loadGallery(b);if(b.elite)wireElite(b);loadBizReviews(b);loadBizOrders(b);loadBizProducts(b);loadCommission(b);loadCredit(b);loadValue(b);
   {const pf=$("#payDetForm");if(pf)pf.onsubmit=async e=>{e.preventDefault();const t=$("#pd-text").value.trim();const btn=pf.querySelector("button");busyBtn(btn,true,"Saving…");
     const {error}=await sb.from("businesses").update({pay_details:t||null}).eq("id",b.id);busyBtn(btn,false);if(error){toast(friendlyErr(error));return;}myBiz.pay_details=t||null;toast("Payment details saved");};}
   recheckPending().then(p=>{if(p)sb.from("businesses").select("*").eq("id",b.id).maybeSingle().then(({data})=>{if(data){myBiz=data;renderDashboard();}});});
@@ -2444,7 +2497,7 @@ async function renderAdmin(){
       <div class="adm-acts">
         ${x.status!=="approved"?`<button class="btn btn-gold" type="button" data-act="approve">${icon("i-check")} Approve</button>`:""}
         ${x.status==="pending"?`<button class="btn btn-ghost" type="button" data-act="reject">Not approve</button>`:""}
-        ${x.status==="approved"?`<button class="btn btn-ghost" type="button" data-act="verify">${x.verified?"Remove verified":"Mark verified"}</button><button class="btn btn-ghost" type="button" data-act="${feat?"unfeature":"feature"}">${feat?"Remove Standard":"Give Standard 30 days"}</button><button class="btn btn-ghost" type="button" data-act="plan">${x.plan==="premium"?"Remove Premium":"Give Premium"}</button><button class="btn btn-ghost" type="button" data-act="founding">${x.founding?"Remove Founding Partner":"Make Founding Partner"}</button><a class="btn btn-ghost" href="#biz-${esc(x.slug)}">View page</a><button class="btn btn-ghost" type="button" data-act="cert">Certificate</button><button class="btn btn-ghost" type="button" data-act="wpack">Welcome pack</button><button class="btn btn-ghost" type="button" data-act="suspend">Suspend</button>`:""}
+        ${x.status==="approved"?`<button class="btn btn-ghost" type="button" data-act="verify">${x.verified?"Remove verified":"Mark verified"}</button><button class="btn btn-ghost" type="button" data-act="${feat?"unfeature":"feature"}">${feat?"Remove Standard":"Give Standard 30 days"}</button><button class="btn btn-ghost" type="button" data-act="plan">${x.plan==="premium"?"Remove Premium":"Give Premium"}</button><button class="btn btn-ghost" type="button" data-act="founding">${x.founding?"Remove Founding Partner":"Make Founding Partner"}</button><button class="btn ${x.elite?"btn-ghost":"btn-navy"}" type="button" data-act="elite">${x.elite?"Remove from Elite":"♛ Make Elite"}</button><a class="btn btn-ghost" href="#biz-${esc(x.slug)}">View page</a><button class="btn btn-ghost" type="button" data-act="cert">Certificate</button><button class="btn btn-ghost" type="button" data-act="wpack">Welcome pack</button><button class="btn btn-ghost" type="button" data-act="suspend">Suspend</button>`:""}
         ${w?`<a class="btn btn-wa" href="https://wa.me/${w}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp</a>`:""}
       </div>
       <div class="reject-box" hidden><div class="fld"><label>Reason (the business will see this)</label><input data-note maxlength="200" placeholder="e.g. Please add a working phone number"></div><div class="adm-acts"><button class="btn btn-navy" type="button" data-act="reject-go">Confirm</button><button class="btn btn-ghost" type="button" data-act="reject-cancel">Cancel</button></div></div>
@@ -2455,6 +2508,7 @@ async function renderAdmin(){
     if(act==="reject-cancel"){row.querySelector(".reject-box").hidden=true;return;}
     if(act==="cert"){downloadCertificate(x,a);return;}
     if(act==="wpack"){downloadWelcomePack(x,(x.owner&&x.owner.full_name)||"",a);return;}
+    if(act==="elite"){busyBtn(a,true,"Saving…");const {error}=await sb.rpc("admin_set_elite",{p_business:id,p_on:!x.elite});busyBtn(a,false);if(error){toast(/admin_set_elite|schema cache/i.test(error.message||"")?"Run servicelink_elite.sql in Supabase first.":friendlyErr(error));return;}toast(x.elite?"Removed from ServiceLink Elite":"Now part of ServiceLink Elite");loadListings();renderAdmin();return;}
     if(act==="founding"){busyBtn(a,true,"Saving…");const {error}=await sb.rpc("admin_set_founding",{p_business:id,p_on:!x.founding});busyBtn(a,false);if(error){toast(friendlyErr(error));return;}toast(x.founding?"Founding Partner removed":"Marked as Founding Partner");loadFounding();renderAdmin();return;}
     const p={p_business:id};
     if(act==="approve")p.p_status="approved";
@@ -2489,6 +2543,13 @@ function renderTrusted(){const w=$("#trustedWrap"),t=$("#trusted");if(!w||!t)ret
   const ls=(LISTINGS||[]).filter(x=>x.logo&&(x.premium||x.verified||FOUND.has(x.id))).sort((a,b)=>(FOUND.has(b.id)-FOUND.has(a.id))||(b.premium-a.premium)).slice(0,10);
   w.hidden=ls.length<3;t.innerHTML=ls.map(x=>`<a href="#biz-${esc(x.slug)}">${avatar(x,"biz-av")}${esc(x.name)}</a>`).join("");}
 function loadFounding(){if(!sb)return;sb.from("businesses").select("id").eq("founding",true).then(({data,error})=>{if(error||!data||!data.length)return;FOUND=new Set(data.map(x=>x.id));renderBiz();renderRecent();if(currentView==="biz")renderProfile();if(currentView==="join")renderTrusted();},()=>{});}
+let ELITE_READY=false;
+function loadElite(){if(!sb)return;sb.from("businesses").select("id,elite,cover_url,elite_story,instagram,tiktok").eq("elite",true).eq("status","approved").then(({data,error})=>{if(error||!data)return;
+  const m=new Map(data.filter(x=>x.elite).map(x=>[x.id,x]));(LISTINGS||[]).forEach(b=>{const x=m.get(b.id);b.elite=!!x;if(x){b.cover=x.cover_url||"";b.story=x.elite_story||"";b.ig=x.instagram||"";b.tt=x.tiktok||"";}});
+  if(LISTINGS)LISTINGS.sort((a,b)=>(!!b.elite-!!a.elite));ELITE_READY=true;renderBiz();renderRecent();renderElite();if(currentView==="biz")renderProfile();},()=>{});}
+function renderElite(){const sec=$("#eliteSec");if(!sec)return;const ls=(LISTINGS||[]).filter(b=>b.elite);sec.hidden=!ls.length;if(ls.length)$("#eliteList").innerHTML=ls.slice(0,9).map(bizCard).join("");}
+function socialUrl(v,site){v=String(v||"").trim();if(!v)return "";if(/^https?:\/\//i.test(v))return v;v=v.replace(/^@/,"").replace(/^(www\.)?(instagram|tiktok)\.com\/@?/i,"").replace(/[^A-Za-z0-9._]/g,"");return v?(site==="ig"?"https://www.instagram.com/"+v:"https://www.tiktok.com/@"+v):"";}
+function socialHandle(v){const u=String(v||"").trim();const m=u.match(/(?:instagram|tiktok)\.com\/@?([A-Za-z0-9._]+)/i);return "@"+(m?m[1]:u.replace(/^@/,"").replace(/^https?:\/\/\S*\//,""));}
 function loadListings(){
   if(!sb){LISTINGS=[];LOAD_STATE="error";renderBiz();renderRecent();if(currentView==="biz")renderProfile();return;}
   const BCOLS=x=>`id,name,slug,category,extra_categories,area,phone,whatsapp,email,about,social,travel_terms,logo_url,verified,featured_until,plan,premium_until,rating_avg,rating_count,created_at,services(id,name,price_from,duration_minutes,description,active,sort${x?",is_package,includes":""}),business_hours(weekday,opens,closes,closed)`;
@@ -2496,7 +2557,7 @@ function loadListings(){
   qx(true).then(r=>r.error&&/is_package|includes/i.test(r.error.message||"")?qx(false):r)
     .then(({data,error})=>{if(error)throw error;LISTINGS=(data||[]).map(toListing).sort((a,b)=>(b.premium-a.premium)||(b.featured-a.featured)||(b.verified-a.verified));LOAD_STATE="ready";})
     .catch(()=>{LISTINGS=LISTINGS||[];LOAD_STATE="error";})
-    .finally(()=>{renderBiz();renderRecent();if(currentView==="biz")renderProfile();renderTrusted();loadFounding();if(window.ScrollTrigger)ScrollTrigger.refresh();});
+    .finally(()=>{renderBiz();renderRecent();if(currentView==="biz")renderProfile();renderTrusted();loadFounding();loadElite();if(window.ScrollTrigger)ScrollTrigger.refresh();});
 }
 
 /* ---------- certificate & badge ---------- */
@@ -2592,7 +2653,7 @@ function slotsFor(b,dateStr,closures){
 function bookingCardHTML(b){
   const svcs=b.svcList||[];if(!svcs.length||!sb)return "";
   const now=lusakaNow(),max=new Date(now.getTime()+120*864e5);
-  return `<div class="prof-card" id="bookCard"><h2>Book online</h2>
+  return `<div class="prof-card" id="bookCard"><h2>${b.elite?"Request a VIP appointment":"Book online"}</h2>
    <p class="small">Send a booking request. It is <b>not confirmed until ${esc(b.name)} accepts it</b>. You get a booking reference and email updates, and you can leave a review after the job.</p>
    <p class="dep-note" id="bkDep" hidden></p>
    <div class="dep-note" id="bkCan" hidden></div>
@@ -2717,7 +2778,7 @@ async function loadBizBookings(b){
     const wmsg={pending:`Hello ${k.customer_name}, this is ${b.name}. About your ServiceLink booking request ${k.ref} for ${k.service_name} on ${when}:${k.extra_fee!=null?`\n\nExtra for coming to you: ${kw(k.extra_fee)}${k.extra_note?" ("+k.extra_note+")":""}.${k.price_from!=null?` Service from ${kw(k.price_from)}, so about ${kw(Number(k.price_from)+Number(k.extra_fee))} in total.`:""}\n\nTo agree, open your booking and tap "I agree": https://servicelinkzm.com/#mybk-${k.ref}`:""}`,
       confirmed:`Hello ${k.customer_name}, this is ${b.name}. Your booking ${k.ref} for ${k.service_name} on ${when} is confirmed. See you then.`,
       declined:`Hello ${k.customer_name}, this is ${b.name}. Sorry, we can't take your booking ${k.ref} for ${when}.`}[k.status]||`Hello ${k.customer_name}, this is ${b.name}, about your ServiceLink booking ${k.ref}.`;
-    return `<div class="bk-row" data-id="${esc(k.id)}" data-ref="${esc(k.ref)}"><div class="bk-top"><div style="min-width:0"><b>${esc(k.service_name)}</b><span class="small">${esc(when)}</span></div>${bpill(k.status)}</div>
+    return `<div class="bk-row" data-id="${esc(k.id)}" data-ref="${esc(k.ref)}"><div class="bk-top"><div style="min-width:0"><b>${esc(k.service_name)}</b>${b.elite&&k.status==="pending"?` <span class="ebadge">${CROWN} VIP request</span>`:""}<span class="small">${esc(when)}</span></div>${bpill(k.status)}</div>
       <span class="small" style="font-weight:600;color:${k.source==="direct"?"var(--muted)":"#8A6A12"}">${k.source==="direct"?"Came from your own link · no commission":"★ Found you on ServiceLink"}</span>
       <div class="kv"><div><span>Customer</span><br>${esc(k.customer_name)}</div><div><span>Phone</span><br><b style="user-select:all">${esc(k.customer_phone)}</b></div><div><span>Reference</span><br>${esc(k.ref)}</div></div>
       ${k.notes?`<p class="small" style="color:var(--ink);white-space:pre-line">${/^COME TO ME/.test(k.notes)?`<span class="pill pending" style="margin-bottom:4px;display:inline-block">Come to me</span>\n`:"<b>Customer's note:</b> "}${esc(k.notes.replace(/^COME TO ME \(out of office\)\n/,""))}</p>`:""}
@@ -3035,7 +3096,7 @@ async function loadPublicExtras(b){
   try{
     const [r,g]=await Promise.all([
       sb.from("reviews").select("reviewer_name,rating,comment,created_at").eq("business_id",b.id).eq("status","published").order("created_at",{ascending:false}).limit(30),
-      (b.premium||b.featured)?sb.from("business_photos").select("url,sort").eq("business_id",b.id).order("sort").order("created_at").limit(b.premium?10:5):Promise.resolve({data:[]})
+      (b.premium||b.featured||b.elite)?sb.from("business_photos").select("url,sort").eq("business_id",b.id).order("sort").order("created_at").limit(b.elite?20:b.premium?10:5):Promise.resolve({data:[]})
     ]);
     if(rv){const list=(r.data||[]);
       rv.innerHTML=list.length?list.map(x=>`<div class="rv"><div class="bk-top"><b>${esc(x.reviewer_name)}</b>${stars(x.rating)}</div>${x.comment?`<p>${esc(x.comment)}</p>`:""}<span class="small">${fmtDay(x.created_at)} · verified booking</span></div>`).join("")
@@ -3101,17 +3162,39 @@ async function loadPromote(b){
     loadPromote(b).then(()=>{$("#promoteBox").insertAdjacentHTML("afterbegin",`<div class="info" style="margin:0"><svg class="ic"><use href="#i-check"/></svg><span>Payment submitted (ref ${esc(p.ref)}). <a href="${waLink(msg)}" target="_blank" rel="noopener">Send ServiceLink a WhatsApp</a> to have it checked faster.</span></div>`);});};
 }
 
+/* business: Elite page editor (cover, story, Instagram, TikTok) */
+function wireElite(b){const el=$("#eliteBox");if(!el)return;
+  el.innerHTML=`<div class="ecov-prev"${b.cover_url?` style="background-image:url('${esc(b.cover_url)}')"`:""}>${b.cover_url?"":"<span>No cover photo yet</span>"}</div>
+    <label class="btn btn-ghost" for="ecovFile" style="cursor:pointer;justify-self:start">${b.cover_url?"Change cover photo":"Add a cover photo"}</label><input id="ecovFile" class="sr" type="file" accept="image/*">
+    <p class="small" style="margin-top:-4px">A wide photo of your best work looks best. It sits behind your name at the top of your page.</p>
+    <form id="eliteForm" style="display:grid;gap:12px">
+      <div class="fld"><label for="eStory">Your story</label><textarea id="eStory" rows="5" maxlength="2000" placeholder="How you started, what you are known for, the clients and moments you are proud of.">${esc(b.elite_story||"")}</textarea></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><div class="fld"><label for="eIg">Instagram</label><input id="eIg" maxlength="120" placeholder="@yourname" value="${esc(b.instagram||"")}"></div>
+      <div class="fld"><label for="eTt">TikTok</label><input id="eTt" maxlength="120" placeholder="@yourname" value="${esc(b.tiktok||"")}"></div></div>
+      <button class="btn btn-gold" type="submit" style="justify-self:start">Save Elite page</button></form>`;
+  $("#ecovFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;toast("Uploading cover photo…");
+    try{const blob=await wideJpeg(f,1800),path=session.user.id+"/cover-"+Date.now()+".jpg";
+      const up=await sb.storage.from("logos").upload(path,blob,{contentType:"image/jpeg",cacheControl:"3600"});if(up.error)throw up.error;
+      const url=sb.storage.from("logos").getPublicUrl(path).data.publicUrl;
+      const {error}=await sb.from("businesses").update({cover_url:url}).eq("id",b.id);if(error)throw error;
+      myBiz.cover_url=url;b.cover_url=url;toast("Cover photo saved");wireElite(b);loadListings();}catch(err){toast(friendlyErr(err));}};
+  $("#eliteForm").onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector("button");busyBtn(btn,true,"Saving…");
+    const v={elite_story:$("#eStory").value.trim()||null,instagram:$("#eIg").value.trim()||null,tiktok:$("#eTt").value.trim()||null};
+    const {error}=await sb.from("businesses").update(v).eq("id",b.id);busyBtn(btn,false);if(error){toast(friendlyErr(error));return;}
+    Object.assign(myBiz,v);Object.assign(b,v);toast("Elite page saved");loadListings();};
+}
+
 /* business: premium gallery */
 async function loadGallery(b){
   const el=$("#galBox");if(!el)return;
   const prem=b.plan==="premium"&&(!b.premium_until||new Date(b.premium_until).getTime()>Date.now());
   const std=!!(b.featured_until&&new Date(b.featured_until).getTime()>Date.now());
-  const LIM=prem?10:std?5:0;
+  const LIM=b.elite?20:prem?10:std?5:0;
   if(!LIM){el.innerHTML=`<p class="hint">Show photos of your work on your page: <b>5 photos with Standard</b> or <b>10 with Premium</b>. Upgrade in <b>Your listing plan</b> above.</p>`;return;}
   const {data}=await sb.from("business_photos").select("*").eq("business_id",b.id).order("sort").order("created_at");
   const ph=data||[];
   el.innerHTML=`<div class="gal">${ph.map(p=>`<div class="gal-item"><img src="${esc(p.url)}" alt=""><button class="mini dark red" type="button" data-ph="${esc(p.id)}">Remove</button></div>`).join("")}</div>
-    ${ph.length<LIM?`<label class="btn btn-ghost" for="galFile" style="cursor:pointer;justify-self:start">Add photos (${LIM-ph.length} left)</label><input id="galFile" class="sr" type="file" accept="image/*" multiple>`:`<p class="small">You have used all ${LIM} photo spaces. Remove one to add another.${prem?"":" Premium gives you 10."}</p>`}`;
+    ${ph.length<LIM?`<label class="btn btn-ghost" for="galFile" style="cursor:pointer;justify-self:start">Add photos (${LIM-ph.length} left)</label><input id="galFile" class="sr" type="file" accept="image/*" multiple>`:`<p class="small">You have used all ${LIM} photo spaces. Remove one to add another.${prem||b.elite?"":" Premium gives you 10."}</p>`}`;
   el.querySelectorAll("[data-ph]").forEach(x=>x.onclick=async()=>{if(x.dataset.sure!=="1"){x.dataset.sure="1";x.textContent="Tap again";return;}
     const {error}=await sb.from("business_photos").delete().eq("id",x.dataset.ph);if(error){toast(friendlyErr(error));return;}toast("Photo removed");loadGallery(b);});
   const gf=$("#galFile");if(gf)gf.onchange=async()=>{const files=[...gf.files].slice(0,Math.max(0,LIM-ph.length));if(!files.length)return;toast("Uploading "+files.length+" photo"+(files.length>1?"s":"")+"…");
