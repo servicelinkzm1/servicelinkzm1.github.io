@@ -2396,6 +2396,7 @@ async function renderAdmin(){
   if(!authReady){box.innerHTML=phead("Admin dashboard","Loading…","");return;}
   if(!session){needSignIn(box,"Admin dashboard","Sign in as <span class='gold'>admin.</span>","Use the ServiceLink administrator account.","admin");return;}
   if(!me||me.role!=="admin"){box.innerHTML=phead("Admin dashboard","Administrators <span class='gold'>only.</span>","This account doesn't have admin access.");return;}
+  try{localStorage.setItem("sl_notrack","1");}catch(e){}
   box.innerHTML=phead("Admin dashboard","Run <span class='gold'>ServiceLink.</span>","Approve businesses, manage Standard and Premium plans and keep an eye on activity.")+
    `<div class="sec" style="padding-top:32px"><div class="wrap" style="display:grid;gap:22px"><div class="tiles" id="admTiles"><p class="hint">Loading…</p></div><div class="tabs" id="admTabs" role="group" aria-label="Filter businesses"></div><div id="admList" style="display:grid;gap:12px"><p class="hint">Loading businesses…</p></div></div></div>`;
   let stats={},list=[];
@@ -2409,7 +2410,7 @@ async function renderAdmin(){
   $("#admTiles").onclick=e=>{const t=e.target.closest("[data-go]");if(!t)return;const [tab,f]=t.dataset.go.split(":");adminTab=tab;admBkPreset=f||"all";renderAdmin();
     setTimeout(()=>{const a=$("#admTabs");if(a)a.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});},300);};
   const groups={pending:list.filter(x=>x.status==="pending"),approved:list.filter(x=>x.status==="approved"),other:list.filter(x=>x.status==="rejected"||x.status==="suspended")};
-  $("#admTabs").innerHTML=[["pending","Awaiting approval"],["approved","Live"],["other","Not approved / suspended"],["payments","Payments"],["shop","Shop"],["invitations","Invitations"],["events","Events & tickets"],["credit","Credit"],["commission","Commission"],["bookings","Bookings"],["customers","Customers"],["connect","Lusaka Connect"],["reviews","Reviews"],["docs","Quotes & invoices"],["activity","Reports"],["settings","Prices & backup"]].map(([k,l])=>`<button type="button" data-at="${k}" aria-pressed="${adminTab===k}">${l}${groups[k]?" ("+groups[k].length+")":""}</button>`).join("");
+  $("#admTabs").innerHTML=[["pending","Awaiting approval"],["approved","Live"],["other","Not approved / suspended"],["payments","Payments"],["shop","Shop"],["invitations","Invitations"],["events","Events & tickets"],["credit","Credit"],["commission","Commission"],["bookings","Bookings"],["customers","Customers"],["connect","Lusaka Connect"],["reviews","Reviews"],["docs","Quotes & invoices"],["visitors","Visitors"],["activity","Reports"],["settings","Prices & backup"]].map(([k,l])=>`<button type="button" data-at="${k}" aria-pressed="${adminTab===k}">${l}${groups[k]?" ("+groups[k].length+")":""}</button>`).join("");
   $("#admTabs").onclick=e=>{const t=e.target.closest("[data-at]");if(!t)return;adminTab=t.dataset.at;renderAdmin();};
   if(adminTab==="bookings"){renderAdminBookings();return;}
   if(adminTab==="customers"){renderAdminCustomers();return;}
@@ -2418,6 +2419,7 @@ async function renderAdmin(){
   if(adminTab==="payments"){renderAdminPayments();return;}
   if(adminTab==="shop"){renderAdminShop();return;}
   if(adminTab==="invitations"){renderAdminInvitations();return;}
+  if(adminTab==="visitors"){renderAdminVisitors();return;}
   if(adminTab==="credit"){renderAdminCredit();return;}
   if(adminTab==="commission"){renderAdminCommission();return;}
   if(adminTab==="reviews"){renderAdminReviews();return;}
@@ -3760,6 +3762,38 @@ async function loadCommission(b){
     busyBtn(go,false);if(error){setMsg($("#cpMsg"),friendlyErr(error));return;}toast("Payment submitted. ServiceLink will confirm it.");loadCommission(b);};
 }
 
+/* admin: website visitors (counted by /v.js, no cookies) */
+let visDays=30;
+const VIS_PAGES={"/#home":"Home page","/#find":"Find a business","/#solutions":"ServiceLink services","/#shop":"Shop","/#connect":"Lusaka Connect","/#about":"About","/#account":"Sign in / account","/#dashboard":"Business dashboard","/#join":"List your business","/#register":"List your business","/#contact":"Contact","/events/":"Events & tickets","/events/manage/":"Organiser tools","/ticket/":"Ticket pages","/invite/":"Digital invitations","/media/":"Launch media downloads","/board/":"Conductor check"};
+function visPage(p){if(VIS_PAGES[p])return VIS_PAGES[p];
+  if(/^\/#biz-/.test(p)){const sl=p.slice(6),b=(LISTINGS||[]).find(x=>x.slug===sl);return "Business page: "+(b?b.name:sl.replace(/-/g," "));}
+  return p.replace(/^\/#/,"#");}
+async function renderAdminVisitors(){
+  const el=$("#admList");el.innerHTML=`<p class="hint">Loading visitors…</p>`;
+  const {data:v,error}=await sb.rpc("admin_visit_stats",{p_days:visDays});
+  if(error){el.innerHTML=`<p class="form-msg">${esc(/admin_visit_stats|schema cache/i.test(error.message||"")?"Run servicelink_visitors.sql in Supabase to switch on the visitor counter.":friendlyErr(error))}</p>`;return;}
+  const N=x=>Number(x||0).toLocaleString("en-US");
+  const tile=(l,o)=>`<div><span>${l}</span><br><b>${N(o&&o.visits)}</b> <span class="hint">visits · ${N(o&&o.views)} pages</span></div>`;
+  const days=v.days||[],mx=Math.max(1,...days.map(d=>d.visits));
+  const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+  const bars=`<div style="display:flex;align-items:flex-end;gap:${days.length>40?1:3}px;height:150px;padding-top:8px">${days.map(d=>`<div title="${fmt(d.d)}: ${d.visits} visits, ${d.views} pages" style="flex:1;min-width:2px;display:flex;flex-direction:column;justify-content:flex-end;height:100%"><div style="height:${Math.max(d.visits?4:1,Math.round(d.visits/mx*100))}%;background:${d.visits?"var(--gold,#C9A227)":"var(--line,#ddd)"};border-radius:4px 4px 0 0"></div></div>`).join("")}</div>
+    <div style="display:flex;justify-content:space-between" class="hint"><span>${days.length?fmt(days[0].d):""}</span><span>Busiest day: ${N(mx>1||days.some(d=>d.visits)?mx:0)} visits</span><span>${days.length?fmt(days[days.length-1].d):""}</span></div>`;
+  const list=(arr,name,val,tot)=>arr.length?arr.map(x=>{const p=tot?Math.round(val(x)/tot*100):0;return `<div style="display:grid;gap:4px"><div style="display:flex;justify-content:space-between;gap:10px"><span>${esc(name(x))}</span><b>${N(val(x))}${tot?` <span class="hint">(${p}%)</span>`:""}</b></div>${tot?`<div style="height:6px;background:var(--line,#eee);border-radius:6px"><div style="height:6px;width:${p}%;background:var(--gold,#C9A227);border-radius:6px"></div></div>`:""}</div>`;}).join(""):`<p class="hint">No visits in this period yet.</p>`;
+  const SRC={direct:"Typed the address / saved link",whatsapp:"WhatsApp",facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",google:"Google search",status:"WhatsApp Status"};
+  const srcT=(v.sources||[]).reduce((s,x)=>s+x.visits,0),devT=(v.devices||[]).reduce((s,x)=>s+x.visits,0);
+  const DEV={phone:"Phone",computer:"Computer",tablet:"Tablet",other:"Other"};
+  el.innerHTML=`<div class="dash-card"><h2>Website visitors</h2>
+    <div class="kv"><div><span>On the site right now</span><br><b>${N(v.now)}</b> <span class="hint">last 15 minutes</span></div>${tile("Today",v.today)}${tile("Yesterday",v.yesterday)}${tile("Last 7 days",v.week)}${tile("Last 30 days",v.month)}<div><span>All visits since counting began</span><br><b>${N(v.all_time)}</b> <span class="hint">${v.first_day?"from "+fmt(v.first_day):""}</span></div></div>
+    <p class="hint">A <b>visit</b> is one person opening the site (until they close the tab). <b>Pages</b> counts every page they look at. Your own visits on this device are not counted.</p></div>
+   <div class="dash-card"><h2>Visits per day</h2>
+    <div class="seg" id="visDays">${[[7,"7 days"],[30,"30 days"],[90,"90 days"],[365,"1 year"]].map(([d,l])=>`<button type="button" data-vd="${d}" aria-pressed="${visDays===d}">${l}</button>`).join("")}</div>
+    ${bars}<p class="hint">In these ${visDays} days: <b>${N(v.period&&v.period.visits)}</b> visits and <b>${N(v.period&&v.period.views)}</b> pages viewed.</p></div>
+   <div class="dash-card"><h2>Most viewed pages</h2>${list(v.pages||[],x=>visPage(x.path),x=>x.views,0)}</div>
+   <div class="dash-card"><h2>Where visitors came from</h2>${list(v.sources||[],x=>SRC[x.name]||x.name,x=>x.visits,srcT)}<p class="hint">Add <b>?ref=whatsapp</b>, <b>?ref=status</b> or <b>?ref=tiktok</b> to links you share (for example servicelinkzm.com/?ref=status) to see exactly which posts bring people.</p></div>
+   <div class="dash-card"><h2>Phone or computer</h2>${list(v.devices||[],x=>DEV[x.name]||x.name,x=>x.visits,devT)}</div>`;
+  $("#visDays").onclick=e=>{const b=e.target.closest("[data-vd]");if(!b)return;visDays=Number(b.dataset.vd);renderAdminVisitors();};
+}
+
 /* admin: prepaid credit */
 async function renderAdminCredit(){
   const el=$("#admList");el.innerHTML=`<p class="hint">Loading credit…</p>`;
@@ -4766,6 +4800,7 @@ intro(); motion(); micro(); revealIn(currentView);
 window.addEventListener("load",()=>{if(window.ScrollTrigger)ScrollTrigger.refresh();});
 })();
 </script>
+<script src="/v.js" defer></script>
 
 </body>
 </html>
