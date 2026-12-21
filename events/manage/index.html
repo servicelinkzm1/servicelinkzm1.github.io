@@ -114,7 +114,7 @@ function editor(ev){
        <button class="btn ghost sm" type="button" id="f-prm" ${e.cover_url?"":"hidden"}>Remove picture</button></div></div>
      <span class="small muted">Optional. It shows on your page and on every ticket. JPG or PNG; we resize it for you.</span></div>
    <div class="fld"><label for="f-desc">Details</label><textarea id="f-desc" maxlength="3000"></textarea></div>
-   <div class="fld"><label>Tickets *</label><div class="small muted" id="typesHint"></div>
+   <div class="fld"><label id="l-types">Tickets *</label><div class="small muted" id="typesHint"></div>
      <div id="types" style="display:grid;gap:8px">${e.types.map(t=>typeRow(t)).join("")}</div>
      <button class="btn ghost sm" type="button" id="addType" style="justify-self:start">+ Add ticket type</button></div>
    <div class="f2"><div class="fld"><label for="f-org" id="l-org"></label><input id="f-org" value="${esc(e.organiser_name||"")}" placeholder="Your name or company"></div>
@@ -129,10 +129,10 @@ function editor(ev){
   $("#f-desc").value=e.description||"";
   const TXT={event:{title:"Event name *",tph:"e.g. Lusaka Jazz Night",cat:"Type of event *",venue:"Venue *",vph:"e.g. Mulungushi Conference Centre",org:"Organiser name *",desc:"Who is performing or speaking, what to expect, dress code, age limit…",hint:"Set the price to 0 for free tickets. Up to 8 ticket types."},
     trip:{title:"Route or service name *",tph:"e.g. Lusaka – Livingstone Express",cat:"Type of transport *",venue:"Boarding point *",vph:"e.g. Lusaka Intercity Bus Terminus, Bay 12",org:"Operator name *",seats:"Seats per departure *",desc:"Stops along the way, luggage allowance, check-in time, bus type…",hint:"For example Adult and Child fares. Seats are shared by all fares on a departure."},
-    pass:{title:"Name of the pass *",tph:"e.g. Weekend Pool Day Pass",cat:"Type of place *",venue:"Place *",vph:"e.g. Sunset Lodge, Siavonga",org:"Business name *",seats:"Daily limit (optional)",desc:"Opening hours, what is included, rules, what to bring…",hint:"For example Adult and Child. Set the price to 0 for free entry."}};
+    pass:{title:"Name of the pass *",tph:"e.g. Weekend Pool Day Pass",cat:"Type of place *",venue:"Place *",vph:"e.g. Sunset Lodge, Siavonga",org:"Business name *",seats:"Daily limit (optional)",desc:"Opening hours, what is included, rules, what to bring…",hint:"Add your entry and each activity with its own price, for example Adult entry K50, Child entry K20, Swimming K30, Horse ride K100. Customers choose the ones they want. Set the price to 0 for anything free. Up to 20."}};
   function applyKind(){K=(app.querySelector("input[name=kind]:checked")||{}).value||"event";const T=TXT[K];
     $("#l-title").textContent=T.title;$("#f-title").placeholder=T.tph;$("#l-cat").textContent=T.cat;$("#l-venue").textContent=T.venue;$("#f-venue").placeholder=T.vph;
-    $("#l-org").textContent=T.org;$("#f-desc").placeholder=T.desc;$("#typesHint").textContent=T.hint;if(T.seats)$("#l-seats").textContent=T.seats;
+    $("#l-org").textContent=T.org;$("#l-types").textContent=K==="pass"?"Entry and activities *":K==="trip"?"Fares *":"Tickets *";$("#addType").textContent=K==="pass"?"+ Add an activity":"+ Add ticket type";$$("#types .tn").forEach(n=>n.placeholder=K==="pass"?"e.g. Swimming, Adult entry":K==="trip"?"Fare name, e.g. Adult":"Ticket name, e.g. VIP");$("#f-desc").placeholder=T.desc;$("#typesHint").textContent=T.hint;if(T.seats)$("#l-seats").textContent=T.seats;
     const list=K==="trip"?TRIP_CATS:K==="pass"?PASS_CATS:CATS,cur=$("#f-cat").value||e.category;
     $("#f-cat").innerHTML=list.map(c=>`<option${cur===c?" selected":""}>${c}</option>`).join("");
     $$("[data-k]",app).forEach(el=>el.hidden=!el.dataset.k.split(" ").includes(K));
@@ -161,7 +161,7 @@ function editor(ev){
   $("#cdList").onclick=x=>{const b=x.target.closest("[data-cd]");if(b){CD=CD.filter(d=>d!==b.dataset.cd);drawCd();}};
   app.querySelectorAll("input[name=kind]").forEach(r=>r.onchange=applyKind);applyKind();
   if(e.id){app.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed","false"));$("#cancelEdit").onclick=()=>{TAB="events";render();};}
-  $("#addType").onclick=()=>{if($$("#types .typeRow").length>=8)return toast("Up to 8 ticket types");$("#types").insertAdjacentHTML("beforeend",typeRow({name:"",price:"",qty:""}));applyKind();};
+  $("#addType").onclick=()=>{const mx=K==="pass"?20:8;if($$("#types .typeRow").length>=mx)return toast(K==="pass"?"Up to 20 activities":"Up to 8 ticket types");$("#types").insertAdjacentHTML("beforeend",typeRow({name:"",price:"",qty:""}));applyKind();};
   let posterBlob=null,posterRemove=false;
   $("#f-poster").onchange=async()=>{const f=$("#f-poster").files[0];if(!f)return;if(!/^image\//.test(f.type))return toast("Please choose a picture file.");
     try{posterBlob=await posterJpeg(f);posterRemove=false;const pv=$("#f-pv");pv.style.backgroundImage=`url('${URL.createObjectURL(posterBlob)}')`;pv.classList.add("has");$("#f-prm").hidden=false;}catch(x){toast(x.message);}};
@@ -190,7 +190,7 @@ function editor(ev){
         if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(d.time))return m.textContent="Add the time "+n+" leaves.";
         if(!(d.seats>=1&&d.seats<=200))return m.textContent="Add the number of seats for "+n+" ("+d.time+").";
         if(!d.days.length)return m.textContent="Tick the days "+n+" ("+d.time+") runs.";}}
-    if(types.some(t=>!t.name||(K==="event"&&t.qty<1)))return m.textContent=K==="event"?"Give every ticket type a name and a number available.":"Give every ticket type a name.";
+    if(types.some(t=>!t.name||(K==="event"&&t.qty<1)))return m.textContent=K==="event"?"Give every ticket type a name and a number available.":K==="pass"?"Give every activity a name.":"Give every ticket type a name.";
     if(p.organiser_name.length<2||p.organiser_phone.replace(/\D/g,"").length<9)return m.textContent="Add your name and phone.";
     if(types.some(t=>t.price>0)&&p.pay_details.length<8)return m.textContent="Add how customers should pay you.";
     if(!p.not_church)return m.textContent="Tick the box to confirm this is not a church or religious event.";

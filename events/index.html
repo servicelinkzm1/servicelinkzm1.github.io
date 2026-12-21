@@ -103,7 +103,7 @@ async function eventView(){
       ${over||cancelled?`<p class="muted">${cancelled?"Tickets are no longer available.":isEv?"This event has already taken place.":"Tickets are no longer on sale."}</p>`:`
       ${isEv?"":`<div class="fld"><label for="b-date">${isTrip?"Travel date":"Day of visit"} *</label><input id="b-date" type="date" min="${minD}" max="${maxD}"></div>
         <div id="slotBox" class="small muted">${isTrip?"Choose a date to see departures and seats left.":"Choose a day to see availability."}</div>`}
-      <div id="typesBox"${isEv?"":" hidden"}>${e.types.map(tRow).join("")}</div>
+      <div id="typesBox"${isEv?"":" hidden"}>${e.kind==="pass"&&e.types.length>1?`<p class="small muted" style="margin:0 0 6px">Choose your entry and the activities you want.</p>`:""}${e.types.map(tRow).join("")}</div>
       <div class="total"><span>Total</span><b id="tot">K0</b></div>
       <div class="f2"><div class="fld"><label for="b-name">Your full name *</label><input id="b-name" autocomplete="name"></div>
       <div class="fld"><label for="b-phone">Phone (WhatsApp) *</label><input id="b-phone" type="tel" autocomplete="tel" placeholder="097 000 0000"></div></div>
