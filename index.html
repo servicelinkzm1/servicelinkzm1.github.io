@@ -461,6 +461,7 @@ footer{background:var(--navy-950);color:var(--on-navy-muted);padding-block:48px 
 .phead h1{font-size:clamp(2.6rem,7vw,5.6rem);font-weight:800;letter-spacing:-.04em;color:var(--white);line-height:.92}
 .phead h1 .gold{color:var(--gold)}
 .phead .lead{max-width:60ch}
+.phead.has-cover{background:#0a1430 var(--cov) center/cover no-repeat}.phead.has-cover:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,36,.45),rgba(6,14,36,.85))}.phead.has-cover .wrap{position:relative}.phead.has-cover .phead-orb{display:none}
 .phead-orb{position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px solid var(--line-navy);pointer-events:none}
 .phead-orb::before,.phead-orb::after{content:"";position:absolute;inset:50px;border-radius:50%;border:1px solid var(--line-navy)}
 .phead-orb::after{inset:120px;border-color:rgba(217,169,46,.35)}
@@ -1942,7 +1943,8 @@ function renderProfile(){
       <div class="badges">${FOUND.has(b.id)?`<span class="fdbadge">Founding Partner</span>`:""}${b.verified?`<span class="vbadge"><img class="seal" src="${BADGE_SM}" alt="">ServiceLink Verified</span>`:""}</div>${ratingLine(b)}
       <div class="ehero-acts">${(b.svcList||[]).length&&sb?`<button class="btn btn-gold" type="button" data-scrollbook>${CROWN} Request a VIP appointment</button>`:""}${w?`<a class="btn btn-ghost-w" href="https://wa.me/${w}?text=${encodeURIComponent(bizMsg(b))}" target="_blank" rel="noopener" data-tap="whatsapp" data-bid="${esc(b.id)}">${icon("i-wa")} WhatsApp</a>`:""}${ig?`<a class="btn btn-ghost-w" href="${esc(ig)}" target="_blank" rel="noopener">Instagram</a>`:""}${tt?`<a class="btn btn-ghost-w" href="${esc(tt)}" target="_blank" rel="noopener">TikTok</a>`:""}</div>
     </div></div></div></div>`:"";
-  box.innerHTML=hero+(b.elite?"":`<div class="phead"><div class="phead-orb"></div><div class="wrap">
+  const pcov=!b.elite&&b.cover&&canCover(b);
+  box.innerHTML=hero+(b.elite?"":`<div class="phead${pcov?" has-cover":""}"${pcov?` style="--cov:url('${esc(b.cover)}')"`:""}><div class="phead-orb"></div><div class="wrap">
     <a class="back" href="#find">${icon("i-arrow")} All businesses</a>
     <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${avatar(b,"ph-av")}${b.verified?`<img src="${BADGE_SM}" alt="ServiceLink approved service provider badge" style="width:84px;height:84px">`:""}
     <div style="display:grid;gap:10px;min-width:0"><h1 style="font-size:clamp(2.2rem,6vw,4.2rem);overflow-wrap:anywhere">${esc(b.name)}</h1>
@@ -2328,7 +2330,7 @@ async function renderDashboard(){
     <div id="partBox" style="display:grid;gap:12px"><p class="hint">Loading…</p></div></div>`:""}
 
   <div class="dash-card"><h2>Your listing plan</h2>
-    <p class="hint">Every business starts on Basic, which is free. Standard shows you first and adds a gallery of 5 photos. Premium adds a gold frame, the top spots in search and 10 photos.</p>
+    <p class="hint">Every business starts on Basic, which is free. Standard shows you first and adds a cover photo and a gallery of 5 photos. Premium adds a gold frame, the top spots in search and 10 photos.</p>
     <div id="promoteBox" style="display:grid;gap:14px"><p class="hint">Loading…</p></div></div>
 
   <div class="dash-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Bookings</h2></div>
@@ -2348,6 +2350,7 @@ async function renderDashboard(){
   <div class="dash-card"><h2>Your reviews</h2><div id="bizRv"><p class="hint">Loading…</p></div></div>
 
   ${b.elite?`<div class="dash-card elite-dash"><h2>${CROWN} Your Elite page</h2><p class="hint">You are part of <b>ServiceLink Elite</b>, our invitation-only collection of Zambia's best-known names. Your page has a luxury design, a cover photo, your story, a portfolio of up to 20 photos, and the top spot in search.</p><div id="eliteBox" style="display:grid;gap:12px"></div></div>`:""}
+  ${b.elite?"":`<div class="dash-card"><h2>Cover photo <span class="pill" style="vertical-align:middle">Standard &amp; Premium</span></h2><div id="coverBox" style="display:grid;gap:12px"><p class="hint">Loading…</p></div></div>`}
   <div class="dash-card"><h2>${b.elite?"Portfolio gallery":"Photo gallery"} <span class="pill" style="vertical-align:middle">${b.elite?"Elite · 20 photos":"Standard &amp; Premium"}</span></h2><div id="galBox" style="display:grid;gap:12px"><p class="hint">Loading…</p></div></div>
 
   <div class="dash-card"><h2>Business details</h2>
@@ -2402,7 +2405,7 @@ async function renderDashboard(){
       <button class="btn btn-ghost" type="submit" style="justify-self:start">Add closed day</button>
     </form>
   </div>`;
-  loadBizBookings(b);loadClosures(b);loadPromote(b);if(b.status==="approved")loadPartners(b);wireDeposit(b);wireCancel(b);loadGallery(b);if(b.elite)wireElite(b);loadBizReviews(b);loadBizOrders(b);loadBizProducts(b);loadCommission(b);loadCredit(b);loadValue(b);
+  loadBizBookings(b);loadClosures(b);loadPromote(b);if(b.status==="approved")loadPartners(b);wireDeposit(b);wireCancel(b);loadGallery(b);if(b.elite)wireElite(b);else wireCover(b);loadBizReviews(b);loadBizOrders(b);loadBizProducts(b);loadCommission(b);loadCredit(b);loadValue(b);
   {const pf=$("#payDetForm");if(pf)pf.onsubmit=async e=>{e.preventDefault();const t=$("#pd-text").value.trim();const btn=pf.querySelector("button");busyBtn(btn,true,"Saving…");
     const {error}=await sb.from("businesses").update({pay_details:t||null}).eq("id",b.id);busyBtn(btn,false);if(error){toast(friendlyErr(error));return;}myBiz.pay_details=t||null;toast("Payment details saved");};}
   recheckPending().then(p=>{if(p)sb.from("businesses").select("*").eq("id",b.id).maybeSingle().then(({data})=>{if(data){myBiz=data;renderDashboard();}});});
@@ -2547,6 +2550,9 @@ let ELITE_READY=false;
 function loadElite(){if(!sb)return;sb.from("businesses").select("id,elite,cover_url,elite_story,instagram,tiktok").eq("elite",true).eq("status","approved").then(({data,error})=>{if(error||!data)return;
   const m=new Map(data.filter(x=>x.elite).map(x=>[x.id,x]));(LISTINGS||[]).forEach(b=>{const x=m.get(b.id);b.elite=!!x;if(x){b.cover=x.cover_url||"";b.story=x.elite_story||"";b.ig=x.instagram||"";b.tt=x.tiktok||"";}});
   if(LISTINGS)LISTINGS.sort((a,b)=>(!!b.elite-!!a.elite));ELITE_READY=true;renderBiz();renderRecent();renderElite();if(currentView==="biz")renderProfile();},()=>{});}
+function loadCovers(){if(!sb)return;sb.from("businesses").select("id,cover_url").not("cover_url","is",null).eq("status","approved").then(({data,error})=>{if(error||!data)return;
+  const m=new Map(data.map(x=>[x.id,x.cover_url]));let ch=false;(LISTINGS||[]).forEach(b=>{const c=m.get(b.id)||"";if(c&&c!==b.cover){b.cover=c;ch=true;}});if(ch&&currentView==="biz")renderProfile();},()=>{});}
+function canCover(b){return !!(b&&(b.elite||b.premium||b.featured));}
 function renderElite(){const sec=$("#eliteSec");if(!sec)return;const ls=(LISTINGS||[]).filter(b=>b.elite);sec.hidden=!ls.length;if(ls.length)$("#eliteList").innerHTML=ls.slice(0,9).map(bizCard).join("");}
 function socialUrl(v,site){v=String(v||"").trim();if(!v)return "";if(/^https?:\/\//i.test(v))return v;v=v.replace(/^@/,"").replace(/^(www\.)?(instagram|tiktok)\.com\/@?/i,"").replace(/[^A-Za-z0-9._]/g,"");return v?(site==="ig"?"https://www.instagram.com/"+v:"https://www.tiktok.com/@"+v):"";}
 function socialHandle(v){const u=String(v||"").trim();const m=u.match(/(?:instagram|tiktok)\.com\/@?([A-Za-z0-9._]+)/i);return "@"+(m?m[1]:u.replace(/^@/,"").replace(/^https?:\/\/\S*\//,""));}
@@ -2557,7 +2563,7 @@ function loadListings(){
   qx(true).then(r=>r.error&&/is_package|includes/i.test(r.error.message||"")?qx(false):r)
     .then(({data,error})=>{if(error)throw error;LISTINGS=(data||[]).map(toListing).sort((a,b)=>(b.premium-a.premium)||(b.featured-a.featured)||(b.verified-a.verified));LOAD_STATE="ready";})
     .catch(()=>{LISTINGS=LISTINGS||[];LOAD_STATE="error";})
-    .finally(()=>{renderBiz();renderRecent();if(currentView==="biz")renderProfile();renderTrusted();loadFounding();loadElite();if(window.ScrollTrigger)ScrollTrigger.refresh();});
+    .finally(()=>{renderBiz();renderRecent();if(currentView==="biz")renderProfile();renderTrusted();loadFounding();loadElite();loadCovers();if(window.ScrollTrigger)ScrollTrigger.refresh();});
 }
 
 /* ---------- certificate & badge ---------- */
@@ -3118,7 +3124,7 @@ async function loadPromote(b){
   const tier=prem?"premium":feat?"standard":"basic",until=prem?b.premium_until:feat?b.featured_until:null;
   const pp=c=>{const x=(plans||[]).find(y=>y.code===c);return x?kw(x.price)+" / 30 days":"";};
   const TIERS=[["basic","Basic","Free",["Your business page","Services and prices","Booking requests","WhatsApp and call buttons","Customer reviews"]],
-    ["standard","Standard",pp("featured_30"),["Everything in Basic","Shown first in the directory","Shown first in category searches","Shown on the home page","Featured label","Photo gallery of up to 5 pictures"]],
+    ["standard","Standard",pp("featured_30"),["Everything in Basic","Shown first in the directory","Shown first in category searches","Shown on the home page","Featured label","Cover photo on your page","Photo gallery of up to 5 pictures"]],
     ["premium","Premium",pp("premium_30"),["Everything in Standard","Gold Premium frame and label","Top spots in search","Photo gallery of up to 10 pictures"]]];
   const status=`<div class="info" style="margin:0"><svg class="ic"><use href="#i-check"/></svg><span>Your plan: <b>${tier==="basic"?"Basic (free)":tier==="standard"?"Standard":"Premium"}</b>${until?" · active until "+fmtDay(until):""}</span></div>
    <div class="tier-grid">${TIERS.map(([k,n,pr,f])=>`<div class="tier${k===tier?" cur":""}"><b>${n}</b><span class="tp">${esc(pr)}</span><ul>${f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${k===tier?`<span class="pill">Your plan</span>`:""}</div>`).join("")}</div>`;
@@ -3182,6 +3188,21 @@ function wireElite(b){const el=$("#eliteBox");if(!el)return;
     const v={elite_story:$("#eStory").value.trim()||null,instagram:$("#eIg").value.trim()||null,tiktok:$("#eTt").value.trim()||null};
     const {error}=await sb.from("businesses").update(v).eq("id",b.id);busyBtn(btn,false);if(error){toast(friendlyErr(error));return;}
     Object.assign(myBiz,v);Object.assign(b,v);toast("Elite page saved");loadListings();};
+}
+
+/* business: cover photo for Standard and Premium */
+function wireCover(b){const el=$("#coverBox");if(!el)return;
+  const prem=b.plan==="premium"&&(!b.premium_until||new Date(b.premium_until).getTime()>Date.now()),std=!!(b.featured_until&&new Date(b.featured_until).getTime()>Date.now());
+  if(!prem&&!std){el.innerHTML=`<p class="hint">Put a big cover photo behind your name at the top of your business page. Cover photos come with <b>Standard</b> and <b>Premium</b>. Upgrade in <b>Your listing plan</b> above.</p>`;return;}
+  el.innerHTML=`<div class="ecov-prev"${b.cover_url?` style="background-image:url('${esc(b.cover_url)}')"`:""}>${b.cover_url?"":"<span>No cover photo yet</span>"}</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><label class="btn btn-ghost" for="covFile" style="cursor:pointer">${b.cover_url?"Change cover photo":"Add a cover photo"}</label><input id="covFile" class="sr" type="file" accept="image/*">${b.cover_url?`<button class="btn btn-ghost" type="button" id="covDel">Remove</button>`:""}</div>
+    <p class="small" style="margin-top:-4px">A wide photo of your work, shop or team looks best. It sits behind your name at the top of your page.</p>`;
+  const save=async url=>{const {error}=await sb.from("businesses").update({cover_url:url}).eq("id",b.id);if(error){toast(/cover_url|schema cache/i.test(error.message||"")?"Cover photos are not switched on yet. Please contact ServiceLink.":friendlyErr(error));return false;}myBiz.cover_url=url;b.cover_url=url;loadListings();return true;};
+  $("#covFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;toast("Uploading cover photo…");
+    try{const blob=await wideJpeg(f,1800),path=session.user.id+"/cover-"+Date.now()+".jpg";
+      const up=await sb.storage.from("logos").upload(path,blob,{contentType:"image/jpeg",cacheControl:"3600"});if(up.error)throw up.error;
+      if(await save(sb.storage.from("logos").getPublicUrl(path).data.publicUrl)){toast("Cover photo saved");wireCover(b);}}catch(err){toast(friendlyErr(err));}};
+  const d=$("#covDel");if(d)d.onclick=async()=>{if(d.dataset.sure!=="1"){d.dataset.sure="1";d.textContent="Tap again to remove";return;}if(await save(null)){toast("Cover photo removed");wireCover(b);}};
 }
 
 /* business: premium gallery */
@@ -4505,7 +4526,7 @@ new MutationObserver(addPwEyes).observe(document.body,{childList:true,subtree:tr
 const LEO_Q=[
  {k:"find",kw:["book","booking","find","search","service","need a","looking for","appointment","hire"],q:"How do I find and book a service?",a:"Type what you need and your area in the search box, then open a business. Tap <b>Book online</b> to send a booking request, or message them on WhatsApp. You'll see your bookings in <b>My account</b>.",go:["#find","Find a business"]},
  {k:"list",kw:["list my","add my business","register my business","join","sign up my business","my business on","advertise my business","put my business"],q:"How do I list my business?",a:"Tap <b>List your business</b> and create a free <b>Business</b> account. Add your details, photos and how customers pay you. ServiceLink checks it, and once approved it shows in search.",go:["#join","List your business"]},
- {k:"plans",kw:["basic","standard","premium listing","plan","k100","k250","upgrade","listing cost","listing price","subscription","featured"],q:"What do Basic, Standard and Premium listings include?",a:"<b>Basic is free</b>: your business page, services and prices, booking requests, WhatsApp and call buttons, and reviews. <b>Standard (K100 a month)</b> shows you first in the directory, in category searches and on the home page, with a gallery of 5 photos. <b>Premium (K250 a month)</b> adds a gold frame, the top spots in search and 10 photos. Upgrade in your business dashboard under <b>Your listing plan</b>.",go:["#join","List your business"]},
+ {k:"plans",kw:["basic","standard","premium listing","plan","k100","k250","upgrade","listing cost","listing price","subscription","featured"],q:"What do Basic, Standard and Premium listings include?",a:"<b>Basic is free</b>: your business page, services and prices, booking requests, WhatsApp and call buttons, and reviews. <b>Standard (K100 a month)</b> shows you first in the directory, in category searches and on the home page, with a cover photo on your page and a gallery of 5 photos. <b>Premium (K250 a month)</b> adds a gold frame, the top spots in search and 10 photos. Upgrade in your business dashboard under <b>Your listing plan</b>.",go:["#join","List your business"]},
  {k:"inv",kw:["invitation","invite","wedding card","card","rsvp","guest","kitchen party","bridal shower"],q:"How do digital invitations work?",a:"Pick a package: Basic K400 (one link for all your guests, up to 100 guests, each guest gets a guest pass, 3 working days), Standard K750 (a personal code for every guest, map and dress code, up to 150 guests, 5 working days), Premium K1,800 (your own colours or design, programme, menu choices and tables, up to 200 guests, 7 working days) or Luxury K2,500 (a complete wedding website with your photos, love story, gift details, your song and a QR code, up to 250 guests, 10 working days). Need it urgently? Express is 50% extra, when we have space. Choose a design, add your details and send the request. Nothing to pay yet: ServiceLink confirms the price on WhatsApp, and replies come to you on WhatsApp.",go:["#invitations","See invitations"]},
  {k:"shop",kw:["shop","planner","workbook","diary","diaries","buy","journal","printable","pdf"],q:"How do I buy a planner or workbook?",a:"Open the <b>Shop</b> and choose a product. Pick <b>PDF download</b> to get it after payment, or <b>Printed copy</b> and we'll arrange the price and delivery with you.",go:["#shop","Go to the Shop"]},
  {k:"pay",kw:["pay","payment","airtel","mtn","momo","mobile money","card","deposit"],q:"How do I pay?",a:"For ServiceLink products, the payment details show when you order (Airtel Money or MTN MoMo). For bookings and orders with other businesses, you pay the business directly: once they confirm, <b>How to pay</b> shows in <b>My account</b>.",go:["#account","My account"]},
