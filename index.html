@@ -3047,7 +3047,7 @@ function jobTxt(s){return esc(s||"").replace(/\n/g,"<br>");}
 function jobSqlMissing(err){return /job_|jobs|schema cache|does not exist/i.test((err&&err.message)||"");}
 async function renderJobs(){
   const box=$("#jobsBox");if(!box)return;
-  const head=phead("ServiceLink Jobs","Find work. <span class=\"gold\">Find talent.</span>","Companies post jobs and people looking for work show their skills. Apply straight to the company, with no middleman.");
+  const head=phead("ServiceLink Jobs","Find work. <span class=\"gold\">Find talent.</span>","Companies and businesses post jobs, and people looking for work show their skills. Apply straight to the employer, with no middleman.");
   if(!sb){box.innerHTML=head+`<div class="sec"><div class="wrap"><p>Jobs are not available right now. Please try again later.</p></div></div>`;return;}
   box.innerHTML=head+`<div class="sec" style="padding-top:28px"><div class="wrap"><p class="hint">Loading jobs…</p></div></div>`;
   try{const {data}=await sb.rpc("job_prices");if(data)JOBP=Object.assign(JOBP,data);}catch(e){}
@@ -3072,7 +3072,7 @@ async function renderJobs(){
       ${myProf.status==="live"&&!feat?`<p class="small">Featured profiles show first to every employer for ${JOBP.feature_days} days.</p>`:""}</div>`:"";
   box.innerHTML=head+`<div class="sec" style="padding-top:28px"><div class="wrap">
     <div class="lc-why">
-      <div><b>For companies</b><span>Post a job for ${kw(JOBP.job)}. We check it, then it shows for ${JOBP.job_days} days and people apply to you directly.</span>
+      <div><b>For companies or businesses</b><span>Post a job for ${kw(JOBP.job)}. We check it, then it shows for ${JOBP.job_days} days and people apply to you directly.</span>
         ${session?`<button class="btn btn-navy" type="button" id="jNew" style="justify-self:start;margin-top:8px">Post a job</button>`:`<a class="btn btn-navy" href="#account" data-am-go="signup" data-type="customer" data-after="jobs" style="justify-self:start;margin-top:8px">Post a job</a>`}</div>
       <div><b>For job seekers</b><span>Show your skills and qualifications free, so employers can find you. Get Featured for ${kw(JOBP.feature)} to show first for ${JOBP.feature_days} days.</span>
         ${session?`<button class="btn btn-gold" type="button" id="jpNew" style="justify-self:start;margin-top:8px">${myProf?"Edit my profile":"Create my profile, free"}</button>`:`<a class="btn btn-gold" href="#account" data-am-go="signup" data-type="customer" data-after="jobs" style="justify-self:start;margin-top:8px">Create my profile, free</a>`}</div>
@@ -3088,7 +3088,7 @@ async function renderJobs(){
       const list=jobs.filter(j=>(jobType==="all"||j.job_type===jobType)&&(!q||[j.title,j.company,j.town,j.category,j.description].join(" ").toLowerCase().includes(q)));
       L.innerHTML=`<div class="f2" style="margin-bottom:14px"><div class="fld"><label for="jq">Search jobs</label><input id="jq" placeholder="e.g. receptionist, Lusaka, accounts" value="${esc(jobQ)}"></div>
         <div class="fld"><label for="jtp">Type</label><select id="jtp"><option value="all">All types</option>${JOB_TYPES.map(t=>`<option ${jobType===t?"selected":""}>${t}</option>`).join("")}</select></div></div>
-        <div class="lc-feed">${list.length?list.map(jobCard).join(""):`<div class="dash-card" style="grid-column:1/-1"><p class="hint">${jobs.length?"No jobs match your search.":"No jobs posted yet. Companies: be the first to post a job."}</p></div>`}</div>`;
+        <div class="lc-feed">${list.length?list.map(jobCard).join(""):`<div class="dash-card" style="grid-column:1/-1"><p class="hint">${jobs.length?"No jobs match your search.":"No jobs posted yet. Companies and businesses: be the first to post a job."}</p></div>`}</div>`;
       $("#jq").oninput=e=>{jobQ=e.target.value;const p=e.target.selectionStart;draw();const i=$("#jq");i.focus();try{i.setSelectionRange(p,p);}catch(x){}};
       $("#jtp").onchange=e=>{jobType=e.target.value;draw();};
     }else{
