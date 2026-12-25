@@ -587,6 +587,10 @@ body.tray-on .leo-tip{display:none!important}
 .lc-kinds label.off{opacity:.5;cursor:not-allowed}
 .lc-kinds input{width:18px!important;height:18px;flex:none;margin:2px 0 0;accent-color:#14284B}
 .lc-kinds small{display:block;color:var(--muted);font-size:.78rem}
+.job-more summary{cursor:pointer;font-weight:600;font-size:.88rem;color:var(--navy-900)}
+.job-more[open] summary{margin-bottom:6px}.job-more p{font-size:.9rem;margin:6px 0}
+.job-skills{display:flex;flex-wrap:wrap;gap:6px}.job-skills span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:600}
+.lc-post.job-feat{border-color:#D4A82A;box-shadow:0 0 0 2px rgba(212,168,42,.25)}
 .tile-go{text-align:left;border:0;cursor:pointer;font:inherit;display:grid;gap:4px;transition:transform .15s,box-shadow .15s}.tile-go:hover,.tile-go:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 2px #D4A82A}.tile-go small{color:#D4A82A;font-size:.78rem;font-weight:600;letter-spacing:.04em}
 .bk-where{border:0;padding:0;margin:0;display:grid;gap:6px}.bk-opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:.95rem;cursor:pointer}.bk-opt input{width:20px!important;height:20px;flex:none;margin:0;padding:0;accent-color:#14284B}.bk-opt{justify-content:flex-start;text-align:left}.bk-opt:has(input:checked){border-color:var(--navy,#14284B);background:var(--paper)}
 .small b{color:var(--ink);user-select:all}
@@ -777,6 +781,7 @@ body.tray-on .leo-tip{display:none!important}
       <a href="#solutions">Business solutions</a>
       <a href="#shop">Shop</a>
       <a href="/events/">Tickets</a>
+      <a href="#jobs">Jobs</a>
       <a href="#invitations">Invitations</a>
       <a href="#connect">Lusaka Connect</a>
       <a href="#about">About</a>
@@ -795,11 +800,12 @@ body.tray-on .leo-tip{display:none!important}
   <a class="dl" href="#home">Home <span>01</span></a>
   <a class="dl" href="#shop">Shop <span>02</span></a>
   <a class="dl" href="/events/">Tickets <span>03</span></a>
-  <a class="dl" href="#invitations">Invitations <span>04</span></a>
-  <a class="dl" href="#solutions">Solutions <span>05</span></a>
-  <a class="dl" href="#connect">Lusaka Connect <span>06</span></a>
-  <a class="dl" href="#about">About <span>07</span></a>
-  <a class="dl" href="#account"><span data-acct style="font:inherit;color:inherit;letter-spacing:inherit">Sign in</span> <span>08</span></a>
+  <a class="dl" href="#jobs">Jobs <span>04</span></a>
+  <a class="dl" href="#invitations">Invitations <span>05</span></a>
+  <a class="dl" href="#solutions">Solutions <span>06</span></a>
+  <a class="dl" href="#connect">Lusaka Connect <span>07</span></a>
+  <a class="dl" href="#about">About <span>08</span></a>
+  <a class="dl" href="#account"><span data-acct style="font:inherit;color:inherit;letter-spacing:inherit">Sign in</span> <span>09</span></a>
   <div class="dl-duo"><a class="btn btn-navy" href="#find">Find a business</a><a class="btn btn-gold" href="#join">List your business</a></div>
 </div>
 
@@ -1354,6 +1360,7 @@ body.tray-on .leo-tip{display:none!important}
       <li><b>Reviews:</b> your star rating and comment. Only your first name and the first letter of your surname are shown publicly.</li>
       <li><b>Orders and payments:</b> what you ordered or paid for, the amount, how you paid, the number paid from and the payment reference. Online payments are handled by a licensed payment provider. ServiceLink never sees or stores your card details or mobile money PIN.</li>
       <li><b>Digital invitations:</b> for couples and hosts, the event details you give us (names, dates, venues and times). For guests, your name, your RSVP reply and any message or special request you add. We also record when an invitation is opened.</li>
+      <li><b>Jobs:</b> for companies, the job details you post and how people can apply. For job seekers, the skills profile you choose to create: your name, what you do, town, skills, qualifications, experience, and the phone number or email you choose to show. We do not collect or store CVs.</li>
       <li><b>Text messages:</b> when we send a booking text, we keep a record of the phone number, the type of message and whether it was delivered.</li>
       <li><b>Usage counts:</b> we count visits to each business page and taps on WhatsApp or Call buttons, and we note search words that returned no results. These counts do not record who you are.</li>
       <li><b>Messages to us:</b> anything you send us on WhatsApp, by email, through a quote or order form, or through the suggestion box (your suggestion, and your name and contact only if you choose to give them).</li>
@@ -1379,6 +1386,7 @@ body.tray-on .leo-tip{display:none!important}
       <li>Anyone can see approved business listings and published reviews.</li>
       <li>When you book, the business sees your name, phone number, the booking details and your notes, so it can serve you. Each business must protect this information under the Data Protection Act and use it only for your booking.</li>
       <li>When you reply to an invitation, the couple or host can see your reply and message.</li>
+      <li>Job posts are public. A job seeker's profile is public, but their phone number and email are shown only to signed-in users, and only if the job seeker chose to show them. Job seekers can edit or delete their profile at any time, and a deleted profile is removed completely.</li>
       <li>ServiceLink administrators can see account, booking, order and payment records to run and protect the platform.</li>
       <li>We do not sell your information. We share it only with the service providers below, or where the law requires us to.</li>
     </ul>
@@ -1577,6 +1585,7 @@ body.tray-on .leo-tip{display:none!important}
 </section>
 
 <section class="view" id="v-connect" data-view="connect" hidden><div id="connectBox"></div></section>
+<section class="view" id="v-jobs" data-view="jobs" hidden><div id="jobsBox"></div></section>
 
 <section class="view" id="v-about" data-view="about" hidden>
   <div class="phead"><div class="phead-orb"></div><div class="wrap">
@@ -2163,11 +2172,11 @@ async function refreshMe(){
     }else{me=null;myBiz=null;}
   }catch(e){}
   authReady=true; updateAuthUI(); afterSignInReturn(); if(typeof shopSync==="function")shopSync();if(typeof invSync==="function")invSync();
-  if(typeof currentView!=="undefined"&&["account","dashboard","admin","join"].includes(currentView))renderView(currentView);
+  if(typeof currentView!=="undefined"&&["account","dashboard","admin","join","jobs"].includes(currentView))renderView(currentView);
 }
 function updateAuthUI(){$$("[data-acct]").forEach(a=>a.textContent=session?"My account":"Sign in");}
 if(sb){sb.auth.onAuthStateChange((ev,s)=>{session=s;if(ev==="PASSWORD_RECOVERY"){recovery=true;setTimeout(()=>{location.hash="account";},0);}if(s&&ev==="SIGNED_IN"){try{const r=localStorage.getItem("sl_return_url");if(r&&/^\/[a-z\/]*$/.test(r)){localStorage.removeItem("sl_return_url");setTimeout(()=>{location.href=r;},300);}if(localStorage.getItem("sl_after")==="join"){localStorage.removeItem("sl_after");setTimeout(()=>{location.hash="join";},300);}}catch(e){}}setTimeout(refreshMe,0);});}
-function renderView(v){if(v==="connect")renderConnect();else if(v==="account")renderAccount();else if(v==="dashboard")renderDashboard();else if(v==="admin")renderAdmin();else if(v==="join")renderJoinGate();}
+function renderView(v){if(v==="jobs")renderJobs();else if(v==="connect")renderConnect();else if(v==="account")renderAccount();else if(v==="dashboard")renderDashboard();else if(v==="admin")renderAdmin();else if(v==="join")renderJoinGate();}
 function needSignIn(box,eyebrow,title,lead,back){
   afterLogin=back;
   box.innerHTML=phead(eyebrow,title,lead)+`<div class="sec" style="padding-top:32px"><div class="wrap" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-navy" href="#account" data-am-go="signin">Sign in</a><a class="btn btn-ghost" href="#account" data-am-go="signup">Create an account</a></div></div>`;
@@ -2475,11 +2484,12 @@ async function renderAdmin(){
   $("#admTiles").onclick=e=>{const t=e.target.closest("[data-go]");if(!t)return;const [tab,f]=t.dataset.go.split(":");adminTab=tab;admBkPreset=f||"all";renderAdmin();
     setTimeout(()=>{const a=$("#admTabs");if(a)a.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});},300);};
   const groups={pending:list.filter(x=>x.status==="pending"),approved:list.filter(x=>x.status==="approved"),other:list.filter(x=>x.status==="rejected"||x.status==="suspended")};
-  $("#admTabs").innerHTML=[["pending","Awaiting approval"],["approved","Live"],["other","Not approved / suspended"],["payments","Payments"],["shop","Shop"],["invitations","Invitations"],["events","Events & tickets"],["credit","Credit"],["commission","Commission"],["bookings","Bookings"],["customers","Customers"],["connect","Lusaka Connect"],["reviews","Reviews"],["docs","Quotes & invoices"],["visitors","Visitors"],["activity","Reports"],["settings","Prices & backup"]].map(([k,l])=>`<button type="button" data-at="${k}" aria-pressed="${adminTab===k}">${l}${groups[k]?" ("+groups[k].length+")":""}</button>`).join("");
+  $("#admTabs").innerHTML=[["pending","Awaiting approval"],["approved","Live"],["other","Not approved / suspended"],["payments","Payments"],["shop","Shop"],["invitations","Invitations"],["events","Events & tickets"],["credit","Credit"],["commission","Commission"],["bookings","Bookings"],["customers","Customers"],["connect","Lusaka Connect"],["jobs","Jobs"],["reviews","Reviews"],["docs","Quotes & invoices"],["visitors","Visitors"],["activity","Reports"],["settings","Prices & backup"]].map(([k,l])=>`<button type="button" data-at="${k}" aria-pressed="${adminTab===k}">${l}${groups[k]?" ("+groups[k].length+")":""}</button>`).join("");
   $("#admTabs").onclick=e=>{const t=e.target.closest("[data-at]");if(!t)return;adminTab=t.dataset.at;renderAdmin();};
   if(adminTab==="bookings"){renderAdminBookings();return;}
   if(adminTab==="customers"){renderAdminCustomers();return;}
   if(adminTab==="connect"){renderAdminConnect();return;}
+  if(adminTab==="jobs"){renderAdminJobs();return;}
   if(adminTab==="activity"){renderAdminActivity(stats);return;}
   if(adminTab==="payments"){renderAdminPayments();return;}
   if(adminTab==="shop"){renderAdminShop();return;}
@@ -3028,6 +3038,202 @@ async function verifyOnline(ref,tries){
     await new Promise(r=>setTimeout(r,i<3?2000:4000));}
   return {status:"pending",detail:lastPayErr||("Lenco status: "+(last.status||"unknown"))};}
 /* start a payment and open the Lenco window; resolves with {status:"paid"|"pending"|"failed"|"closed"|"mismatch"|"error"} */
+/* ============ JOBS: companies post jobs (K150, checked by ServiceLink), job seekers show their skills (free, Featured K50) ============ */
+const JOB_TYPES=["Full-time","Part-time","Contract","Internship","Casual","Volunteer"];
+const JOB_AVAIL=["Full-time","Part-time","Contract","Casual","Internship","Any"];
+const JOB_CATS=["Beauty & hair","Events & entertainment","Hospitality & food","Retail & sales","Office & admin","Accounting & finance","IT & tech","Education & childcare","Health & care","Construction & trades","Driving & delivery","Cleaning & domestic","Security","Marketing & media","Farming","Other"];
+let jobsTab="jobs",jobQ="",jobType="all",talQ="",JOBP={job:150,job_days:30,feature:50,feature_days:30};
+function jobTxt(s){return esc(s||"").replace(/\n/g,"<br>");}
+function jobSqlMissing(err){return /job_|jobs|schema cache|does not exist/i.test((err&&err.message)||"");}
+async function renderJobs(){
+  const box=$("#jobsBox");if(!box)return;
+  const head=phead("ServiceLink Jobs","Find work. <span class=\"gold\">Find talent.</span>","Companies post jobs and people looking for work show their skills. Apply straight to the company, with no middleman.");
+  if(!sb){box.innerHTML=head+`<div class="sec"><div class="wrap"><p>Jobs are not available right now. Please try again later.</p></div></div>`;return;}
+  box.innerHTML=head+`<div class="sec" style="padding-top:28px"><div class="wrap"><p class="hint">Loading jobs…</p></div></div>`;
+  try{const {data}=await sb.rpc("job_prices");if(data)JOBP=Object.assign(JOBP,data);}catch(e){}
+  const [jr,pr]=await Promise.all([
+    sb.from("jobs").select("*").eq("status","live").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:false}).limit(300),
+    sb.rpc("public_job_profiles")]);
+  if(jr.error&&jobSqlMissing(jr.error)){box.innerHTML=head+`<div class="sec"><div class="wrap"><div class="dash-card"><p class="hint">Jobs are coming soon.</p></div></div></div>`;return;}
+  let mine=[],myProf=null;
+  if(session){const [m,p]=await Promise.all([sb.from("jobs").select("*").eq("poster_id",session.user.id).neq("status","removed").order("created_at",{ascending:false}),
+      sb.from("job_profiles").select("*").eq("user_id",session.user.id).maybeSingle()]);mine=m.data||[];myProf=p.data||null;}
+  const jobs=jr.data||[],pros=Array.isArray(pr.data)?pr.data:[];
+  const stLab={pending:"Being checked by ServiceLink",awaiting:"Approved · pay to publish",live:"Live",rejected:"Not approved",hidden:"Hidden by ServiceLink"};
+  const myJobs=mine.length?`<div class="dash-card" style="margin-top:18px"><h2 style="font-size:1.15rem">My job posts</h2>${mine.map(j=>{const exp=j.status==="live"&&j.expires_at&&new Date(j.expires_at)<new Date();const st=exp?"Expired":stLab[j.status]||j.status;
+      return `<div class="bk-row"><div class="bk-top"><div style="min-width:0"><b>${esc(j.title)}</b><span class="small">${esc(j.company)} · ${esc(j.ref)}${j.status==="live"&&!exp?` · until ${esc(fmtDay(j.expires_at))}`:""}</span></div><span class="pill ${j.status==="live"&&!exp?"b-ok":j.status==="awaiting"?"b-pending":"b-no"}">${esc(st)}</span></div>
+      ${j.status==="pending"?`<p class="small">We check every job before it goes live, usually within a day. Then you pay ${kw(j.fee||JOBP.job)} and it shows for ${JOBP.job_days} days.</p>`:""}
+      ${j.status==="rejected"&&j.admin_note?`<p class="small" style="color:#B42318">Reason: ${esc(j.admin_note)}. Edit the job and it will be checked again.</p>`:""}
+      <div class="adm-acts">${j.status==="awaiting"?`<button class="btn btn-gold" type="button" data-jpay="${esc(j.id)}">Pay ${kw(j.fee||JOBP.job)} and publish</button>`:""}<button class="btn btn-ghost" type="button" data-jedit="${esc(j.id)}">Edit</button><button class="lc-link" type="button" data-jdel="${esc(j.id)}">Delete</button></div></div>`;}).join("")}</div>`:"";
+  const feat=myProf&&myProf.featured_until&&new Date(myProf.featured_until)>new Date();
+  const myCard=myProf?`<div class="dash-card" style="margin-top:18px"><h2 style="font-size:1.15rem">My skills profile</h2>
+      <div class="bk-top"><div><b>${esc(myProf.full_name)}</b><span class="small">${esc(myProf.headline)} · ${esc(myProf.town)}</span></div><span class="pill ${myProf.status==="live"?"b-ok":"b-no"}">${myProf.status==="live"?(feat?"★ Featured until "+esc(fmtDay(myProf.featured_until)):"Showing"):"Hidden by ServiceLink"}</span></div>
+      <div class="adm-acts">${myProf.status==="live"?`<button class="btn btn-gold" type="button" data-jfeat="${esc(myProf.id)}">${feat?"Add "+JOBP.feature_days+" more Featured days":"Get Featured"} · ${kw(JOBP.feature)}</button>`:""}<button class="btn btn-ghost" type="button" id="jpEdit">Edit my profile</button><button class="lc-link" type="button" id="jpDel">Delete my profile</button></div>
+      ${myProf.status==="live"&&!feat?`<p class="small">Featured profiles show first to every employer for ${JOBP.feature_days} days.</p>`:""}</div>`:"";
+  box.innerHTML=head+`<div class="sec" style="padding-top:28px"><div class="wrap">
+    <div class="lc-why">
+      <div><b>For companies</b><span>Post a job for ${kw(JOBP.job)}. We check it, then it shows for ${JOBP.job_days} days and people apply to you directly.</span>
+        ${session?`<button class="btn btn-navy" type="button" id="jNew" style="justify-self:start;margin-top:8px">Post a job</button>`:`<a class="btn btn-navy" href="#account" data-am-go="signup" data-type="customer" data-after="jobs" style="justify-self:start;margin-top:8px">Post a job</a>`}</div>
+      <div><b>For job seekers</b><span>Show your skills and qualifications free, so employers can find you. Get Featured for ${kw(JOBP.feature)} to show first for ${JOBP.feature_days} days.</span>
+        ${session?`<button class="btn btn-gold" type="button" id="jpNew" style="justify-self:start;margin-top:8px">${myProf?"Edit my profile":"Create my profile, free"}</button>`:`<a class="btn btn-gold" href="#account" data-am-go="signup" data-type="customer" data-after="jobs" style="justify-self:start;margin-top:8px">Create my profile, free</a>`}</div>
+      <div><b>Stay safe</b><span>Real employers never ask you to pay to get a job. Report anything that looks wrong to ServiceLink on 076 492 2544.</span></div>
+    </div>
+    ${myJobs}${myCard}<div id="jFormBox"></div>
+    <div class="lc-filter" role="tablist" aria-label="Show" style="margin-top:26px"><button type="button" data-jt="jobs" aria-pressed="${jobsTab==="jobs"}">Jobs (${jobs.length})</button><button type="button" data-jt="talent" aria-pressed="${jobsTab==="talent"}">People looking for work (${pros.length})</button></div>
+    <div id="jList"></div>
+  </div></div>`;
+  const draw=()=>{const L=$("#jList");if(!L)return;
+    if(jobsTab==="jobs"){
+      const q=jobQ.trim().toLowerCase();
+      const list=jobs.filter(j=>(jobType==="all"||j.job_type===jobType)&&(!q||[j.title,j.company,j.town,j.category,j.description].join(" ").toLowerCase().includes(q)));
+      L.innerHTML=`<div class="f2" style="margin-bottom:14px"><div class="fld"><label for="jq">Search jobs</label><input id="jq" placeholder="e.g. receptionist, Lusaka, accounts" value="${esc(jobQ)}"></div>
+        <div class="fld"><label for="jtp">Type</label><select id="jtp"><option value="all">All types</option>${JOB_TYPES.map(t=>`<option ${jobType===t?"selected":""}>${t}</option>`).join("")}</select></div></div>
+        <div class="lc-feed">${list.length?list.map(jobCard).join(""):`<div class="dash-card" style="grid-column:1/-1"><p class="hint">${jobs.length?"No jobs match your search.":"No jobs posted yet. Companies: be the first to post a job."}</p></div>`}</div>`;
+      $("#jq").oninput=e=>{jobQ=e.target.value;const p=e.target.selectionStart;draw();const i=$("#jq");i.focus();try{i.setSelectionRange(p,p);}catch(x){}};
+      $("#jtp").onchange=e=>{jobType=e.target.value;draw();};
+    }else{
+      const q=talQ.trim().toLowerCase();
+      const list=pros.filter(p=>!q||[p.headline,p.full_name,p.town,p.skills,p.category,p.qualifications].join(" ").toLowerCase().includes(q));
+      L.innerHTML=`<div class="fld" style="margin-bottom:14px;max-width:520px"><label for="tq">Search skills</label><input id="tq" placeholder="e.g. driver, accountant, makeup, Kitwe" value="${esc(talQ)}"></div>
+        <div class="lc-feed">${list.length?list.map(talentCard).join(""):`<div class="dash-card" style="grid-column:1/-1"><p class="hint">${pros.length?"No profiles match your search.":"No profiles yet. Looking for work? Create your free profile."}</p></div>`}</div>`;
+      $("#tq").oninput=e=>{talQ=e.target.value;const p=e.target.selectionStart;draw();const i=$("#tq");i.focus();try{i.setSelectionRange(p,p);}catch(x){}};
+    }};
+  draw();
+  box.onclick=async e=>{
+    const t=e.target.closest("[data-jt]");if(t){jobsTab=t.dataset.jt;box.querySelectorAll("[data-jt]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.jt===jobsTab));draw();return;}
+    if(e.target.closest("#jNew")){jobForm(null);return;}
+    const ed=e.target.closest("[data-jedit]");if(ed){jobForm(mine.find(j=>j.id===ed.dataset.jedit));return;}
+    if(e.target.closest("#jpNew")||e.target.closest("#jpEdit")){profileForm(myProf);return;}
+    const pay=e.target.closest("[data-jpay]");if(pay){jobPay("job",pay.dataset.jpay,pay);return;}
+    const ft=e.target.closest("[data-jfeat]");if(ft){jobPay("job_feature",ft.dataset.jfeat,ft);return;}
+    const del=e.target.closest("[data-jdel]");if(del){if(del.dataset.sure!=="1"){del.dataset.sure="1";del.textContent="Tap again to delete";return;}
+      const {error}=await sb.rpc("job_remove",{p_job:del.dataset.jdel});if(error){toast(friendlyErr(error));return;}toast("Job deleted.");renderJobs();return;}
+    const pd=e.target.closest("#jpDel");if(pd){if(pd.dataset.sure!=="1"){pd.dataset.sure="1";pd.textContent="Tap again to delete your profile for good";return;}
+      const {error}=await sb.rpc("job_profile_delete");if(error){toast(friendlyErr(error));return;}toast("Your profile has been deleted.");renderJobs();return;}
+    const c=e.target.closest("[data-jcontact]");if(c){
+      if(!session){toast("Sign in or create a free account to see contact details.");location.hash="account";return;}
+      busyBtn(c,true,"Loading…");const {data,error}=await sb.rpc("job_profile_contact",{p_profile:c.dataset.jcontact});
+      if(error){busyBtn(c,false);toast(friendlyErr(error));return;}
+      const w=waNum(data&&data.phone),nm=c.dataset.name||"";
+      c.outerHTML=`<div class="lc-acts">${w?`<a class="mini dark" href="https://wa.me/${w}?text=${encodeURIComponent("Hello "+nm+", I saw your profile on ServiceLink Jobs.")}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp</a><a class="mini dark" href="tel:+${w}">${icon("i-phone")} Call</a>`:""}${data&&data.email?`<a class="mini dark" href="mailto:${esc(data.email)}?subject=${encodeURIComponent("Your profile on ServiceLink Jobs")}">${icon("i-mail")} Email</a>`:""}</div>`;return;}
+  };
+}
+function jobCard(j){
+  const w=waNum(j.apply_phone),subj=`Application: ${j.title} (${j.ref})`;
+  const msg=`Hello ${j.company}, I would like to apply for the ${j.title} job I saw on ServiceLink Jobs (${j.ref}).`;
+  return `<article class="lc-post"><div class="lc-top"><span class="lc-kind k-job">${esc(j.job_type)}</span><span class="small">${esc(fmtDay(j.created_at))} · ${esc(j.town)}</span></div>
+    <h3>${esc(j.title)}</h3>
+    <span class="lc-by">${j.business_slug?`<a href="#biz-${esc(j.business_slug)}">${esc(j.company)}</a> · Listed on ServiceLink`:esc(j.company)} · ${esc(j.category)}</span>
+    ${j.salary?`<span class="lc-price">${esc(j.salary)}</span>`:""}
+    <details class="job-more"><summary>See details and how to apply</summary>
+      <p>${jobTxt(j.description)}</p>${j.requirements?`<p><b>What you need</b><br>${jobTxt(j.requirements)}</p>`:""}
+      ${j.closing_date?`<p class="small"><b>Closing date:</b> ${esc(fmtDay(j.closing_date))}</p>`:""}
+      <div class="lc-acts">${j.apply_email?`<a class="mini dark" href="mailto:${esc(j.apply_email)}?subject=${encodeURIComponent(subj)}">${icon("i-mail")} Apply by email</a>`:""}${w?`<a class="mini dark" href="https://wa.me/${w}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp</a>`:""}${j.apply_link?`<a class="mini dark" href="${esc(j.apply_link)}" target="_blank" rel="noopener nofollow">Apply online</a>`:""}</div>
+      <p class="small">Never pay anyone to get a job. Report suspicious jobs to ServiceLink on 076 492 2544 (${esc(j.ref)}).</p>
+    </details></article>`;
+}
+function talentCard(p){
+  const sk=String(p.skills||"").split(/[,;\n]/).map(s=>s.trim()).filter(Boolean).slice(0,8);
+  return `<article class="lc-post${p.featured?" job-feat":""}"><div class="lc-top"><span class="lc-kind ${p.featured?"k-offer":"k-ad"}">${p.featured?"★ Featured":esc(p.availability)}</span><span class="small">${esc(p.town)}</span></div>
+    <h3>${esc(p.headline)}</h3><span class="lc-by">${esc(p.full_name)} · ${esc(p.category)}${p.featured?" · "+esc(p.availability):""}</span>
+    ${sk.length?`<div class="job-skills">${sk.map(s=>`<span>${esc(s)}</span>`).join("")}</div>`:""}
+    ${p.qualifications||p.experience||p.about?`<details class="job-more"><summary>Qualifications and experience</summary>${p.qualifications?`<p><b>Qualifications</b><br>${jobTxt(p.qualifications)}</p>`:""}${p.experience?`<p><b>Experience</b><br>${jobTxt(p.experience)}</p>`:""}${p.about?`<p><b>About me</b><br>${jobTxt(p.about)}</p>`:""}</details>`:""}
+    <button class="mini dark" type="button" data-jcontact="${esc(p.id)}" data-name="${esc(String(p.full_name||"").split(" ")[0])}" style="justify-self:start">${icon("i-phone")} See contact details</button></article>`;
+}
+function jobForm(j){
+  const box=$("#jFormBox");if(!box)return;j=j||{};
+  box.innerHTML=`<form class="dash-card" id="jForm" novalidate style="margin-top:18px;display:grid;gap:12px"><h2 style="font-size:1.2rem">${j.id?"Edit job":"Post a job"}</h2>
+    <div class="f2"><div class="fld"><label for="jf-title">Job title *</label><input id="jf-title" maxlength="80" value="${esc(j.title||"")}" placeholder="e.g. Receptionist, Accounts clerk"></div>
+    <div class="fld"><label for="jf-company">Company name *</label><input id="jf-company" maxlength="80" value="${esc(j.company||"")}"></div></div>
+    <div class="f2"><div class="fld"><label for="jf-type">Type of job *</label><select id="jf-type">${JOB_TYPES.map(t=>`<option ${j.job_type===t?"selected":""}>${t}</option>`).join("")}</select></div>
+    <div class="fld"><label for="jf-cat">Field *</label><select id="jf-cat">${JOB_CATS.map(t=>`<option ${j.category===t?"selected":""}>${t}</option>`).join("")}</select></div></div>
+    <div class="f2"><div class="fld"><label for="jf-town">Town or area *</label><input id="jf-town" maxlength="60" value="${esc(j.town||"")}" placeholder="e.g. Lusaka, Kitwe"></div>
+    <div class="fld"><label for="jf-salary">Salary <em>(optional)</em></label><input id="jf-salary" maxlength="60" value="${esc(j.salary||"")}" placeholder="e.g. K4,500 a month · Negotiable"></div></div>
+    <div class="fld"><label for="jf-desc">About the job *</label><textarea id="jf-desc" maxlength="3000" rows="5" placeholder="What the person will do, days and hours, and where.">${esc(j.description||"")}</textarea></div>
+    <div class="fld"><label for="jf-req">What you need <em>(optional)</em></label><textarea id="jf-req" maxlength="2000" rows="3" placeholder="Qualifications, experience and skills.">${esc(j.requirements||"")}</textarea></div>
+    <p class="small" style="margin:0"><b>How should people apply?</b> Add at least one.</p>
+    <div class="f2"><div class="fld"><label for="jf-email">Email for applications</label><input id="jf-email" type="email" maxlength="120" value="${esc(j.apply_email||"")}"></div>
+    <div class="fld"><label for="jf-phone">WhatsApp number</label><input id="jf-phone" inputmode="tel" maxlength="20" value="${esc(j.apply_phone||"")}"></div></div>
+    <div class="f2"><div class="fld"><label for="jf-link">Application link <em>(optional)</em></label><input id="jf-link" maxlength="300" value="${esc(j.apply_link||"")}" placeholder="https://"></div>
+    <div class="fld"><label for="jf-close">Closing date <em>(optional)</em></label><input id="jf-close" type="date" value="${esc(j.closing_date||"")}"></div></div>
+    <p class="small">${j.id&&(j.status==="live"||j.paid_at)?"Changes show straight away.":`We check every job first (usually within a day). Once approved, you pay <b>${kw(JOBP.job)}</b> online and the job shows for <b>${JOBP.job_days} days</b>. You will see it under <b>My job posts</b>.`}</p>
+    <div class="adm-acts"><button class="btn btn-navy" type="submit" id="jSend">${j.id?"Save changes":"Send for checking"}</button><button class="btn btn-ghost" type="button" id="jCancel">Cancel</button></div></form>`;
+  const f=$("#jForm");$("#jCancel").onclick=()=>{box.innerHTML="";};
+  f.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});
+  f.onsubmit=async e=>{e.preventDefault();const send=$("#jSend");busyBtn(send,true,"Saving…");
+    const p={id:j.id||null,title:val("#jf-title"),company:val("#jf-company"),job_type:val("#jf-type"),category:val("#jf-cat"),town:val("#jf-town"),salary:val("#jf-salary"),
+      description:val("#jf-desc"),requirements:val("#jf-req"),apply_email:val("#jf-email"),apply_phone:val("#jf-phone"),apply_link:val("#jf-link"),closing_date:val("#jf-close")};
+    const {data,error}=await sb.rpc("job_save",{p});
+    if(error){busyBtn(send,false);toast(friendlyErr(error));return;}
+    toast(data&&data.status==="live"?"Saved.":"Thank you! ServiceLink will check your job soon.");renderJobs();};
+}
+function profileForm(p){
+  const box=$("#jFormBox");if(!box)return;p=p||{};
+  const nm=p.full_name||((typeof me!=="undefined"&&me&&me.full_name)||""),ph=p.phone||((typeof me!=="undefined"&&me&&me.phone)||""),em=p.email||(session&&session.user&&session.user.email)||"";
+  box.innerHTML=`<form class="dash-card" id="pForm" novalidate style="margin-top:18px;display:grid;gap:12px"><h2 style="font-size:1.2rem">${p.id?"Edit my profile":"Create my skills profile"}</h2>
+    <div class="f2"><div class="fld"><label for="pf-name">Your name *</label><input id="pf-name" maxlength="80" value="${esc(nm)}"></div>
+    <div class="fld"><label for="pf-head">What you do *</label><input id="pf-head" maxlength="80" value="${esc(p.headline||"")}" placeholder="e.g. Qualified accountant · Professional driver"></div></div>
+    <div class="f2"><div class="fld"><label for="pf-town">Town or area *</label><input id="pf-town" maxlength="60" value="${esc(p.town||"")}"></div>
+    <div class="fld"><label for="pf-av">Work you want *</label><select id="pf-av">${JOB_AVAIL.map(t=>`<option ${p.availability===t?"selected":""}>${t}</option>`).join("")}</select></div></div>
+    <div class="fld"><label for="pf-cat">Field *</label><select id="pf-cat">${JOB_CATS.map(t=>`<option ${p.category===t?"selected":""}>${t}</option>`).join("")}</select></div>
+    <div class="fld"><label for="pf-skills">Main skills *</label><input id="pf-skills" maxlength="400" value="${esc(p.skills||"")}" placeholder="Separate with commas, e.g. Pastel, Excel, payroll"></div>
+    <div class="fld"><label for="pf-qual">Qualifications <em>(optional)</em></label><textarea id="pf-qual" maxlength="1500" rows="3" placeholder="e.g. Diploma in Accounting, ZICA (2022)">${esc(p.qualifications||"")}</textarea></div>
+    <div class="fld"><label for="pf-exp">Experience <em>(optional)</em></label><textarea id="pf-exp" maxlength="1500" rows="3" placeholder="Where you have worked and for how long.">${esc(p.experience||"")}</textarea></div>
+    <div class="fld"><label for="pf-about">About you <em>(optional)</em></label><textarea id="pf-about" maxlength="700" rows="2">${esc(p.about||"")}</textarea></div>
+    <div class="f2"><div class="fld"><label for="pf-phone">Phone / WhatsApp</label><input id="pf-phone" inputmode="tel" maxlength="20" value="${esc(ph)}"></div>
+    <div class="fld"><label for="pf-email">Email</label><input id="pf-email" type="email" maxlength="120" value="${esc(em)}"></div></div>
+    <label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pf-sp" ${p.id?(p.show_phone?"checked":""):"checked"} style="width:18px;height:18px"> Show my phone number to signed-in employers</label>
+    <label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pf-se" ${p.show_email?"checked":""} style="width:18px;height:18px"> Show my email to signed-in employers</label>
+    <label class="small" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="pf-ok" ${p.id?"checked":""} style="width:18px;height:18px;flex:none;margin-top:2px"><span>I agree that ServiceLink shows this profile publicly on its Jobs page. My phone and email are only shown to signed-in users. I can edit or delete my profile at any time. See the <a href="#privacy">privacy policy</a>.</span></label>
+    <p class="small">Your profile is free. Never share your ID or bank details with anyone who contacts you.</p>
+    <div class="adm-acts"><button class="btn btn-gold" type="submit" id="pSend">${p.id?"Save changes":"Show my profile"}</button><button class="btn btn-ghost" type="button" id="pCancel">Cancel</button></div></form>`;
+  const f=$("#pForm");$("#pCancel").onclick=()=>{box.innerHTML="";};
+  f.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});
+  f.onsubmit=async e=>{e.preventDefault();const send=$("#pSend");
+    if(!$("#pf-ok").checked){toast("Please tick the box to agree to showing your profile.");return;}
+    busyBtn(send,true,"Saving…");
+    const d={full_name:val("#pf-name"),headline:val("#pf-head"),town:val("#pf-town"),availability:val("#pf-av"),category:val("#pf-cat"),skills:val("#pf-skills"),
+      qualifications:val("#pf-qual"),experience:val("#pf-exp"),about:val("#pf-about"),phone:val("#pf-phone"),email:val("#pf-email"),
+      show_phone:$("#pf-sp").checked,show_email:$("#pf-se").checked,consent:true};
+    const {error}=await sb.rpc("job_profile_save",{p:d});
+    if(error){busyBtn(send,false);toast(friendlyErr(error));return;}
+    toast("Your profile is showing. Good luck!");jobsTab="talent";renderJobs();};
+}
+async function jobPay(purpose,id,btn){
+  await getSettings();
+  if(!onlineOn()){toast("Online payment is not available right now. Please WhatsApp ServiceLink on 076 492 2544.");return;}
+  busyBtn(btn,true,"Opening payment…");
+  const r=await payOnline(purpose,{order:id,label:purpose==="job"?"ServiceLink job post":"ServiceLink Featured profile"});
+  if(r.status==="paid"){toast(purpose==="job"?"Paid! Your job is now live.":"Paid! Your profile is now Featured.");}else{const m=onlineMsg(r);if(m)toast(m);}
+  renderJobs();
+}
+/* admin: jobs and job seekers */
+async function renderAdminJobs(){
+  const el=$("#admList");el.innerHTML=`<p class="hint">Loading jobs…</p>`;
+  const {data,error}=await sb.rpc("admin_jobs");
+  if(error){el.innerHTML=`<p class="form-msg">${esc(jobSqlMissing(error)?"Run servicelink_jobs.sql in Supabase to switch on Jobs.":friendlyErr(error))}</p>`;return;}
+  const J=data.jobs||[],P=data.profiles||[],now=Date.now();
+  const lab={pending:"Needs checking",awaiting:"Approved · waiting for payment",live:"Live",rejected:"Rejected",hidden:"Hidden"};
+  const st=j=>j.status==="live"&&j.expires_at&&new Date(j.expires_at).getTime()<now?"Expired":lab[j.status]||j.status;
+  const pend=J.filter(j=>j.status==="pending").length;
+  el.innerHTML=`<h3 style="font-size:1.2rem">Job posts (${J.length})</h3><p class="hint">${pend?`<b>${pend} job${pend===1?"":"s"} to check.</b> `:""}Approve a job and the company is asked to pay ${kw(JOBP.job)}. "Approve free" puts it live straight away at no cost. Reject anything that looks like a scam (for example asking people to pay).</p>`+
+   (J.length?J.map(j=>`<div class="bk-row"><div class="bk-top"><div style="min-width:0"><b>${esc(j.title)}</b><span class="small">${esc(j.company)} · ${esc(j.town)} · ${esc(j.job_type)} · ${esc(fmtDay(j.created_at))} · ${esc(j.ref)}${j.paid_at?" · Paid "+kw(j.fee):j.fee===0?" · Free":""}</span></div><span class="pill ${j.status==="live"?"b-ok":j.status==="pending"?"b-pending":"b-no"}">${esc(st(j))}</span></div>
+     <details><summary class="small">Read the job</summary><p class="small" style="white-space:pre-line;color:var(--ink)">${esc(j.description)}${j.requirements?"\n\nWhat you need:\n"+esc(j.requirements):""}</p><p class="small">Apply: ${[j.apply_email,j.apply_phone,j.apply_link].filter(Boolean).map(esc).join(" · ")}${j.salary?" · Salary: "+esc(j.salary):""}</p></details>
+     <div class="adm-acts">${j.status==="pending"||j.status==="rejected"?`<button class="btn btn-navy" type="button" data-jadm="approve" data-id="${esc(j.id)}">Approve</button><button class="btn btn-ghost" type="button" data-jadm="free" data-id="${esc(j.id)}">Approve free</button>`:""}${j.status==="pending"?`<button class="btn btn-ghost" type="button" data-jadm="reject" data-id="${esc(j.id)}">Reject</button>`:""}${j.status==="live"||j.status==="awaiting"?`<button class="btn btn-ghost" type="button" data-jadm="hide" data-id="${esc(j.id)}">Hide</button>`:""}${j.status==="hidden"?`<button class="btn btn-navy" type="button" data-jadm="show" data-id="${esc(j.id)}">Show again</button>`:""}</div></div>`).join(""):`<p class="hint">No jobs posted yet.</p>`)+
+   `<h3 style="font-size:1.2rem;margin-top:24px">Job seeker profiles (${P.length})</h3><p class="hint">Profiles show straight away. Hide any that break the rules.</p>`+
+   (P.length?P.map(p=>{const f=p.featured_until&&new Date(p.featured_until).getTime()>now;return `<div class="bk-row"><div class="bk-top"><div style="min-width:0"><b>${esc(p.full_name)}</b><span class="small">${esc(p.headline)} · ${esc(p.town)} · ${esc(p.phone||"")} ${esc(p.email||"")}${f?" · ★ Featured until "+esc(fmtDay(p.featured_until)):""}</span></div><span class="pill ${p.status==="live"?"b-ok":"b-no"}">${p.status==="live"?"Showing":"Hidden"}</span></div>
+     <div class="adm-acts">${p.status==="live"?`<button class="btn btn-ghost" type="button" data-jpadm="hidden" data-id="${esc(p.id)}">Hide</button>`:`<button class="btn btn-navy" type="button" data-jpadm="live" data-id="${esc(p.id)}">Show again</button>`}</div></div>`;}).join(""):`<p class="hint">No profiles yet.</p>`);
+  el.onclick=async e=>{
+    const b=e.target.closest("[data-jadm]");
+    if(b){let note=null;if(b.dataset.jadm==="reject"){note=prompt("Reason (the company will see this):","");if(note===null)return;}
+      busyBtn(b,true,"Saving…");const {error}=await sb.rpc("job_admin_set",{p_job:b.dataset.id,p_action:b.dataset.jadm,p_note:note});
+      if(error){busyBtn(b,false);toast(friendlyErr(error));return;}toast("Saved.");renderAdminJobs();return;}
+    const p=e.target.closest("[data-jpadm]");
+    if(p){busyBtn(p,true,"Saving…");const {error}=await sb.rpc("job_profile_admin_set",{p_profile:p.dataset.id,p_status:p.dataset.jpadm});
+      if(error){busyBtn(p,false);toast(friendlyErr(error));return;}toast("Saved.");renderAdminJobs();}
+  };
+}
+
 async function payOnline(purpose,opts){
   opts=opts||{};
   const {data,error}=await sb.rpc("start_online_payment",{p_purpose:purpose,p_order:opts.order||null,p_plan:opts.plan||null});
@@ -3877,7 +4083,7 @@ async function loadCommission(b){
 
 /* admin: website visitors (counted by /v.js, no cookies) */
 let visDays=30;
-const VIS_PAGES={"/#home":"Home page","/#find":"Find a business","/#solutions":"ServiceLink services","/#shop":"Shop","/#connect":"Lusaka Connect","/#about":"About","/#account":"Sign in / account","/#dashboard":"Business dashboard","/#join":"List your business","/#register":"List your business","/#contact":"Contact","/events/":"Events & tickets","/events/manage/":"Organiser tools","/ticket/":"Ticket pages","/invite/":"Digital invitations","/media/":"Launch media downloads","/board/":"Conductor check"};
+const VIS_PAGES={"/#home":"Home page","/#find":"Find a business","/#solutions":"ServiceLink services","/#shop":"Shop","/#connect":"Lusaka Connect","/#jobs":"Jobs","/#about":"About","/#account":"Sign in / account","/#dashboard":"Business dashboard","/#join":"List your business","/#register":"List your business","/#contact":"Contact","/events/":"Events & tickets","/events/manage/":"Organiser tools","/ticket/":"Ticket pages","/invite/":"Digital invitations","/media/":"Launch media downloads","/board/":"Conductor check"};
 function visPage(p){if(VIS_PAGES[p])return VIS_PAGES[p];
   if(/^\/#biz-/.test(p)){const sl=p.slice(6),b=(LISTINGS||[]).find(x=>x.slug===sl);return "Business page: "+(b?b.name:sl.replace(/-/g," "));}
   return p.replace(/^\/#/,"#");}
@@ -4639,8 +4845,8 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-sgdo
   const {error}=await sb.rpc("admin_suggestion_done",{p_id:b.dataset.sgdone,p_done:b.dataset.v==="1"});
   if(error){b.disabled=false;b.textContent="Could not save. Try again";return;}const card=b.parentElement;const done=b.dataset.v==="1";card.style.opacity=done?".6":"";b.dataset.v=done?"0":"1";b.textContent=done?"Mark as new":"Mark as done";b.disabled=false;});
 /* ---------- routing ---------- */
-const VIEWS=["home","find","solutions","shop","invitations","connect","join","about","biz","account","dashboard","admin","privacy","terms","refunds"];
-const WORD={connect:"Connect.",home:"Discover.",find:"Discover.",solutions:"Grow.",shop:"Plan.",join:"Grow.",about:"Connect.",biz:"Connect.",account:"Connect.",dashboard:"Grow.",admin:"Connect.",privacy:"Connect.",terms:"Connect.",refunds:"Connect."};
+const VIEWS=["home","find","solutions","shop","invitations","connect","jobs","join","about","biz","account","dashboard","admin","privacy","terms","refunds"];
+const WORD={jobs:"Grow.",connect:"Connect.",home:"Discover.",find:"Discover.",solutions:"Grow.",shop:"Plan.",join:"Grow.",about:"Connect.",biz:"Connect.",account:"Connect.",dashboard:"Grow.",admin:"Connect.",privacy:"Connect.",terms:"Connect.",refunds:"Connect."};
 let currentView=null, busy=false;
 function show(v){
   $$(".view").forEach(s=>s.hidden=s.dataset.view!==v);
