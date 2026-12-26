@@ -3759,6 +3759,12 @@ function shopSync(){
   $("#shopSubmit").disabled=!!off;$("#shopSubmit").innerHTML=off?"Not available right now":printed?`Place order for printed copies ${icon("i-arrow","arr")}`:quote?`${icon("i-wa")} Ask for a quote on WhatsApp`:(payIsOnline($("#shopForm"),"sp")?`Pay ${kw(sPrice)} now ${icon("i-arrow","arr")}`:`Place order ${icon("i-arrow","arr")}`);
   return before;
 }
+// ServiceLink's thank-you card, shown to customers once they have paid for a ServiceLink product
+const THANKS_CARD="img/thank-you-card.jpg";
+function thanksCardHTML(){return `<figure style="margin:0;display:grid;gap:10px;justify-items:center;text-align:center">
+  <img src="${THANKS_CARD}" alt="Thank you card from ServiceLink: Thank you for choosing ServiceLink. We truly appreciate your support and the opportunity to serve you." loading="lazy" style="width:100%;max-width:320px;border-radius:16px;box-shadow:0 10px 30px rgba(11,31,63,.18)">
+  <figcaption class="small">A little thank-you from us. Save it or share it on WhatsApp.</figcaption>
+  <a class="btn btn-ghost" href="${THANKS_CARD}" download="ServiceLink-Thank-You-Card.jpg">${icon("i-check")} Save the card</a></figure>`;}
 function printDone(box,o){
   const msg=`Hello ServiceLink, I have placed an order for printed copies: ${o.product_name}${o.variant_name?" · "+o.variant_name:""}, ${o.qty} cop${o.qty===1?"y":"ies"}. Order ${o.ref}.`;
   box.innerHTML=`<div style="display:grid;gap:6px"><span class="eyebrow">Order received</span><h2 style="font-size:1.6rem">Thank you, ${esc(String(o.customer_name).split(" ")[0])}.</h2>
@@ -3834,7 +3840,8 @@ async function orderDone(box,o,online){
       :dl?"Payment received. Your file is ready to download now. You can also download it any time from My account.":"Payment received. Your file will be ready shortly. We will email you, and it will appear under My orders in My account.";
     box.innerHTML=`<div style="display:grid;gap:6px"><span class="eyebrow">${paid?"Payment received":"Payment being confirmed"}</span><h2 style="font-size:1.6rem">Thank you, ${first}.</h2><p class="hint">${msg}</p></div>
       <div class="ref"><span class="mono" style="color:var(--on-navy-muted)">Order reference</span><b>${esc(o.ref)}</b></div>
-      <div class="row">${dl?`<a class="btn btn-gold" href="${esc(dl)}" target="_blank" rel="noopener">${icon("i-check")} Download now</a>`:""}<a class="btn btn-navy" href="#account">View my orders ${icon("i-arrow","arr")}</a></div>`;
+      <div class="row">${dl?`<a class="btn btn-gold" href="${esc(dl)}" target="_blank" rel="noopener">${icon("i-check")} Download now</a>`:""}<a class="btn btn-navy" href="#account">View my orders ${icon("i-arrow","arr")}</a></div>
+      ${paid&&own?thanksCardHTML():""}`;
     box.hidden=false;if(HAS_G&&!RM)gsap.from(box.children,{y:20,opacity:0,stagger:.06,duration:.5});
     box.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});return;}
   box.innerHTML=`<div style="display:grid;gap:6px"><span class="eyebrow">Order placed</span><h2 style="font-size:1.6rem">Thank you, ${first}.</h2>
@@ -3940,12 +3947,12 @@ async function loadMyOrders(){
     if(path&&["paid","delivered"].includes(o.status)){try{const r=await sb.storage.from("downloads").createSignedUrl(path,3600,{download:o.product_name.replace(/[^\w ]+/g,"").trim()+"."+(String(path).split(".").pop()||"pdf")});if(r.data)urls[o.id]=r.data.signedUrl;}catch(e){}}}));
   el.innerHTML=list.map(o=>{const s=o.seller,w=s&&waNum(s.whatsapp||s.phone);
     let extra="";
-    if(urls[o.id])extra=`<a class="btn btn-gold" href="${esc(urls[o.id])}" target="_blank" rel="noopener" style="justify-self:start">${icon("i-check")} Download</a>`;
+    if(urls[o.id])extra=`<div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn btn-gold" href="${esc(urls[o.id])}" target="_blank" rel="noopener">${icon("i-check")} Download</a><a class="btn btn-ghost" href="${THANKS_CARD}" download="ServiceLink-Thank-You-Card.jpg">Your thank-you card</a></div>`;
     else if(!s&&o.status==="paid"&&o.kind==="digital")extra=`<p class="small">${o.custom?"We are preparing your personalised file. We will email you when it is ready.":"Your file will be ready shortly. We will email you."}</p>`;
     else if(!s&&o.status==="new"&&o.kind==="physical")extra=`<p class="small">Order received. ServiceLink will contact you to confirm the price, payment and delivery${o.delivery_address?" to: "+esc(o.delivery_address):""}.</p>`;
     else if(!s&&o.status==="accepted"&&o.kind==="physical")extra=`<p class="small">In progress. Your printed copies are being prepared${o.delivery_address?" for delivery to: "+esc(o.delivery_address):""}.</p>`;
     else if(!s&&o.status==="paid"&&o.kind==="physical")extra=`<p class="small">Paid. We will contact you to arrange delivery${o.delivery_address?" to: "+esc(o.delivery_address):""}.</p>`;
-    else if(!s&&o.status==="delivered"&&o.kind==="physical")extra=`<p class="small">Delivered. Thank you for your order!</p>`;
+    else if(!s&&o.status==="delivered"&&o.kind==="physical")extra=`<p class="small">Delivered. Thank you for your order!</p><a class="btn btn-ghost" href="${THANKS_CARD}" download="ServiceLink-Thank-You-Card.jpg" style="justify-self:start">Your thank-you card</a>`;
     else if(o.status==="submitted")extra=`<p class="small">ServiceLink is checking your payment (transaction ID ${esc(o.txn_id)}).</p>`;
     else if(o.status==="awaiting")extra=`<p class="small">This order is not paid yet. Already paid? Tap <b>Check payment</b>.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn btn-ghost" type="button" data-ocheck="${esc(o.id)}">Check payment</button>${onlineOn()?`<button class="btn btn-gold" type="button" data-opay="${esc(o.id)}">Pay ${kw(o.total)} now</button>`:""}</div><p class="small" data-ocheckmsg="${esc(o.id)}" hidden></p>`;
     else if(s&&o.status==="accepted")extra=`<p class="small">${esc(s.name)} will contact you to arrange payment and delivery.</p>${s.pay_details?`<p class="small" style="background:#FFF7E0;border-radius:10px;padding:8px 10px"><b>How to pay ${esc(s.name)}:</b> ${esc(s.pay_details)}</p>`:""}`;
