@@ -307,7 +307,7 @@ p{margin:0}
 
 .pcard{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .pimg{aspect-ratio:4/3;background:linear-gradient(135deg,#0B2A5B,#123a7a);display:grid;place-items:center}.pimg img{width:100%;height:100%;object-fit:cover;display:block}.pimg span{color:#F3D98F;font-size:2.4rem;font-weight:800}
-.pbody{padding:14px 16px;display:grid;gap:6px;flex:1}.pbody a.small{color:var(--muted)}.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}.prow .price{font-size:1.15rem;color:var(--navy-900)}
+.pbody{padding:14px 16px;display:grid;gap:6px;flex:1}.pdesc{display:grid;gap:4px}.pd-more{justify-self:start;background:none;border:0;padding:2px 0;font:inherit;font-size:.85rem;font-weight:600;color:#8A6A12;text-decoration:underline;cursor:pointer}.pbody a.small{color:var(--muted)}.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}.prow .price{font-size:1.15rem;color:var(--navy-900)}
 .mkt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .sheet{position:fixed;inset:0;z-index:90;background:rgba(6,18,40,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}
 .sheet[hidden]{display:none!important}
@@ -3846,9 +3846,10 @@ async function orderDone(box,o,online){
 }
 function pcardHTML(p,own){return `<article class="pcard"><div class="pimg">${p.image_url?`<img src="${esc(prodImg(p))}" alt="" loading="lazy">`:`<span>${esc(p.name.slice(0,1))}</span>`}</div>
     <div class="pbody"><b>${esc(p.name)}</b>${own?`<span class="small">${p.kind==="digital"?"Digital download":"Delivered to you"}</span>`:`<a class="small" href="#biz-${esc(p.seller.slug)}">${esc(p.seller.name)}${p.seller.area?" · "+esc(p.seller.area):""}</a>`}
-    ${p.description?`<p class="small" style="color:var(--ink)">${esc(p.description.slice(0,140))}${p.description.length>140?"…":""}</p>`:""}
+    ${p.description?(p.description.length>140?`<div class="pdesc"><p class="small pd-short" style="color:var(--ink)">${esc(p.description.slice(0,140).trim())}…</p><p class="small pd-full" style="color:var(--ink);white-space:pre-line" hidden>${esc(p.description)}</p><button type="button" class="pd-more" data-more aria-expanded="false">Show more</button></div>`:`<p class="small" style="color:var(--ink);white-space:pre-line">${esc(p.description)}</p>`):""}
     ${own&&printOn(p)?`<span class="small" style="color:#8A6A12;font-weight:600">PDF download · printed copies available to order</span>`:""}
     <div class="prow"><b class="price">${fromPrice(p)==null?"Price on request":(variantsOf(p)&&variantsOf(p).length>1?"From ":"")+kw(fromPrice(p))}</b><button class="btn btn-navy" type="button" data-buy="${esc(p.id)}" style="padding:9px 16px;font-size:.88rem">${own?"Buy":"Order"}</button></div></div></article>`;}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-more]");if(!b)return;e.preventDefault();e.stopPropagation();const w=b.closest(".pdesc"),open=b.getAttribute("aria-expanded")!=="true";w.querySelector(".pd-short").hidden=open;w.querySelector(".pd-full").hidden=!open;b.textContent=open?"Show less":"Show more";b.setAttribute("aria-expanded",open);},true);
 function renderPlannerBuy(){
   const el=$("#slGrid");if(!el)return;const diaries=Object.values(DIARY_ID);
   const list=SHOP.filter(p=>!p.seller_id&&!diaries.includes(p.id)&&p.active&&!p.admin_hidden&&fromPrice(p));
