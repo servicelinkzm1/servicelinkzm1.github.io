@@ -2132,6 +2132,7 @@ const LENCO_FN="rapid-processor";
 const SB_KEY="sb_publishable_bcaNthjP9jF_FcvK9RBlww__-72Xf80";
 let sb=null;
 try{if(window.supabase&&window.supabase.createClient)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});}catch(e){sb=null;}
+let MANAGE=null, ownBizSaved=null;
 let session=null, me=null, myBiz=null, authReady=false, recovery=false, acctMode="signin", acctType="customer", afterLogin=null, pendingHelp=null, adminTab="pending", prerendered=null;
 const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const DAY_ORDER=[1,2,3,4,5,6,0];
@@ -2168,8 +2169,8 @@ async function refreshMe(){
         sb.from("profiles").select("*").eq("id",session.user.id).maybeSingle(),
         sb.from("businesses").select("*").eq("owner_id",session.user.id).maybeSingle()
       ]);
-      me=p.data||null; myBiz=b.data||null;
-    }else{me=null;myBiz=null;}
+      me=p.data||null; if(MANAGE)ownBizSaved=b.data||null; else myBiz=b.data||null;
+    }else{me=null;myBiz=null;MANAGE=null;ownBizSaved=null;}
   }catch(e){}
   authReady=true; updateAuthUI(); afterSignInReturn(); if(typeof shopSync==="function")shopSync();if(typeof invSync==="function")invSync();
   if(typeof currentView!=="undefined"&&["account","dashboard","admin","join","jobs"].includes(currentView))renderView(currentView);
@@ -2208,7 +2209,7 @@ function renderAccount(){
       <div style="display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px"><h2 style="font-size:1.3rem">My orders</h2><div id="myOrders" style="display:grid;gap:10px"><p class="hint">Loading your orders…</p></div></div>
       <div data-invwrap hidden style="display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px"><h2 style="font-size:1.3rem">My invitation requests</h2><div id="myInv" style="display:grid;gap:10px"></div></div>
       <button class="link" type="button" id="signOut" style="justify-self:start">Sign out</button></div>`;
-    $("#signOut").onclick=async()=>{await sb.auth.signOut();acctMode="signin";session=null;me=null;myBiz=null;updateAuthUI();toast("Signed out");renderAccount();};
+    $("#signOut").onclick=async()=>{await sb.auth.signOut();acctMode="signin";session=null;me=null;myBiz=null;MANAGE=null;ownBizSaved=null;updateAuthUI();toast("Signed out");renderAccount();};
     loadMyBookings();loadMyOrders();loadMyInvitations();
     return;
   }
@@ -2287,6 +2288,15 @@ function renderJoinGate(){
 }
 
 /* ----- business dashboard ----- */
+async function manageBiz(id){
+  if(!me||me.role!=="admin"){toast("Admins only.");return;}
+  const {data,error}=await sb.from("businesses").select("*").eq("id",id).maybeSingle();
+  if(error||!data){toast(error?friendlyErr(error):"Business not found.");return;}
+  if(!MANAGE)ownBizSaved=myBiz;
+  MANAGE=data.id;myBiz=data;
+  if(location.hash==="#dashboard")renderDashboard();else location.hash="dashboard";
+}
+function exitManage(){myBiz=ownBizSaved;MANAGE=null;ownBizSaved=null;location.hash="admin";toast("Back to Admin. Changes are saved.");}
 async function renderDashboard(){
   const box=$("#dashBox");
   if(!sb){box.innerHTML=phead("Business dashboard","Dashboard <span class='gold'>unavailable.</span>","Please try again later.");return;}
@@ -2294,7 +2304,8 @@ async function renderDashboard(){
   if(!session){needSignIn(box,"Business dashboard","Sign in to manage <span class='gold'>your business.</span>","Use the account you registered your business with.","dashboard");return;}
   if(!myBiz){box.innerHTML=phead("Business dashboard","No business <span class='gold'>yet.</span>","Register your business to get your own dashboard.")+`<div class="sec" style="padding-top:32px"><div class="wrap"><a class="btn btn-navy" href="#join">Register your business ${icon("i-arrow","arr")}</a></div></div>`;return;}
   const b=myBiz;
-  box.innerHTML=phead("Business dashboard",`${esc(b.name)}`,"")+`<div class="sec" style="padding-top:32px"><div class="wrap dash"><p class="hint">Loading your dashboard…</p></div></div>`;
+  if(MANAGE&&MANAGE!==b.id){MANAGE=null;}
+  box.innerHTML=phead(MANAGE?"Managing as ServiceLink admin":"Business dashboard",`${esc(b.name)}`,MANAGE?"You are editing this business's page for the owner. Bookings, payments and plans stay with the owner.":"")+`<div class="sec" style="padding-top:32px"><div class="wrap dash"><p class="hint">Loading your dashboard…</p></div></div>`;
   let svcs=[],hrs=[];
   try{
     const [s,h]=await Promise.all([
@@ -2423,10 +2434,19 @@ async function renderDashboard(){
       <button class="btn btn-ghost" type="submit" style="justify-self:start">Add closed day</button>
     </form>
   </div>`;
+  if(MANAGE){
+    const own=["Your certificate and badge","What ServiceLink brought you","Recommended partners","Your listing plan","Bookings","Product orders","Your products","ServiceLink credit","Commission","Your reviews"];
+    box.querySelectorAll(".dash-card").forEach(c=>{const h=c.querySelector("h2");if(h&&own.includes(h.textContent.trim()))c.remove();});
+    const d=box.querySelector(".dash");const bar=document.createElement("div");bar.className="dash-card";bar.style.cssText="border:2px solid #D4A82A;background:#FFF8E6";
+    bar.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><b>✎ Managing ${esc(b.name)}</b><span class="small" style="display:block">Changes save straight to their page. The owner keeps their own login.</span></div><button class="btn btn-navy" type="button" id="manageExit">Done, back to Admin</button></div>`;
+    d.prepend(bar);$("#manageExit").onclick=exitManage;
+    loadClosures(b);wireDeposit(b);wireCancel(b);loadGallery(b);if(b.elite)wireElite(b);else wireCover(b);
+  }else{
   loadBizBookings(b);loadClosures(b);loadPromote(b);if(b.status==="approved")loadPartners(b);wireDeposit(b);wireCancel(b);loadGallery(b);if(b.elite)wireElite(b);else wireCover(b);loadBizReviews(b);loadBizOrders(b);loadBizProducts(b);loadCommission(b);loadCredit(b);loadValue(b);
+  }
   {const pf=$("#payDetForm");if(pf)pf.onsubmit=async e=>{e.preventDefault();const t=$("#pd-text").value.trim();const btn=pf.querySelector("button");busyBtn(btn,true,"Saving…");
     const {error}=await sb.from("businesses").update({pay_details:t||null}).eq("id",b.id);busyBtn(btn,false);if(error){toast(friendlyErr(error));return;}myBiz.pay_details=t||null;toast("Payment details saved");};}
-  recheckPending().then(p=>{if(p)sb.from("businesses").select("*").eq("id",b.id).maybeSingle().then(({data})=>{if(data){myBiz=data;renderDashboard();}});});
+  if(!MANAGE)recheckPending().then(p=>{if(p)sb.from("businesses").select("*").eq("id",b.id).maybeSingle().then(({data})=>{if(data){myBiz=data;renderDashboard();}});});
   const cb=box.querySelector("[data-cert]");if(cb)cb.onclick=()=>downloadCertificate(myBiz,cb);
   const wb=box.querySelector("[data-wpack]");if(wb)wb.onclick=()=>downloadWelcomePack(myBiz,(me&&me.full_name)||"",wb);
   const lf=$("#logoFile");if(lf)lf.onchange=async()=>{const f=lf.files[0];if(!f)return;if(!/^image\//.test(f.type)){toast("Please choose a picture file.");return;}
@@ -2465,6 +2485,7 @@ async function renderDashboard(){
 
 /* ----- admin dashboard ----- */
 async function renderAdmin(){
+  if(MANAGE){myBiz=ownBizSaved;MANAGE=null;ownBizSaved=null;}
   const box=$("#adminBox");
   if(!sb){box.innerHTML=phead("Admin","Unavailable","");return;}
   if(!authReady){box.innerHTML=phead("Admin dashboard","Loading…","");return;}
@@ -2518,8 +2539,8 @@ async function renderAdmin(){
       ${x.admin_note?`<p class="small"><b>Note:</b> ${esc(x.admin_note)}</p>`:""}
       <div class="adm-acts">
         ${x.status!=="approved"?`<button class="btn btn-gold" type="button" data-act="approve">${icon("i-check")} Approve</button>`:""}
-        ${x.status==="pending"?`<button class="btn btn-ghost" type="button" data-act="reject">Not approve</button>`:""}
-        ${x.status==="approved"?`<button class="btn btn-ghost" type="button" data-act="verify">${x.verified?"Remove verified":"Mark verified"}</button><button class="btn btn-ghost" type="button" data-act="${feat?"unfeature":"feature"}">${feat?"Remove Standard":"Give Standard 30 days"}</button><button class="btn btn-ghost" type="button" data-act="plan">${x.plan==="premium"?"Remove Premium":"Give Premium"}</button><button class="btn btn-ghost" type="button" data-act="founding">${x.founding?"Remove Founding Partner":"Make Founding Partner"}</button><button class="btn ${x.elite?"btn-ghost":"btn-navy"}" type="button" data-act="elite">${x.elite?"Remove from Elite":"♛ Make Elite"}</button><a class="btn btn-ghost" href="#biz-${esc(x.slug)}">View page</a><button class="btn btn-ghost" type="button" data-act="cert">Certificate</button><button class="btn btn-ghost" type="button" data-act="wpack">Welcome pack</button><button class="btn btn-ghost" type="button" data-act="suspend">Suspend</button>`:""}
+        ${x.status==="pending"?`<button class="btn btn-ghost" type="button" data-act="reject">Not approve</button><button class="btn btn-ghost" type="button" data-act="manage">✎ Manage page</button>`:""}
+        ${x.status==="approved"?`<button class="btn btn-ghost" type="button" data-act="verify">${x.verified?"Remove verified":"Mark verified"}</button><button class="btn btn-ghost" type="button" data-act="${feat?"unfeature":"feature"}">${feat?"Remove Standard":"Give Standard 30 days"}</button><button class="btn btn-ghost" type="button" data-act="plan">${x.plan==="premium"?"Remove Premium":"Give Premium"}</button><button class="btn btn-ghost" type="button" data-act="founding">${x.founding?"Remove Founding Partner":"Make Founding Partner"}</button><button class="btn ${x.elite?"btn-ghost":"btn-navy"}" type="button" data-act="elite">${x.elite?"Remove from Elite":"♛ Make Elite"}</button><a class="btn btn-ghost" href="#biz-${esc(x.slug)}">View page</a><button class="btn btn-navy" type="button" data-act="manage">✎ Manage page</button><button class="btn btn-ghost" type="button" data-act="cert">Certificate</button><button class="btn btn-ghost" type="button" data-act="wpack">Welcome pack</button><button class="btn btn-ghost" type="button" data-act="suspend">Suspend</button>`:""}
         ${w?`<a class="btn btn-wa" href="https://wa.me/${w}" target="_blank" rel="noopener">${icon("i-wa")} WhatsApp</a>`:""}
       </div>
       <div class="reject-box" hidden><div class="fld"><label>Reason (the business will see this)</label><input data-note maxlength="200" placeholder="e.g. Please add a working phone number"></div><div class="adm-acts"><button class="btn btn-navy" type="button" data-act="reject-go">Confirm</button><button class="btn btn-ghost" type="button" data-act="reject-cancel">Cancel</button></div></div>
@@ -2528,6 +2549,7 @@ async function renderAdmin(){
     const a=e.target.closest("[data-act]");if(!a)return;const row=a.closest(".adm-row"),id=row.dataset.id,x=list.find(y=>y.id===id),act=a.dataset.act;
     if(act==="reject"||act==="suspend"){row.querySelector(".reject-box").hidden=false;row.querySelector(".reject-box").dataset.mode=act;row.querySelector("[data-note]").focus();return;}
     if(act==="reject-cancel"){row.querySelector(".reject-box").hidden=true;return;}
+    if(act==="manage"){busyBtn(a,true,"Opening…");manageBiz(id).finally(()=>busyBtn(a,false));return;}
     if(act==="cert"){downloadCertificate(x,a);return;}
     if(act==="wpack"){downloadWelcomePack(x,(x.owner&&x.owner.full_name)||"",a);return;}
     if(act==="elite"){busyBtn(a,true,"Saving…");const {error}=await sb.rpc("admin_set_elite",{p_business:id,p_on:!x.elite});busyBtn(a,false);if(error){toast(/admin_set_elite|schema cache/i.test(error.message||"")?"Run servicelink_elite.sql in Supabase first.":friendlyErr(error));return;}toast(x.elite?"Removed from ServiceLink Elite":"Now part of ServiceLink Elite");loadListings();renderAdmin();return;}
