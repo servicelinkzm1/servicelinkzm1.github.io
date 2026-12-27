@@ -101,7 +101,9 @@ p{margin:0}
   .nav,.top .btn-desk{display:none}
   .menu-btn{display:inline-flex}
 }
-.drawer{position:fixed;inset:0;z-index:70;background:var(--white);color:var(--ink);padding:calc(env(safe-area-inset-top,0px) + 18px) var(--gut-r) calc(env(safe-area-inset-bottom,0px) + 24px) var(--gut-l);display:flex;flex-direction:column;gap:8px}
+.drawer{position:fixed;inset:0;z-index:70;background:var(--white);color:var(--ink);padding:calc(env(safe-area-inset-top,0px) + 18px) var(--gut-r) calc(env(safe-area-inset-bottom,0px) + 24px) var(--gut-l);display:flex;flex-direction:column;gap:8px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;height:100dvh}
+.drawer>*{flex-shrink:0}
+@media (max-width:519px){.drawer a.dl{font-size:1.7rem;padding:4px 0}}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
 .drawer a.dl{font-family:var(--f-display);font-size:2.2rem;font-weight:700;text-decoration:none;padding:6px 0;border-bottom:1px solid var(--line);color:var(--navy-900);display:flex;justify-content:space-between;align-items:center}
 .drawer a.dl span{font-family:var(--f-mono);font-size:.7rem;color:var(--gold-ink);letter-spacing:.14em}
